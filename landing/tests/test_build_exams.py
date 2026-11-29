@@ -79,6 +79,9 @@ EXCLUDED_SOURCE_DIRS = (
     # Source upload of the Grade 8 Chemistry U1 L3 test; published as
     # grade-8-chemistry-u1-l3-test instead (never built on its own).
     "grade-8-chemistry-test-U1L3",
+    # Source upload of the English Grammar Test Lesson 1-5 & 18; published as
+    # grade-4-english-grammar-test-lesson-1-5-and-18 instead (never built on its own).
+    "Grade5-English-Grammar-Test",
 )
 
 
@@ -277,7 +280,8 @@ class BuildExclusionLogic(unittest.TestCase):
         self.assertIn("interactive-grade-8-english-exam-l1-3-a", actual_exams)
         self.assertIn("interactive-grade-8-english-exam-l1-3-b", actual_exams)
         self.assertIn("grade-8-chemistry-u1-l3-test", actual_exams)
-        self.assertGreaterEqual(len(actual_exams), 32)
+        self.assertIn("grade-4-english-grammar-test-lesson-1-5-and-18", actual_exams)
+        self.assertGreaterEqual(len(actual_exams), 33)
 
         ws = os.path.join(self.tmp, "ws-real-mirror")
         os.makedirs(ws, exist_ok=True)
@@ -343,6 +347,14 @@ class BuildExclusionLogic(unittest.TestCase):
         self.assertTrue(os.path.isdir(g8_chem_src))
         self.assertTrue(os.path.isfile(os.path.join(g8_chem_src, "package.json")))
         self.assertTrue(os.path.isfile(os.path.join(g8_chem_src, "src", "data", "exam.ts")))
+        g4_eng_grammar_src = os.path.join(ROOT, "Grade5-English-Grammar-Test")
+        self.assertTrue(os.path.isdir(g4_eng_grammar_src))
+        self.assertTrue(os.path.isfile(os.path.join(g4_eng_grammar_src, "package.json")))
+        self.assertTrue(os.path.isfile(os.path.join(g4_eng_grammar_src, "src", "exam", "bank.ts")))
+        self.assertFalse(
+            os.path.exists(os.path.join(g4_eng_grammar_src, "src", "assets")),
+            "Must not fabricate assets inside Grade5-English-Grammar-Test",
+        )
 
 
 class RealBuiltSiteExclusion(unittest.TestCase):
@@ -373,6 +385,7 @@ class RealBuiltSiteExclusion(unittest.TestCase):
             "interactive-grade-8-english-exam-l1-3-a",
             "interactive-grade-8-english-exam-l1-3-b",
             "grade-8-chemistry-u1-l3-test",
+            "grade-4-english-grammar-test-lesson-1-5-and-18",
         ):
             self.assertTrue(
                 os.path.isfile(os.path.join(site_dir, real_exam, "index.html")),
@@ -395,6 +408,7 @@ class RealBuiltSiteExclusion(unittest.TestCase):
         self.assertIn("interactive-grade-8-english-exam-l1-3-a", hrefs)
         self.assertIn("interactive-grade-8-english-exam-l1-3-b", hrefs)
         self.assertIn("grade-8-chemistry-u1-l3-test", hrefs)
+        self.assertIn("grade-4-english-grammar-test-lesson-1-5-and-18", hrefs)
         self.assertIn("Grade 3 English Curriculum Exam L1-5 A", page)
         self.assertIn("Grade 3 English Curriculum Exam L1-5 B", page)
         self.assertIn("Grade 4 English Curriculum Exam L1-5 A", page)
@@ -405,6 +419,7 @@ class RealBuiltSiteExclusion(unittest.TestCase):
         self.assertIn("Interactive Grade 8 English Exam L1-3 A", page)
         self.assertIn("Interactive Grade 8 English Exam L1-3 B", page)
         self.assertIn("Chemistry U1 L3 Test", page)
+        self.assertIn("Grade 5 English Grammar Test Lesson 1-5 &amp; 18", page)
         for forbidden_href in (
             "English Curriculum Lessons 3&4",
             "English%20Curriculum%20Lessons%203%264",
@@ -424,6 +439,7 @@ class RealBuiltSiteExclusion(unittest.TestCase):
             "interactive-grade-8-english-exam-L1-3%20B",
             "grade-5-english-curriculum-exam-L1-5%20(25Q)%20A",
             "grade-8-chemistry-test-U1L3",
+            "Grade5-English-Grammar-Test",
         ):
             self.assertNotIn(forbidden_href, hrefs)
 
