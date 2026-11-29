@@ -258,6 +258,30 @@ class Grade8ChemistryU1L3Index(Landing):
                 self.assertNotIn(self.FOLDER, self.exam_cards(page, grade, "s1", "chemistry"))
 
 
+class Grade4EnglishGrammarL1To5And18Index(Landing):
+    """اختبار قواعد الإنجليزية — الصف الرابع ← الفصل الأول ← اللغة الإنجليزية."""
+
+    FOLDER = "grade-4-english-grammar-test-lesson-1-5-and-18"
+    TITLE = "Grade 5 English Grammar Test Lesson 1-5 & 18"
+    ESCAPED_TITLE = "Grade 5 English Grammar Test Lesson 1-5 &amp; 18"
+
+    def test_card_placement_title_and_fixed_added_date(self):
+        page = self.build([(self.FOLDER, self.TITLE)])
+        self.assertEqual(self.exam_cards(page, 4, "s1", "english"), [self.FOLDER])
+        card = re.search(
+            r'<a class="exam-card\b[^>]*href="\./' + re.escape(self.FOLDER) + r'/".*?</a>',
+            page,
+            re.S,
+        ).group(0)
+        self.assertIn(self.ESCAPED_TITLE, card)
+        self.assertIn('data-added-at="29-11-2026"', card)
+        self.assertIn('class="exam-card__date" dir="ltr">29-11-2026<', card)
+        self.assertNotIn(self.FOLDER, self.exam_cards(page, 4, "s2", "english"))
+        for grade in range(1, 10):
+            if grade != 4:
+                self.assertNotIn(self.FOLDER, self.exam_cards(page, grade, "s1", "english"))
+
+
 class Grade5MathNewExamIndex(Landing):
     def test_card_placement_title_and_fixed_added_date(self):
         folder = "grade-5-math-test-u1-u2-l1-l2"
@@ -388,14 +412,20 @@ class RealSite(unittest.TestCase):
             os.path.exists(os.path.join(site, "grade-8-chemistry-test-U1L3")),
             "the Grade 8 Chemistry U1L3 source folder must never be built into _site",
         )
+        self.assertFalse(
+            os.path.exists(os.path.join(site, "Grade5-English-Grammar-Test")),
+            "the Grade5-English-Grammar-Test source folder must never be built into _site",
+        )
         with open(index, "r", encoding="utf-8") as fh:
             page = fh.read()
         self.assertNotIn('href="./grade-5-english-curriculum-exam-L1-5-A/"', page)
         self.assertNotIn('href="./grade-5-english-curriculum-exam-L1-5 (25Q) A/"', page)
         self.assertNotIn('href="./grade-8-chemistry-test-U1L3/"', page)
+        self.assertNotIn('href="./Grade5-English-Grammar-Test/"', page)
         self.assertIn('href="./grade5-english-curriculum-exam-l1-5-a/"', page)
         self.assertIn('href="./grade5-english-curriculum-exam-l1-5-25q-a/"', page)
         self.assertIn('href="./grade-8-chemistry-u1-l3-test/"', page)
+        self.assertIn('href="./grade-4-english-grammar-test-lesson-1-5-and-18/"', page)
 
 
 class SemesterStructure(Landing):
