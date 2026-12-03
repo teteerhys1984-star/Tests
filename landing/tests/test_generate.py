@@ -282,6 +282,41 @@ class Grade4EnglishGrammarL1To5And18Index(Landing):
                 self.assertNotIn(self.FOLDER, self.exam_cards(page, grade, "s1", "english"))
 
 
+class Grade7PhysicsL1ToL3Index(Landing):
+    """اختبار فيزياء الصف السابع L1 إلى L3 — الصف السابع ← الفصل الأول ← الفيزياء."""
+
+    FOLDER = "grade-7-physics-l1-to-l3"
+    TITLE = "Grade 7 Physics L1 to L3"
+
+    def test_card_placement_title_and_fixed_added_date(self):
+        page = self.build([(self.FOLDER, "placeholder")])
+        self.assertEqual(self.exam_cards(page, 7, "s1", "physics"), [self.FOLDER])
+        card = re.search(
+            r'<a class="exam-card\b[^>]*href="\./' + re.escape(self.FOLDER) + r'/".*?</a>',
+            page,
+            re.S,
+        ).group(0)
+        self.assertIn(self.TITLE, card)
+        self.assertIn('data-added-at="03-12-2026"', card)
+        self.assertIn('class="exam-card__date" dir="ltr">03-12-2026<', card)
+        self.assertNotIn(self.FOLDER, self.exam_cards(page, 7, "s2", "physics"))
+        for grade in range(1, 10):
+            if grade != 7:
+                self.assertNotIn(self.FOLDER, self.exam_cards(page, grade, "s1", "physics"))
+
+    def test_card_is_placed_by_the_repository_override(self):
+        """التصنيف يأتي من landing/exams.json (الصف السابع / فيزياء / الفصل الأول)."""
+        with open(os.path.join(ROOT, "landing", "exams.json"), "r", encoding="utf-8") as fh:
+            overrides = json.load(fh)["overrides"]
+        self.assertIn(self.FOLDER, overrides)
+        entry = overrides[self.FOLDER]
+        self.assertEqual(entry["grade"], 7)
+        self.assertEqual(entry["subject"], "physics")
+        self.assertEqual(entry["semester"], 1)
+        self.assertEqual(entry["title"], self.TITLE)
+        self.assertEqual(entry["addedAt"], "03-12-2026")
+
+
 class Grade5MathNewExamIndex(Landing):
     def test_card_placement_title_and_fixed_added_date(self):
         folder = "grade-5-math-test-u1-u2-l1-l2"
@@ -416,12 +451,17 @@ class RealSite(unittest.TestCase):
             os.path.exists(os.path.join(site, "Grade5-English-Grammar-Test")),
             "the Grade5-English-Grammar-Test source folder must never be built into _site",
         )
+        self.assertFalse(
+            os.path.exists(os.path.join(site, "7th-Physics-U1-L1-3")),
+            "the 7th-Physics-U1-L1-3 source folder must never be built into _site",
+        )
         with open(index, "r", encoding="utf-8") as fh:
             page = fh.read()
         self.assertNotIn('href="./grade-5-english-curriculum-exam-L1-5-A/"', page)
         self.assertNotIn('href="./grade-5-english-curriculum-exam-L1-5 (25Q) A/"', page)
         self.assertNotIn('href="./grade-8-chemistry-test-U1L3/"', page)
         self.assertNotIn('href="./Grade5-English-Grammar-Test/"', page)
+        self.assertNotIn('href="./7th-Physics-U1-L1-3/"', page)
         self.assertIn('href="./grade5-english-curriculum-exam-l1-5-a/"', page)
         self.assertIn('href="./grade5-english-curriculum-exam-l1-5-25q-a/"', page)
         self.assertIn('href="./grade-8-chemistry-u1-l3-test/"', page)

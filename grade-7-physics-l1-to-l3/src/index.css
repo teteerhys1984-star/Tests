@@ -1,0 +1,189 @@
+@import "tailwindcss";
+@import "./fonts.css";
+
+@theme {
+  --color-bench: #171024;
+  --color-bench-2: #241735;
+  --color-card: #302044;
+  --color-card-2: #3a2650;
+  --color-hair: #4a3566;
+  --color-accent: #a879d8;
+  --color-accent-soft: #c9a7ea;
+  --color-paper: #f5effa;
+  --color-muted: #c3b5d0;
+  --color-ok: #6fe3b0;
+  --color-bad: #ff8fa3;
+  --color-warn: #f5c86b;
+
+  --font-sans: "IBM Plex Sans Arabic", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #171024;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #171024;
+    background-image:
+      radial-gradient(120% 70% at 88% -10%, rgba(168, 121, 216, 0.22), transparent 60%),
+      radial-gradient(90% 60% at 0% 110%, rgba(90, 55, 140, 0.28), transparent 65%);
+    background-attachment: fixed;
+    color: #f5effa;
+    font-family: var(--font-sans);
+    font-weight: 400;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid #c9a7ea;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: rgba(168, 121, 216, 0.4);
+    color: #fff;
+  }
+}
+
+/* ——— أدوات مساعدة ——— */
+
+/* العزل الاتجاهي للصيغ والوحدات العلمية داخل نص عربي */
+.ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: 0.01em;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums lining-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.label-xs {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #c3b5d0;
+}
+
+.sheet {
+  background: linear-gradient(180deg, rgba(48, 32, 68, 0.96), rgba(36, 23, 53, 0.96));
+  border: 1px solid rgba(168, 121, 216, 0.2);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 18px 40px -30px rgba(0, 0, 0, 0.9);
+}
+
+.rule {
+  border-color: rgba(168, 121, 216, 0.22);
+}
+
+.chip {
+  border: 1px solid rgba(168, 121, 216, 0.35);
+  background: rgba(168, 121, 216, 0.12);
+  color: #e7dcf6;
+}
+
+.answer-opt {
+  transition:
+    background-color 0.16s ease-out,
+    border-color 0.16s ease-out,
+    transform 0.16s ease-out;
+}
+
+.answer-opt:hover {
+  border-color: rgba(201, 167, 234, 0.6);
+}
+
+.answer-opt[data-selected="true"] {
+  background: rgba(168, 121, 216, 0.22);
+  border-color: #a879d8;
+  box-shadow: 0 0 0 1px rgba(168, 121, 216, 0.55) inset;
+}
+
+.num-field,
+.text-field,
+.select-field {
+  background: #241735;
+  border: 1px solid rgba(168, 121, 216, 0.3);
+  border-radius: 10px;
+  padding: 0.65rem 0.8rem;
+  width: 100%;
+  transition: border-color 0.16s ease-out;
+}
+
+.num-field:focus,
+.text-field:focus,
+.select-field:focus {
+  border-color: #a879d8;
+}
+
+.select-field {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, #c9a7ea 50%),
+    linear-gradient(135deg, #c9a7ea 50%, transparent 50%);
+  background-position:
+    calc(0% + 14px) calc(50% + 1px),
+    calc(0% + 19px) calc(50% + 1px);
+  background-size:
+    5px 5px,
+    5px 5px;
+  background-repeat: no-repeat;
+  padding-inline-start: 2rem;
+}
+
+.fade-up {
+  animation: fadeUp 0.24s ease-out both;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ring-progress {
+  transition: stroke-dashoffset 0.5s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

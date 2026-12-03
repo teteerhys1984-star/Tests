@@ -173,6 +173,13 @@
       "subject": "english",
       "title": "Grade 5 English Grammar Test Lesson 1-5 & 18",
       "addedAt": "29-11-2026"
+    },
+    "grade-7-physics-l1-to-l3": {
+      "grade": 7,
+      "semester": 1,
+      "subject": "physics",
+      "title": "Grade 7 Physics L1 to L3",
+      "addedAt": "03-12-2026"
     }
   }
 }
