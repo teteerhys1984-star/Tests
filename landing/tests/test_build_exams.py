@@ -85,6 +85,9 @@ EXCLUDED_SOURCE_DIRS = (
     # Source upload of the Grade 7 Physics U1 L1-3 exam; published as
     # grade-7-physics-l1-to-l3 instead (never built on its own).
     "7th-Physics-U1-L1-3",
+    # Source upload of the Grade 8 Algebra U1-U2(-U3) exam; published as
+    # grade-8-algebra-u1-u2 instead (never built on its own).
+    "8th-Algebra-U1-U2-U3",
 )
 
 
