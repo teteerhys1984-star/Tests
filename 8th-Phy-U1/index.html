@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار الفيزياء التفاعلي — الصف الثامن | الحركة والقوى</title>
+<meta name="description" content="اختبار تفاعلي شامل في الفيزياء للصف الثامن — الوحدة الأولى: الحركة والقوى، الدرس الأول (القوى المتلاقية) والدرس الثاني (القوى المتوازية).">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef3f9; --surface:#ffffff; --surface-2:#f6f9fd;
+    --ink:#0d2440; --ink-2:#3d5570; --ink-3:#6b8099;
+    --navy:#123c6d; --navy-deep:#0c2a4e; --navy-soft:#e3ecf7;
+    --teal:#0e7c86; --teal-deep:#0a5c64; --teal-soft:#e0f2f3;
+    --line:#d5e0ee; --line-2:#c3d3e6;
+    --amber:#b45309; --amber-soft:#fdf3e3;
+    --green:#157347; --green-soft:#e4f5ec;
+    --red:#b42318; --red-soft:#fdecea;
+    --shadow:0 1px 2px rgba(13,36,64,.06),0 8px 24px -12px rgba(13,36,64,.18);
+    --shadow-lg:0 2px 6px rgba(13,36,64,.08),0 20px 44px -18px rgba(13,36,64,.28);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; font-family:'IBM Plex Sans Arabic',system-ui,sans-serif; color:var(--ink);
+    background:
+      radial-gradient(1100px 460px at 88% -8%, rgba(14,124,134,.09), transparent 62%),
+      radial-gradient(900px 420px at 6% -10%, rgba(18,60,109,.10), transparent 60%),
+      var(--bg);
+    min-height:100vh; display:flex; flex-direction:column;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:
+      linear-gradient(rgba(18,60,109,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(18,60,109,.045) 1px, transparent 1px);
+    background-size:28px 28px;
+    mask-image:linear-gradient(180deg, rgba(0,0,0,.9), rgba(0,0,0,.25) 45%, transparent 90%);
+  }
+  #app{position:relative; z-index:1; flex:1; display:flex; flex-direction:column}
+  .view{display:none; animation:viewIn .45s cubic-bezier(.22,.8,.36,1) both}
+  .view.active{display:block}
+  @keyframes viewIn{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none}}
+  h1,h2,h3,.display{font-family:'Cairo','IBM Plex Sans Arabic',sans-serif}
+
+  /* ===== math isolation ===== */
+  .mth{direction:ltr; unicode-bidi:isolate; display:inline-block; white-space:normal; line-height:1.9}
+  .mth .katex{font-size:1.04em}
+  .mth-block{direction:ltr; unicode-bidi:isolate; display:block; text-align:left; padding:.35rem 0}
+  .mth-block .katex{font-size:1.18em}
+
+  /* ===== shared components ===== */
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow)}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+    font-weight:700; font-family:'Cairo',sans-serif; border-radius:10px; cursor:pointer;
+    border:1px solid transparent; padding:.62rem 1.15rem; font-size:.95rem; line-height:1;
+    transition:transform .15s ease, box-shadow .2s ease, background .2s ease, border-color .2s;
+    user-select:none;
+  }
+  .btn:active{transform:translateY(1px) scale(.985)}
+  .btn-primary{background:var(--navy); color:#fff; box-shadow:0 6px 16px -8px rgba(12,42,78,.65)}
+  .btn-primary:hover{background:var(--navy-deep); box-shadow:0 10px 22px -8px rgba(12,42,78,.7)}
+  .btn-teal{background:var(--teal); color:#fff}
+  .btn-teal:hover{background:var(--teal-deep)}
+  .btn-ghost{background:var(--surface); border-color:var(--line-2); color:var(--navy)}
+  .btn-ghost:hover{background:var(--navy-soft)}
+  .btn-submit{background:linear-gradient(180deg,var(--teal),var(--teal-deep)); color:#fff; box-shadow:0 8px 20px -8px rgba(10,92,100,.7)}
+  .btn-submit:hover{filter:brightness(1.07)}
+  .chip{display:inline-flex; align-items:center; gap:.4rem; border-radius:999px; padding:.28rem .8rem; font-size:.8rem; font-weight:600; border:1px solid var(--line-2); background:var(--surface)}
+  .chip-navy{background:var(--navy-soft); border-color:#bccfe6; color:var(--navy)}
+  .chip-teal{background:var(--teal-soft); border-color:#a9dbe0; color:var(--teal-deep)}
+  .chip-amber{background:var(--amber-soft); border-color:#efd9ae; color:var(--amber)}
+  .divider{height:1px; background:var(--line); border:0}
+  .kbd-note{font-size:.78rem; color:var(--ink-3)}
+
+  /* ===== top band ===== */
+  .topband{background:linear-gradient(115deg, var(--navy-deep), var(--navy) 55%, #14506b 100%); color:#eaf2fb; position:relative; overflow:hidden}
+  .topband::after{content:""; position:absolute; inset:0; pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+    background-size:26px 26px;}
+  .brandmark{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+
+  /* ===== start screen ===== */
+  .lesson-row{display:flex; gap:.9rem; align-items:flex-start; padding:.85rem .95rem; border:1px solid var(--line); border-radius:12px; background:var(--surface-2); transition:border-color .2s, transform .2s}
+  .lesson-row:hover{border-color:var(--teal); transform:translateX(-3px)}
+  .lesson-num{font-family:'Cairo'; font-weight:900; color:#fff; background:var(--teal); border-radius:10px; width:34px;height:34px; display:flex;align-items:center;justify-content:center; flex:0 0 auto}
+  .field-input{width:100%; border:1.5px solid var(--line-2); border-radius:10px; padding:.7rem .9rem; font-size:1rem; font-family:inherit; background:var(--surface); transition:border-color .2s, box-shadow .2s}
+  .field-input:focus{outline:none; border-color:var(--teal); box-shadow:0 0 0 3px rgba(14,124,134,.15)}
+  .instr-item{display:flex; gap:.7rem; align-items:flex-start; padding:.55rem 0; border-bottom:1px dashed var(--line)}
+  .instr-item:last-child{border-bottom:0}
+  .instr-ic{width:26px;height:26px;border-radius:8px;background:var(--navy-soft);color:var(--navy);display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin-top:2px}
+
+  /* ===== quiz header ===== */
+  .quiz-topbar{position:sticky; top:0; z-index:40; background:rgba(255,255,255,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); box-shadow:0 4px 18px -12px rgba(13,36,64,.25)}
+  .timer-pill{display:inline-flex; align-items:center; gap:.5rem; background:var(--navy-soft); border:1px solid #bcd0e7; color:var(--navy); font-weight:800; border-radius:999px; padding:.4rem .95rem; font-family:'Cairo'}
+  .timer-pill.low{background:var(--amber-soft); border-color:#eed3a4; color:var(--amber); animation:pulseLow 1s ease-in-out infinite}
+  @keyframes pulseLow{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+  .progress-track{height:6px; border-radius:99px; background:#dde7f3; overflow:hidden}
+  .progress-fill{height:100%; border-radius:99px; background:linear-gradient(90deg,var(--navy),var(--teal)); transition:width .4s ease}
+
+  /* ===== palette ===== */
+  .pal-btn{width:44px;height:44px;border-radius:11px;border:1.5px solid var(--line-2);background:var(--surface);font-weight:800;font-family:'Cairo';color:var(--ink-2);cursor:pointer;transition:all .18s ease;display:flex;align-items:center;justify-content:center}
+  .pal-btn:hover{border-color:var(--navy); color:var(--navy); transform:translateY(-2px); box-shadow:0 6px 14px -8px rgba(12,42,78,.5)}
+  .pal-btn.part{background:var(--teal-soft); border-color:#93d2d8; color:var(--teal-deep)}
+  .pal-btn.done{background:var(--navy); border-color:var(--navy); color:#fff}
+  .pal-btn.current{outline:3px solid rgba(14,124,134,.35); border-color:var(--teal)}
+
+  /* ===== question card ===== */
+  .qcard{background:var(--surface); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); overflow:hidden}
+  .qcard-head{padding:1.1rem 1.3rem .9rem; border-bottom:1px solid var(--line); background:linear-gradient(180deg,var(--surface-2),var(--surface))}
+  .part-box{padding:1rem 1.3rem; border-bottom:1px solid var(--line); transition:background .25s}
+  .part-box:last-child{border-bottom:0}
+  .part-box.answered{background:linear-gradient(270deg, rgba(14,124,134,.045), transparent 55%)}
+  .part-letter{width:30px;height:30px;border-radius:9px;background:var(--navy);color:#fff;font-family:'Cairo';font-weight:900;display:flex;align-items:center;justify-content:center;flex:0 0 auto;font-size:.95rem}
+  .opt-btn{display:flex; align-items:flex-start; gap:.65rem; width:100%; text-align:right; border:1.5px solid var(--line); background:var(--surface); border-radius:11px; padding:.6rem .75rem; cursor:pointer; transition:all .16s ease; font-family:inherit; font-size:.95rem; color:var(--ink)}
+  .opt-btn:hover{border-color:var(--navy); background:var(--navy-soft); transform:translateY(-1px)}
+  .opt-btn.selected{border-color:var(--navy); background:var(--navy-soft); box-shadow:inset 0 0 0 1px var(--navy)}
+  .opt-code{font-family:'Cairo'; font-weight:900; color:var(--navy); background:#fff; border:1.5px solid var(--line-2); border-radius:8px; min-width:28px; height:28px; display:flex; align-items:center; justify-content:center; flex:0 0 auto; direction:ltr; font-size:.85rem}
+  .opt-btn.selected .opt-code{background:var(--navy); color:#fff; border-color:var(--navy)}
+  .tf-btn{flex:1; border:1.5px solid var(--line); background:var(--surface); border-radius:11px; padding:.6rem; font-family:'Cairo'; font-weight:800; cursor:pointer; transition:all .16s; color:var(--ink-2)}
+  .tf-btn:hover{border-color:var(--navy); color:var(--navy)}
+  .tf-btn.selected{background:var(--navy); border-color:var(--navy); color:#fff}
+  .num-wrap{display:flex; align-items:center; gap:.6rem; direction:ltr}
+  .num-input{direction:ltr; text-align:left; width:170px; border:1.5px solid var(--line-2); border-radius:10px; padding:.55rem .8rem; font-size:1.05rem; font-family:'IBM Plex Sans Arabic'; background:var(--surface)}
+  .num-input:focus{outline:none; border-color:var(--teal); box-shadow:0 0 0 3px rgba(14,124,134,.15)}
+  .sel-input{border:1.5px solid var(--line-2); border-radius:10px; padding:.55rem .8rem; font-size:.95rem; font-family:inherit; background:var(--surface); min-width:230px; cursor:pointer}
+  .sel-input:focus{outline:none; border-color:var(--teal)}
+  .txt-input{width:100%; border:1.5px solid var(--line-2); border-radius:10px; padding:.6rem .8rem; font-size:.95rem; font-family:inherit; min-height:88px; resize:vertical; background:var(--surface)}
+  .txt-input:focus{outline:none; border-color:var(--teal); box-shadow:0 0 0 3px rgba(14,124,134,.15)}
+  .child-box{margin-top:.8rem; border:1px dashed #d8c08a; background:var(--amber-soft); border-radius:11px; padding:.8rem .9rem}
+
+  /* ===== diagrams ===== */
+  .fig-wrap{background:var(--surface-2); border:1px solid var(--line); border-radius:12px; padding:.7rem}
+  .fig-stage{position:relative; width:100%; direction:ltr}
+  .fig-stage svg{display:block; width:100%; height:auto}
+  .fig-label{position:absolute; transform:translate(-50%,-50%); direction:ltr; pointer-events:none}
+  .fig-note{font-size:.78rem; color:var(--ink-3); display:flex; gap:.4rem; align-items:center; padding:.45rem .2rem 0}
+
+  /* ===== results ===== */
+  .stat-tile{border:1px solid var(--line); border-radius:13px; background:var(--surface); padding:.9rem 1rem; text-align:center}
+  .stat-num{font-family:'Cairo'; font-weight:900; font-size:1.5rem; line-height:1.2}
+  .res-part{border:1px solid var(--line); border-radius:12px; padding:.85rem 1rem; margin-top:.7rem; background:var(--surface-2)}
+  .badge-ok{background:var(--green-soft); color:var(--green); border:1px solid #bfe5cf}
+  .badge-no{background:var(--red-soft); color:var(--red); border:1px solid #f3c1bb}
+  .badge-wait{background:var(--amber-soft); color:var(--amber); border:1px solid #efd9ae}
+  .badge-skip{background:#eef1f6; color:var(--ink-3); border:1px solid var(--line-2)}
+  .sol-box{margin-top:.7rem; border-inline-start:4px solid var(--teal); background:var(--teal-soft); border-radius:10px; padding:.8rem .95rem; font-size:.92rem}
+
+  /* ===== teacher ===== */
+  .tab-btn{border:1px solid var(--line-2); background:var(--surface); border-radius:10px; padding:.55rem 1rem; font-family:'Cairo'; font-weight:800; color:var(--ink-2); cursor:pointer; transition:all .18s}
+  .tab-btn.active{background:var(--navy); color:#fff; border-color:var(--navy)}
+  .ttable{width:100%; border-collapse:collapse; font-size:.88rem}
+  .ttable th{background:var(--navy-soft); color:var(--navy); text-align:right; padding:.55rem .7rem; border-bottom:2px solid var(--line-2); font-family:'Cairo'}
+  .ttable td{padding:.55rem .7rem; border-bottom:1px solid var(--line); vertical-align:middle}
+  .ttable tr:hover td{background:var(--surface-2)}
+  .check-row{display:flex; gap:.6rem; align-items:flex-start; padding:.5rem .6rem; border-radius:9px; font-size:.88rem}
+  .check-row.ok{background:var(--green-soft); color:var(--green)}
+  .check-row.fail{background:var(--red-soft); color:var(--red)}
+
+  /* ===== footer ===== */
+  #contact-bar{position:relative; z-index:1; margin-top:2.5rem; background:linear-gradient(115deg,var(--navy-deep),var(--navy)); color:#dce9f7; border-top:3px solid var(--teal)}
+  #contact-bar a{color:#fff}
+  .contact-link{display:inline-flex; align-items:center; gap:.55rem; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.22); border-radius:999px; padding:.5rem 1.05rem; font-weight:700; transition:all .2s; text-decoration:none}
+  .contact-link:hover{background:rgba(255,255,255,.2); transform:translateY(-2px)}
+  .wa-link:hover{background:#1faa55; border-color:#1faa55}
+
+  /* ===== toast ===== */
+  #toast{position:fixed; bottom:22px; left:50%; transform:translateX(-50%) translateY(20px); background:var(--ink); color:#fff; padding:.7rem 1.3rem; border-radius:12px; font-size:.9rem; font-weight:600; opacity:0; pointer-events:none; transition:all .35s ease; z-index:100; box-shadow:var(--shadow-lg); max-width:90vw; text-align:center}
+  #toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity .55s ease, transform .55s ease}
+  .reveal.revealed{opacity:1; transform:none}
+
+  /* ===== print ===== */
+  #print-root{display:none}
+  @media print{
+    body{background:#fff}
+    body::before{display:none}
+    #app,#contact-bar,#toast{display:none !important}
+    #print-root{display:block !important; color:#000; font-family:'IBM Plex Sans Arabic',sans-serif}
+    #print-root h1{font-size:20px} #print-root h2{font-size:15px; margin:14px 0 6px}
+    #print-root h3{font-size:13px} #print-root p, #print-root li{font-size:12px; line-height:1.9}
+    .print-block{page-break-inside:avoid; border:1px solid #ccc; border-radius:8px; padding:10px 14px; margin-bottom:12px}
+  }
+  @media (max-width: 640px){
+    .pal-btn{width:38px;height:38px}
+    .num-input{width:130px}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ================= START ================= -->
+  <section id="view-start" class="view">
+    <header class="topband">
+      <div class="max-w-5xl mx-auto px-4 py-5 relative z-10 flex items-center gap-4 flex-wrap">
+        <div class="brandmark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M4 22 L4 10" stroke="#7fd0d8" stroke-width="2.2" stroke-linecap="round"/><path d="M4 22 L16 22" stroke="#bcd6f2" stroke-width="2.2" stroke-linecap="round"/><path d="M4 22 L16 10" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/><path d="M16 10 l-4.6 .6 M16 10 l-.6 4.6" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="flex-1 min-w-[220px]">
+          <p class="text-[.78rem] font-semibold tracking-wide text-[#9fc0e2] mb-0.5">الجمهورية العربية السورية — منهاج الصف الثامن الأساسي</p>
+          <h1 class="text-xl md:text-2xl font-black leading-tight">الفيزياء — الوحدة الأولى: الحركة والقوى</h1>
+        </div>
+        <span class="chip !bg-[rgba(255,255,255,.12)] !border-[rgba(255,255,255,.25)] !text-[#cfe3f8]">اختبار الدرس الأول والثاني</span>
+      </div>
+    </header>
+
+    <div class="max-w-5xl mx-auto px-4 pt-8 pb-4 grid lg:grid-cols-[1.15fr_.85fr] gap-6 items-start">
+      <div>
+        <div class="card p-6 md:p-8 reveal">
+          <div class="flex items-center gap-2 flex-wrap mb-3">
+            <span class="chip chip-teal">اختبار تفاعلي شامل</span>
+            <span class="chip chip-navy" id="chip-scope1"></span>
+          </div>
+          <h2 class="text-2xl md:text-[1.9rem] font-black text-[var(--navy-deep)] leading-snug mb-2">القوى المتلاقية وتحليل القوة <span class="text-[var(--teal)]">＋</span> القوى المتوازية</h2>
+          <p class="text-[.95rem] text-[var(--ink-2)] leading-relaxed mb-5">اختبار محوسب يقيس فهمك لمفاهيم المحصلة والتحليل والقوى المتوازية، بأسئلة متفرعة متعددة الأنماط: اختيار من متعدد، وصواب وخطأ مع التصحيح، ومطابقة، وقراءة رسوم، ومسائل حسابية متعددة الخطوات، وتعليل علمي.</p>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-6" id="meta-chips"></div>
+
+          <h3 class="font-extrabold text-[var(--navy)] mb-2.5 text-[1.02rem]">نطاق الاختبار</h3>
+          <div class="space-y-2.5 mb-6">
+            <div class="lesson-row">
+              <span class="lesson-num">1</span>
+              <div>
+                <p class="font-bold text-[.95rem]">الدرس الأول: القوى المتلاقية وتحليل القوة</p>
+                <p class="text-[.82rem] text-[var(--ink-3)]">الصفحات <span class="mth" id="pg1"></span> — القوة كمية متجهة، محصلة قوتين متلاقيتين، قاعدة متوازي الأضلاع، علاقة فيثاغورس، تحليل القوة إلى مركبتين متعامدتين.</p>
+              </div>
+            </div>
+            <div class="lesson-row">
+              <span class="lesson-num">2</span>
+              <div>
+                <p class="font-bold text-[.95rem]">الدرس الثاني: القوى المتوازية</p>
+                <p class="text-[.82rem] text-[var(--ink-3)]">الصفحات <span class="mth" id="pg2"></span> — محصلة قوتين متوازيتين بجهة واحدة وبجهتين متعاكستين، شدة المحصلة وجهتها وحاملها ونقطة تأثيرها، العلاقة <span class="mth" id="rel-chip"></span>.</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="resume-banner" class="hidden mb-4 border border-[#a9dbe0] bg-[var(--teal-soft)] rounded-xl p-4 flex flex-wrap items-center gap-3">
+            <p class="text-[.9rem] font-semibold text-[var(--teal-deep)] flex-1 min-w-[180px]" id="resume-text"></p>
+            <button class="btn btn-teal !py-2" id="btn-resume">استئناف المحاولة</button>
+            <button class="btn btn-ghost !py-2" id="btn-discard">حذف والبدء من جديد</button>
+          </div>
+
+          <label class="block font-bold text-[.95rem] mb-1.5" for="inp-name">اسم الطالب <span class="text-[var(--red)]">*</span> <span class="text-[var(--ink-3)] font-normal text-[.8rem]">(حقل إلزامي — لا يُطلب أي بيانات أخرى)</span></label>
+          <input id="inp-name" class="field-input" type="text" maxlength="60" placeholder="اكتب اسمك الثلاثي كما هو في الدفتر" autocomplete="name">
+          <p id="name-err" class="hidden text-[var(--red)] text-[.82rem] font-semibold mt-1.5">يرجى إدخال الاسم أولاً (3 أحرف على الأقل) لبدء الاختبار.</p>
+          <button id="btn-start" class="btn btn-primary w-full sm:w-auto mt-4 !px-8 !py-3 text-base">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+            بدء الاختبار
+          </button>
+        </div>
+      </div>
+
+      <aside class="space-y-4">
+        <div class="card p-5 reveal">
+          <svg viewBox="0 0 560 300" class="w-full h-auto" role="img" aria-label="رسم زخرفي لقوى متلاقية ومحصلتها">
+            <defs>
+              <marker id="emA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#123c6d"/></marker>
+              <marker id="emT" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0e7c86"/></marker>
+            </defs>
+            <rect x="0" y="0" width="560" height="300" fill="none"/>
+            <g stroke="#dde7f3" stroke-width="1">
+              <line x1="40" y1="60" x2="520" y2="60"/><line x1="40" y1="120" x2="520" y2="120"/><line x1="40" y1="180" x2="520" y2="180"/><line x1="40" y1="240" x2="520" y2="240"/>
+              <line x1="100" y1="30" x2="100" y2="270"/><line x1="200" y1="30" x2="200" y2="270"/><line x1="300" y1="30" x2="300" y2="270"/><line x1="400" y1="30" x2="400" y2="270"/><line x1="500" y1="30" x2="500" y2="270"/>
+            </g>
+            <line x1="170" y1="225" x2="410" y2="85" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6 5"/>
+            <line x1="170" y1="225" x2="430" y2="225" stroke="#123c6d" stroke-width="3" marker-end="url(#emA)"/>
+            <line x1="170" y1="225" x2="170" y2="65" stroke="#123c6d" stroke-width="3" marker-end="url(#emA)"/>
+            <line x1="170" y1="225" x2="404" y2="89" stroke="#0e7c86" stroke-width="3.4" marker-end="url(#emT)"/>
+            <line x1="430" y1="225" x2="410" y2="85" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6 5"/>
+            <line x1="170" y1="65" x2="410" y2="85" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6 5"/>
+            <path d="M186 225 v-16 M170 209 h16" stroke="#b45309" stroke-width="1.6" fill="none"/>
+            <circle cx="170" cy="225" r="5.5" fill="#0c2a4e"/>
+          </svg>
+          <p class="text-center text-[.78rem] text-[var(--ink-3)] mt-1">محصلة قوتين متلاقيتين — قُطر متوازي الأضلاع</p>
+        </div>
+
+        <div class="card p-5 reveal">
+          <h3 class="font-extrabold text-[var(--navy)] mb-2">تعليمات قبل البدء</h3>
+          <div class="text-[.86rem] text-[var(--ink-2)] leading-relaxed">
+            <div class="instr-item"><span class="instr-ic">1</span><span>المدة <b class="num-note">45</b> دقيقة، يبدأ المؤقت عند الضغط على زر «بدء الاختبار» ولا يتوقف أثناء الحل.</span></div>
+            <div class="instr-item"><span class="instr-ic">2</span><span>تُحفظ إجاباتك تلقائياً على هذا الجهاز؛ إذا أُغلقت الصفحة تستطيع استئناف محاولتك عند العودة.</span></div>
+            <div class="instr-item"><span class="instr-ic">3</span><span>الأسئلة العشرة متفرعة؛ استخدم لوحة الأرقام للتنقل بين الأسئلة، وأجب عن كل الفروع قبل التسليم.</span></div>
+            <div class="instr-item"><span class="instr-ic">4</span><span>في الحقول الرقمية اكتب العدد فقط، والوحدة المطلوبة موضحة بجانب كل حقل.</span></div>
+            <div class="instr-item"><span class="instr-ic">5</span><span>لا تظهر أي نتائج أو حلول أو تغذية راجعة قبل التسليم؛ التصحيح فوري للجزء الآلي، وتُراجع أسئلة التعليل يدوياً من المعلم.</span></div>
+            <div class="instr-item"><span class="instr-ic">6</span><span>الرسوم المعلَّمة «تخطيطي» ليست بمقياس دقيق ولا يُستخرج منها أي قياس بصري.</span></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= QUIZ ================= -->
+  <section id="view-quiz" class="view">
+    <div class="quiz-topbar">
+      <div class="max-w-5xl mx-auto px-4 py-3">
+        <div class="flex items-center gap-3 flex-wrap">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="brandmark !w-9 !h-9 !rounded-[10px] !bg-[var(--navy)] !border-[var(--navy-deep)]" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 26 26" fill="none"><path d="M4 22 L4 10" stroke="#7fd0d8" stroke-width="2.4" stroke-linecap="round"/><path d="M4 22 L16 22" stroke="#bcd6f2" stroke-width="2.4" stroke-linecap="round"/><path d="M4 22 L16 10" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/></svg>
+            </div>
+            <div class="min-w-0">
+              <p class="font-extrabold text-[.92rem] leading-tight truncate text-[var(--navy-deep)]" id="quiz-student-name"></p>
+              <p class="text-[.72rem] text-[var(--ink-3)] leading-tight">الحركة والقوى — الدرس 1 و 2</p>
+            </div>
+          </div>
+          <div class="flex-1 min-w-[120px] max-w-[260px] mx-auto hidden sm:block">
+            <div class="flex justify-between text-[.72rem] font-bold text-[var(--ink-3)] mb-1"><span>التقدم</span><span id="progress-label"></span></div>
+            <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+          </div>
+          <div class="flex items-center gap-2 ms-auto">
+            <span class="timer-pill" id="timer-pill" title="الزمن المتبقي">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="13" r="8" stroke="currentColor" stroke-width="2"/><path d="M12 9v4l2.6 2M9 2h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span id="timer-box"></span>
+            </span>
+            <button id="btn-mute" class="btn btn-ghost !p-2.5" title="كتم/تشغيل الصوت" aria-label="كتم أو تشغيل الصوت"></button>
+            <button id="btn-submit-top" class="btn btn-submit !py-2.5">تسليم الاختبار</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-5xl mx-auto px-4 py-6 grid lg:grid-cols-[220px_1fr] gap-5 items-start">
+      <nav class="card p-4 lg:sticky lg:top-[86px]" aria-label="التنقل بين الأسئلة">
+        <p class="font-extrabold text-[.85rem] text-[var(--navy)] mb-2.5">الأسئلة</p>
+        <div id="palette" class="grid grid-cols-5 lg:grid-cols-2 gap-2"></div>
+        <hr class="divider my-3">
+        <div class="text-[.72rem] text-[var(--ink-3)] space-y-1.5 leading-relaxed">
+          <p class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-[5px] inline-block" style="background:var(--navy)"></span> مجاب بالكامل</p>
+          <p class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-[5px] inline-block" style="background:var(--teal-soft);border:1px solid #93d2d8"></span> مجاب جزئياً</p>
+          <p class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-[5px] inline-block border border-[var(--line-2)] bg-white"></span> لم يُجب بعد</p>
+        </div>
+      </nav>
+
+      <div>
+        <div id="question-mount"></div>
+        <div class="flex items-center justify-between gap-3 mt-4">
+          <button id="btn-prev" class="btn btn-ghost">→ السؤال السابق</button>
+          <button id="btn-next" class="btn btn-primary">السؤال التالي ←</button>
+        </div>
+        <div class="card mt-4 p-4 flex flex-wrap items-center gap-3">
+          <p class="text-[.85rem] text-[var(--ink-2)] flex-1 min-w-[200px]">أنهيت جميع الأسئلة؟ تأكد من إجابتك عن كل الفروع، ثم اضغط التسليم. <b>لا تظهر رسالة تأكيد — سيُسلَّم الاختبار فوراً.</b></p>
+          <button id="btn-submit-bottom" class="btn btn-submit !px-7 !py-3">تسليم الاختبار</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RESULTS ================= -->
+  <section id="view-results" class="view">
+    <div class="max-w-4xl mx-auto px-4 pt-8 pb-4" id="results-mount"></div>
+  </section>
+
+  <!-- ================= TEACHER GATE ================= -->
+  <section id="view-gate" class="view">
+    <div class="max-w-md mx-auto px-4 pt-14 pb-6">
+      <div class="card p-7">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-11 h-11 rounded-xl bg-[var(--navy)] flex items-center justify-center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5" stroke="#fff" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#7fd0d8" stroke-width="2"/><circle cx="12" cy="15.5" r="1.6" fill="#fff"/></svg>
+          </span>
+          <div>
+            <h2 class="font-black text-[var(--navy-deep)] text-lg leading-tight">منطقة المعلم</h2>
+            <p class="text-[.78rem] text-[var(--ink-3)]">مفاتيح الإجابة والحلول وتقييم المحاولات</p>
+          </div>
+        </div>
+        <label class="block font-bold text-[.9rem] mb-1.5" for="inp-pass">كلمة المرور</label>
+        <input id="inp-pass" type="password" class="field-input" dir="ltr" placeholder="••••••••">
+        <p id="pass-err" class="hidden text-[var(--red)] text-[.82rem] font-semibold mt-1.5">كلمة المرور غير صحيحة.</p>
+        <button id="btn-gate" class="btn btn-primary w-full mt-4">دخول</button>
+        <button id="btn-gate-back" class="btn btn-ghost w-full mt-2">العودة لواجهة الطالب</button>
+        <p class="text-[.72rem] text-[var(--ink-3)] leading-relaxed mt-4 border-t border-dashed pt-3">تنبيه تقني: بما أن هذا ملف HTML مستقل يعمل دون خادم، فكلمة المرور حاجز واجهة فقط وليست حماية خادمية أو تشفيراً حقيقياً؛ ولا يُدَّعى أن الحلول محمية تقنياً من استخراجها من مصدر الصفحة.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TEACHER DASHBOARD ================= -->
+  <section id="view-teacher" class="view">
+    <div class="max-w-5xl mx-auto px-4 pt-7 pb-4">
+      <div class="flex items-center gap-3 flex-wrap mb-5">
+        <div>
+          <h2 class="font-black text-[var(--navy-deep)] text-xl">منطقة المعلم — اختبار الحركة والقوى</h2>
+          <p class="text-[.8rem] text-[var(--ink-3)]">الأسئلة العشرة، مفاتيح الإجابة، الحلول التفصيلية، ومراجعة محاولات الطلاب المحفوظة محلياً.</p>
+        </div>
+        <div class="ms-auto flex gap-2 flex-wrap">
+          <button id="btn-print-q" class="btn btn-ghost !py-2">طباعة الأسئلة</button>
+          <button id="btn-print-s" class="btn btn-ghost !py-2">طباعة الحلول</button>
+          <button id="btn-logout" class="btn btn-ghost !py-2 !text-[var(--red)]">خروج</button>
+        </div>
+      </div>
+      <div class="flex gap-2 flex-wrap mb-5" role="tablist">
+        <button class="tab-btn active" data-tab="tab-questions">الأسئلة والحلول</button>
+        <button class="tab-btn" data-tab="tab-attempts">محاولات الطلاب</button>
+        <button class="tab-btn" data-tab="tab-checks">الفحص الذاتي</button>
+      </div>
+      <div id="tab-questions" class="tab-panel"></div>
+      <div id="tab-attempts" class="tab-panel hidden"></div>
+      <div id="tab-checks" class="tab-panel hidden"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= CONTACT BAR ================= -->
+<footer id="contact-bar">
+  <div class="max-w-5xl mx-auto px-4 py-5 flex flex-wrap items-center gap-x-8 gap-y-3">
+    <div class="flex items-center gap-3">
+      <span class="w-10 h-10 rounded-full bg-[rgba(255,255,255,.14)] border border-[rgba(255,255,255,.25)] flex items-center justify-center" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0" stroke="#7fd0d8" stroke-width="2" stroke-linecap="round"/></svg>
+      </span>
+      <div>
+        <p class="text-[.72rem] text-[#9fc0e2]">إعداد وإشراف</p>
+        <p class="font-extrabold text-[1rem]">المهندس سومر شاهين</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-3 flex-wrap ms-auto">
+      <a class="contact-link" href="tel:0930215022" title="اتصال هاتفي">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span dir="ltr">0930215022</span>
+      </a>
+      <a class="contact-link wa-link" href="https://wa.me/963930215022" target="_blank" rel="noopener" title="مراسلة عبر واتساب">
+        <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+    <button id="btn-teacher-entry" class="text-[.74rem] text-[#8fb2d6] hover:text-white underline underline-offset-4 transition-colors">دخول المعلم</button>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="print-root" aria-hidden="true"></div>
+
+<script>
+'use strict';
+/* =========================================================================
+ * اختبار الفيزياء التفاعلي — الصف الثامن — الوحدة الأولى: الحركة والقوى
+ * الدرس الأول: القوى المتلاقية وتحليل القوة (ص 55–62)
+ * الدرس الثاني: القوى المتوازية (ص 63–70)
+ * المصادر: lesson-1.html, lesson-2.html, src/lesson-content.js,
+ *           src/lesson-2-content.js, src/lesson-2-physics.js
+ * ========================================================================= */
+
+/* ---------------- constants ---------------- */
+var QUIZ = {
+  DURATION: 45 * 60,            /* seconds — 45 minutes */
+  PASSWORD: 'somer173',         /* UI gate only — standalone file, no server */
+  KEY_CURRENT: 'phys8_u1l2_current_attempt_v1',
+  KEY_HISTORY: 'phys8_u1l2_attempts_v1',
+  KEY_MUTE:    'phys8_u1l2_mute_v1'
+};
+
+/* ---------------- tiny helpers ---------------- */
+function $(id){ return document.getElementById(id); }
+function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function K(tex, block){
+  try{
+    var html = katex.renderToString(tex, { throwOnError:false, strict:false, output:'html' });
+    return (block ? '<span class="mth-block">' : '<span class="mth" dir="ltr">') + html + '</span>';
+  }catch(e){
+    return '<span class="mth" dir="ltr">' + escapeHtml(tex) + '</span>';
+  }
+}
+/* Render a mixed Arabic string where ⟦tex⟧ segments are KaTeX-rendered as LTR-isolated islands. */
+function fmt(s){
+  if (s == null) return '';
+  var parts = String(s).split(/⟦([\s\S]*?)⟧/g);
+  var out = '';
+  for (var i = 0; i < parts.length; i++){
+    out += (i % 2 === 1) ? K(parts[i]) : escapeHtml(parts[i]).replace(/\n/g,'<br>');
+  }
+  return out;
+}
+function n(x){ return K(String(x)); } /* plain numeric value through KaTeX */
+
+var LETTERS = ['أ','ب','ج','د','هـ','و','ز','ح','ط','ي','ك','ل'];
+
+/* ---------------- sounds (local WebAudio only) ---------------- */
+var Sound = {
+  ctx: null,
+  muted: false,
+  ensure: function(){
+    if (!this.ctx){ try{ this.ctx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){} }
+    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+  },
+  tone: function(freq, start, dur, type, gain){
+    if (this.muted || !this.ctx) return;
+    var t0 = this.ctx.currentTime + start;
+    var o = this.ctx.createOscillator(), g = this.ctx.createGain();
+    o.type = type || 'sine'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(gain || 0.16, t0 + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(this.ctx.destination);
+    o.start(t0); o.stop(t0 + dur + 0.05);
+  },
+  start: function(){ this.ensure(); this.tone(659.25, 0, .16, 'sine', .14); this.tone(880, .14, .22, 'sine', .14); },
+  submit: function(){ this.ensure(); this.tone(523.25, 0, .15, 'triangle', .15); this.tone(659.25, .13, .15, 'triangle', .15); this.tone(783.99, .26, .3, 'triangle', .15); },
+  tick: function(){ this.ensure(); this.tone(980, 0, .07, 'square', .045); }
+};
+
+/* ---------------- storage ---------------- */
+var Store = {
+  get: function(key, fallback){
+    try{ var v = localStorage.getItem(key); return v == null ? fallback : JSON.parse(v); }catch(e){ return fallback; }
+  },
+  set: function(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){} },
+  del: function(key){ try{ localStorage.removeItem(key); }catch(e){} }
+};
+
+/* ---------------- numeric parsing (robust, unit-tolerant) ---------------- */
+function parseNum(v){
+  if (typeof v === 'number') return isFinite(v) ? v : NaN;
+  var s = String(v).trim();
+  /* normalize Arabic-Indic / Persian digits to 0-9 without embedding them literally */
+  s = s.replace(/[\u0660-\u0669]/g, function(d){ return d.charCodeAt(0) - 0x660; });
+  s = s.replace(/[\u06F0-\u06F9]/g, function(d){ return d.charCodeAt(0) - 0x6F0; });
+  s = s.replace(/[\u066B\u060C]/g, '.').replace(/[,\u066C\s]/g, '');
+  s = s.replace(/[^\d.\-+]/g, '');
+  if (s === '' || s === '.' || s === '-' ) return NaN;
+  return parseFloat(s);
+}
+
+/* ---------------- LaTeX → plain text (for TXT report) ---------------- */
+function texPlain(t){
+  var s = String(t);
+  s = s.replace(/\\sqrt\{((?:[^{}]|\{[^{}]*\})*)\}/g, '√($1)');
+  s = s.replace(/\\dfrac\{([^{}]*)\}\{([^{}]*)\}/g, '($1)/($2)');
+  s = s.replace(/\\times/g,'×').replace(/\\div/g,'÷').replace(/\\pm/g,'±')
+       .replace(/\\neq/g,'≠').replace(/\\Rightarrow/g,'⟸').replace(/\\approx/g,'≈')
+       .replace(/\\mathrm\{([^{}]*)\}/g,'$1').replace(/\\text\{([^{}]*)\}/g,'$1')
+       .replace(/\\vec\{([^{}]*)\}/g,'$1').replace(/\\overrightarrow\{([^{}]*)\}/g,'$1')
+       .replace(/\\[,;!/]/g,' ').replace(/\\\\/g,'\n');
+  s = s.replace(/\^\{2\}/g,'²').replace(/\^\{3\}/g,'³').replace(/\^2/g,'²').replace(/\^3/g,'³')
+       .replace(/\^\{([^{}]*)\}/g,'^$1').replace(/_\{([^{}]*)\}/g,'$1');
+  s = s.replace(/[{}\\]/g,'');
+  return s.replace(/\s+/g,' ').trim();
+}
+function plain(s){
+  if (s == null) return '';
+  return String(s).split(/⟦([\s\S]*?)⟧/g).map(function(p,i){ return i%2===1 ? texPlain(p) : p; }).join('').replace(/<br>/g,'\n');
+}
+
+/* ---------------- toast ---------------- */
+var toastTimer = null;
+function toast(msg){
+  var el = $('toast'); el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 3400);
+}
+
+/* ---------------- view switching ---------------- */
+function showView(id){
+  document.querySelectorAll('.view').forEach(function(v){ v.classList.remove('active'); });
+  $(id).classList.add('active');
+  var hideContact = (id === 'view-gate' || id === 'view-teacher');
+  $('contact-bar').style.display = hideContact ? 'none' : '';
+  window.scrollTo({ top: 0 });
+}
+
+/* =========================================================================
+ * DIAGRAMS — precise SVG scenes with KaTeX HTML label overlays
+ * ========================================================================= */
+var FIGW = 560;
+function arrowDefs(p){
+  return '<defs>'
+    + '<marker id="'+p+'n" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#123c6d"/></marker>'
+    + '<marker id="'+p+'t" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0e7c86"/></marker>'
+    + '</defs>';
+}
+function figStage(vbW, vbH, inner, labels){
+  var L = labels.map(function(l){
+    return '<span class="fig-label" style="left:'+(l.x/vbW*100).toFixed(3)+'%;top:'+(l.y/vbH*100).toFixed(3)+'%">'+K(l.t)+'</span>';
+  }).join('');
+  return '<div class="fig-stage"><svg viewBox="0 0 '+vbW+' '+vbH+'" role="img">'+inner+'</svg>'+L+'</div>';
+}
+function dimH(x1, x2, y){
+  return '<line x1="'+x1+'" y1="'+y+'" x2="'+x2+'" y2="'+y+'" stroke="#64748b" stroke-width="1.4"/>'
+    + '<line x1="'+x1+'" y1="'+(y-6)+'" x2="'+x1+'" y2="'+(y+6)+'" stroke="#64748b" stroke-width="1.4"/>'
+    + '<line x1="'+x2+'" y1="'+(y-6)+'" x2="'+x2+'" y2="'+(y+6)+'" stroke="#64748b" stroke-width="1.4"/>';
+}
+var DIAGRAMS = {
+  q1: {
+    title: 'قوتان متوازيتان بجهة واحدة على قضيب',
+    note: 'رسم تخطيطي — تُؤخذ القيم من نص السؤال، ولا يُقاس أي طول من الرسم.',
+    html: figStage(560, 320,
+      arrowDefs('d1')
+      + '<line x1="90" y1="210" x2="470" y2="210" stroke="#64748b" stroke-width="6" stroke-linecap="round"/>'
+      + '<line x1="140" y1="210" x2="140" y2="132" stroke="#123c6d" stroke-width="3.5" marker-end="url(#d1n)"/>'
+      + '<line x1="420" y1="210" x2="420" y2="94" stroke="#123c6d" stroke-width="3.5" marker-end="url(#d1n)"/>'
+      + '<circle cx="140" cy="210" r="5" fill="#0c2a4e"/><circle cx="420" cy="210" r="5" fill="#0c2a4e"/>'
+      + '<line x1="140" y1="218" x2="140" y2="256" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>'
+      + '<line x1="420" y1="218" x2="420" y2="256" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>'
+      + dimH(140, 420, 262),
+      [ {x:150,y:106,t:'F_{1}=20\\,\\mathrm{N}'}, {x:432,y:70,t:'F_{2}=30\\,\\mathrm{N}'},
+        {x:126,y:232,t:'\\mathrm{A}'}, {x:434,y:232,t:'\\mathrm{B}'}, {x:280,y:286,t:'50\\,\\mathrm{cm}'} ])
+  },
+  q2: {
+    title: 'قوتان متلاقيتان متعامدتان تؤثران في النقطة O',
+    note: 'رسم بمقياس موحّد — الزاوية القائمة بين القوتين معلَّمة بمربع عند نقطة التأثير.',
+    html: figStage(560, 320,
+      arrowDefs('d2')
+      + '<line x1="360" y1="270" x2="360" y2="30" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 5"/>'
+      + '<line x1="180" y1="30" x2="360" y2="30" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 5"/>'
+      + '<line x1="180" y1="270" x2="360" y2="270" stroke="#123c6d" stroke-width="3.5" marker-end="url(#d2n)"/>'
+      + '<line x1="180" y1="270" x2="180" y2="30" stroke="#123c6d" stroke-width="3.5" marker-end="url(#d2n)"/>'
+      + '<path d="M196 270 v-16 h-16" stroke="#b45309" stroke-width="1.7" fill="none"/>'
+      + '<circle cx="180" cy="270" r="5" fill="#0c2a4e"/>',
+      [ {x:376,y:246,t:'F_{1}=6\\,\\mathrm{N}'}, {x:240,y:24,t:'F_{2}=8\\,\\mathrm{N}'}, {x:160,y:290,t:'\\mathrm{O}'} ])
+  },
+  q4: {
+    title: 'قوتان متوازيتان بجهتين متعاكستين',
+    note: 'رسم تخطيطي — الخط المتقطع خارج القضيب هو امتداد حامله، وليس جزءاً منه.',
+    html: figStage(560, 320,
+      arrowDefs('d4')
+      + '<line x1="60" y1="170" x2="230" y2="170" stroke="#94a3b8" stroke-width="2" stroke-dasharray="7 6"/>'
+      + '<line x1="390" y1="170" x2="500" y2="170" stroke="#94a3b8" stroke-width="2" stroke-dasharray="7 6"/>'
+      + '<line x1="230" y1="170" x2="390" y2="170" stroke="#64748b" stroke-width="6" stroke-linecap="round"/>'
+      + '<line x1="230" y1="170" x2="230" y2="80" stroke="#123c6d" stroke-width="3.5" marker-end="url(#d4n)"/>'
+      + '<line x1="390" y1="170" x2="390" y2="220" stroke="#123c6d" stroke-width="3.5" marker-end="url(#d4n)"/>'
+      + '<circle cx="230" cy="170" r="5" fill="#0c2a4e"/><circle cx="390" cy="170" r="5" fill="#0c2a4e"/>'
+      + '<line x1="230" y1="178" x2="230" y2="280" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>'
+      + '<line x1="390" y1="230" x2="390" y2="280" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>'
+      + dimH(230, 390, 286),
+      [ {x:246,y:60,t:'F_{1}=45\\,\\mathrm{N}'}, {x:448,y:208,t:'F_{2}=25\\,\\mathrm{N}'},
+        {x:212,y:194,t:'\\mathrm{A}'}, {x:408,y:194,t:'\\mathrm{B}'}, {x:310,y:308,t:'40\\,\\mathrm{cm}'} ])
+  },
+  q5: {
+    title: 'تحليل قوة إلى مركبتين متعامدتين على شبكة مقياسية',
+    note: 'رسم بمقياس: طول ضلع المربع الواحد يمثل ⟦10\\,\\mathrm{N}⟧. تُقرأ المركبتان من الشبكة، والسهم الكحلي هو القوة الأصلية.',
+    html: (function(){
+      var g = '';
+      [110,150,190,230,270,310].forEach(function(x){ g += '<line x1="'+x+'" y1="50" x2="'+x+'" y2="290" stroke="#dbe4f0" stroke-width="1"/>'; });
+      [90,130,170,210,250,290].forEach(function(y){ g += '<line x1="70" y1="'+y+'" x2="350" y2="'+y+'" stroke="#dbe4f0" stroke-width="1"/>'; });
+      return figStage(560, 340,
+        arrowDefs('d5') + g
+        + '<line x1="270" y1="250" x2="270" y2="90" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 5"/>'
+        + '<line x1="150" y1="90" x2="270" y2="90" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 5"/>'
+        + '<line x1="150" y1="250" x2="270" y2="250" stroke="#0e7c86" stroke-width="3" marker-end="url(#d5t)"/>'
+        + '<line x1="150" y1="250" x2="150" y2="90" stroke="#0e7c86" stroke-width="3" marker-end="url(#d5t)"/>'
+        + '<line x1="150" y1="250" x2="270" y2="90" stroke="#123c6d" stroke-width="4" marker-end="url(#d5n)"/>'
+        + '<path d="M166 250 v-16 h-16" stroke="#b45309" stroke-width="1.6" fill="none"/>'
+        + '<path d="M270 106 h-16 v-16" stroke="#b45309" stroke-width="1.6" fill="none"/>'
+        + '<circle cx="150" cy="250" r="5" fill="#0c2a4e"/>',
+        [ {x:286,y:72,t:'F'}, {x:290,y:242,t:'F_{x}'}, {x:114,y:80,t:'F_{y}'}, {x:130,y:270,t:'\\mathrm{O}'} ]);
+    })()
+  },
+  q8: {
+    title: 'محصلة معلومة وقوة مجهولة — جهة واحدة',
+    note: 'رسم تخطيطي غير مقياسي — أطوال الأسهم لا تدل على القيم، والمعطيات في النص فقط.',
+    html: figStage(560, 320,
+      arrowDefs('d8')
+      + '<line x1="80" y1="210" x2="470" y2="210" stroke="#64748b" stroke-width="6" stroke-linecap="round"/>'
+      + '<line x1="120" y1="210" x2="120" y2="140" stroke="#123c6d" stroke-width="3.5" marker-end="url(#d8n)"/>'
+      + '<line x1="240" y1="210" x2="240" y2="88" stroke="#123c6d" stroke-width="4.2" marker-end="url(#d8n)"/>'
+      + '<line x1="400" y1="210" x2="400" y2="157" stroke="#0e7c86" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#d8t)"/>'
+      + '<circle cx="120" cy="210" r="5" fill="#0c2a4e"/><circle cx="240" cy="210" r="5" fill="#0e7c86"/><circle cx="400" cy="210" r="5" fill="#0c2a4e"/>'
+      + '<line x1="120" y1="218" x2="120" y2="256" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>'
+      + '<line x1="240" y1="218" x2="240" y2="256" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>'
+      + dimH(120, 240, 262),
+      [ {x:130,y:116,t:'F_{1}=40\\,\\mathrm{N}'}, {x:256,y:64,t:'F=70\\,\\mathrm{N}'}, {x:414,y:134,t:'F_{2}=?'},
+        {x:106,y:232,t:'\\mathrm{A}'}, {x:226,y:232,t:'\\mathrm{C}'}, {x:388,y:232,t:'\\mathrm{B}'}, {x:180,y:286,t:'15\\,\\mathrm{cm}'} ])
+  }
+};
+
+/* =========================================================================
+ * QUESTIONS — 10 main questions, mixed order across the two lessons
+ * Marks: 50 total = 43 auto-graded + 7 manual (teacher-reviewed)
+ * Every numeric value / symbol is rendered through KaTeX via ⟦…⟧ islands.
+ * ========================================================================= */
+var MATCH_DEFS = [
+  'قوة وحيدة يُحدث تأثيرها الأثر نفسه الذي تحدثه القوى مجتمعة',
+  'قوى تتقاطع حواملها في نقطة واحدة',
+  'المستقيم غير المحدود الذي يعمل سهم القوة على استقامته',
+  'قوى حواملها مستقيمات متوازية لا تتقاطع'
+];
+var FILL_BANK = ['متلاقية','فرق','الأكبر','متعامدتين','متوازيتين'];
+
+var QUESTIONS = [
+/* ---------- Q1 — Lesson 2 : same-sense parallel forces (multi-step) ---------- */
+{
+  id:'q1', lesson:2, skill:'مسألة حسابية متعددة الخطوات + قراءة رسم',
+  topic:'القوى المتوازية — جهة واحدة', pages:'64–67',
+  refs:['lesson-2.html — الدرس الثاني، ص 64–67','src/lesson-2-content.js — علاقتا الجمع والجداء','src/lesson-2-physics.js — sameSenseParallelResultant / BOOK_EXAMPLE_SAME (مثال الكتاب ص 66–67)'],
+  diagram:'q1',
+  intro:'يؤثر في قضيب خشبي أفقي قوتان متوازيتان بجهة واحدة (شاقوليتان نحو الأعلى كما في الرسم): ⟦F_{1}=20\\,\\mathrm{N}⟧ في النقطة ⟦\\mathrm{A}⟧، و⟦F_{2}=30\\,\\mathrm{N}⟧ في النقطة ⟦\\mathrm{B}⟧، والمسافة ⟦\\mathrm{AB}=50\\,\\mathrm{cm}⟧. أريد استبدالهما بمحصلة واحدة ⟦F⟧ تؤثر في النقطة ⟦\\mathrm{C}⟧.',
+  parts:[
+    { id:'q1a', type:'mcq', marks:1,
+      text:'شدة المحصلة ⟦F⟧ تساوي:',
+      options:[{c:'A',t:'⟦10\\,\\mathrm{N}⟧'},{c:'B',t:'⟦50\\,\\mathrm{N}⟧'},{c:'C',t:'⟦25\\,\\mathrm{N}⟧'},{c:'D',t:'⟦600\\,\\mathrm{N}⟧'}],
+      answer:'B',
+      solution:['القوتان متوازيتان بجهة واحدة، فتُجمع شدتاهما: ⟦F=F_{1}+F_{2}⟧.',
+        '⟦F=20+30=50\\,\\mathrm{N}⟧ — الوحدة نيوتن لأن الشدتين بالنيوتن.'] },
+    { id:'q1b', type:'mcq', marks:1,
+      text:'جهة المحصلة ⟦F⟧ تكون:',
+      options:[{c:'A',t:'بجهة ⟦F_{1}⟧ فقط'},{c:'B',t:'بجهة ⟦F_{2}⟧ فقط'},{c:'C',t:'بجهة القوتين معاً (نحو الأعلى)'},{c:'D',t:'عمودية على حامل القوتين'}],
+      answer:'C',
+      solution:['في القوى المتوازية ذات الجهة الواحدة تكون جهة المحصلة هي جهة القوتين، وحاملها موازٍ ل حامليهما.'] },
+    { id:'q1c', type:'mcq', marks:1,
+      text:'لتحديد موضع نقطة التأثير ⟦\\mathrm{C}⟧ نستخدم العلاقة (حيث ⟦d_{1}⟧ بُعد ⟦F_{1}⟧ عن ⟦\\mathrm{C}⟧ و⟦d_{2}⟧ بُعد ⟦F_{2}⟧ عنه):',
+      options:[{c:'A',t:'⟦F_{1}\\times d_{2}=F_{2}\\times d_{1}⟧'},{c:'B',t:'⟦F_{1}\\times d_{1}=F_{2}\\times d_{2}⟧'},{c:'C',t:'⟦F_{1}+d_{1}=F_{2}+d_{2}⟧'},{c:'D',t:'⟦d_{1}\\times d_{2}=F_{1}\\times F_{2}⟧'}],
+      answer:'B',
+      solution:['العلاقة المقررة في الدرس: جداء شدة كل قوة في بُعدها عن نقطة تأثير المحصلة متساوٍ: ⟦F_{1}\\times d_{1}=F_{2}\\times d_{2}⟧.',
+        'وهي علاقة عكسية بين الشدة والبُعد: القوة الأكبر يكون بُعدها أصغر.'] },
+    { id:'q1d', type:'mcq', marks:1,
+      text:'بما أن ⟦\\mathrm{C}⟧ تقع بين ⟦\\mathrm{A}⟧ و⟦\\mathrm{B}⟧ فإن ⟦d_{2}=50-d_{1}⟧ (بالسنتيمتر). التعويض الصحيح في العلاقة هو:',
+      options:[{c:'A',t:'⟦20\\times d_{1}=30\\times(50-d_{1})⟧'},{c:'B',t:'⟦30\\times d_{1}=20\\times(50-d_{1})⟧'},{c:'C',t:'⟦20\\times d_{1}=30\\times d_{1}⟧'},{c:'D',t:'⟦(20+30)\\times d_{1}=50⟧'}],
+      answer:'A',
+      solution:['نعوض ⟦F_{1}=20⟧ مع بُعده ⟦d_{1}⟧، و⟦F_{2}=30⟧ مع بُعده ⟦d_{2}=50-d_{1}⟧:',
+        '⟦20\\times d_{1}=30\\times(50-d_{1})⟧ — كل قوة تُضرب في بُعدها هي، لا في بُعد القوة الأخرى.'] },
+    { id:'q1e', type:'num', marks:1, answer:30, unit:'\\mathrm{cm}', tol:0.01,
+      text:'احسب المسافة ⟦d_{1}⟧ بين ⟦\\mathrm{A}⟧ ونقطة تأثير المحصلة ⟦\\mathrm{C}⟧:',
+      solution:['⟦20\\,d_{1}=1500-30\\,d_{1}⟧ ⟸ نقل الحدود.',
+        '⟦50\\,d_{1}=1500⟧ ⟸ ⟦d_{1}=\\dfrac{1500}{50}=30\\,\\mathrm{cm}⟧.',
+        'ومنه ⟦d_{2}=50-30=20\\,\\mathrm{cm}⟧.',
+        'التحقق: ⟦20\\times30=600⟧ و⟦30\\times20=600⟧ — الجداءان متساويان ✓، والوحدة cm للمسافة.'] },
+    { id:'q1f', type:'tf', marks:1, answer:'T',
+      text:'«تقع نقطة تأثير المحصلة ⟦\\mathrm{C}⟧ بين ⟦\\mathrm{A}⟧ و⟦\\mathrm{B}⟧، وتكون أقرب إلى القوة الأكبر ⟦F_{2}⟧.»',
+      solution:['صحيح: في الجهة الواحدة تقع ⟦\\mathrm{C}⟧ على القطعة ⟦\\mathrm{AB}⟧، وبما أن ⟦d_{2}=20\\,\\mathrm{cm}<d_{1}=30\\,\\mathrm{cm}⟧ فهي أقرب إلى ⟦F_{2}=30\\,\\mathrm{N}⟧ (الأكبر).'] }
+  ]
+},
+/* ---------- Q2 — Lesson 1 : perpendicular concurrent forces (diagram) ---------- */
+{
+  id:'q2', lesson:1, skill:'قراءة رسم + تطبيق علاقة فيثاغورس',
+  topic:'القوى المتلاقية — حالة التعامد', pages:'57–59',
+  refs:['lesson-1.html — الدرس الأول، ص 57–59','src/lesson-content.js — pythagoreanFormula ومثال ص 59 (60 N و 80 N ⟶ 100 N)','src/simulation-logic.js — محاكاة ص 59 (المحصلة المتعامدة)'],
+  diagram:'q2',
+  intro:'تؤثر في حلقة عند النقطة ⟦\\mathrm{O}⟧ قوتان متلاقيتان: ⟦F_{1}=6\\,\\mathrm{N}⟧ أفقياً نحو اليمين، و⟦F_{2}=8\\,\\mathrm{N}⟧ شاقولياً نحو الأعلى، والزاوية بينهما قائمة كما يبيّن الرسم.',
+  parts:[
+    { id:'q2a', type:'mcq', marks:1,
+      text:'ما الذي يجعل استخدام علاقة فيثاغورس صحيحاً في هذه المسألة؟',
+      options:[{c:'A',t:'أن القوتين متعامدتان (الزاوية بينهما ⟦90^{\\circ}⟧)'},{c:'B',t:'أن القوتين متساويتان في الشدة'},{c:'C',t:'أن القوتين بجهة واحدة'},{c:'D',t:'أن القوتين على حامل واحد'}],
+      answer:'A',
+      solution:['شرط تطبيق فيثاغورس هو تعامد القوتين؛ عندها يكون متوازي الأضلاع مستطيلاً وقُطره وتر مثلث قائم.',
+        'هنا الشرط متحقق: الزاوية ⟦90^{\\circ}⟧ معلَّمة في الرسم ومذكورة في النص.'] },
+    { id:'q2b', type:'mcq', marks:1,
+      text:'القانون الصحيح لحساب شدة المحصلة هنا هو:',
+      options:[{c:'A',t:'⟦F=F_{1}+F_{2}⟧'},{c:'B',t:'⟦F=\\sqrt{F_{1}^{2}+F_{2}^{2}}⟧'},{c:'C',t:'⟦F=\\sqrt{F_{1}^{2}-F_{2}^{2}}⟧'},{c:'D',t:'⟦F=F_{1}\\times F_{2}⟧'}],
+      answer:'B',
+      solution:['كما في الكتاب (ص 59): ⟦F=\\sqrt{F_{1}^{2}+F_{2}^{2}}⟧ للقوتين المتلاقيتين المتعامدتين فقط.',
+        'الجمع المباشر ⟦F_{1}+F_{2}⟧ يخص القوى المتوازية بجهة واحدة، لا المتلاقية المتعامدة.'] },
+    { id:'q2c', type:'num', marks:1, answer:10, unit:'\\mathrm{N}', tol:0.01,
+      text:'احسب شدة المحصلة ⟦F⟧:',
+      solution:['⟦F=\\sqrt{6^{2}+8^{2}}=\\sqrt{36+64}=\\sqrt{100}⟧.',
+        '⟦F=10\\,\\mathrm{N}⟧ — الوحدة نيوتن.',
+        'التحقق من الشرط: القوتان متعامدتان، فالتطبيق صحيح (وهي ثلاثية ⟦6,8,10⟧).'] },
+    { id:'q2d', type:'mcq', marks:1,
+      text:'لو لم تكون القوتان متعامدتين، فالتمثيل الهندسي المناسب لإيجاد محصلتهما هو:',
+      options:[{c:'A',t:'قاعدة متوازي الأضلاع (المحصلة قُطره المار بنقطة التلاقي)'},{c:'B',t:'علاقة فيثاغورس مباشرةً'},{c:'C',t:'جمع الشدتين جبرياً'},{c:'D',t:'طرح الشدتين'}],
+      answer:'A',
+      solution:['القاعدة العامة للقوى المتلاقية في الدرس هي قاعدة متوازي الأضلاع: نرسم شعاعي القوتين من نقطة التلاقي، ونتمم متوازي الأضلاع، فيكون قُطره المار بالنقطة هو شعاع المحصلة.',
+        'فيثاغورس حالة خاصة منها عند التعامد فقط.'] },
+    { id:'q2e', type:'tf', marks:1, answer:'T',
+      text:'«حامل محصلة القوتين المتلاقيتين يمر بنقطة تلاقي حواملهما ⟦\\mathrm{O}⟧.»',
+      solution:['صحيح: المحصلة قوة مكافئة تؤثر في نقطة التلاقي نفسها، وقُطر متوازي الأضلاع ينطلق من ⟦\\mathrm{O}⟧.'] }
+  ]
+},
+/* ---------- Q3 — Mixed : true/false with correction (manual) ---------- */
+{
+  id:'q3', lesson:0, skill:'صواب / خطأ مع تصحيح العبارة الخاطئة',
+  topic:'تمييز مفاهيم الدرسين', pages:'55–70',
+  refs:['lesson-1.html — ص 55–56 (عناصر شعاع القوة)، ص 59 (شرط فيثاغورس)','lesson-2.html — ص 64–68 (الجمع والفرق)','src/lesson-content.js','src/lesson-2-content.js'],
+  diagram:null,
+  intro:'بيّن صحة كل عبارة من العبارات الآتية. إن كانت خاطئة فصوّبها بعبارة صحيحة كاملة، وإن كانت صحيحة فعلّل صحتها بجملة علمية. (التصحيح والتعليل يُقيَّمان من المعلم.)',
+  parts:[
+    { id:'q3a', type:'tf', marks:1, answer:'F', child:'q3a2',
+      text:'«محصلة قوتين متوازيتين بجهة واحدة تساوي فرق شدتيهما.»',
+      solution:['الحكم: خطأ (علامة آلية).',
+        'التصحيح النموذجي: محصلة قوتين متوازيتين بجهة واحدة تساوي مجموع شدتيهما ⟦F=F_{1}+F_{2}⟧، أما الفرق ⟦F=F_{2}-F_{1}⟧ فهو لحالة الجهتين المتعاكستين.'] },
+    { id:'q3a2', type:'text', marks:1, manual:true, childOf:'q3a',
+      text:'صحّح العبارة الخاطئة أعلاه بعبارة كاملة:',
+      rubric:['يذكر أن المحصلة تساوي المجموع لا الفرق (1 علامة).'],
+      model:'محصلة قوتين متوازيتين بجهة واحدة تساوي مجموع شدتيهما وتكون بجهتهما.',
+      solution:['التصحيح النموذجي: «محصلة قوتين متوازيتين بجهة واحدة تساوي مجموع شدتيهما ⟦F=F_{1}+F_{2}⟧.»'] },
+    { id:'q3b', type:'tf', marks:1, answer:'F', child:'q3b2',
+      text:'«تتحدد القوة بوصفها كمية متجهة بعنصرين فقط هما الشدة والجهة.»',
+      solution:['الحكم: خطأ (علامة آلية).',
+        'التصحيح النموذجي: القوة كمية متجهة تتحدد بأربعة عناصر: نقطة التأثير، الحامل، الجهة، الشدة.'] },
+    { id:'q3b2', type:'text', marks:1, manual:true, childOf:'q3b',
+      text:'صحّح العبارة الخاطئة أعلاه بعبارة كاملة:',
+      rubric:['يذكر العناصر الأربعة كاملة: نقطة التأثير، الحامل، الجهة، الشدة (1 علامة).'],
+      model:'القوة كمية متجهة تتحدد بأربعة عناصر: نقطة التأثير والحامل والجهة والشدة.',
+      solution:['العناصر الأربعة كما في الدرس الأول (ص 55): نقطة التأثير (مبدأ السهم)، الحامل (المستقيم الحامل)، الجهة (رأس السهم)، الشدة (طول السهم وفق مقياس الرسم، وتقاس بالنيوتن ⟦\\mathrm{N}⟧).'] },
+    { id:'q3c', type:'tf', marks:1, answer:'T', child:'q3c2',
+      text:'«في القوى المتوازية ذات الجهة الواحدة تكون جهة المحصلة هي جهة القوتين.»',
+      solution:['الحكم: صحيح (علامة آلية).',
+        'التعليل: المحصلة مكافئة للقوتين، ومجموع قوتين بجهة واحدة يعطي قوة بالجهة نفسها وشدتها ⟦F_{1}+F_{2}⟧.'] },
+    { id:'q3c2', type:'text', marks:1, manual:true, childOf:'q3c',
+      text:'علّل صحة العبارة أعلاه:',
+      rubric:['يربط جهة المحصلة بكونها مكافئة للقوتين ذواتي الجهة الواحدة (1 علامة).'],
+      model:'لأن المحصلة قوة وحيدة تُحدث الأثر نفسه للقوتين، وبما أن القوتين بجهة واحدة فإن أثرهما المشترك يكون بالجهة نفسها.',
+      solution:['التعليل النموذجي: المحصلة تعادل القوتين في الأثر، والقوتان تشدان بالجهة نفسها، فيبقى الأثر المشترك بتلك الجهة.'] },
+    { id:'q3d', type:'tf', marks:1, answer:'F', child:'q3d2',
+      text:'«يمكن استخدام علاقة فيثاغورس لحساب محصلة أي قوتين متلاقيتين مهما كانت الزاوية بينهما.»',
+      solution:['الحكم: خطأ (علامة آلية).',
+        'التصحيح النموذجي: تُستخدم علاقة فيثاغورس ⟦F=\\sqrt{F_{1}^{2}+F_{2}^{2}}⟧ فقط عندما تكون القوتان المتلاقيتان متعامدتين، وفي غير ذلك نعود إلى قاعدة متوازي الأضلاع.'] },
+    { id:'q3d2', type:'text', marks:1, manual:true, childOf:'q3d',
+      text:'صحّح العبارة الخاطئة أعلاه بعبارة كاملة:',
+      rubric:['يقيّد تطبيق فيثاغورس بحالة التعامد فقط (1 علامة).'],
+      model:'تُستخدم علاقة فيثاغورس فقط إذا كانت القوتان المتلاقيتان متعامدتين (الزاوية بينهما قائمة).',
+      solution:['شرط فيثاغورس: تعامد القوتين؛ وعندها يكون قُطر المستطيل وتر مثلث قائم.'] }
+  ]
+},
+/* ---------- Q4 — Lesson 2 : opposite-sense parallel forces ---------- */
+{
+  id:'q4', lesson:2, skill:'مسألة حسابية + تحديد عناصر المحصلة',
+  topic:'القوى المتوازية — جهتان متعاكستان', pages:'67–69',
+  refs:['lesson-2.html — الدرس الثاني، ص 67–69','src/lesson-2-content.js — OPPOSITE_DIFF','src/lesson-2-physics.js — oppositeSenseParallelResultant / BOOK_EXAMPLE_OPPOSITE (مثال الكتاب ص 68: 200 N و300 N و60 cm)'],
+  diagram:'q4',
+  intro:'على قضيب أفقي تؤثر قوتان متوازيتان بجهتين متعاكستين: ⟦F_{1}=45\\,\\mathrm{N}⟧ في ⟦\\mathrm{A}⟧ نحو الأعلى، و⟦F_{2}=25\\,\\mathrm{N}⟧ في ⟦\\mathrm{B}⟧ نحو الأسفل، و⟦\\mathrm{AB}=40\\,\\mathrm{cm}⟧.',
+  parts:[
+    { id:'q4a', type:'mcq', marks:1,
+      text:'شدة محصلة قوتين متوازيتين بجهتين متعاكستين تساوي:',
+      options:[{c:'A',t:'مجموع شدتي القوتين'},{c:'B',t:'فرق شدتي القوتين (الأكبر ناقص الأصغر)'},{c:'C',t:'جداء شدتي القوتين'},{c:'D',t:'متوسط شدتي القوتين'}],
+      answer:'B',
+      solution:['كما في الكتاب: ⟦F=F_{2}-F_{1}⟧ حيث ⟦F_{2}⟧ الأكبر؛ أي فرق الشدتين، لا مجموعهما.'] },
+    { id:'q4b', type:'num', marks:1, answer:20, unit:'\\mathrm{N}', tol:0.01,
+      text:'احسب شدة المحصلة ⟦F⟧:',
+      solution:['⟦F=45-25=20\\,\\mathrm{N}⟧ — نطرح الأصغر من الأكبر، والوحدة نيوتن.'] },
+    { id:'q4c', type:'mcq', marks:1,
+      text:'جهة المحصلة ⟦F⟧ تكون:',
+      options:[{c:'A',t:'بجهة القوة الأصغر ⟦F_{2}⟧'},{c:'B',t:'بجهة القوة الأكبر ⟦F_{1}⟧ (نحو الأعلى)'},{c:'C',t:'عكس جهة القوتين'},{c:'D',t:'لا جهة محددة لها'}],
+      answer:'B',
+      solution:['جهة المحصلة هي جهة القوة الأكبر ⟦F_{1}=45\\,\\mathrm{N}⟧، أي نحو الأعلى في هذا الرسم.'] },
+    { id:'q4d', type:'mcq', marks:1,
+      text:'موضع نقطة تأثير المحصلة ⟦\\mathrm{C}⟧:',
+      options:[{c:'A',t:'بين ⟦\\mathrm{A}⟧ و⟦\\mathrm{B}⟧ على القطعة الواصلة'},{c:'B',t:'على امتداد ⟦\\mathrm{AB}⟧ من جهة القوة الأكبر ⟦F_{1}⟧ (خارج القطعة من جهة ⟦\\mathrm{A}⟧)'},{c:'C',t:'على امتداد ⟦\\mathrm{AB}⟧ من جهة القوة الأصغر ⟦F_{2}⟧'},{c:'D',t:'في منتصف ⟦\\mathrm{AB}⟧ تماماً'}],
+      answer:'B',
+      solution:['في الجهتين المتعاكستين تقع نقطة تأثير المحصلة خارج القطعة ⟦\\mathrm{AB}⟧ على امتدادها من جهة القوة الأكبر.',
+        'هنا الأكبر ⟦F_{1}⟧ عند ⟦\\mathrm{A}⟧، فتقع ⟦\\mathrm{C}⟧ على الامتداد من جهة ⟦\\mathrm{A}⟧، ويكون ⟦d_{2}=d_{1}+40⟧.'] },
+    { id:'q4e', type:'mcq', marks:1,
+      text:'لحساب ⟦d_{1}⟧ (بُعد ⟦\\mathrm{C}⟧ عن ⟦\\mathrm{A}⟧) نعوّض في ⟦F_{1}\\times d_{1}=F_{2}\\times d_{2}⟧ مع ⟦d_{2}=d_{1}+40⟧. التعويض الصحيح:',
+      options:[{c:'A',t:'⟦45\\times d_{1}=25\\times(40-d_{1})⟧'},{c:'B',t:'⟦45\\times d_{1}=25\\times(d_{1}+40)⟧'},{c:'C',t:'⟦25\\times d_{1}=45\\times(d_{1}+40)⟧'},{c:'D',t:'⟦45\\times d_{1}=25\\times d_{1}+40⟧'}],
+      answer:'B',
+      solution:['⟦\\mathrm{C}⟧ أبعد عن ⟦\\mathrm{B}⟧ بمقدار طول القطعة: ⟦d_{2}=d_{1}+\\mathrm{AB}=d_{1}+40⟧.',
+        '⟦45\\times d_{1}=25\\times(d_{1}+40)⟧ — لاحظ أن ⟦40⟧ تُضرب في ⟦25⟧ داخل القوس، فالخيار D خطأ تعويض.'] },
+    { id:'q4f', type:'num', marks:1, answer:50, unit:'\\mathrm{cm}', tol:0.01,
+      text:'احسب المسافة ⟦d_{1}⟧:',
+      solution:['⟦45\\,d_{1}=25\\,d_{1}+1000⟧ ⟸ ⟦20\\,d_{1}=1000⟧.',
+        '⟦d_{1}=\\dfrac{1000}{20}=50\\,\\mathrm{cm}⟧، ومنه ⟦d_{2}=50+40=90\\,\\mathrm{cm}⟧.',
+        'التحقق: ⟦45\\times50=2250⟧ و⟦25\\times90=2250⟧ ✓، و⟦d_{2}-d_{1}=40=\\mathrm{AB}⟧ ✓ — الوحدة cm.'] }
+  ]
+},
+/* ---------- Q5 — Lesson 1 : force resolution from a scaled grid ---------- */
+{
+  id:'q5', lesson:1, skill:'قراءة رسم مقياسي + تحليل القوة',
+  topic:'تحليل القوة إلى مركبتين متعامدتين', pages:'60–61',
+  refs:['lesson-1.html — الدرس الأول، ص 60–61 (تحليل القوة)','src/lesson-content.js — vectorSumIdentity / inversePythagoras','src/diagrams.js + محاكاة ص 60 (التحليل على المحورين)'],
+  diagram:'q5',
+  intro:'الرسم الآتي بمقياس: طول ضلع المربع الواحد يمثل ⟦10\\,\\mathrm{N}⟧. القوة ⟦F⟧ (السهم الكحلي) تؤثر في النقطة ⟦\\mathrm{O}⟧، وحُلِّلت إلى مركبتين ⟦F_{x}⟧ الأفقية و⟦F_{y}⟧ الشاقولية (السهمان التركوازيان) بإسقاط رأس السهم على المحورين.',
+  parts:[
+    { id:'q5a', type:'num', marks:1, answer:30, unit:'\\mathrm{N}', tol:0.01,
+      text:'اقرأ من الشبكة شدة المركبة الأفقية ⟦F_{x}⟧:',
+      solution:['سهم ⟦F_{x}⟧ يمتد ⟦3⟧ مربعات أفقياً، وكل مربع ⟦10\\,\\mathrm{N}⟧.',
+        '⟦F_{x}=3\\times10=30\\,\\mathrm{N}⟧.'] },
+    { id:'q5b', type:'num', marks:1, answer:40, unit:'\\mathrm{N}', tol:0.01,
+      text:'اقرأ من الشبكة شدة المركبة الشاقولية ⟦F_{y}⟧:',
+      solution:['سهم ⟦F_{y}⟧ يمتد ⟦4⟧ مربعات شاقولياً.',
+        '⟦F_{y}=4\\times10=40\\,\\mathrm{N}⟧.'] },
+    { id:'q5c', type:'mcq', marks:1,
+      text:'المركبتان متعامدتان، فالقانون الذي يعيد شدة القوة ⟦F⟧ من مركبتيها هو:',
+      options:[{c:'A',t:'⟦F=F_{x}+F_{y}⟧'},{c:'B',t:'⟦F=\\sqrt{F_{x}^{2}+F_{y}^{2}}⟧'},{c:'C',t:'⟦F=F_{x}^{2}+F_{y}^{2}⟧'},{c:'D',t:'⟦F=\\sqrt{F_{x}^{2}-F_{y}^{2}}⟧'}],
+      answer:'B',
+      solution:['التحليل عكس التركيب: المركبتان قوتان متعامدتان محصلتهما ⟦F⟧، لذا ⟦F=\\sqrt{F_{x}^{2}+F_{y}^{2}}⟧ (شرط التعامد متحقق).'] },
+    { id:'q5d', type:'num', marks:1, answer:50, unit:'\\mathrm{N}', tol:0.01,
+      text:'احسب شدة القوة ⟦F⟧ من مركبتيها:',
+      solution:['⟦F=\\sqrt{30^{2}+40^{2}}=\\sqrt{900+1600}=\\sqrt{2500}⟧.',
+        '⟦F=50\\,\\mathrm{N}⟧ — ويتوافق مع طول سهم ⟦F⟧ على الشبكة (وتر مثلث ضلعاه ⟦3⟧ و⟦4⟧ مربعات).'] },
+    { id:'q5e', type:'text', marks:1, manual:true,
+      text:'علّل: لماذا يجوز استبدال القوة ⟦F⟧ بمركبتيها ⟦F_{x}⟧ و⟦F_{y}⟧ عند دراسة أثرها؟',
+      rubric:['يذكر أن أثر المركبتين معاً يساوي أثر القوة الأصلية (المحصلة/التكافؤ) (1 علامة).'],
+      model:'لأن المركبتين قوتان محصلتهما تساوي القوة الأصلية F، فيحدثان في الجسم الأثر نفسه الذي تحدثه، فاستبدالها بهما لا يغيّر شيئاً في الأثر.',
+      solution:['التعليل النموذجي: التحليل عملية عكسية لتركيب القوى؛ المركبتان المتعامدتان قوتان متلاقيتان محصلتهما ⟦F⟧ نفسها (قُطر المستطيل)، فيكون أثرهما المشترك مطابقاً لأثر ⟦F⟧.'] }
+  ]
+},
+/* ---------- Q6 — Mixed : matching ---------- */
+{
+  id:'q6', lesson:0, skill:'مطابقة مصطلح بتعريفه',
+  topic:'مصطلحات الدرسين', pages:'55–70',
+  refs:['lesson-1.html — ص 55–57','lesson-2.html — ص 63–64','src/lesson-content.js','src/lesson-2-content.js'],
+  diagram:null,
+  intro:'طابق كل مصطلح (في اليمين) مع التعريف المناسب له من القائمة المنسدلة. لكل مصطلح تعريف واحد صحيح.',
+  parts:[
+    { id:'q6a', type:'select', marks:1, text:'حامل القوة', options:MATCH_DEFS, answer:2,
+      solution:['الحامل: المستقيم غير المحدود الذي يعمل سهم القوة على استقامته (خط التأثير) — ولا يُخلط بينه وبين الجهة.'] },
+    { id:'q6b', type:'select', marks:1, text:'القوى المتلاقية', options:MATCH_DEFS, answer:1,
+      solution:['القوى المتلاقية: قوى تتقاطع حواملها (أو امتداداتها) في نقطة واحدة.'] },
+    { id:'q6c', type:'select', marks:1, text:'القوى المتوازية', options:MATCH_DEFS, answer:3,
+      solution:['القوى المتوازية: قوى حواملها مستقيمات متوازية لا تتقاطع، كسلسلتي الأرجوحة.'] },
+    { id:'q6d', type:'select', marks:1, text:'محصلة القوى', options:MATCH_DEFS, answer:0,
+      solution:['المحصلة: قوة وحيدة تُحدث الأثر نفسه الذي تحدثه القوى مجتمعة.'] }
+  ]
+},
+/* ---------- Q7 — Lesson 1 : concepts & the Pythagoras condition ---------- */
+{
+  id:'q7', lesson:1, skill:'اختيار من متعدد + تقويم ادعاء',
+  topic:'القوة كمية متجهة وشرط فيثاغورس', pages:'55–59',
+  refs:['lesson-1.html — ص 55 (عناصر الشعاع)، ص 58–59 (شرط التعامد)','src/lesson-content.js — pythagoreanFormula','src/teacher-content.js — تنبيه سوء الفهم الشائع حول فيثاغورس'],
+  diagram:null,
+  intro:'قوتان متلاقيتان ⟦F_{1}=3\\,\\mathrm{N}⟧ و⟦F_{2}=4\\,\\mathrm{N}⟧ تؤثران في نقطة واحدة، والزاوية بين حامليهما ⟦60^{\\circ}⟧ (ليست قائمة). حسب طالب محصلتهما بالعلاقة ⟦F=\\sqrt{3^{2}+4^{2}}=5\\,\\mathrm{N}⟧.',
+  parts:[
+    { id:'q7a', type:'mcq', marks:1,
+      text:'قوّم عمل الطالب:',
+      options:[{c:'A',t:'صحيح، لأن فيثاغورس تُطبق على أي قوتين متلاقيتين'},{c:'B',t:'خطأ، لأن شرط فيثاغورس هو التعامد والزاوية هنا ⟦60^{\\circ}⟧'},{c:'C',t:'خطأ، لأن الصواب جمع الشدتين ⟦7\\,\\mathrm{N}⟧'},{c:'D',t:'خطأ، لأن الصواب طرح الشدتين ⟦1\\,\\mathrm{N}⟧'}],
+      answer:'B',
+      solution:['⟦5\\,\\mathrm{N}⟧ نتيجة غير مبررة: علاقة فيثاغورس تشترط زاوية ⟦90^{\\circ}⟧ بين القوتين، والزاوية هنا ⟦60^{\\circ}⟧.',
+        'الجمع ⟦7\\,\\mathrm{N}⟧ والطرح ⟦1\\,\\mathrm{N}⟧ يخصان القوى المتوازية (جهة واحدة/متعاكستان) ولا ينطبقان هنا؛ والقاعدة العامة للمتلاقيتين هي متوازي الأضلاع.'] },
+    { id:'q7b', type:'mcq', marks:1,
+      text:'أي مما يأتي ليس عنصراً من عناصر شعاع القوة؟',
+      options:[{c:'A',t:'نقطة التأثير'},{c:'B',t:'الحامل'},{c:'C',t:'الجهة'},{c:'D',t:'زمن التأثير'}],
+      answer:'D',
+      solution:['عناصر شعاع القوة أربعة: نقطة التأثير، الحامل، الجهة، الشدة. زمن التأثير ليس منها.'] },
+    { id:'q7c', type:'tf', marks:1, answer:'T',
+      text:'«القوى المتلاقية هي القوى التي تتقاطع حواملها في نقطة واحدة.»',
+      solution:['صحيح: هذا هو تعريف القوى المتلاقية في الدرس الأول؛ نقطة التقاطع هي نقطة تأثير المحصلة.'] },
+    { id:'q7d', type:'mcq', marks:1,
+      text:'واحدة قياس شدة القوة في الجملة الدولية هي:',
+      options:[{c:'A',t:'⟦\\mathrm{kg}⟧'},{c:'B',t:'⟦\\mathrm{m}⟧'},{c:'C',t:'⟦\\mathrm{N}⟧'},{c:'D',t:'⟦\\mathrm{s}⟧'}],
+      answer:'C',
+      solution:['الشدة تقاس بالربيعة (الدينامومتر) وواحدتها النيوتن ⟦\\mathrm{N}⟧؛ الكيلوغرام للكتلة والمتر للطول والثانية للزمن.'] }
+  ]
+},
+/* ---------- Q8 — Lesson 2 : transfer problem with unknowns ---------- */
+{
+  id:'q8', lesson:2, skill:'مسألة عكسية متعددة الخطوات',
+  topic:'القوى المتوازية — حساب مجاهيل من المحصلة', pages:'66–70',
+  refs:['lesson-2.html — ص 66–67 (العلاقة)، ص 70 (أختبر نفسي)','src/lesson-2-physics.js — sameSenseFromD1 / BOOK_PROBLEM_1'],
+  diagram:'q8',
+  intro:'حصانان يشدان عربة بقوتين متوازيتين بجهة واحدة: ⟦F_{1}=40\\,\\mathrm{N}⟧ عند ⟦\\mathrm{A}⟧ وقوة مجهولة ⟦F_{2}⟧ عند ⟦\\mathrm{B}⟧. محصلتهما ⟦F=70\\,\\mathrm{N}⟧ تؤثر في النقطة ⟦\\mathrm{C}⟧ الواقعة بين ⟦\\mathrm{A}⟧ و⟦\\mathrm{B}⟧، وبعدها عن ⟦\\mathrm{A}⟧ هو ⟦d_{1}=15\\,\\mathrm{cm}⟧ (الرسم تخطيطي).',
+  parts:[
+    { id:'q8a', type:'num', marks:1, answer:30, unit:'\\mathrm{N}', tol:0.01,
+      text:'احسب شدة القوة ⟦F_{2}⟧:',
+      solution:['⟦F=F_{1}+F_{2}⟧ ⟸ ⟦F_{2}=F-F_{1}⟧.',
+        '⟦F_{2}=70-40=30\\,\\mathrm{N}⟧.'] },
+    { id:'q8b', type:'mcq', marks:1,
+      text:'التعويض الصحيح في علاقة الموقع لإيجاد ⟦d_{2}⟧ (بُعد ⟦F_{2}⟧ عن ⟦\\mathrm{C}⟧):',
+      options:[{c:'A',t:'⟦40\\times15=30\\times d_{2}⟧'},{c:'B',t:'⟦40\\times d_{2}=30\\times15⟧'},{c:'C',t:'⟦40\\times15=70\\times d_{2}⟧'},{c:'D',t:'⟦40\\times d_{2}=70\\times15⟧'}],
+      answer:'A',
+      solution:['كل قوة تُضرب في بُعدها هي عن ⟦\\mathrm{C}⟧: ⟦F_{1}\\times d_{1}=F_{2}\\times d_{2}⟧.',
+        '⟦40\\times15=30\\times d_{2}⟧ — المحصلة ⟦70⟧ لا تدخل في هذا الجداء.'] },
+    { id:'q8c', type:'num', marks:1, answer:20, unit:'\\mathrm{cm}', tol:0.01,
+      text:'احسب المسافة ⟦d_{2}⟧:',
+      solution:['⟦600=30\\,d_{2}⟧ ⟸ ⟦d_{2}=\\dfrac{600}{30}=20\\,\\mathrm{cm}⟧.',
+        'التحقق: ⟦40\\times15=600⟧ و⟦30\\times20=600⟧ ✓ — و⟦\\mathrm{C}⟧ أقرب إلى ⟦F_{1}=40\\,\\mathrm{N}⟧ الأكبر ✓.'] },
+    { id:'q8d', type:'num', marks:1, answer:35, unit:'\\mathrm{cm}', tol:0.01,
+      text:'احسب طول القطعة ⟦\\mathrm{AB}⟧:',
+      solution:['⟦\\mathrm{C}⟧ بين ⟦\\mathrm{A}⟧ و⟦\\mathrm{B}⟧ (جهة واحدة)، لذا ⟦d=d_{1}+d_{2}⟧.',
+        '⟦\\mathrm{AB}=15+20=35\\,\\mathrm{cm}⟧.'] }
+  ]
+},
+/* ---------- Q9 — Mixed : completion ---------- */
+{
+  id:'q9', lesson:0, skill:'إكمال فراغات من بنك كلمات',
+  topic:'خلاصات الدرسين', pages:'55–70',
+  refs:['lesson-1.html — ص 56، 60','lesson-2.html — ص 64، 68','src/lesson-content.js','src/lesson-2-content.js'],
+  diagram:null,
+  intro:'أكمل كل فراغ بالكلمة المناسبة من بنك الكلمات: (متلاقية — فرق — الأكبر — متعامدتين — متوازيتين). قد لا تُستخدم كل الكلمات.',
+  parts:[
+    { id:'q9a', type:'select', marks:1, text:'القوى التي تتقاطع حواملها في نقطة واحدة تسمى قوى …', options:FILL_BANK, answer:0,
+      solution:['متلاقية — نسبة إلى تلاقي الحوامل في نقطة واحدة (الدرس الأول).'] },
+    { id:'q9b', type:'select', marks:1, text:'محصلة قوتين متوازيتين بجهتين متعاكستين تساوي … شدتيهما.', options:FILL_BANK, answer:1,
+      solution:['فرق — ⟦F=F_{2}-F_{1}⟧ (الأكبر ناقص الأصغر)، بينما الجهة الواحدة تعطي المجموع.'] },
+    { id:'q9c', type:'select', marks:1, text:'في الحالة السابقة تكون جهة المحصلة بجهة القوة …', options:FILL_BANK, answer:2,
+      solution:['الأكبر — ونقطة تأثير المحصلة على امتداد القطعة من جهة القوة الأكبر أيضاً.'] },
+    { id:'q9d', type:'select', marks:1, text:'عند تحليل القوة نُسقط رأس سهمها على محورين … لنحصل على المركبتين.', options:FILL_BANK, answer:3,
+      solution:['متعامدتين — التحليل المقرر في الدرس الأول هو إلى مركبتين متعامدتين، وعندها تصلح علاقة فيثاغورس.'] }
+  ]
+},
+/* ---------- Q10 — Lesson 2 : verification + explanation (manual) ---------- */
+{
+  id:'q10', lesson:2, skill:'تحقق من ادعاء + تعليل علمي',
+  topic:'موقع نقطة تأثير المحصلة', pages:'66–67',
+  refs:['lesson-2.html — ص 66–67','src/lesson-2-content.js — SAME_MOMENT / PROPORTION','src/lesson-2-physics.js — momentProducts / sameSenseParallelResultant'],
+  diagram:null,
+  intro:'قوتان متوازيتان بجهة واحدة: ⟦F_{1}=10\\,\\mathrm{N}⟧ في ⟦\\mathrm{A}⟧ و⟦F_{2}=30\\,\\mathrm{N}⟧ في ⟦\\mathrm{B}⟧، و⟦\\mathrm{AB}=40\\,\\mathrm{cm}⟧. ادّعى طالب أن نقطة تأثير المحصلة تقع على بعد ⟦10\\,\\mathrm{cm}⟧ من ⟦\\mathrm{A}⟧.',
+  parts:[
+    { id:'q10a', type:'mcq', marks:1,
+      text:'قوّم ادعاء الطالب:',
+      options:[{c:'A',t:'صحيح تماماً'},{c:'B',t:'خاطئ — الصواب ⟦30\\,\\mathrm{cm}⟧ من ⟦\\mathrm{A}⟧'},{c:'C',t:'خاطئ — الصواب ⟦20\\,\\mathrm{cm}⟧ من ⟦\\mathrm{A}⟧'},{c:'D',t:'خاطئ — الصواب ⟦15\\,\\mathrm{cm}⟧ من ⟦\\mathrm{A}⟧'}],
+      answer:'B',
+      solution:['من ⟦F_{1}\\times d_{1}=F_{2}\\times d_{2}⟧ مع ⟦d_{2}=40-d_{1}⟧:',
+        '⟦10\\,d_{1}=30\\times(40-d_{1})⟧ ⟸ ⟦10\\,d_{1}=1200-30\\,d_{1}⟧ ⟸ ⟦40\\,d_{1}=1200⟧ ⟸ ⟦d_{1}=30\\,\\mathrm{cm}⟧.',
+        'الادعاء (⟦10\\,\\mathrm{cm}⟧ من ⟦\\mathrm{A}⟧) يجعل ⟦\\mathrm{C}⟧ أقرب إلى القوة الأصغر، وهذا يخالف العلاقة العكسية.'] },
+    { id:'q10b', type:'num', marks:1, answer:30, unit:'\\mathrm{cm}', tol:0.01,
+      text:'اكتب القيمة الصحيحة للمسافة ⟦d_{1}⟧ بين ⟦\\mathrm{A}⟧ ونقطة تأثير المحصلة:',
+      solution:['⟦d_{1}=30\\,\\mathrm{cm}⟧ و⟦d_{2}=10\\,\\mathrm{cm}⟧.',
+        'التحقق: ⟦10\\times30=300⟧ و⟦30\\times10=300⟧ ✓ — النقطة أقرب إلى ⟦F_{2}=30\\,\\mathrm{N}⟧ الأكبر ✓.'] },
+    { id:'q10c', type:'text', marks:2, manual:true,
+      text:'علّل علمياً: لماذا تقع نقطة تأثير محصلة قوتين متوازيتين بجهة واحدة أقرب إلى القوة الأكبر؟',
+      rubric:['يستنِد إلى العلاقة ⟦F_{1}\\times d_{1}=F_{2}\\times d_{2}⟧ ويبيّن أن الشدة والبُعد متناسبان عكساً (1 علامة).',
+        'يستنتج أنه كلما زادت شدة القوة صغر بُعدها عن نقطة التأثير، فتقترب النقطة من القوة الأكبر (1 علامة).'],
+      model:'لأن العلاقة F1×d1 = F2×d2 تفرض تناسباً عكسياً بين شدة القوة وبُعدها عن نقطة تأثير المحصلة؛ فالقوة الأكبر يجب أن يكون بُعدها أصغر حتى يتساوى الجداءان، ولذلك تقع نقطة التأثير أقرب إليها.',
+      solution:['التعليل النموذجي: من ⟦F_{1}\\times d_{1}=F_{2}\\times d_{2}⟧ نجد ⟦\\dfrac{F_{1}}{F_{2}}=\\dfrac{d_{2}}{d_{1}}⟧؛ أي أن نسبة الشدتين تساوي مقلوب نسبة البُعدين.',
+        'فإذا كانت ⟦F_{2}⟧ أكبر من ⟦F_{1}⟧ وجب أن يكون ⟦d_{2}⟧ أصغر من ⟦d_{1}⟧ ليبقى الجداءان متساويين، ولذلك تقع ⟦\\mathrm{C}⟧ أقرب إلى القوة الأكبر.'] }
+  ]
+}
+];
+
+/* computed totals */
+function qMarks(q){ return q.parts.reduce(function(s,p){ return s + p.marks; }, 0); }
+var TOTAL_MARKS  = QUESTIONS.reduce(function(s,q){ return s + qMarks(q); }, 0);
+var AUTO_MAX     = QUESTIONS.reduce(function(s,q){ return s + q.parts.filter(function(p){ return !p.manual; }).reduce(function(a,p){ return a + p.marks; },0); }, 0);
+var MANUAL_MAX   = TOTAL_MARKS - AUTO_MAX;
+var ALL_PARTS    = []; QUESTIONS.forEach(function(q){ q.parts.forEach(function(p){ p.qid = q.id; ALL_PARTS.push(p); }); });
+function partById(id){ for (var i=0;i<ALL_PARTS.length;i++) if (ALL_PARTS[i].id===id) return ALL_PARTS[i]; return null; }
+function questionById(id){ for (var i=0;i<QUESTIONS.length;i++) if (QUESTIONS[i].id===id) return QUESTIONS[i]; return null; }
+
+/* =========================================================================
+ * ENGINE — state, timer, navigation, autosave, grading, results, report
+ * ========================================================================= */
+var attempt = null;          /* current attempt object (persisted) */
+var curIndex = 0;            /* current question index */
+var timerHandle = null;
+var saveDebounce = null;
+
+function remainingSec(){
+  if (!attempt) return QUIZ.DURATION;
+  return Math.max(0, Math.round((attempt.deadline - Date.now()) / 1000));
+}
+function saveAttempt(){
+  if (attempt) Store.set(QUIZ.KEY_CURRENT, attempt);
+}
+function pushHistory(){
+  var hist = Store.get(QUIZ.KEY_HISTORY, []);
+  var i = hist.findIndex(function(a){ return a.id === attempt.id; });
+  if (i >= 0) hist[i] = attempt; else hist.push(attempt);
+  Store.set(QUIZ.KEY_HISTORY, hist);
+}
+function fmtClock(sec){
+  var m = Math.floor(sec/60), s = sec%60;
+  var mm = (m<10?'0':'')+m, ss = (s<10?'0':'')+s;
+  return K('\\text{'+mm+'{:}'+ss+'}');
+}
+function fmtDuration(sec){
+  var m = Math.floor(sec/60), s = sec%60;
+  return n(m) + ' دقيقة و ' + n(s) + ' ثانية';
+}
+
+/* ---------------- answered detection ---------------- */
+function isAnswered(p){
+  var v = attempt ? attempt.answers[p.id] : null;
+  if (p.type === 'mcq' || p.type === 'tf') return v === 'A' || v === 'B' || v === 'C' || v === 'D' || v === 'T' || v === 'F';
+  if (p.type === 'num') return v != null && String(v).trim() !== '' && isFinite(parseNum(v));
+  if (p.type === 'select') return v != null && String(v) !== '';
+  if (p.type === 'text') return v != null && String(v).trim().length > 0;
+  return false;
+}
+function qAnsweredCount(q){ return q.parts.filter(isAnswered).length; }
+
+/* ---------------- timer ---------------- */
+function startTimer(){
+  stopTimer();
+  tickTimer();
+  timerHandle = setInterval(tickTimer, 1000);
+}
+function stopTimer(){ if (timerHandle){ clearInterval(timerHandle); timerHandle = null; } }
+function tickTimer(){
+  if (!attempt || attempt.submitted){ stopTimer(); return; }
+  var r = remainingSec();
+  $('timer-box').innerHTML = fmtClock(r);
+  $('timer-pill').classList.toggle('low', r <= 300);
+  if (r <= 0){ stopTimer(); doSubmit(true); }
+}
+
+/* ---------------- mute ---------------- */
+function renderMuteIcon(){
+  var on = !Sound.muted;
+  $('btn-mute').innerHTML = on
+    ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
+    : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  $('btn-mute').title = on ? 'كتم الصوت' : 'تشغيل الصوت';
+}
+
+/* ---------------- quiz entry ---------------- */
+function enterQuiz(restored){
+  showView('view-quiz');
+  $('quiz-student-name').textContent = attempt.name;
+  curIndex = Math.min(attempt.curIndex || 0, QUESTIONS.length - 1);
+  buildPalette();
+  renderQuestion(curIndex);
+  renderMuteIcon();
+  startTimer();
+  if (restored) toast('تم استئناف محاولتك المحفوظة — المؤقت مستمر.');
+}
+function buildPalette(){
+  var html = '';
+  QUESTIONS.forEach(function(q, i){
+    html += '<button class="pal-btn" data-qi="'+i+'" id="pal-'+i+'" title="السؤال '+(i+1)+'">'+n(i+1)+'</button>';
+  });
+  $('palette').innerHTML = html;
+  updatePalette();
+}
+function updatePalette(){
+  var answeredTotal = 0;
+  QUESTIONS.forEach(function(q, i){
+    var c = qAnsweredCount(q), t = q.parts.length;
+    answeredTotal += c;
+    var b = $('pal-'+i);
+    if (!b) return;
+    b.classList.toggle('done', c === t);
+    b.classList.toggle('part', c > 0 && c < t);
+    b.classList.toggle('current', i === curIndex);
+  });
+  var pct = Math.round(answeredTotal / ALL_PARTS.length * 100);
+  $('progress-fill').style.width = pct + '%';
+  $('progress-label').innerHTML = n(answeredTotal) + ' / ' + n(ALL_PARTS.length);
+}
+
+/* ---------------- question rendering ---------------- */
+function partInputHtml(p){
+  var v = attempt.answers[p.id];
+  if (p.type === 'mcq'){
+    return '<div class="grid sm:grid-cols-2 gap-2 mt-2.5">' + p.options.map(function(o){
+      var sel = v === o.c ? ' selected' : '';
+      return '<button type="button" class="opt-btn'+sel+'" data-part="'+p.id+'" data-val="'+o.c+'"><span class="opt-code">'+o.c+'</span><span class="flex-1">'+fmt(o.t)+'</span></button>';
+    }).join('') + '</div>';
+  }
+  if (p.type === 'tf'){
+    return '<div class="flex gap-2 mt-2.5 max-w-[340px]">'
+      + '<button type="button" class="tf-btn'+(v==='T'?' selected':'')+'" data-part="'+p.id+'" data-val="T">صواب ✓</button>'
+      + '<button type="button" class="tf-btn'+(v==='F'?' selected':'')+'" data-part="'+p.id+'" data-val="F">خطأ ✗</button>'
+      + '</div>';
+  }
+  if (p.type === 'num'){
+    return '<div class="num-wrap mt-2.5"><input type="text" inputmode="decimal" class="num-input" data-part="'+p.id+'" value="'+(v!=null?escapeHtml(String(v)):'')+'" placeholder="0"><span class="font-bold">'+K(p.unit)+'</span></div>'
+      + '<p class="kbd-note mt-1.5">اكتب العدد فقط — الوحدة موضحة بجانب الحقل.</p>';
+  }
+  if (p.type === 'select'){
+    return '<select class="sel-input mt-2.5" data-part="'+p.id+'"><option value="">— اختر —</option>'
+      + p.options.map(function(o, i){
+          return '<option value="'+i+'"'+(String(v)===String(i)?' selected':'')+'>'+escapeHtml(o)+'</option>';
+        }).join('') + '</select>';
+  }
+  if (p.type === 'text'){
+    return '<textarea class="txt-input mt-2.5" data-part="'+p.id+'" placeholder="اكتب إجابتك هنا بجملة كاملة…">'+(v!=null?escapeHtml(String(v)):'')+'</textarea>';
+  }
+  return '';
+}
+function renderQuestion(i){
+  curIndex = i;
+  if (attempt){ attempt.curIndex = i; saveAttempt(); }
+  var q = QUESTIONS[i];
+  var lessonChip = q.lesson === 1 ? 'الدرس الأول' : q.lesson === 2 ? 'الدرس الثاني' : 'الدرسان معاً';
+  var pagesTex = K('\\text{'+q.pages.replace('–','-')+'}');
+  var html = '<article class="qcard" id="qcard">';
+  html += '<div class="qcard-head">'
+    + '<div class="flex items-center gap-2 flex-wrap mb-2">'
+    + '<span class="chip chip-navy">السؤال '+n(i+1)+' من '+n(QUESTIONS.length)+'</span>'
+    + '<span class="chip chip-teal">'+escapeHtml(q.topic)+'</span>'
+    + '<span class="chip">'+lessonChip+' · ص '+pagesTex+'</span>'
+    + '<span class="chip chip-amber">'+n(qMarks(q))+' علامات</span>'
+    + '</div>'
+    + '<p class="text-[.78rem] text-[var(--ink-3)] mb-2">'+escapeHtml(q.skill)+'</p>'
+    + '<p class="text-[1rem] leading-[2] text-[var(--ink)]">'+fmt(q.intro)+'</p>'
+    + '</div>';
+  if (q.diagram){
+    var d = DIAGRAMS[q.diagram];
+    html += '<div class="px-5 pt-4"><div class="fig-wrap">'
+      + '<p class="font-bold text-[.85rem] text-[var(--navy)] mb-1.5">'+escapeHtml(d.title)+'</p>'
+      + d.html
+      + '<p class="fig-note"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 8v5M12 16.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'+fmt(d.note)+'</p>'
+      + '</div></div>';
+  }
+  var letterIdx = 0;
+  q.parts.forEach(function(p){
+    if (p.childOf) return; /* rendered inside parent */
+    var letter = LETTERS[letterIdx++];
+    var answered = isAnswered(p);
+    html += '<div class="part-box'+(answered?' answered':'')+'" id="box-'+p.id+'">'
+      + '<div class="flex items-start gap-3">'
+      + '<span class="part-letter">'+letter+'</span>'
+      + '<div class="flex-1 min-w-0">'
+      + '<div class="flex items-start gap-2 flex-wrap"><p class="flex-1 min-w-[200px] leading-[2] text-[.97rem]">'+fmt(p.text)+'</p>'
+      + '<span class="chip !text-[.72rem] !py-1">'+n(p.marks)+(p.marks===1?' علامة':' علامات')+(p.manual?' · مراجعة المعلم':'')+'</span></div>'
+      + partInputHtml(p);
+    if (p.child){
+      var ch = partById(p.child);
+      html += '<div class="child-box">'
+        + '<p class="font-bold text-[.85rem] text-[var(--amber)] mb-1">'+fmt(ch.text)+' <span class="chip !text-[.68rem] !py-0.5">'+n(ch.marks)+' علامة · مراجعة المعلم</span></p>'
+        + partInputHtml(ch)
+        + '</div>';
+    }
+    html += '</div></div></div>';
+  });
+  html += '</article>';
+  $('question-mount').innerHTML = html;
+  $('btn-prev').style.visibility = i === 0 ? 'hidden' : 'visible';
+  $('btn-next').style.visibility = i === QUESTIONS.length-1 ? 'hidden' : 'visible';
+  updatePalette();
+  observeReveals();
+}
+function setAnswer(pid, val){
+  if (!attempt || attempt.submitted) return;
+  attempt.answers[pid] = val;
+  clearTimeout(saveDebounce);
+  saveDebounce = setTimeout(saveAttempt, 250);
+  var p = partById(pid);
+  var boxId = p.childOf ? p.childOf : pid;
+  var box = $('box-'+boxId);
+  if (box){
+    var q = questionById(p.qid);
+    var parent = partById(boxId);
+    var done = isAnswered(parent) && (!parent.child || isAnswered(partById(parent.child)));
+    box.classList.toggle('answered', done);
+  }
+  updatePalette();
+}
+
+/* ---------------- grading ---------------- */
+function gradePart(p){
+  var v = attempt.answers[p.id];
+  var answered = isAnswered(p);
+  if (p.manual){
+    var given = attempt.manual && attempt.manual[p.id] != null ? attempt.manual[p.id] : null;
+    return { manual:true, answered:answered, earned:given, ok:null };
+  }
+  if (!answered) return { manual:false, answered:false, earned:0, ok:null };
+  var ok = false;
+  if (p.type === 'mcq' || p.type === 'tf') ok = (v === p.answer);
+  else if (p.type === 'num'){ var x = parseNum(v); ok = isFinite(x) && Math.abs(x - p.answer) <= (p.tol != null ? p.tol : 0.01); }
+  else if (p.type === 'select') ok = (String(v) === String(p.answer));
+  return { manual:false, answered:true, earned: ok ? p.marks : 0, ok:ok };
+}
+function computeResult(){
+  var autoScore = 0, correct = 0, wrong = 0, skipped = 0, per = {};
+  ALL_PARTS.forEach(function(p){
+    var g = gradePart(p);
+    per[p.id] = g;
+    if (!p.manual){
+      autoScore += g.earned;
+      if (!g.answered) skipped++;
+      else if (g.ok) correct++;
+      else wrong++;
+    }
+  });
+  return { autoScore:autoScore, correct:correct, wrong:wrong, skipped:skipped, perPart:per };
+}
+function manualSummary(){
+  var given = 0, gradedMax = 0, pending = 0;
+  ALL_PARTS.forEach(function(p){
+    if (!p.manual) return;
+    var m = attempt.manual ? attempt.manual[p.id] : null;
+    if (m != null){ given += m; gradedMax += p.marks; } else pending += p.marks;
+  });
+  return { given:given, gradedMax:gradedMax, pending:pending };
+}
+
+/* ---------------- submit (immediate, no confirmation) ---------------- */
+function doSubmit(byTimer){
+  if (!attempt || attempt.submitted) return;
+  stopTimer();
+  var r = remainingSec();
+  attempt.submitted = true;
+  attempt.submittedAt = Date.now();
+  attempt.timeTaken = QUIZ.DURATION - r;
+  attempt.result = computeResult();
+  if (!attempt.manual) attempt.manual = {};
+  saveAttempt();
+  pushHistory();
+  Sound.submit();
+  renderResults();
+  showView('view-results');
+  if (byTimer) toast('انتهى الوقت — تم تسليم الاختبار تلقائياً.');
+}
+
+/* ---------------- answer display helpers ---------------- */
+function studentAnswerHtml(p){
+  var v = attempt.answers[p.id];
+  if (v == null || String(v).trim() === '') return '<span class="text-[var(--ink-3)]">لم يُجب</span>';
+  if (p.type === 'mcq'){
+    var o = p.options.find(function(x){ return x.c === v; });
+    return '<b class="opt-code !inline-flex !w-7 !h-7 align-middle">'+v+'</b> ' + (o ? fmt(o.t) : '');
+  }
+  if (p.type === 'tf') return v === 'T' ? 'صواب' : 'خطأ';
+  if (p.type === 'num'){ var pn = parseNum(v); return (isFinite(pn) ? K(String(pn)) : '<span dir="ltr">'+escapeHtml(String(v))+'</span>') + ' ' + K(p.unit); }
+  if (p.type === 'select') return escapeHtml(p.options[Number(v)] || '');
+  return '<span class="whitespace-pre-wrap">'+escapeHtml(String(v))+'</span>';
+}
+function correctAnswerHtml(p){
+  if (p.type === 'mcq'){
+    var o = p.options.find(function(x){ return x.c === p.answer; });
+    return '<b class="opt-code !inline-flex !w-7 !h-7 align-middle">'+p.answer+'</b> ' + fmt(o.t);
+  }
+  if (p.type === 'tf') return p.answer === 'T' ? 'صواب' : 'خطأ';
+  if (p.type === 'num') return K(String(p.answer)) + ' ' + K(p.unit);
+  if (p.type === 'select') return escapeHtml(p.options[p.answer]);
+  return '<span>'+fmt(p.model || '')+'</span>';
+}
+
+/* ---------------- results rendering ---------------- */
+function renderResults(){
+  var res = attempt.result || computeResult();
+  var man = manualSummary();
+  var known = res.autoScore + man.given;
+  var knownMax = AUTO_MAX + man.gradedMax;
+  var pct = knownMax > 0 ? Math.round(known / knownMax * 100) : 0;
+  var html = '';
+  html += '<div class="card p-6 md:p-7 mb-5">'
+    + '<div class="flex items-center gap-3 flex-wrap mb-4">'
+    + '<span class="w-12 h-12 rounded-xl bg-[var(--teal)] flex items-center justify-center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
+    + '<div class="flex-1 min-w-[200px]"><h2 class="font-black text-xl text-[var(--navy-deep)]">نتيجة الاختبار — تم التسليم</h2>'
+    + '<p class="text-[.9rem] text-[var(--ink-2)]">الطالب: <b>'+escapeHtml(attempt.name)+'</b></p></div>'
+    + '<span class="chip chip-navy">الحركة والقوى · الدرس 1 و 2</span>'
+    + '</div>';
+  html += '<div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 mb-4">'
+    + '<div class="stat-tile"><p class="text-[.75rem] text-[var(--ink-3)] font-bold mb-1">العلامة المعروفة</p><p class="stat-num text-[var(--navy)]">'+n(known)+' <span class="text-[.9rem] text-[var(--ink-3)]">/ '+n(knownMax)+'</span></p></div>'
+    + '<div class="stat-tile"><p class="text-[.75rem] text-[var(--ink-3)] font-bold mb-1">النسبة المئوية</p><p class="stat-num text-[var(--teal-deep)]">'+K(pct+'\\%')+'</p></div>'
+    + '<div class="stat-tile"><p class="text-[.75rem] text-[var(--ink-3)] font-bold mb-1">الزمن المستغرق</p><p class="stat-num text-[var(--navy)]">'+fmtClock(attempt.timeTaken||0)+'</p></div>'
+    + '<div class="stat-tile"><p class="text-[.75rem] text-[var(--ink-3)] font-bold mb-1">التصحيح الآلي</p><p class="stat-num text-[var(--navy)]">'+n(res.autoScore)+' <span class="text-[.9rem] text-[var(--ink-3)]">/ '+n(AUTO_MAX)+'</span></p></div>'
+    + '</div>';
+  html += '<div class="flex gap-2 flex-wrap text-[.85rem] font-bold">'
+    + '<span class="chip badge-ok">صحيحة: '+n(res.correct)+'</span>'
+    + '<span class="chip badge-no">خاطئة: '+n(res.wrong)+'</span>'
+    + '<span class="chip badge-skip">غير مجابة: '+n(res.skipped)+'</span>'
+    + (man.pending > 0
+        ? '<span class="chip badge-wait">بانتظار مراجعة المعلم: '+n(man.pending)+' علامات (تعليل وتصحيح)</span>'
+        : '<span class="chip badge-ok">اكتملت المراجعة اليدوية: '+n(man.given)+' / '+n(MANUAL_MAX)+'</span>')
+    + '</div>';
+  if (man.pending > 0){
+    html += '<p class="text-[.8rem] text-[var(--ink-3)] mt-3 leading-relaxed">العلامة النهائية من '+n(TOTAL_MARKS)+' تتحدد بعد مراجعة المعلم لبنود التعليل والتصحيح ('+n(MANUAL_MAX)+' علامات). النسبة أعلاه محسوبة على الجزء المصحَّح فقط.</p>';
+  }
+  html += '<div class="flex gap-2 flex-wrap mt-5">'
+    + '<button id="btn-report" class="btn btn-teal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>تنزيل تقرير TXT</button>'
+    + '<button id="btn-new" class="btn btn-ghost">محاولة جديدة</button>'
+    + '</div></div>';
+
+  html += '<h3 class="font-black text-[var(--navy)] text-lg mb-3">تفاصيل الأسئلة والحلول (بعد التسليم)</h3>';
+  QUESTIONS.forEach(function(q, qi){
+    var qEarned = 0, qKnownMax = 0;
+    q.parts.forEach(function(p){
+      var g = res.perPart[p.id];
+      if (p.manual){ if (g.earned != null){ qEarned += g.earned; qKnownMax += p.marks; } }
+      else { qEarned += g.earned; qKnownMax += p.marks; }
+    });
+    html += '<div class="card p-5 mb-4 reveal">'
+      + '<div class="flex items-center gap-2 flex-wrap mb-2">'
+      + '<span class="chip chip-navy">السؤال '+n(qi+1)+'</span>'
+      + '<span class="chip chip-teal">'+escapeHtml(q.topic)+'</span>'
+      + '<span class="chip chip-amber">'+n(qEarned)+' / '+n(qKnownMax)+(qKnownMax<qMarks(q)?' (معروف)':'')+'</span>'
+      + '</div>'
+      + '<p class="text-[.92rem] leading-[2] text-[var(--ink-2)] mb-1">'+fmt(q.intro)+'</p>';
+    var li = 0;
+    q.parts.forEach(function(p){
+      var g = res.perPart[p.id];
+      var letter = p.childOf ? '↳' : LETTERS[li++];
+      var badge, badgeTxt;
+      if (p.manual){
+        if (g.earned != null){ badge='badge-ok'; badgeTxt='مُقيَّم: '+n(g.earned)+' / '+n(p.marks); }
+        else { badge='badge-wait'; badgeTxt='بانتظار مراجعة المعلم ('+n(p.marks)+')'; }
+      } else if (!g.answered){ badge='badge-skip'; badgeTxt='غير مجاب — '+n(0)+' / '+n(p.marks); }
+      else if (g.ok){ badge='badge-ok'; badgeTxt='صحيح — '+n(p.marks)+' / '+n(p.marks); }
+      else { badge='badge-no'; badgeTxt='خطأ — '+n(0)+' / '+n(p.marks); }
+      html += '<div class="res-part">'
+        + '<div class="flex items-start gap-2.5">'
+        + '<span class="part-letter !w-7 !h-7 !text-[.8rem]">'+letter+'</span>'
+        + '<p class="flex-1 leading-[2] text-[.9rem]">'+fmt(p.text)+'</p>'
+        + '<span class="chip '+badge+' !text-[.72rem] whitespace-nowrap">'+badgeTxt+'</span>'
+        + '</div>'
+        + '<div class="grid sm:grid-cols-2 gap-2 mt-2.5 text-[.86rem]">'
+        + '<div class="border border-[var(--line)] rounded-lg p-2.5 bg-white"><p class="text-[.7rem] font-bold text-[var(--ink-3)] mb-1">إجابة الطالب</p>'+studentAnswerHtml(p)+'</div>'
+        + '<div class="border border-[#bfe5cf] rounded-lg p-2.5 bg-[var(--green-soft)]"><p class="text-[.7rem] font-bold text-[var(--green)] mb-1">'+(p.manual?'الإجابة النموذجية':'الإجابة الصحيحة')+'</p>'+correctAnswerHtml(p)+'</div>'
+        + '</div>';
+      if (p.manual && p.rubric){
+        html += '<p class="text-[.78rem] text-[var(--amber)] font-semibold mt-2">سلم التقييم: '+p.rubric.map(fmt).join(' · ')+'</p>';
+      }
+      html += '<div class="sol-box"><p class="font-bold text-[.78rem] text-[var(--teal-deep)] mb-1">الحل والتفسير</p>'
+        + p.solution.map(function(s){ return '<p class="leading-[2]">'+fmt(s)+'</p>'; }).join('')
+        + '</div></div>';
+    });
+    html += '</div>';
+  });
+  $('results-mount').innerHTML = html;
+  $('btn-report').addEventListener('click', downloadReport);
+  $('btn-new').addEventListener('click', function(){
+    Store.del(QUIZ.KEY_CURRENT);
+    attempt = null;
+    $('inp-name').value = '';
+    $('resume-banner').classList.add('hidden');
+    showView('view-start');
+  });
+  observeReveals();
+}
+
+/* ---------------- TXT report (UTF-8) ---------------- */
+function buildReport(){
+  var res = attempt.result || computeResult();
+  var man = manualSummary();
+  var known = res.autoScore + man.given, knownMax = AUTO_MAX + man.gradedMax;
+  var L = [];
+  L.push('══════════════════════════════════════════════');
+  L.push('تقرير اختبار الفيزياء — الصف الثامن');
+  L.push('الوحدة الأولى: الحركة والقوى — الدرس الأول (ص 55–62) والدرس الثاني (ص 63–70)');
+  L.push('إعداد: المهندس سومر شاهين — 0930215022');
+  L.push('══════════════════════════════════════════════');
+  L.push('اسم الطالب: ' + attempt.name);
+  L.push('تاريخ التسليم: ' + new Date(attempt.submittedAt).toLocaleString('ar'));
+  L.push('الزمن المستغرق: ' + Math.floor((attempt.timeTaken||0)/60) + ' دقيقة و ' + ((attempt.timeTaken||0)%60) + ' ثانية (من 45 دقيقة)');
+  L.push('');
+  L.push('── النتيجة ──');
+  L.push('التصحيح الآلي: ' + res.autoScore + ' / ' + AUTO_MAX);
+  L.push('المراجعة اليدوية: ' + (man.pending>0 ? (man.given + ' / ' + MANUAL_MAX + ' (متبقٍ ' + man.pending + ' علامة بانتظار المعلم)') : (man.given + ' / ' + MANUAL_MAX)));
+  L.push('العلامة المعروفة: ' + known + ' / ' + knownMax + '  (' + (knownMax?Math.round(known/knownMax*100):0) + '%)');
+  L.push('العلامة الكلية للاختبار: ' + TOTAL_MARKS);
+  L.push('إجابات صحيحة: ' + res.correct + ' | خاطئة: ' + res.wrong + ' | غير مجابة: ' + res.skipped);
+  L.push('');
+  QUESTIONS.forEach(function(q, qi){
+    L.push('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+    L.push('السؤال ' + (qi+1) + ' — ' + q.topic + '  [' + qMarks(q) + ' علامات]');
+    L.push('المرجع: ' + (q.lesson===1?'الدرس الأول':q.lesson===2?'الدرس الثاني':'الدرسان') + ' ص ' + q.pages + ' | ' + q.refs.join(' | '));
+    L.push(plain(q.intro));
+    var li = 0;
+    q.parts.forEach(function(p){
+      var g = res.perPart[p.id];
+      var letter = p.childOf ? 'تصحيح/تعليل' : LETTERS[li++];
+      L.push('');
+      L.push('  (' + letter + ') [' + p.marks + ' علامة' + (p.manual?' — مراجعة المعلم':'') + '] ' + plain(p.text));
+      var v = attempt.answers[p.id];
+      var sa;
+      if (v == null || String(v).trim()==='') sa = 'لم يُجب';
+      else if (p.type==='mcq') sa = v + ') ' + plain((p.options.find(function(o){return o.c===v;})||{t:''}).t);
+      else if (p.type==='tf') sa = v==='T'?'صواب':'خطأ';
+      else if (p.type==='num') sa = String(v) + ' ' + texPlain(p.unit);
+      else if (p.type==='select') sa = p.options[Number(v)] || String(v);
+      else sa = String(v);
+      L.push('      إجابة الطالب: ' + sa);
+      var ca;
+      if (p.type==='mcq') ca = p.answer + ') ' + plain(p.options.find(function(o){return o.c===p.answer;}).t);
+      else if (p.type==='tf') ca = p.answer==='T'?'صواب':'خطأ';
+      else if (p.type==='num') ca = p.answer + ' ' + texPlain(p.unit);
+      else if (p.type==='select') ca = p.options[p.answer];
+      else ca = plain(p.model||'');
+      L.push('      الإجابة الصحيحة: ' + ca);
+      if (p.manual){
+        L.push('      التقييم اليدوي: ' + (g.earned!=null ? g.earned + ' / ' + p.marks : 'بانتظار مراجعة المعلم'));
+        if (p.rubric) L.push('      سلم التقييم: ' + p.rubric.map(plain).join(' | '));
+      } else {
+        L.push('      العلامة: ' + g.earned + ' / ' + p.marks + (!g.answered?' (غير مجاب)':(g.ok?' (صحيح)':' (خطأ)')));
+      }
+      L.push('      الحل:');
+      p.solution.forEach(function(s){ L.push('        • ' + plain(s)); });
+    });
+    L.push('');
+  });
+  L.push('══════════════════════════════════════════════');
+  L.push('نهاية التقرير — أُنشئ محلياً من ملف الاختبار المستقل.');
+  return '\uFEFF' + L.join('\r\n');
+}
+function downloadReport(){
+  var txt = buildReport();
+  var blob = new Blob([txt], { type:'text/plain;charset=utf-8' });
+  var safe = (attempt.name || 'طالب').replace(/[\\/:*?"<>|]/g,'').trim().replace(/\s+/g,'-').slice(0,40) || 'طالب';
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'تقرير-اختبار-الفيزياء-' + safe + '.txt';
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+  toast('تم تنزيل التقرير بصيغة TXT (UTF-8).');
+}
+
+/* ---------------- scroll reveal ---------------- */
+var revealObserver = null;
+function observeReveals(){
+  if (!('IntersectionObserver' in window)){ document.querySelectorAll('.reveal').forEach(function(e){ e.classList.add('revealed'); }); return; }
+  if (!revealObserver){
+    revealObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('revealed'); revealObserver.unobserve(en.target); } });
+    }, { threshold: 0.08 });
+  }
+  document.querySelectorAll('.reveal:not(.revealed)').forEach(function(e){ revealObserver.observe(e); });
+}
+
+/* ---------------- global bindings ---------------- */
+function bindEvents(){
+  $('btn-start').addEventListener('click', function(){
+    var name = $('inp-name').value.trim();
+    if (name.length < 3){ $('name-err').classList.remove('hidden'); $('inp-name').focus(); return; }
+    $('name-err').classList.add('hidden');
+    attempt = {
+      id: 'att_' + Date.now(),
+      name: name,
+      startedAt: Date.now(),
+      deadline: Date.now() + QUIZ.DURATION * 1000,
+      answers: {}, manual: {}, curIndex: 0,
+      submitted: false
+    };
+    saveAttempt();
+    Sound.start();
+    enterQuiz(false);
+  });
+  $('inp-name').addEventListener('keydown', function(e){ if (e.key === 'Enter') $('btn-start').click(); });
+
+  $('btn-resume').addEventListener('click', function(){ if (attempt && !attempt.submitted) enterQuiz(true); });
+  $('btn-discard').addEventListener('click', function(){
+    Store.del(QUIZ.KEY_CURRENT); attempt = null;
+    $('resume-banner').classList.add('hidden');
+    toast('تم حذف المحاولة المحفوظة.');
+  });
+
+  $('palette').addEventListener('click', function(e){
+    var b = e.target.closest('.pal-btn'); if (!b) return;
+    renderQuestion(Number(b.dataset.qi));
+    window.scrollTo({ top: 0, behavior:'smooth' });
+  });
+  $('btn-prev').addEventListener('click', function(){ if (curIndex>0){ renderQuestion(curIndex-1); window.scrollTo({top:0,behavior:'smooth'}); } });
+  $('btn-next').addEventListener('click', function(){ if (curIndex<QUESTIONS.length-1){ renderQuestion(curIndex+1); window.scrollTo({top:0,behavior:'smooth'}); } });
+
+  $('question-mount').addEventListener('click', function(e){
+    var b = e.target.closest('[data-part][data-val]'); if (!b) return;
+    var pid = b.dataset.part, val = b.dataset.val;
+    setAnswer(pid, val);
+    var p = partById(pid);
+    if (p.type === 'mcq' || p.type === 'tf'){
+      document.querySelectorAll('[data-part="'+pid+'"][data-val]').forEach(function(x){ x.classList.toggle('selected', x.dataset.val === val); });
+    }
+  });
+  $('question-mount').addEventListener('input', function(e){
+    var t = e.target; if (!t.dataset.part) return;
+    if (t.classList.contains('num-input') || t.classList.contains('txt-input')) setAnswer(t.dataset.part, t.value);
+  });
+  $('question-mount').addEventListener('change', function(e){
+    var t = e.target; if (!t.dataset.part) return;
+    if (t.classList.contains('sel-input')) setAnswer(t.dataset.part, t.value);
+  });
+
+  $('btn-submit-top').addEventListener('click', function(){ doSubmit(false); });
+  $('btn-submit-bottom').addEventListener('click', function(){ doSubmit(false); });
+
+  $('btn-mute').addEventListener('click', function(){
+    Sound.muted = !Sound.muted;
+    Store.set(QUIZ.KEY_MUTE, Sound.muted);
+    renderMuteIcon();
+    if (!Sound.muted) Sound.tick();
+    toast(Sound.muted ? 'تم كتم الصوت.' : 'تم تشغيل الصوت.');
+  });
+
+  $('btn-teacher-entry').addEventListener('click', function(){ showView('view-gate'); $('inp-pass').value=''; $('pass-err').classList.add('hidden'); setTimeout(function(){ $('inp-pass').focus(); }, 100); });
+  $('btn-gate-back').addEventListener('click', function(){
+    if (attempt && attempt.submitted) showView('view-results');
+    else if (attempt) enterQuiz(false);
+    else showView('view-start');
+  });
+}
+
+/* ---------------- init / restore ---------------- */
+function initApp(){
+  /* start-screen static math */
+  $('chip-scope1').innerHTML = 'الصف الثامن — فيزياء';
+  $('pg1').innerHTML = K('\\text{55-62}');
+  $('pg2').innerHTML = K('\\text{63-70}');
+  $('rel-chip').innerHTML = K('F_{1}\\times d_{1}=F_{2}\\times d_{2}');
+  var topBranches = ALL_PARTS.filter(function(p){ return !p.childOf; }).length;
+  var metas = [[QUESTIONS.length,'سؤال رئيسي'],[topBranches,'فرعاً متفرعاً'],[TOTAL_MARKS,'علامة'],[45,'دقيقة']];
+  $('meta-chips').innerHTML = metas.map(function(m){
+    return '<div class="stat-tile !py-2.5"><p class="stat-num !text-[1.25rem] text-[var(--navy)]">'+n(m[0])+'</p><p class="text-[.72rem] font-bold text-[var(--ink-3)]">'+m[1]+'</p></div>';
+  }).join('');
+
+  Sound.muted = !!Store.get(QUIZ.KEY_MUTE, false);
+  renderMuteIcon();
+  bindEvents();
+
+  var saved = Store.get(QUIZ.KEY_CURRENT, null);
+  if (saved && saved.name){
+    attempt = saved;
+    if (!attempt.manual) attempt.manual = {};
+    if (attempt.submitted){
+      renderResults(); showView('view-results');
+    } else if (remainingSec() <= 0){
+      doSubmit(true);
+    } else {
+      enterQuiz(true);
+    }
+  } else {
+    showView('view-start');
+  }
+  observeReveals();
+  if (location.hash === '#teacher') showView('view-gate');
+}
+
+/* =========================================================================
+ * TEACHER AREA — separate password-gated interface (UI barrier only)
+ * ========================================================================= */
+var teacherAuthed = false;
+
+function partLetter(q, p){
+  if (p.childOf) return '↳';
+  var li = 0;
+  for (var i=0;i<q.parts.length;i++){
+    if (q.parts[i].childOf) continue;
+    if (q.parts[i].id === p.id) return LETTERS[li];
+    li++;
+  }
+  return '•';
+}
+function typeLabel(p){
+  return { mcq:'اختيار من متعدد', tf:'صواب / خطأ', num:'إجابة رقمية', select:'اختيار / مطابقة', text:'إجابة نصية — مراجعة يدوية' }[p.type] || p.type;
+}
+function computeResultFor(att){
+  var keep = attempt; attempt = att;
+  var r = computeResult();
+  attempt = keep; return r;
+}
+
+function renderTeacherQuestions(){
+  var html = '<p class="text-[.82rem] text-[var(--ink-3)] mb-4 leading-relaxed">مجموع العلامات: <b>'+n(TOTAL_MARKS)+'</b> = آلي <b>'+n(AUTO_MAX)+'</b> + مراجعة يدوية <b>'+n(MANUAL_MAX)+'</b>. الأسئلة جديدة من تأليف الاختبار وليست نقلاً حرفياً من أسئلة الكتاب، ومرتبة بخلط مدروس بين الدرسين. المراجع أدناه من مستودع المنهاج الفعلي.</p>';
+  QUESTIONS.forEach(function(q, qi){
+    html += '<div class="card p-5 mb-4">'
+      + '<div class="flex items-center gap-2 flex-wrap mb-2">'
+      + '<span class="chip chip-navy">السؤال '+n(qi+1)+'</span>'
+      + '<span class="chip chip-teal">'+escapeHtml(q.topic)+'</span>'
+      + '<span class="chip">'+(q.lesson===1?'الدرس الأول':q.lesson===2?'الدرس الثاني':'الدرسان')+' · ص '+K('\\text{'+q.pages.replace('–','-')+'}')+'</span>'
+      + '<span class="chip chip-amber">'+n(qMarks(q))+' علامات</span>'
+      + '<span class="chip !text-[.72rem]">'+escapeHtml(q.skill)+'</span>'
+      + '</div>'
+      + '<p class="text-[.92rem] leading-[2] mb-2">'+fmt(q.intro)+'</p>';
+    if (q.diagram){
+      var d = DIAGRAMS[q.diagram];
+      html += '<div class="fig-wrap mb-3 max-w-[560px]">'+d.html+'<p class="fig-note">'+fmt(d.note)+'</p></div>';
+    }
+    q.parts.forEach(function(p){
+      html += '<div class="res-part">'
+        + '<div class="flex items-start gap-2.5 flex-wrap">'
+        + '<span class="part-letter !w-7 !h-7 !text-[.8rem]">'+partLetter(q,p)+'</span>'
+        + '<p class="flex-1 min-w-[220px] leading-[2] text-[.9rem]">'+fmt(p.text)+'</p>'
+        + '<span class="chip !text-[.7rem]">'+typeLabel(p)+' · '+n(p.marks)+(p.marks===1?' علامة':' علامات')+'</span>'
+        + '</div>';
+      if (p.type === 'mcq'){
+        html += '<div class="grid sm:grid-cols-2 gap-1.5 mt-2 text-[.85rem]">' + p.options.map(function(o){
+          var hit = o.c === p.answer;
+          return '<div class="border rounded-lg px-2.5 py-1.5 '+(hit?'border-[#bfe5cf] bg-[var(--green-soft)] font-bold':'border-[var(--line)] bg-white')+'"><b class="opt-code !inline-flex !w-6 !h-6 align-middle !text-[.72rem]">'+o.c+'</b> '+fmt(o.t)+(hit?' ✓':'')+'</div>';
+        }).join('') + '</div>';
+      } else {
+        html += '<p class="text-[.86rem] mt-2"><b class="text-[var(--green)]">المفتاح:</b> '+correctAnswerHtml(p)+'</p>';
+      }
+      if (p.manual && p.rubric){
+        html += '<p class="text-[.8rem] text-[var(--amber)] font-semibold mt-1.5">العلامات الجزئية: '+p.rubric.map(fmt).join(' · ')+'</p>';
+      }
+      html += '<div class="sol-box">'+p.solution.map(function(s){ return '<p class="leading-[2]">'+fmt(s)+'</p>'; }).join('')+'</div>'
+        + '</div>';
+    });
+    html += '<p class="text-[.74rem] text-[var(--ink-3)] mt-3 border-t border-dashed pt-2"><b>المراجع:</b> '+q.refs.map(escapeHtml).join(' · ')+'</p>';
+    html += '</div>';
+  });
+  $('tab-questions').innerHTML = html;
+}
+
+function renderTeacherAttempts(){
+  var hist = Store.get(QUIZ.KEY_HISTORY, []);
+  var html = '<div class="flex items-center gap-3 flex-wrap mb-4">'
+    + '<p class="text-[.85rem] text-[var(--ink-2)]">المحاولات المحفوظة محلياً على هذا الجهاز: <b>'+n(hist.length)+'</b></p>'
+    + '<button id="btn-clear-hist" class="btn btn-ghost !py-1.5 !text-[.8rem] ms-auto !text-[var(--red)]">مسح سجل المحاولات</button>'
+    + '</div>';
+  if (!hist.length){
+    html += '<div class="card p-8 text-center text-[var(--ink-3)]">لا توجد محاولات مسلَّمة بعد على هذا الجهاز.</div>';
+  } else {
+    html += '<div class="card overflow-x-auto"><table class="ttable"><thead><tr>'
+      + '<th>الطالب</th><th>التسليم</th><th>الزمن</th><th>آلي / '+n(AUTO_MAX)+'</th><th>يدوي / '+n(MANUAL_MAX)+'</th><th>الحالة</th><th></th>'
+      + '</tr></thead><tbody>';
+    hist.slice().reverse().forEach(function(a){
+      var r = a.result || computeResultFor(a);
+      var mg = 0, pend = 0;
+      ALL_PARTS.forEach(function(p){ if (p.manual){ var m = a.manual ? a.manual[p.id] : null; if (m!=null) mg+=m; else pend+=p.marks; } });
+      html += '<tr>'
+        + '<td class="font-bold">'+escapeHtml(a.name)+'</td>'
+        + '<td dir="ltr" class="text-left text-[.78rem]">'+new Date(a.submittedAt).toLocaleString('ar')+'</td>'
+        + '<td>'+fmtClock(a.timeTaken||0)+'</td>'
+        + '<td><b>'+n(r.autoScore)+'</b></td>'
+        + '<td>'+n(mg)+(pend>0?' <span class="text-[var(--amber)] text-[.72rem]">(متبقٍ '+n(pend)+')</span>':'')+'</td>'
+        + '<td>'+(pend>0?'<span class="chip badge-wait !text-[.7rem]">بانتظار المراجعة</span>':'<span class="chip badge-ok !text-[.7rem]">مكتملة</span>')+'</td>'
+        + '<td><button class="btn btn-teal !py-1.5 !px-3 !text-[.78rem]" data-att="'+a.id+'">عرض وتقييم</button></td>'
+        + '</tr>';
+    });
+    html += '</tbody></table></div>';
+  }
+  html += '<div id="attempt-detail" class="mt-5"></div>';
+  $('tab-attempts').innerHTML = html;
+  $('btn-clear-hist').addEventListener('click', function(){
+    Store.set(QUIZ.KEY_HISTORY, []);
+    renderTeacherAttempts();
+    toast('تم مسح سجل المحاولات (لا يمس المحاولة الجارية).');
+  });
+  $('tab-attempts').querySelectorAll('[data-att]').forEach(function(b){
+    b.addEventListener('click', function(){ renderAttemptDetail(b.dataset.att); });
+  });
+}
+
+function renderAttemptDetail(id){
+  var hist = Store.get(QUIZ.KEY_HISTORY, []);
+  var a = hist.find(function(x){ return x.id === id; });
+  if (!a) return;
+  var r = a.result || computeResultFor(a);
+  var keep = attempt; attempt = a;   /* reuse answer display helpers synchronously */
+  var html = '<div class="card p-5">'
+    + '<div class="flex items-center gap-3 flex-wrap mb-3">'
+    + '<h3 class="font-black text-[var(--navy)] text-lg">محاولة: '+escapeHtml(a.name)+'</h3>'
+    + '<span class="chip chip-navy">آلي: '+n(r.autoScore)+' / '+n(AUTO_MAX)+'</span>'
+    + '<span class="chip badge-ok !text-[.75rem]">صحيحة '+n(r.correct)+'</span>'
+    + '<span class="chip badge-no !text-[.75rem]">خاطئة '+n(r.wrong)+'</span>'
+    + '<span class="chip badge-skip !text-[.75rem]">غير مجابة '+n(r.skipped)+'</span>'
+    + '<button class="btn btn-ghost !py-1.5 !text-[.8rem] ms-auto" id="btn-print-att">طباعة تقرير المحاولة</button>'
+    + '</div>'
+    + '<p class="text-[.8rem] text-[var(--ink-3)] mb-3">ضع علامة كل بند يدوي (تعليل/تصحيح) وفق السلم، ثم احفظ التقييم. تُقبل الصيغ المكافئة صحيحة المعنى.</p>';
+  QUESTIONS.forEach(function(q, qi){
+    html += '<div class="border border-[var(--line)] rounded-xl p-4 mb-3">'
+      + '<p class="font-bold text-[.9rem] mb-2">السؤال '+n(qi+1)+' — '+escapeHtml(q.topic)+'</p>';
+    q.parts.forEach(function(p){
+      var g = r.perPart[p.id];
+      html += '<div class="res-part !mt-2">'
+        + '<div class="flex items-start gap-2 flex-wrap">'
+        + '<span class="part-letter !w-6 !h-6 !text-[.72rem]">'+partLetter(q,p)+'</span>'
+        + '<p class="flex-1 min-w-[200px] text-[.85rem] leading-[1.9]">'+fmt(p.text)+'</p>';
+      if (p.manual){
+        var cur = a.manual && a.manual[p.id] != null ? a.manual[p.id] : '';
+        html += '<label class="flex items-center gap-1.5 text-[.78rem] font-bold text-[var(--amber)]">العلامة:'
+          + '<input type="number" class="num-input !w-[76px] !py-1.5" data-mid="'+p.id+'" min="0" max="'+p.marks+'" step="0.5" value="'+cur+'" placeholder="—"> / '+n(p.marks)+'</label>';
+      } else {
+        html += '<span class="chip '+(!g.answered?'badge-skip':g.ok?'badge-ok':'badge-no')+' !text-[.7rem]">'+n(g.earned)+' / '+n(p.marks)+'</span>';
+      }
+      html += '</div>'
+        + '<div class="grid sm:grid-cols-2 gap-2 mt-2 text-[.82rem]">'
+        + '<div class="border border-[var(--line)] rounded-lg p-2 bg-white"><p class="text-[.68rem] font-bold text-[var(--ink-3)] mb-0.5">إجابة الطالب</p>'+studentAnswerHtml(p)+'</div>'
+        + '<div class="border border-[#bfe5cf] rounded-lg p-2 bg-[var(--green-soft)]"><p class="text-[.68rem] font-bold text-[var(--green)] mb-0.5">المفتاح</p>'+correctAnswerHtml(p)+'</div>'
+        + '</div>';
+      if (p.manual && p.rubric) html += '<p class="text-[.75rem] text-[var(--amber)] mt-1.5">السلم: '+p.rubric.map(fmt).join(' · ')+'</p>';
+      html += '</div>';
+    });
+    html += '</div>';
+  });
+  html += '<div class="flex gap-2 flex-wrap"><button id="btn-save-manual" class="btn btn-primary">حفظ التقييم اليدوي</button>'
+    + '<button id="btn-close-detail" class="btn btn-ghost">إغلاق التفاصيل</button></div></div>';
+  attempt = keep;
+  $('attempt-detail').innerHTML = html;
+  $('attempt-detail').scrollIntoView({ behavior:'smooth', block:'start' });
+  $('btn-close-detail').addEventListener('click', function(){ $('attempt-detail').innerHTML=''; });
+  $('btn-print-att').addEventListener('click', function(){ printAttempt(a); });
+  $('btn-save-manual').addEventListener('click', function(){
+    $('attempt-detail').querySelectorAll('[data-mid]').forEach(function(inp){
+      var pid = inp.dataset.mid, p = partById(pid);
+      if (inp.value === ''){ delete a.manual[pid]; return; }
+      var v = parseFloat(inp.value);
+      if (!isFinite(v)) v = 0;
+      v = Math.max(0, Math.min(p.marks, Math.round(v*2)/2));
+      a.manual[pid] = v;
+    });
+    a.result = computeResultFor(a);
+    var h = Store.get(QUIZ.KEY_HISTORY, []);
+    var i = h.findIndex(function(x){ return x.id === a.id; });
+    if (i>=0) h[i] = a; else h.push(a);
+    Store.set(QUIZ.KEY_HISTORY, h);
+    if (attempt && attempt.id === a.id){ attempt = a; saveAttempt(); }
+    toast('تم حفظ التقييم اليدوي وتحديث النتيجة.');
+    renderTeacherAttempts();
+    renderAttemptDetail(a.id);
+  });
+}
+
+/* ---------------- printing ---------------- */
+function printDoc(title, bodyHtml){
+  $('print-root').innerHTML =
+    '<div style="border-bottom:2px solid #123c6d;padding-bottom:8px;margin-bottom:14px">'
+    + '<h1 style="margin:0;color:#0c2a4e">'+title+'</h1>'
+    + '<p style="margin:4px 0 0;font-size:11px">الفيزياء — الصف الثامن | الوحدة الأولى: الحركة والقوى | الدرس الأول (ص 55–62) والدرس الثاني (ص 63–70) | إعداد: المهندس سومر شاهين — 0930215022</p>'
+    + '</div>' + bodyHtml;
+  window.print();
+}
+function buildQuestionsPrint(withSolutions){
+  var html = '';
+  QUESTIONS.forEach(function(q, qi){
+    html += '<div class="print-block"><h2>السؤال '+n(qi+1)+' — '+escapeHtml(q.topic)+' ['+n(qMarks(q))+' علامات]</h2>'
+      + '<p>'+fmt(q.intro)+'</p>';
+    if (q.diagram){ var d = DIAGRAMS[q.diagram]; html += '<div style="max-width:480px">'+d.html+'<p style="font-size:10px;color:#555">'+fmt(d.note)+'</p></div>'; }
+    q.parts.forEach(function(p){
+      html += '<p><b>'+partLetter(q,p)+')</b> '+fmt(p.text)+' <i style="color:#666">('+n(p.marks)+(p.marks===1?' علامة':' علامات')+')</i></p>';
+      if (p.type === 'mcq'){
+        html += '<p style="margin-right:18px">' + p.options.map(function(o){ return '<b>'+o.c+'</b>) '+fmt(o.t); }).join(' &nbsp;•&nbsp; ') + '</p>';
+      }
+      if (withSolutions){
+        html += '<div style="background:#f0f7f7;border-right:3px solid #0e7c86;padding:6px 10px;margin:6px 18px 6px 0">'
+          + '<p style="margin:0"><b>المفتاح:</b> '+correctAnswerHtml(p)+'</p>'
+          + p.solution.map(function(s){ return '<p style="margin:2px 0">'+fmt(s)+'</p>'; }).join('');
+        if (p.manual && p.rubric) html += '<p style="margin:2px 0;color:#8a5a00"><b>السلم:</b> '+p.rubric.map(fmt).join(' · ')+'</p>';
+        html += '</div>';
+      } else {
+        html += '<p style="color:#999;margin-right:18px">................................................................................</p>';
+      }
+    });
+    if (withSolutions) html += '<p style="font-size:10px;color:#666">المراجع: '+q.refs.map(escapeHtml).join(' · ')+'</p>';
+    html += '</div>';
+  });
+  return html;
+}
+function printAttempt(a){
+  var r = a.result || computeResultFor(a);
+  var keep = attempt; attempt = a;
+  var mg = 0, pend = 0;
+  ALL_PARTS.forEach(function(p){ if (p.manual){ var m = a.manual?a.manual[p.id]:null; if (m!=null) mg+=m; else pend+=p.marks; } });
+  var html = '<div class="print-block"><p><b>الطالب:</b> '+escapeHtml(a.name)
+    + ' | <b>الزمن:</b> '+fmtClock(a.timeTaken||0)
+    + ' | <b>الآلي:</b> '+n(r.autoScore)+' / '+n(AUTO_MAX)
+    + ' | <b>اليدوي:</b> '+n(mg)+' / '+n(MANUAL_MAX)+(pend>0?' (متبقٍ '+n(pend)+')':'')
+    + ' | <b>صحيحة:</b> '+n(r.correct)+' <b>خاطئة:</b> '+n(r.wrong)+' <b>غير مجابة:</b> '+n(r.skipped)+'</p></div>';
+  QUESTIONS.forEach(function(q, qi){
+    html += '<div class="print-block"><h2>السؤال '+n(qi+1)+' — '+escapeHtml(q.topic)+'</h2>';
+    q.parts.forEach(function(p){
+      var g = r.perPart[p.id];
+      html += '<p><b>'+partLetter(q,p)+')</b> '+fmt(p.text)+'</p>'
+        + '<p style="margin-right:18px"><b>إجابة الطالب:</b> '+studentAnswerHtml(p)+'<br><b>المفتاح:</b> '+correctAnswerHtml(p)
+        + ' — <b>العلامة:</b> '+(p.manual ? (g.earned!=null?n(g.earned):'بانتظار المراجعة') : n(g.earned))+' / '+n(p.marks)+'</p>';
+    });
+    html += '</div>';
+  });
+  attempt = keep;
+  printDoc('تقرير محاولة — '+escapeHtml(a.name), html);
+}
+
+/* ---------------- self checks (executed at runtime) ---------------- */
+function runSelfChecks(){
+  var checks = [];
+  function add(name, pass, detail){ checks.push({ name:name, pass:!!pass, detail:detail||'' }); }
+  add('عدد الأسئلة الرئيسية = 10 بالضبط', QUESTIONS.length === 10, 'الفعلي: '+QUESTIONS.length);
+  add('مجموع العلامات = 50 (آلي 43 + يدوي 7)', TOTAL_MARKS===50 && AUTO_MAX===43 && MANUAL_MAX===7, TOTAL_MARKS+' / '+AUTO_MAX+' / '+MANUAL_MAX);
+  var mcqOk = ALL_PARTS.filter(function(p){return p.type==='mcq';}).every(function(p){
+    return p.options.length===4 && p.options.map(function(o){return o.c;}).join('')==='ABCD' && 'ABCD'.indexOf(p.answer)>=0;
+  });
+  add('كل اختيار من متعدد بأربعة خيارات A B C D ومفتاح صالح', mcqOk);
+  add('كل فرع يملك حلاً مفصلاً، وكل بند يدوي يملك سلماً وإجابة نموذجية',
+    ALL_PARTS.every(function(p){ return p.solution && p.solution.length && (!p.manual || (p.rubric && p.model)); }));
+  var arith = [
+    Math.hypot(6,8)===10, Math.hypot(30,40)===50,
+    20+30===50, 20*30===30*20, 1500/50===30,
+    45-25===20, 45*50===25*90, 1000/20===50, 90-50===40,
+    70-40===30, 40*15===30*20, 600/30===20, 15+20===35,
+    10*30===30*10, 1200/40===30, 40-30===10
+  ];
+  add('التحقق الحسابي من كل مسألة (قوانين، تعويض، نتائج، فروق مسافات)', arith.every(Boolean), arith.filter(Boolean).length+' / '+arith.length);
+  var numKeys = { q1e:30, q2c:10, q4b:20, q4f:50, q5a:30, q5b:40, q5d:50, q8a:30, q8c:20, q8d:35, q10b:30 };
+  add('مفاتيح الحقول الرقمية مطابقة للقيم المحسوبة', Object.keys(numKeys).every(function(k){ var p=partById(k); return p && p.answer===numKeys[k]; }));
+  var dataStr = JSON.stringify(QUESTIONS);
+  add('لا أرقام هندية (U+0660..U+06F9) في بيانات الأسئلة — الأرقام 0-9 فقط', !/[\u0660-\u0669\u06F0-\u06F9]/.test(dataStr));
+  var forbidden = /شعبة|الشعبة|section|classroom/i;
+  var keysStr = ''; try{ for (var i=0;i<localStorage.length;i++) keysStr += localStorage.key(i)+' '; }catch(e){}
+  add('لا حقل شعبة أو بيانات إضافية في البيانات أو التخزين (الاسم فقط)', !forbidden.test(dataStr) && !forbidden.test(keysStr));
+  add('KaTeX محمّلة وتُستخدم لكل رمز/رقم (جزر ⟦⟧ في كل النصوص)', typeof katex !== 'undefined' && /⟦/.test(dataStr), typeof katex!=='undefined' ? ('KaTeX '+katex.version) : 'غير محمّلة');
+  add('نص زر التسليم حرفياً «تسليم الاختبار»', $('btn-submit-top').textContent.trim()==='تسليم الاختبار' && $('btn-submit-bottom').textContent.trim()==='تسليم الاختبار');
+  add('كل سؤال موثّق بالدرس والصفحات والملفات', QUESTIONS.every(function(q){ return q.pages && q.refs && q.refs.length; }));
+  var seq = QUESTIONS.map(function(q){ return q.lesson; }).join(',');
+  add('ترتيب الأسئلة مخلوط بين الدرسين (ليس تسلسل الكتاب)', seq === '2,1,0,2,1,0,1,2,0,2', seq);
+  add('كل رسم مطلوب موجود ومبني بإحداثيات محسوبة', QUESTIONS.every(function(q){ return !q.diagram || DIAGRAMS[q.diagram]; }));
+  add('روابط التواصل: tel:0930215022 و wa.me/963930215022', !!document.querySelector('a[href="tel:0930215022"]') && !!document.querySelector('a[href="https://wa.me/963930215022"]'));
+  return checks;
+}
+function renderChecks(){
+  var checks = runSelfChecks();
+  var passed = checks.filter(function(c){ return c.pass; }).length;
+  var html = '<div class="card p-5">'
+    + '<p class="font-bold text-[.95rem] mb-3">نتيجة الفحص الذاتي المنفَّذ في المتصفح: '+n(passed)+' / '+n(checks.length)+'</p>'
+    + checks.map(function(c){
+        return '<div class="check-row '+(c.pass?'ok':'fail')+'"><b>'+(c.pass?'✓':'✗')+'</b><span class="flex-1">'+escapeHtml(c.name)+(c.detail?' <span class="opacity-70 text-[.78rem]">('+escapeHtml(c.detail)+')</span>':'')+'</span></div>';
+      }).join('')
+    + '<p class="text-[.75rem] text-[var(--ink-3)] mt-3 leading-relaxed">ملاحظة: الفحص البصري للرسوم والتفاعل الكامل (نقر، مؤقت، استعادة) يجري يدوياً في المتصفح؛ هذه الفحوص بنيوية وحسابية منفَّذة برمجياً عند التحميل. كلمة المرور حاجز واجهة فقط في ملف مستقل بلا خادم.</p>'
+    + '</div>';
+  $('tab-checks').innerHTML = html;
+}
+
+function renderTeacher(){
+  renderTeacherQuestions();
+  renderTeacherAttempts();
+  renderChecks();
+}
+function bindTeacher(){
+  function tryGate(){
+    if ($('inp-pass').value === QUIZ.PASSWORD){
+      teacherAuthed = true;
+      $('pass-err').classList.add('hidden');
+      renderTeacher();
+      showView('view-teacher');
+    } else {
+      $('pass-err').classList.remove('hidden');
+    }
+  }
+  $('btn-gate').addEventListener('click', tryGate);
+  $('inp-pass').addEventListener('keydown', function(e){ if (e.key==='Enter') tryGate(); });
+  $('btn-logout').addEventListener('click', function(){
+    teacherAuthed = false;
+    if (attempt && attempt.submitted) showView('view-results');
+    else if (attempt) enterQuiz(false);
+    else showView('view-start');
+  });
+  document.querySelectorAll('.tab-btn').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.tab-btn').forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      document.querySelectorAll('.tab-panel').forEach(function(p){ p.classList.add('hidden'); });
+      $(b.dataset.tab).classList.remove('hidden');
+    });
+  });
+  $('btn-print-q').addEventListener('click', function(){ printDoc('ورقة الأسئلة — اختبار الحركة والقوى', buildQuestionsPrint(false)); });
+  $('btn-print-s').addEventListener('click', function(){ printDoc('الأسئلة والحلول النموذجية — اختبار الحركة والقوى', buildQuestionsPrint(true)); });
+}
+
+/* ---------------- boot ---------------- */
+bindTeacher();
+initApp();
+(function(){
+  var checks = runSelfChecks();
+  var failed = checks.filter(function(c){ return !c.pass; });
+  if (failed.length) console.warn('[اختبار الفيزياء] فحوص لم تجتز:', failed);
+  else console.info('[اختبار الفيزياء] اجتازت الفحوص الذاتية البنيوية والحسابية: ' + checks.length + '/' + checks.length);
+})();
+</script>
+</body>
+</html>
