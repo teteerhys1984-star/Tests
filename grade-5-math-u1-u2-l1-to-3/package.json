@@ -1,0 +1,39 @@
+{
+  "name": "grade-5-math-u1-u2-l1-to-3",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test:logic": "esbuild tests/logic.test.ts --bundle --platform=node --format=esm --loader:.css=empty --outfile=.tmp-test/logic.test.mjs --log-level=warning && node .tmp-test/logic.test.mjs",
+    "test:submit": "esbuild tests/submit.test.ts --bundle --platform=node --format=esm --loader:.css=empty --outfile=.tmp-test/submit.test.mjs --log-level=warning && node .tmp-test/submit.test.mjs",
+    "test:workflow": "esbuild tests/workflow.test.tsx --bundle --platform=node --format=esm --external:jsdom --loader:.css=empty --jsx=automatic --outfile=.tmp-test/workflow.test.mjs --log-level=warning && node .tmp-test/workflow.test.mjs",
+    "test": "npm run test:logic && npm run test:submit && npm run test:workflow"
+  },
+  "dependencies": {
+    "@fontsource-variable/baloo-bhaijaan-2": "^5.3.0",
+    "@fontsource-variable/readex-pro": "^5.3.0",
+    "@types/katex": "^0.16.8",
+    "clsx": "2.1.1",
+    "katex": "^0.19.1",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "tailwind-merge": "3.4.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.1.17",
+    "@types/node": "22.19.17",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "5.1.1",
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.0.1",
+    "playwright": "^1.65.2",
+    "tailwindcss": "4.1.17",
+    "typescript": "5.9.3",
+    "vite": "7.3.7",
+    "vite-plugin-singlefile": "2.3.0"
+  }
+}
