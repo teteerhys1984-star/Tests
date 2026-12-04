@@ -90,6 +90,15 @@ class Landing(unittest.TestCase):
         return re.findall(r'href="\./([^"/]+)/"', view.group(0))
 
 
+class Grade5MathU1U2(Landing):
+    def test_registration_and_stable_date(self):
+        folder = "grade-5-math-u1-u2-l1-to-3"
+        page = self.build([(folder, "Grade 5 Math U1-U2-L1-3")])
+        self.assertIn(folder, self.exam_cards(page, 5, "s1", "math"))
+        with open(os.path.join(ROOT, "landing/exams.json"), encoding="utf-8") as f:
+            self.assertEqual(json.load(f)["overrides"][folder]["addedAt"], "04-12-2026")
+
+
 class SubjectVisibility(Landing):
     def test_all_nine_grades_are_listed(self):
         page = self.build([("grade1-arabic-test", "اختبار العربية — الصف الأول")])

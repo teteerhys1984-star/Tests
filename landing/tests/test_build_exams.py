@@ -103,6 +103,9 @@ EXCLUDED_SOURCE_DIRS = (
     # Source upload of the Grade 4 English L1-6 exam; published as
     # grade-4-english-l1-to-l6 instead (never built on its own).
     "4th-Eng-L1-6",
+    # Source upload of the Grade 5 Math U1-U2 L1-3 exam; published as
+    # grade-5-math-u1-u2-l1-to-3 instead (never built on its own).
+    "5th-Math-U1-U2-L1-3",
 )
 
 
@@ -477,6 +480,7 @@ class RealBuiltSiteExclusion(unittest.TestCase):
             "7th-Physics-U1-L1-3",
             "3rd-Eng-L1-7",
             "4th-Eng-L1-6",
+            "5th-Math-U1-U2-L1-3",
         ):
             self.assertNotIn(forbidden_href, hrefs)
 
