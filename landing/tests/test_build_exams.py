@@ -91,6 +91,9 @@ EXCLUDED_SOURCE_DIRS = (
     # Source upload of the Grade 8 Geometry U1 & U2(L1-3) exam; published as
     # grade-8-geometry-u1-l2 instead (never built on its own).
     "8th-Geo-U1-U2",
+    # Source upload of the Grade 8 English L1-L4 exam; published as
+    # grade-8-english-l1-to-l4 instead (never built on its own).
+    "8th-Eng-L1-2-3-4",
 )
 
 
