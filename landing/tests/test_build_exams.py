@@ -94,6 +94,9 @@ EXCLUDED_SOURCE_DIRS = (
     # Source upload of the Grade 8 English L1-L4 exam; published as
     # grade-8-english-l1-to-l4 instead (never built on its own).
     "8th-Eng-L1-2-3-4",
+    # Source upload of the Grade 5 English L1 & L2 exam; published as
+    # grade-5-english-l1-l2 instead (never built on its own).
+    "5th-Eng-L1-2",
 )
 
 
