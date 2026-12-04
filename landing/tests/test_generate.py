@@ -493,6 +493,42 @@ class Grade5EnglishExam25QIndex(Landing):
         self.assertEqual(entry["title"], self.TITLE)
 
 
+class Grade5EnglishL1L2Index(Landing):
+    """اختبار اللغة الإنجليزية للصف الخامس L1 & L2 — المسار: الصف الخامس ← الفصل الأول ← الإنجليزية."""
+
+    FOLDER = "grade-5-english-l1-l2"
+    TITLE = "Grade 5 English L1 & L2"
+    ESCAPED_TITLE = "Grade 5 English L1 &amp; L2"
+
+    def test_card_placement_title_and_fixed_added_date(self):
+        page = self.build([(self.FOLDER, "placeholder")])
+        self.assertIn('id="view-exams-5-s1-english"', page)
+        self.assertEqual(self.exam_cards(page, 5, "s1", "english"), [self.FOLDER])
+        card = re.search(
+            r'<a class="exam-card\b[^>]*href="\./' + re.escape(self.FOLDER) + r'/".*?</a>',
+            page,
+            re.S,
+        ).group(0)
+        self.assertIn(self.ESCAPED_TITLE, card)
+        self.assertIn('data-added-at="04-12-2026"', card)
+        self.assertIn('class="exam-card__date" dir="ltr">04-12-2026<', card)
+        self.assertNotIn(self.FOLDER, self.exam_cards(page, 5, "s2", "english"))
+        for grade in range(1, 10):
+            if grade != 5:
+                self.assertNotIn(self.FOLDER, self.exam_cards(page, grade, "s1", "english"))
+
+    def test_card_is_placed_by_the_repository_override(self):
+        with open(os.path.join(ROOT, "landing", "exams.json"), "r", encoding="utf-8") as fh:
+            overrides = json.load(fh)["overrides"]
+        self.assertIn(self.FOLDER, overrides)
+        entry = overrides[self.FOLDER]
+        self.assertEqual(entry["grade"], 5)
+        self.assertEqual(entry["subject"], "english")
+        self.assertEqual(entry["semester"], 1)
+        self.assertEqual(entry["title"], self.TITLE)
+        self.assertEqual(entry["addedAt"], "04-12-2026")
+
+
 class RealSite(unittest.TestCase):
     """يتحقق من الموقع الحقيقي بعد بناء الاختبارات (إن وُجد مجلد _site)."""
 
