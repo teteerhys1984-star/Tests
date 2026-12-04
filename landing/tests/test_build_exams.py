@@ -97,6 +97,9 @@ EXCLUDED_SOURCE_DIRS = (
     # Source upload of the Grade 5 English L1 & L2 exam; published as
     # grade-5-english-l1-l2 instead (never built on its own).
     "5th-Eng-L1-2",
+    # Source upload of the Grade 3 English L1-7 exam; published as
+    # grade-3-english-l1-to-l7 instead (never built on its own).
+    "3rd-Eng-L1-7",
 )
 
 
@@ -296,6 +299,7 @@ class BuildExclusionLogic(unittest.TestCase):
         self.assertIn("interactive-grade-8-english-exam-l1-3-b", actual_exams)
         self.assertIn("grade-8-chemistry-u1-l3-test", actual_exams)
         self.assertIn("grade-4-english-grammar-test-lesson-1-5-and-18", actual_exams)
+        self.assertIn("grade-3-english-l1-to-l7", actual_exams)
         self.assertGreaterEqual(len(actual_exams), 33)
 
         ws = os.path.join(self.tmp, "ws-real-mirror")
@@ -370,6 +374,10 @@ class BuildExclusionLogic(unittest.TestCase):
             os.path.exists(os.path.join(g4_eng_grammar_src, "src", "assets")),
             "Must not fabricate assets inside Grade5-English-Grammar-Test",
         )
+        g3_l1_7_src = os.path.join(ROOT, "3rd-Eng-L1-7")
+        self.assertTrue(os.path.isdir(g3_l1_7_src))
+        self.assertTrue(os.path.isfile(os.path.join(g3_l1_7_src, "package.json")))
+        self.assertTrue(os.path.isfile(os.path.join(g3_l1_7_src, "src", "exam", "data.ts")))
 
 
 class RealBuiltSiteExclusion(unittest.TestCase):
@@ -401,6 +409,7 @@ class RealBuiltSiteExclusion(unittest.TestCase):
             "interactive-grade-8-english-exam-l1-3-b",
             "grade-8-chemistry-u1-l3-test",
             "grade-4-english-grammar-test-lesson-1-5-and-18",
+            "grade-3-english-l1-to-l7",
         ):
             self.assertTrue(
                 os.path.isfile(os.path.join(site_dir, real_exam, "index.html")),
@@ -456,6 +465,7 @@ class RealBuiltSiteExclusion(unittest.TestCase):
             "grade-8-chemistry-test-U1L3",
             "Grade5-English-Grammar-Test",
             "7th-Physics-U1-L1-3",
+            "3rd-Eng-L1-7",
         ):
             self.assertNotIn(forbidden_href, hrefs)
 
