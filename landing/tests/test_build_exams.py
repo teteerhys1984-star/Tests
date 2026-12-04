@@ -109,6 +109,9 @@ EXCLUDED_SOURCE_DIRS = (
     # Source upload of the Grade 8 Chemistry L1-3 exam; published as
     # grade-8-chem-l1-to-3 instead (never built on its own).
     "8th-Chem-L1-3",
+    # Source upload of the Grade 8 Physics U1 exam; published as
+    # grade-8-physics-u1 instead (never built on its own).
+    "8th-Phy-U1",
 )
 
 
@@ -311,7 +314,8 @@ class BuildExclusionLogic(unittest.TestCase):
         self.assertIn("grade-3-english-l1-to-l7", actual_exams)
         self.assertIn("grade-4-english-l1-to-l6", actual_exams)
         self.assertIn("grade-8-chem-l1-to-3", actual_exams)
-        self.assertGreaterEqual(len(actual_exams), 34)
+        self.assertIn("grade-8-physics-u1", actual_exams)
+        self.assertGreaterEqual(len(actual_exams), 35)
 
         ws = os.path.join(self.tmp, "ws-real-mirror")
         os.makedirs(ws, exist_ok=True)
@@ -397,6 +401,9 @@ class BuildExclusionLogic(unittest.TestCase):
         self.assertTrue(os.path.isdir(g8_chem_l1_3_src))
         self.assertTrue(os.path.isfile(os.path.join(g8_chem_l1_3_src, "package.json")))
         self.assertTrue(os.path.isfile(os.path.join(g8_chem_l1_3_src, "src", "data", "questions.ts")))
+        g8_phy_u1_src = os.path.join(ROOT, "8th-Phy-U1")
+        self.assertTrue(os.path.isdir(g8_phy_u1_src))
+        self.assertTrue(os.path.isfile(os.path.join(g8_phy_u1_src, "index.html")))
 
 
 class RealBuiltSiteExclusion(unittest.TestCase):
@@ -431,6 +438,7 @@ class RealBuiltSiteExclusion(unittest.TestCase):
             "grade-3-english-l1-to-l7",
             "grade-4-english-l1-to-l6",
             "grade-8-chem-l1-to-3",
+            "grade-8-physics-u1",
         ):
             self.assertTrue(
                 os.path.isfile(os.path.join(site_dir, real_exam, "index.html")),
@@ -456,6 +464,7 @@ class RealBuiltSiteExclusion(unittest.TestCase):
         self.assertIn("grade-4-english-grammar-test-lesson-1-5-and-18", hrefs)
         self.assertIn("grade-4-english-l1-to-l6", hrefs)
         self.assertIn("grade-8-chem-l1-to-3", hrefs)
+        self.assertIn("grade-8-physics-u1", hrefs)
         self.assertIn("Grade 3 English Curriculum Exam L1-5 A", page)
         self.assertIn("Grade 3 English Curriculum Exam L1-5 B", page)
         self.assertIn("Grade 4 English Curriculum Exam L1-5 A", page)
@@ -492,6 +501,7 @@ class RealBuiltSiteExclusion(unittest.TestCase):
             "4th-Eng-L1-6",
             "5th-Math-U1-U2-L1-3",
             "8th-Chem-L1-3",
+            "8th-Phy-U1",
         ):
             self.assertNotIn(forbidden_href, hrefs)
 
