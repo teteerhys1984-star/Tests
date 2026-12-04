@@ -1,0 +1,1952 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>Grade 4 English Exam – Unit 1 (Lessons 1–6)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg0:#0C171D; --bg1:#101F27; --card:#152830; --card2:#1B313B; --well:#0F1E26;
+  --line:#27454F; --line2:#355862;
+  --ink:#EAF4F4; --mut:#9FB9BE; --dim:#6E8A91;
+  --amber:#FFC24B; --amber2:#FFD37A; --teal:#3ECFB2; --teal2:#7FE0D3;
+  --coral:#FF8A70; --sky:#62B6E8; --lime:#A3D65C; --rose:#E08FB2;
+  --green:#4CD787; --red:#FF6B6B;
+  --disp:'Fredoka','Nunito','Segoe UI',system-ui,sans-serif;
+  --body:'Nunito','Segoe UI',system-ui,sans-serif;
+  --ar:'Rubik','Segoe UI',Tahoma,sans-serif;
+  --r-lg:20px; --r-md:14px; --r-sm:10px;
+  --shadow:0 12px 32px rgba(2,8,12,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--body); background:var(--bg0); color:var(--ink);
+  font-size:16px; line-height:1.55; min-height:100dvh; overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:rgba(255,194,75,.35)}
+button{font-family:inherit;color:inherit}
+input,select{font-family:inherit}
+a{color:var(--teal2)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:6px}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:var(--line2);border-radius:8px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ---------- ambient background ---------- */
+.bg-glow{position:fixed;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0}
+.bg-glow-a{width:52vw;height:52vw;top:-18vw;left:-14vw;background:radial-gradient(circle,rgba(62,207,178,.14),transparent 65%)}
+.bg-glow-b{width:46vw;height:46vw;bottom:-16vw;right:-12vw;background:radial-gradient(circle,rgba(255,194,75,.10),transparent 65%)}
+.bg-dots{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(159,185,190,.10) 1px,transparent 1.4px);
+  background-size:26px 26px}
+#doodles{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.doodle{position:absolute;color:var(--teal);opacity:.07;animation:floaty 14s ease-in-out infinite alternate}
+.doodle svg{width:100%;height:100%}
+@keyframes floaty{from{transform:translateY(-12px) rotate(-6deg)}to{transform:translateY(14px) rotate(7deg)}}
+#app{position:relative;z-index:1;min-height:100dvh;display:flex;flex-direction:column}
+
+/* ---------- shared ---------- */
+.wrap{width:100%;max-width:920px;margin:0 auto;padding:0 18px}
+.screen{animation:fadeUp .4s ease both;flex:1;display:flex;flex-direction:column}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow)}
+.ic{width:20px;height:20px;flex:none;display:inline-block;vertical-align:-4px}
+.ic-lg{width:26px;height:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:13px;
+  border:1.5px solid transparent;font-weight:800;font-size:.95rem;padding:11px 20px;cursor:pointer;
+  transition:transform .15s ease,box-shadow .15s ease,background .15s ease,border-color .15s ease,filter .15s;
+  text-decoration:none;line-height:1.2}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn-primary{background:var(--amber);color:#241A05;box-shadow:0 6px 18px rgba(255,194,75,.22)}
+.btn-primary:hover{filter:brightness(1.07);transform:translateY(-1px);box-shadow:0 9px 24px rgba(255,194,75,.3)}
+.btn-primary:disabled{background:var(--line);color:var(--dim);cursor:not-allowed;box-shadow:none;transform:none;filter:none}
+.btn-teal{background:var(--teal);color:#06231D}
+.btn-teal:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn-ghost{background:transparent;border-color:var(--line2);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--teal);background:rgba(62,207,178,.08);transform:translateY(-1px)}
+.btn-soft{background:var(--card2);border-color:var(--line);color:var(--ink)}
+.btn-soft:hover{border-color:var(--line2);background:#203944;transform:translateY(-1px)}
+.btn-sm{padding:8px 14px;font-size:.85rem;border-radius:11px}
+.btn-icon{padding:9px;border-radius:11px;width:40px;height:40px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;
+  border:1px solid var(--line);background:var(--card2);font-size:.82rem;font-weight:700;color:var(--mut)}
+.chip .ic{width:15px;height:15px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:800;letter-spacing:.06em;
+  text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--amber)}
+.display{font-family:var(--disp);font-weight:600;line-height:1.08}
+.muted{color:var(--mut)} .dim{color:var(--dim)}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(12,23,29,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.topbar-in{display:flex;align-items:center;gap:12px;padding:10px 18px;max-width:920px;margin:0 auto;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:600;font-size:1.02rem}
+.brand-badge{width:36px;height:36px;border-radius:11px;background:linear-gradient(145deg,var(--amber),#F0A93A);
+  display:grid;place-items:center;color:#241A05;flex:none}
+.brand-badge .ic{width:20px;height:20px}
+.brand small{display:block;font-family:var(--body);font-weight:700;font-size:.68rem;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+.top-spacer{flex:1}
+.hchip{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:var(--card2);
+  border:1px solid var(--line);font-weight:800;font-size:.86rem}
+.hchip .ic{width:16px;height:16px;color:var(--teal)}
+.hchip.timer .ic{color:var(--amber)}
+.hchip.timer{font-variant-numeric:tabular-nums}
+.hchip.name{max-width:220px}
+.hchip.name span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------- welcome ---------- */
+.cover{position:relative;margin-top:26px;padding:clamp(22px,4.5vw,44px);overflow:hidden;
+  background:linear-gradient(155deg,#172E38 0%,#122430 55%,#10202A 100%)}
+.cover::after{content:"";position:absolute;right:-70px;top:-70px;width:230px;height:230px;border-radius:50%;
+  border:26px solid rgba(255,194,75,.07);pointer-events:none}
+.cover::before{content:"";position:absolute;right:36px;bottom:-46px;width:150px;height:150px;border-radius:50%;
+  border:20px solid rgba(62,207,178,.07);pointer-events:none}
+.cover-title{font-size:clamp(2.3rem,6.5vw,3.5rem);margin:10px 0 8px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cover-title .wave{color:var(--amber);width:44px;height:44px;animation:wavehand 2.6s ease-in-out infinite;transform-origin:70% 80%}
+@keyframes wavehand{0%,60%,100%{transform:rotate(0)}10%{transform:rotate(16deg)}20%{transform:rotate(-8deg)}30%{transform:rotate(14deg)}40%{transform:rotate(-4deg)}50%{transform:rotate(8deg)}}
+.cover-sub{color:var(--mut);font-size:1.02rem;max-width:56ch}
+.meta-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.meta-chips .chip{color:var(--ink)}
+.meta-chips .chip .ic{color:var(--amber)}
+.syllabus{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:10px;margin-top:26px}
+.syl{display:flex;gap:11px;align-items:center;padding:11px 12px;border-radius:var(--r-md);
+  background:rgba(15,30,38,.65);border:1px solid var(--line);transition:transform .18s ease,border-color .18s}
+.syl:hover{transform:translateY(-3px);border-color:var(--line2)}
+.syl-ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none}
+.syl-ic .ic{width:20px;height:20px}
+.syl b{display:block;font-size:.86rem;line-height:1.25}
+.syl span{font-size:.7rem;font-weight:800;letter-spacing:.1em;color:var(--dim)}
+.panel{margin-top:18px;padding:clamp(18px,3vw,28px)}
+.panel h2{font-family:var(--disp);font-weight:600;font-size:1.25rem;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.panel h2 .ic{color:var(--teal)}
+.rules{list-style:none;counter-reset:rule;display:grid;gap:10px}
+.rules li{counter-increment:rule;display:flex;gap:12px;align-items:flex-start;color:var(--mut);font-size:.95rem}
+.rules li::before{content:counter(rule);flex:none;width:26px;height:26px;border-radius:9px;background:var(--card2);
+  border:1px solid var(--line2);color:var(--amber);font-weight:800;font-size:.8rem;display:grid;place-items:center;margin-top:1px}
+.rules b{color:var(--ink)}
+.startform{display:flex;flex-direction:column;gap:12px}
+.field label{display:flex;align-items:center;gap:8px;font-weight:800;font-size:.92rem;margin-bottom:8px}
+.field label .ic{width:17px;height:17px;color:var(--amber)}
+.field input{width:100%;background:var(--well);border:1.5px solid var(--line2);border-radius:13px;color:var(--ink);
+  font-size:1.05rem;font-weight:600;padding:13px 16px;transition:border-color .15s,box-shadow .15s}
+.field input::placeholder{color:var(--dim);font-weight:600}
+.field input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(62,207,178,.18)}
+.start-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.btn-start{font-size:1.05rem;padding:14px 28px;border-radius:15px}
+.start-note{font-size:.82rem;color:var(--dim);display:flex;align-items:center;gap:7px}
+.start-note .ic{width:15px;height:15px;color:var(--teal)}
+
+/* ---------- contact strip ---------- */
+.contact{margin-top:auto;border-top:1px solid var(--line);background:rgba(15,30,38,.6)}
+.contact-in{max-width:920px;margin:0 auto;padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.contact-name{display:flex;align-items:center;gap:9px;font-weight:800;font-size:.9rem}
+.contact-name .ic{color:var(--amber);width:18px;height:18px}
+.contact-links{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.clink{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);
+  background:var(--card2);color:var(--ink);text-decoration:none;font-weight:800;font-size:.85rem;transition:transform .15s,border-color .15s}
+.clink:hover{transform:translateY(-1px);border-color:var(--line2)}
+.clink .ic{width:16px;height:16px}
+.clink.tel .ic{color:var(--sky)}
+.clink.wa{color:#7BE3A0}
+.clink.wa .ic{color:#25D366;width:18px;height:18px}
+.clink.wa:hover{border-color:rgba(37,211,102,.5)}
+
+/* ---------- exam ---------- */
+.exam-body{padding:18px 18px 30px;max-width:920px;margin:0 auto;width:100%}
+.qnav{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+.qpill{flex:none;width:42px;height:42px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);
+  font-weight:800;font-size:.95rem;color:var(--dim);cursor:pointer;position:relative;transition:all .15s}
+.qpill:hover{border-color:var(--line2);color:var(--mut);transform:translateY(-2px)}
+.qpill.part{color:var(--teal2);border-color:rgba(62,207,178,.4)}
+.qpill.done{color:#06231D;background:var(--teal);border-color:var(--teal)}
+.qpill.cur{border-color:var(--amber);color:var(--amber);box-shadow:0 0 0 3px rgba(255,194,75,.15)}
+.qpill.cur.done{color:#06231D;background:var(--amber);border-color:var(--amber)}
+.qpill .dot{position:absolute;right:5px;top:5px;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.9}
+.navlegend{display:flex;gap:16px;flex-wrap:wrap;font-size:.74rem;font-weight:700;color:var(--dim);margin:2px 0 10px}
+.navlegend span{display:inline-flex;align-items:center;gap:6px}
+.lg{width:11px;height:11px;border-radius:4px;display:inline-block;border:1.5px solid var(--line)}
+.lg-cur{border-color:var(--amber)} .lg-done{background:var(--teal);border-color:var(--teal)}
+.lg-part{border-color:rgba(62,207,178,.45)} .lg-open{background:var(--card)}
+.progress{height:8px;border-radius:99px;background:var(--well);border:1px solid var(--line);overflow:hidden;margin-bottom:6px}
+.progress-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--teal2));width:0;transition:width .4s ease}
+.progress-label{font-size:.78rem;font-weight:800;color:var(--dim);margin-bottom:16px;display:flex;justify-content:space-between}
+.qcard{padding:clamp(18px,3.4vw,30px);animation:qin .28s ease both}
+@keyframes qin{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+.qhead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.qnum{flex:none;width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,var(--amber),#F0A93A);
+  color:#241A05;font-family:var(--disp);font-weight:700;font-size:1.35rem;display:grid;place-items:center}
+.qtitle{font-family:var(--disp);font-weight:600;font-size:clamp(1.15rem,3vw,1.45rem);line-height:1.2}
+.qtags{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+.qinstr{color:var(--mut);font-size:.93rem;margin:10px 0 18px;display:flex;gap:9px;align-items:flex-start}
+.qinstr .ic{width:17px;height:17px;color:var(--teal);margin-top:2px}
+.partlabel{font-family:var(--disp);font-weight:600;font-size:1rem;color:var(--amber2);margin:20px 0 4px;
+  display:flex;align-items:center;gap:10px}
+.partlabel::after{content:"";flex:1;height:1px;background:var(--line)}
+.item{margin-bottom:20px}
+.prompt{font-weight:700;font-size:1rem;margin-bottom:10px;line-height:1.5}
+.prompt .pnum{color:var(--teal);font-weight:800;margin-right:7px}
+.opts{display:grid;gap:9px}
+.opts.two{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 14px;border-radius:var(--r-md);
+  border:1.5px solid var(--line);background:var(--card2);cursor:pointer;font-size:.95rem;font-weight:600;color:var(--ink);
+  transition:border-color .15s,background .15s,transform .15s}
+.opt:hover{border-color:var(--amber2);transform:translateY(-1px)}
+.opt .letter{flex:none;width:29px;height:29px;border-radius:9px;background:var(--well);border:1px solid var(--line2);
+  display:grid;place-items:center;font-weight:800;font-size:.85rem;color:var(--mut);transition:all .15s}
+.opt.sel{border-color:var(--teal);background:rgba(62,207,178,.13)}
+.opt.sel .letter{background:var(--teal);border-color:var(--teal);color:#06231D}
+.matchrow{display:grid;grid-template-columns:1fr 190px;gap:12px;align-items:center;padding:11px 13px;
+  border:1px solid var(--line);border-radius:var(--r-md);background:var(--card2);margin-bottom:9px}
+.matchrow .mleft{display:flex;align-items:center;gap:11px;font-weight:700;font-size:.95rem}
+.mobj-ic{width:34px;height:34px;border-radius:10px;background:var(--well);border:1px solid var(--line2);
+  display:grid;place-items:center;color:var(--sky);flex:none}
+.mobj-ic .ic{width:19px;height:19px}
+select.msel{width:100%;background:var(--well);border:1.5px solid var(--line2);color:var(--ink);border-radius:11px;
+  padding:10px 12px;font-size:.92rem;font-weight:700;cursor:pointer;appearance:auto}
+select.msel:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(62,207,178,.16)}
+select.msel.filled{border-color:rgba(62,207,178,.55)}
+.vgroup{margin-bottom:16px}
+.vgroup-h{display:flex;align-items:center;gap:9px;font-size:.78rem;font-weight:800;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--dim);margin-bottom:9px}
+.vgroup-h::after{content:"";flex:1;height:1px;background:var(--line)}
+.vocabrow{display:grid;grid-template-columns:minmax(120px,220px) 1fr;gap:12px;align-items:center;
+  padding:10px 13px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--card2);margin-bottom:9px}
+.arword{font-family:var(--ar);font-size:1.3rem;font-weight:600;color:var(--amber2);text-align:right;line-height:1.4}
+.vocabrow input{width:100%;background:var(--well);border:1.5px solid var(--line2);border-radius:11px;color:var(--ink);
+  padding:11px 14px;font-size:1rem;font-weight:600}
+.vocabrow input::placeholder{color:var(--dim)}
+.vocabrow input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(62,207,178,.16)}
+.vocabrow input.filled{border-color:rgba(62,207,178,.55)}
+.clockgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.clockitem{border:1px solid var(--line);border-radius:var(--r-md);background:var(--card2);padding:16px}
+.clockitem .clockface{display:flex;justify-content:center;margin-bottom:12px}
+.clockitem .opts{gap:7px}
+.clockitem .opt{padding:8px 11px;font-size:.88rem}
+.clockitem .opt .letter{width:25px;height:25px;font-size:.78rem}
+.avwrap{display:flex;justify-content:center;padding:8px 0 12px}
+.scene{border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;margin-bottom:18px;background:#0F2230}
+.scene svg{display:block;width:100%;height:auto}
+.orderlist{display:grid;gap:9px}
+.ocard{display:flex;align-items:center;gap:11px;padding:12px 13px;border:1.5px solid var(--line);border-radius:var(--r-md);
+  background:var(--card2);cursor:grab;transition:border-color .15s,transform .15s,opacity .15s}
+.ocard:hover{border-color:var(--line2)}
+.ocard.dragging{opacity:.45;border-style:dashed}
+.ocard.dragover{border-color:var(--amber);transform:scale(1.01)}
+.ocard .grip{color:var(--dim);flex:none}
+.onum{flex:none;width:30px;height:30px;border-radius:9px;background:var(--well);border:1px solid var(--line2);
+  display:grid;place-items:center;font-weight:800;font-size:.88rem;color:var(--teal2)}
+.otext{flex:1;font-weight:700;font-size:.95rem}
+.oarrows{display:flex;gap:6px;flex:none}
+.obtn{width:32px;height:32px;border-radius:9px;border:1px solid var(--line2);background:var(--well);cursor:pointer;
+  display:grid;place-items:center;color:var(--mut);transition:all .13s}
+.obtn:hover:not(:disabled){border-color:var(--teal);color:var(--teal2)}
+.obtn:disabled{opacity:.3;cursor:not-allowed}
+.obtn .ic{width:15px;height:15px}
+.passage{border:1px solid var(--line2);border-left:4px solid var(--amber);border-radius:var(--r-md);
+  background:var(--well);padding:clamp(16px,3vw,24px);margin-bottom:20px;font-size:1.02rem;line-height:1.75}
+.passage p+p{margin-top:12px}
+.passage .ptitle{font-family:var(--disp);font-weight:600;color:var(--amber2);font-size:1.05rem;margin-bottom:10px;
+  display:flex;align-items:center;gap:9px}
+.passage .ptitle .ic{width:18px;height:18px}
+.qfoot{display:flex;align-items:center;gap:12px;margin-top:24px;padding-top:18px;border-top:1px solid var(--line);flex-wrap:wrap}
+.qfoot .spacer{flex:1}
+.submit-progress{font-size:.78rem;color:var(--dim);font-weight:700}
+
+/* ---------- results ---------- */
+.results-body{padding:24px 18px 34px;max-width:920px;margin:0 auto;width:100%}
+.scorehero{display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,4vw,36px);align-items:center;padding:clamp(20px,4vw,34px)}
+.ringwrap{position:relative;width:158px;height:158px;margin:0 auto}
+.ringwrap svg{transform:rotate(-90deg)}
+.ring-bg{stroke:var(--well)}
+.ring-fg{stroke:var(--teal);transition:stroke-dashoffset 1.1s cubic-bezier(.22,.8,.3,1)}
+.ring-txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-txt b{font-family:var(--disp);font-weight:700;font-size:2rem;line-height:1}
+.ring-txt span{font-size:.72rem;font-weight:800;letter-spacing:.12em;color:var(--dim);text-transform:uppercase;margin-top:4px}
+.scoreinfo h1{font-family:var(--disp);font-weight:600;font-size:clamp(1.5rem,4vw,2.1rem);margin-bottom:4px}
+.scoreline{font-size:1.05rem;font-weight:800;color:var(--teal2);margin:6px 0}
+.bandmsg{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;font-weight:800;font-size:.88rem;
+  background:rgba(255,194,75,.12);border:1px solid rgba(255,194,75,.35);color:var(--amber2);margin-top:8px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:11px;margin-top:16px}
+.stat{padding:15px 16px;border-radius:var(--r-md);background:var(--card);border:1px solid var(--line)}
+.stat .n{font-family:var(--disp);font-weight:700;font-size:1.65rem;line-height:1.1}
+.stat .l{font-size:.74rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:3px;display:flex;align-items:center;gap:6px}
+.stat .l .ic{width:14px;height:14px}
+.stat.ok .n{color:var(--green)} .stat.bad .n{color:var(--red)} .stat.skip .n{color:var(--mut)} .stat.time .n{color:var(--amber)}
+.result-actions{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 8px}
+.review-h{font-family:var(--disp);font-weight:600;font-size:1.3rem;margin:22px 0 12px;display:flex;align-items:center;gap:10px}
+.review-h .ic{color:var(--teal)}
+.rq{margin-bottom:12px;overflow:hidden}
+.rq summary{list-style:none;display:flex;align-items:center;gap:12px;padding:15px 18px;cursor:pointer;flex-wrap:wrap;transition:background .15s}
+.rq summary:hover{background:var(--card2)}
+.rq summary::-webkit-details-marker{display:none}
+.rq summary .chev{margin-left:auto;color:var(--dim);transition:transform .2s}
+.rq[open] summary .chev{transform:rotate(180deg)}
+.rqnum{flex:none;width:34px;height:34px;border-radius:10px;background:var(--card2);border:1px solid var(--line2);
+  display:grid;place-items:center;font-weight:800;font-size:.9rem;color:var(--amber)}
+.rqtitle{font-weight:800;font-size:.98rem}
+.scorechip{font-size:.8rem;font-weight:800;padding:4px 12px;border-radius:999px;border:1px solid}
+.scorechip.full{color:var(--green);border-color:rgba(76,215,135,.4);background:rgba(76,215,135,.1)}
+.scorechip.part{color:var(--amber2);border-color:rgba(255,194,75,.4);background:rgba(255,194,75,.1)}
+.scorechip.zero{color:var(--red);border-color:rgba(255,107,107,.4);background:rgba(255,107,107,.1)}
+.ritems{border-top:1px solid var(--line)}
+.ritem{display:flex;gap:12px;padding:13px 18px;border-bottom:1px solid var(--line);align-items:flex-start}
+.ritem:last-child{border-bottom:none}
+.rstatus{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;margin-top:2px}
+.rstatus .ic{width:15px;height:15px}
+.rstatus.ok{background:rgba(76,215,135,.14);color:var(--green)}
+.rstatus.bad{background:rgba(255,107,107,.14);color:var(--red)}
+.rstatus.skip{background:rgba(159,185,190,.12);color:var(--mut)}
+.rbody{flex:1;min-width:0}
+.rprompt{font-weight:700;font-size:.92rem;margin-bottom:6px}
+.rprompt .arword{font-size:1.1rem;display:inline}
+.rans{font-size:.88rem;color:var(--mut);display:grid;gap:3px}
+.rans b{font-weight:800}
+.rans .ya{color:var(--ink)}
+.rans .ca{color:var(--teal2)}
+.rexpl{font-size:.84rem;color:var(--dim);margin-top:7px;padding:8px 11px;border-radius:9px;background:var(--well);border:1px solid var(--line)}
+.rmarks{flex:none;font-size:.8rem;font-weight:800;color:var(--dim);margin-top:4px}
+
+/* ---------- teacher ---------- */
+.tgate{max-width:430px;margin:8vh auto 40px;padding:clamp(22px,4vw,34px);text-align:center}
+.tgate .lockbadge{width:60px;height:60px;border-radius:18px;background:var(--card2);border:1px solid var(--line2);
+  display:grid;place-items:center;margin:0 auto 16px;color:var(--amber)}
+.tgate .lockbadge .ic{width:28px;height:28px}
+.tgate h1{font-family:var(--disp);font-weight:600;font-size:1.5rem;margin-bottom:6px}
+.tgate p{color:var(--mut);font-size:.9rem;margin-bottom:18px}
+.tgate .field{text-align:left;margin-bottom:14px}
+.terror{color:var(--red);font-size:.85rem;font-weight:700;min-height:22px;margin-top:10px}
+.tnote{font-size:.75rem;color:var(--dim);margin-top:16px;line-height:1.5;border-top:1px solid var(--line);padding-top:14px}
+.shake{animation:shake .4s ease}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+.teacher-body{padding:22px 18px 40px;max-width:1000px;margin:0 auto;width:100%}
+.thead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.thead h1{font-family:var(--disp);font-weight:600;font-size:1.6rem;display:flex;align-items:center;gap:11px}
+.thead h1 .ic{color:var(--amber);width:26px;height:26px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{padding:9px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:800;
+  font-size:.88rem;color:var(--mut);cursor:pointer;transition:all .15s}
+.tab:hover{border-color:var(--line2);color:var(--ink)}
+.tab.on{background:var(--amber);border-color:var(--amber);color:#241A05}
+.keyq{margin-bottom:14px;padding:18px 20px}
+.keyq-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.keyq-h b{font-family:var(--disp);font-weight:600;font-size:1.08rem}
+.keymeta{font-size:.82rem;color:var(--mut);margin-bottom:10px;display:grid;gap:5px}
+.keymeta .ic{width:14px;height:14px;color:var(--teal);margin-right:5px}
+.keytable{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:8px}
+.keytable th{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);text-align:left;
+  padding:8px 10px;border-bottom:1.5px solid var(--line2);white-space:nowrap}
+.keytable td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--mut)}
+.keytable td:first-child{color:var(--ink);font-weight:700}
+.keytable .anscell{color:var(--teal2);font-weight:800}
+.keytable .arword{font-size:1.05rem}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-md)}
+.attempt-t{width:100%;border-collapse:collapse;font-size:.87rem;min-width:760px}
+.attempt-t th{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);text-align:left;
+  padding:11px 13px;background:var(--card2);border-bottom:1.5px solid var(--line2);white-space:nowrap}
+.attempt-t td{padding:11px 13px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap}
+.attempt-t tr:last-child td{border-bottom:none}
+.attempt-t .num{font-variant-numeric:tabular-nums}
+.attempt-detail{padding:16px 18px;border-top:1px dashed var(--line2)}
+.empty{padding:36px 20px;text-align:center;color:var(--dim)}
+.empty .ic{width:38px;height:38px;color:var(--line2);margin-bottom:10px}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);z-index:90;background:var(--card2);
+  border:1px solid var(--teal);color:var(--ink);padding:11px 20px;border-radius:13px;font-weight:700;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;box-shadow:var(--shadow);max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- print ---------- */
+#print-root{display:none}
+@media print{
+  body{background:#fff !important;color:#111 !important;font-size:12px}
+  body>*:not(#print-root){display:none !important}
+  #print-root{display:block !important}
+  #print-root .pdoc{font-family:Arial,'Segoe UI',sans-serif;color:#111}
+  #print-root h1{font-size:19px;margin:0 0 2px}
+  #print-root h2{font-size:14px;margin:16px 0 6px;border-bottom:2px solid #333;padding-bottom:3px}
+  #print-root h3{font-size:12.5px;margin:12px 0 4px}
+  #print-root .pmeta{color:#444;font-size:11.5px;margin-bottom:10px}
+  #print-root table{width:100%;border-collapse:collapse;font-size:11px;margin:6px 0}
+  #print-root th,#print-root td{border:1px solid #999;padding:5px 7px;text-align:left;vertical-align:top}
+  #print-root th{background:#eee !important;-webkit-print-color-adjust:exact}
+  #print-root .pitem{margin:7px 0;padding:7px 9px;border:1px solid #bbb;border-radius:4px;page-break-inside:avoid}
+  #print-root .pitem .lbl{font-weight:bold}
+  #print-root .ok{color:#0a7a3d} #print-root .bad{color:#b3261e} #print-root .skip{color:#666}
+  #print-root .pfoot{margin-top:16px;border-top:1px solid #999;padding-top:8px;color:#444;font-size:11px}
+  #print-root .arword{font-family:'Segoe UI',Tahoma,Arial,sans-serif}
+  @page{margin:14mm}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:640px){
+  .topbar-in{gap:8px;padding:9px 12px}
+  .brand small{display:none}
+  .hchip.name{max-width:130px}
+  .hchip{padding:6px 10px;font-size:.78rem}
+  .qpill{width:37px;height:37px;border-radius:11px}
+  .matchrow{grid-template-columns:1fr}
+  .vocabrow{grid-template-columns:minmax(96px,130px) 1fr;gap:9px}
+  .arword{font-size:1.12rem}
+  .scorehero{grid-template-columns:1fr;text-align:center}
+  .scoreinfo .bandmsg{margin-left:auto;margin-right:auto}
+  .contact-in{flex-direction:column;align-items:flex-start;gap:10px}
+  .contact-links{margin-left:0}
+  .qfoot .btn{flex:1}
+  .qfoot .spacer{display:none}
+  .submit-progress{width:100%;text-align:center}
+  .exam-body,.results-body,.teacher-body{padding-left:12px;padding-right:12px}
+  .wrap{padding:0 12px}
+}
+@media (max-width:480px){
+  .brand>span:last-child{display:none}
+  .hchip.name{max-width:150px}
+  .topbar-in{flex-wrap:nowrap}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- platform additions (the source stylesheet above is untouched except
+   one internal id/class rename for the answered-count label; zero visual change) ---------- */
+/* pre-submission review dialog */
+.premodal{position:fixed;inset:0;z-index:70;background:rgba(4,10,14,.74);display:flex;align-items:flex-start;justify-content:center;padding:26px 14px;overflow:auto}
+.premodal .card{width:100%;max-width:780px;padding:clamp(18px,3.4vw,30px);animation:qin .25s ease both}
+.prelist{display:grid;gap:8px;margin:14px 0 6px}
+.preRow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 13px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--card2);cursor:pointer;transition:border-color .15s,transform .15s;font-family:inherit;color:inherit}
+.preRow:hover{border-color:var(--teal);transform:translateY(-1px)}
+.preTitle{flex:1;font-weight:700;font-size:.93rem}
+.preCount{font-size:.8rem;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.prechip{font-size:.76rem;font-weight:800;padding:4px 11px;border-radius:999px;border:1px solid;white-space:nowrap}
+.prechip.done{color:var(--green);border-color:rgba(76,215,135,.4);background:rgba(76,215,135,.1)}
+.prechip.part{color:var(--amber2);border-color:rgba(255,194,75,.4);background:rgba(255,194,75,.1)}
+.prechip.open{color:var(--mut);border-color:var(--line2);background:var(--well)}
+.preActions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+/* results: lesson distribution */
+.ldCard{padding:clamp(16px,3vw,24px);margin-top:16px}
+.ldRow{display:grid;grid-template-columns:minmax(190px,1fr) 2fr auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.ldRow:last-of-type{border-bottom:0}
+.ldName{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem;min-width:0;flex-wrap:wrap}
+.ldName .ic{width:16px;height:16px;flex:none}
+.ldBar{margin:0}
+.ldScore{font-weight:800;font-size:.9rem;color:var(--teal2);font-variant-numeric:tabular-nums;white-space:nowrap}
+/* results: Google Sheets delivery status */
+.sheetline{font-size:.82rem;font-weight:700;color:var(--dim);margin:4px 0 8px;min-height:1.1em}
+.sheetline[data-state="sending"]{color:var(--mut)}
+.sheetline[data-state="sent"]{color:var(--green)}
+.sheetline[data-state="failed"]{color:var(--amber2)}
+@media(max-width:640px){
+  .ldRow{grid-template-columns:1fr;gap:6px}
+  .preRow{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<div class="bg-glow bg-glow-a"></div>
+<div class="bg-glow bg-glow-b"></div>
+<div class="bg-dots"></div>
+<div id="doodles" aria-hidden="true"></div>
+<div id="app"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="print-root"></div>
+<script>
+"use strict";
+/* ================= EXAM DATA (curriculum: github.com/teteerhys1984-star/E_Curriculum_1_9) ================= */
+const EXAM_ID = "grade-4-english-l1-to-l6";
+const EXAM_TITLE = "Grade 4 English L1-6";
+const TEACHER_PASSWORD = "somer173";
+/* Storage keys are namespaced by EXAM_ID: this exam never collides with another. */
+const STORE_STATE = EXAM_ID + ":state";
+const STORE_ATTEMPTS = EXAM_ID + ":attempts";
+const STORE_SOUND = EXAM_ID + ":sound";
+/* Google Sheets delivery endpoint & token (same as grade5-math-unit1 reference). */
+const SHEETS_URL = "https://script.google.com/macros/s/AKfycbwqv4hE1AFy73L7MhyhFwXx0nl4QF5-Nme5jvP-ank-BY_LQr91xA8A_IiQqMuTdh8B/exec";
+const SHEETS_TOKEN = "7U25pymFzsSqmt8ejzPOTPTFJmSvj9Rm";
+
+const LESSONS = {
+  1:{name:"Nice to Meet You", color:"#FFC24B", icon:"wave"},
+  2:{name:"Family and Appearance", color:"#FF8A70", icon:"users"},
+  3:{name:"Daily Routine", color:"#3ECFB2", icon:"clock"},
+  4:{name:"My House", color:"#62B6E8", icon:"home"},
+  5:{name:"School Subjects", color:"#A3D65C", icon:"book"},
+  6:{name:"Where I Live", color:"#E08FB2", icon:"map"}
+};
+
+const PASSAGE = [
+  "Hello! My name is Adam. I am nine years old and I am from Syria. I live with my family in a small house. Our house is on a hill, by the sea. My mother is a teacher and my father is a pilot. I have got one sister. Her name is Sara. She has got long brown hair and green eyes.",
+  "Every morning, I get up at seven o\u2019clock. I wash my face and get dressed. Then I have breakfast with my family and I go to school at half past seven. I love drawing pictures and I draw every day.",
+  "Our house is small but nice. There are two bedrooms, a kitchen and a living room. There is a big sofa in the living room. I love my home!"
+];
+
+const QS = [
+{ n:1, title:"Greetings and Personal Information", type:"Multiple choice", skill:"Everyday language", lessons:[1],
+  instr:"Choose the correct answer for each conversation.",
+  ref:"Lesson 1 \u00b7 grade4-unit1-lesson1-vocabulary.html \u2014 Greetings & Introductions; Personal Information (country, from); Family & Jobs (teacher); Countries in the Lesson.",
+  marking:"1 mark per correct item (4 marks). No negative marking.",
+  items:[
+    {id:"a", kind:"mc", prompt:"\u201cNice to meet you!\u201d \u2014 \u201c________\u201d",
+     opts:["Nice to meet you, too.","I\u2019m fine, thank you.","I\u2019m nine years old.","It\u2019s half past six."], ans:0,
+     explain:"We answer \u201cNice to meet you\u201d with \u201cNice to meet you, too.\u201d \u201cI\u2019m fine, thank you\u201d answers \u201cHow are you?\u201d, not a first meeting."},
+    {id:"b", kind:"mc", prompt:"\u201c________ are you from?\u201d \u2014 \u201cI\u2019m from Syria.\u201d",
+     opts:["What","Where","How","Who"], ans:1,
+     explain:"The answer names a country (Syria), so the question asks about place: \u201cWhere are you from?\u201d"},
+    {id:"c", kind:"mc", prompt:"\u201cHow old are you?\u201d \u2014 \u201c________\u201d",
+     opts:["I\u2019m from Jordan.","I\u2019m fine, thank you.","I\u2019m nine years old.","She\u2019s my sister."], ans:2,
+     explain:"\u201cHow old are you?\u201d asks about age. We answer with \u201cI\u2019m \u2026 years old.\u201d"},
+    {id:"d", kind:"mc", prompt:"\u201cWhat does your father do?\u201d \u2014 \u201c________\u201d",
+     opts:["He is from Libya.","He is a teacher.","He is fine, thank you.","He is tall."], ans:1,
+     explain:"\u201cWhat does your father do?\u201d asks about a job. \u201cHe is a teacher\u201d is the only job answer."}
+  ]},
+{ n:2, title:"Rooms and Household Objects", type:"Matching", skill:"Vocabulary in use", lessons:[4],
+  instr:"Choose the room for each object. You can use a room more than once.",
+  ref:"Lesson 4 \u00b7 grade4-unit1-lesson4-vocabulary.html \u2014 Printed vocabulary: bed, wardrobe, oven, sofa (Workbook pp. 14\u201316); tub (Workbook p. 15); rooms: bedroom, kitchen, living room, bathroom (Pupil\u2019s Book pp. 12\u201314).",
+  marking:"1 mark per correct match (5 marks). Each object has one correct room; rooms may repeat.",
+  items:[
+    {id:"a", kind:"match", icon:"bed", prompt:"bed", opts:["bedroom","kitchen","living room","bathroom"], ans:"bedroom",
+     explain:"We sleep in a bed, and the bed is in the bedroom."},
+    {id:"b", kind:"match", icon:"wardrobe", prompt:"wardrobe", opts:["bedroom","kitchen","living room","bathroom"], ans:"bedroom",
+     explain:"We keep clothes in a wardrobe. The wardrobe is in the bedroom (Workbook p. 16: a bed and a wardrobe)."},
+    {id:"c", kind:"match", icon:"oven", prompt:"oven", opts:["bedroom","kitchen","living room","bathroom"], ans:"kitchen",
+     explain:"We cook with an oven, and cooking happens in the kitchen."},
+    {id:"d", kind:"match", icon:"sofa", prompt:"sofa", opts:["bedroom","kitchen","living room","bathroom"], ans:"living room",
+     explain:"We sit on a sofa in the living room."},
+    {id:"e", kind:"match", icon:"tub", prompt:"tub", opts:["bedroom","kitchen","living room","bathroom"], ans:"bathroom",
+     explain:"We wash in a tub, and the tub is in the bathroom."}
+  ]},
+{ n:3, title:"Family and Appearance", type:"Matching + multiple choice", skill:"Describing people", lessons:[2],
+  instr:"Part A: choose the correct family word. Part B: look at each picture and choose the correct description.",
+  ref:"Lesson 2 \u00b7 grade4-unit1-lesson2-vocabulary.html \u2014 Family members (Pupil\u2019s Book pp. 6\u20138); Hair, eyes and appearance + has got (Pupil\u2019s Book pp. 6\u20138; Workbook pp. 8\u201310).",
+  marking:"1 mark per item (7 marks: 4 matches + 3 descriptions). No negative marking.",
+  parts:[{key:"A", title:"Part A \u00b7 Family words"},{key:"B", title:"Part B \u00b7 Look and choose"}],
+  items:[
+    {id:"a", kind:"match", part:"A", prompt:"Your father\u2019s father is your ________.", opts:["grandfather","sister","brother","daughter","son"], ans:"grandfather",
+     explain:"The father of your father (or mother) is your grandfather."},
+    {id:"b", kind:"match", part:"A", prompt:"Your mother\u2019s daughter is your ________.", opts:["grandfather","sister","brother","daughter","son"], ans:"sister",
+     explain:"A girl child of your mother is your sister."},
+    {id:"c", kind:"match", part:"A", prompt:"Your mother\u2019s son is your ________.", opts:["grandfather","sister","brother","daughter","son"], ans:"brother",
+     explain:"A boy child of your mother is your brother."},
+    {id:"d", kind:"match", part:"A", prompt:"A man\u2019s girl child is his ________.", opts:["grandfather","sister","brother","daughter","son"], ans:"daughter",
+     explain:"A man\u2019s girl child is his daughter; his boy child is his son."},
+    {id:"e", kind:"mc", part:"B", prompt:"Look at the picture. Choose the correct description.",
+     visual:{type:"avatar", hair:"long", hairColor:"black", eyes:"brown", shirt:"#3ECFB2"},
+     opts:["She\u2019s got short blond hair and blue eyes.","She\u2019s got long black hair and brown eyes.","She\u2019s got long brown hair and green eyes.","She\u2019s got short black hair and green eyes."], ans:1,
+     explain:"The picture shows long black hair and brown eyes, so \u201cShe\u2019s got long black hair and brown eyes\u201d is correct."},
+    {id:"f", kind:"mc", part:"B", prompt:"Look at the picture. Choose the correct description.",
+     visual:{type:"avatar", hair:"short", hairColor:"brown", eyes:"blue", shirt:"#FFC24B"},
+     opts:["He\u2019s got short brown hair and blue eyes.","He\u2019s got long brown hair and green eyes.","He\u2019s got short black hair and brown eyes.","He\u2019s got short brown hair and green eyes."], ans:0,
+     explain:"The picture shows short brown hair and blue eyes."},
+    {id:"g", kind:"mc", part:"B", prompt:"Look at the picture. Choose the correct description.",
+     visual:{type:"avatar", hair:"short", hairColor:"black", eyes:"green", shirt:"#62B6E8"},
+     opts:["He\u2019s got long black hair and blue eyes.","He\u2019s got short brown hair and green eyes.","He\u2019s got short black hair and brown eyes.","He\u2019s got short black hair and green eyes."], ans:3,
+     explain:"The picture shows short black hair and green eyes."}
+  ]},
+{ n:4, title:"What Time Is It?", type:"Multiple choice", skill:"Telling the time", lessons:[3],
+  instr:"Look at each clock. Choose the correct time.",
+  ref:"Lesson 3 \u00b7 grade4-unit1-lesson3-vocabulary.html \u2014 o\u2019clock, half past, quarter to (Pupil\u2019s Book pp. 10\u201311; Workbook p. 12).",
+  marking:"1 mark per correct time (4 marks). No negative marking.",
+  items:[
+    {id:"a", kind:"mc", prompt:"What time is it?", visual:{type:"clock", h:3, m:0},
+     opts:["half past three","three o\u2019clock","quarter to three","quarter past three"], ans:1,
+     explain:"The minute hand points to 12 and the hour hand points to 3, so it is three o\u2019clock."},
+    {id:"b", kind:"mc", prompt:"What time is it?", visual:{type:"clock", h:4, m:30},
+     opts:["half past four","quarter to four","four o\u2019clock","quarter past four"], ans:0,
+     explain:"The minute hand points to 6 (30 minutes past), so it is half past four."},
+    {id:"c", kind:"mc", prompt:"What time is it?", visual:{type:"clock", h:7, m:45},
+     opts:["quarter to seven","half past seven","quarter past seven","quarter to eight"], ans:3,
+     explain:"7:45 is fifteen minutes before eight, so we say \u201cquarter to eight\u201d \u2014 the quarter is before the NEXT hour."},
+    {id:"d", kind:"mc", prompt:"What time is it?", visual:{type:"clock", h:6, m:30},
+     opts:["six o\u2019clock","quarter to six","half past six","quarter past six"], ans:2,
+     explain:"The minute hand points to 6, so it is half past six."}
+  ]},
+{ n:5, title:"Vocabulary Translation", type:"Arabic \u2192 English", skill:"Vocabulary recall", lessons:[1,2,3,4,5,6],
+  instr:"Write the English word for each Arabic word. Spelling must be correct. Capital letters do not matter.",
+  ref:"Two items from each lesson\u2019s Vocabulary page (grade4-unit1-lessonN-vocabulary.html). See each item\u2019s source below.",
+  marking:"1 mark per correct translation (12 marks). Spelling must be correct; capitalization, extra spaces and a leading article (a / an / the) are ignored. Listed alternatives are accepted. No partial credit within an item.",
+  items:[
+    {id:"v1", kind:"vocab", ar:"\u0637\u0628\u064a\u0628", lesson:1, accept:["doctor"], display:"doctor",
+     explain:"doctor = \u0637\u0628\u064a\u0628 (Lesson 1, Family & Jobs).", ref:"grade4-unit1-lesson1-vocabulary.html \u00b7 Family & Jobs"},
+    {id:"v2", kind:"vocab", ar:"\u0628\u0644\u062f", lesson:1, accept:["country"], display:"country",
+     explain:"country = \u0628\u0644\u062f / \u062f\u0648\u0644\u0629 (Lesson 1, Personal Information).", ref:"grade4-unit1-lesson1-vocabulary.html \u00b7 Personal Information"},
+    {id:"v3", kind:"vocab", ar:"\u062c\u062f\u0651\u0629", lesson:2, accept:["grandmother","grandma","grand mother"], display:"grandmother (also accepted: grandma)",
+     explain:"grandmother = \u062c\u062f\u0629 (Lesson 2, Family members; Pupil\u2019s Book p. 8).", ref:"grade4-unit1-lesson2-vocabulary.html \u00b7 Family members (PB p. 8)"},
+    {id:"v4", kind:"vocab", ar:"\u0623\u0634\u0642\u0631", lesson:2, accept:["blond","blonde"], display:"blond (also accepted: blonde)",
+     explain:"blond = \u0623\u0634\u0642\u0631 (Lesson 2, Hair, eyes and appearance; Pupil\u2019s Book pp. 6\u20138).", ref:"grade4-unit1-lesson2-vocabulary.html \u00b7 Hair, eyes and appearance (PB pp. 6\u20138)"},
+    {id:"v5", kind:"vocab", ar:"\u064a\u0641\u0631\u0634", lesson:3, accept:["brush","brushes","to brush"], display:"brush (also accepted: brushes)",
+     explain:"brush = \u064a\u0641\u0631\u0634 / \u064a\u0646\u0638\u0641 \u0628\u0627\u0644\u0641\u0631\u0634\u0627\u0629 (Lesson 3, printed vocabulary; Pupil\u2019s Book pp. 9, 11; Workbook p. 11).", ref:"grade4-unit1-lesson3-vocabulary.html \u00b7 Printed vocabulary (PB pp. 9, 11; WB p. 11)"},
+    {id:"v6", kind:"vocab", ar:"\u0648\u0627\u0644\u0631\u0628\u0639 \u0628\u0639\u062f \u0627\u0644\u0633\u0627\u0639\u0629", lesson:3, accept:["quarter past","a quarter past"], display:"quarter past",
+     explain:"quarter past = \u0648\u0627\u0644\u0631\u0628\u0639 \u0628\u0639\u062f \u0627\u0644\u0633\u0627\u0639\u0629 (Lesson 3; Pupil\u2019s Book pp. 10\u201311; Workbook p. 12).", ref:"grade4-unit1-lesson3-vocabulary.html \u00b7 quarter past (PB pp. 10\u201311; WB p. 12)"},
+    {id:"v7", kind:"vocab", ar:"\u062d\u062f\u064a\u0642\u0629", lesson:4, accept:["garden"], display:"garden",
+     explain:"garden = \u062d\u062f\u064a\u0642\u0629 (Lesson 4, printed vocabulary; Pupil\u2019s Book pp. 12\u201314; Workbook p. 15).", ref:"grade4-unit1-lesson4-vocabulary.html \u00b7 Printed vocabulary (PB pp. 12\u201314; WB p. 15)"},
+    {id:"v8", kind:"vocab", ar:"\u062b\u0644\u0627\u062c\u0629", lesson:4, accept:["refrigerator","fridge"], display:"refrigerator (also accepted: fridge)",
+     explain:"refrigerator = \u062b\u0644\u0627\u062c\u0629 (Lesson 4, printed vocabulary; Pupil\u2019s Book p. 13). \u201cFridge\u201d is the everyday short form and is accepted.", ref:"grade4-unit1-lesson4-vocabulary.html \u00b7 refrigerator (PB p. 13)"},
+    {id:"v9", kind:"vocab", ar:"\u0627\u0644\u0639\u0644\u0648\u0645", lesson:5, accept:["science"], display:"science",
+     explain:"science = \u0627\u0644\u0639\u0644\u0648\u0645 (Lesson 5, printed vocabulary; Pupil\u2019s Book p. 15; Workbook pp. 17\u201319).", ref:"grade4-unit1-lesson5-vocabulary.html \u00b7 Printed vocabulary (PB p. 15; WB pp. 17\u201319)"},
+    {id:"v10", kind:"vocab", ar:"\u0645\u0645\u062a\u0639", lesson:5, accept:["fun","interesting"], display:"fun (also accepted: interesting)",
+     explain:"fun = \u0645\u0645\u062a\u0639 and interesting = \u0645\u0645\u062a\u0639 / \u0634\u064a\u0651\u0642 (Lesson 5, printed vocabulary; Pupil\u2019s Book pp. 15\u201316). Both are accepted.", ref:"grade4-unit1-lesson5-vocabulary.html \u00b7 fun / interesting (PB pp. 15\u201316)"},
+    {id:"v11", kind:"vocab", ar:"\u0642\u0631\u064a\u0629", lesson:6, accept:["village"], display:"village",
+     explain:"village = \u0642\u0631\u064a\u0629 (Lesson 6, printed vocabulary; Pupil\u2019s Book pp. 21\u201323; Workbook pp. 23\u201324).", ref:"grade4-unit1-lesson6-vocabulary.html \u00b7 Printed vocabulary (PB pp. 21\u201323; WB pp. 23\u201324)"},
+    {id:"v12", kind:"vocab", ar:"\u0646\u0647\u0631", lesson:6, accept:["river"], display:"river",
+     explain:"river = \u0646\u0647\u0631 (Lesson 6, printed vocabulary; Pupil\u2019s Book pp. 22\u201323; Workbook pp. 22\u201323).", ref:"grade4-unit1-lesson6-vocabulary.html \u00b7 Printed vocabulary (PB pp. 22\u201323; WB pp. 22\u201323)"}
+  ]},
+{ n:6, title:"School Subjects and Preferences", type:"Multiple choice", skill:"Subjects and opinions", lessons:[5],
+  instr:"Choose the correct subject or the correct answer.",
+  ref:"Lesson 5 \u00b7 grade4-unit1-lesson5-vocabulary.html \u2014 subjects: maths, art, music, English, sports, geography, history (Pupil\u2019s Book pp. 15\u201316; Workbook pp. 17\u201319); Useful expressions: What\u2019s your favourite subject? / My favourite subject is \u2026",
+  marking:"1 mark per correct item (4 marks). No negative marking.",
+  items:[
+    {id:"a", kind:"mc", prompt:"I like numbers and counting. My favourite subject is ________.",
+     opts:["art","maths","music","history"], ans:1,
+     explain:"Numbers and counting belong to maths."},
+    {id:"b", kind:"mc", prompt:"We draw and colour pictures in ________ class.",
+     opts:["art","maths","English","sports"], ans:0,
+     explain:"Drawing and colouring pictures happens in art class."},
+    {id:"c", kind:"mc", prompt:"We sing songs in ________ class.",
+     opts:["sports","geography","music","history"], ans:2,
+     explain:"We sing songs in music class."},
+    {id:"d", kind:"mc", prompt:"\u201cWhat\u2019s your favourite subject?\u201d \u2014 \u201c________\u201d",
+     opts:["My favourite subject is English.","I am ten years old.","It is half past six.","She has got blue eyes."], ans:0,
+     explain:"The question asks about a favourite subject, so the answer must name a subject: \u201cMy favourite subject is English.\u201d"}
+  ]},
+{ n:7, title:"There is / There are", type:"Choose the correct form", skill:"Grammar", lessons:[4],
+  instr:"Choose the correct word to complete each sentence.",
+  ref:"Lesson 4 \u00b7 grade4-unit1-lesson4-vocabulary.html \u2014 is / are; Is there\u2026? / Are there\u2026? (Pupil\u2019s Book pp. 12, 14; Workbook pp. 15\u201316).",
+  marking:"1 mark per correct form (4 marks). No negative marking.",
+  items:[
+    {id:"a", kind:"mc", two:true, prompt:"There ________ a lamp in the bedroom.",
+     opts:["is","are"], ans:0,
+     explain:"\u201cA lamp\u201d is singular (one), so we use \u201cThere is\u201d."},
+    {id:"b", kind:"mc", two:true, prompt:"There ________ two beds in the bedroom.",
+     opts:["is","are"], ans:1,
+     explain:"\u201cTwo beds\u201d is plural, so we use \u201cThere are\u201d."},
+    {id:"c", kind:"mc", two:true, prompt:"________ there an oven in the kitchen?",
+     opts:["Is","Are"], ans:0,
+     explain:"\u201cAn oven\u201d is singular, so the question starts with \u201cIs there\u2026?\u201d"},
+    {id:"d", kind:"mc", two:true, prompt:"________ there four armchairs in the living room?",
+     opts:["Is","Are"], ans:1,
+     explain:"\u201cFour armchairs\u201d is plural, so the question starts with \u201cAre there\u2026?\u201d"}
+  ]},
+{ n:8, title:"My Daily Routine: Put in Order", type:"Ordering", skill:"Sequencing", lessons:[3],
+  instr:"Put the activities in order from the earliest to the latest. Drag the cards, or use the arrows.",
+  ref:"Lesson 3 \u00b7 grade4-unit1-lesson3-vocabulary.html \u2014 routine verbs: get up, have breakfast, go to school, have lunch, go to bed (Pupil\u2019s Book pp. 9\u201311; Workbook pp. 11, 13); time expressions (PB pp. 10\u201311).",
+  marking:"Partial credit: 1 mark for each activity standing in its correct position (5 marks). If the student never moves a card, all 5 positions count as unanswered.",
+  order:{
+    activities:[
+      {id:0, text:"I get up at half past six.", time:"6:30", mins:390},
+      {id:1, text:"I have breakfast at seven o\u2019clock.", time:"7:00", mins:420},
+      {id:2, text:"I go to school at half past seven.", time:"7:30", mins:450},
+      {id:3, text:"I have lunch at three o\u2019clock.", time:"3:00 p.m.", mins:900},
+      {id:4, text:"I go to bed at half past nine.", time:"9:30 p.m.", mins:1290}
+    ],
+    initial:[2,4,0,3,1],
+    correct:[0,1,2,3,4]
+  },
+  items:[
+    {id:"p1", kind:"pos", pos:0, explain:"Position 1 (earliest): \u201cI get up at half past six\u201d (6:30)."},
+    {id:"p2", kind:"pos", pos:1, explain:"Position 2: \u201cI have breakfast at seven o\u2019clock\u201d (7:00)."},
+    {id:"p3", kind:"pos", pos:2, explain:"Position 3: \u201cI go to school at half past seven\u201d (7:30)."},
+    {id:"p4", kind:"pos", pos:3, explain:"Position 4: \u201cI have lunch at three o\u2019clock\u201d (3:00 p.m.)."},
+    {id:"p5", kind:"pos", pos:4, explain:"Position 5 (latest): \u201cI go to bed at half past nine\u201d (9:30 p.m.)."}
+  ]},
+{ n:9, title:"Where I Live: Places and Prepositions", type:"Multiple choice", skill:"Places and location", lessons:[6],
+  instr:"Look at the picture. Then choose the correct answer.",
+  scene:true,
+  ref:"Lesson 6 \u00b7 grade4-unit1-lesson6-vocabulary.html \u2014 in / on / by; hill, sea, city, village, farm (Pupil\u2019s Book pp. 21\u201323; Workbook pp. 22\u201324); Damascus (Workbook p. 22).",
+  marking:"1 mark per correct item (4 marks). No negative marking.",
+  items:[
+    {id:"a", kind:"mc", prompt:"The house is ________ a hill.",
+     opts:["in","on","by","at"], ans:1,
+     explain:"We say \u201con a hill\u201d (Lesson 6: \u201cIt is on a hill\u201d). The picture shows the house on top of the hill."},
+    {id:"b", kind:"mc", prompt:"The house is ________ the sea.",
+     opts:["by","on","in","under"], ans:0,
+     explain:"\u201cBy the sea\u201d means next to the sea. The house is near the water, not on it or in it."},
+    {id:"c", kind:"mc", prompt:"We live ________ Damascus.",
+     opts:["in","on","by","at"], ans:0,
+     explain:"With cities we use \u201cin\u201d: \u201cin Damascus\u201d (Lesson 6, Workbook p. 22)."},
+    {id:"d", kind:"mc", prompt:"Damascus is a big ________.",
+     opts:["village","city","farm","hill"], ans:1,
+     explain:"Damascus is a big city. A village is very small, and a farm is where people work with animals and plants."}
+  ]},
+{ n:10, title:"Reading: A New Friend", type:"Reading comprehension", skill:"Reading", lessons:[1,2,3,4,5,6],
+  instr:"Read the passage carefully. Then answer the questions below.",
+  passage:PASSAGE,
+  ref:"Original passage written for this exam from Lessons 1\u20136 language: age / jobs (L1 vocabulary), has got + hair and eyes (L2 vocabulary, PB pp. 6\u20138), routine + o\u2019clock / half past (L3 vocabulary, PB pp. 9\u201311), there is / there are + rooms (L4 vocabulary, PB pp. 12\u201314), drawing \u2192 art (L5 vocabulary, PB p. 15), on a hill / by the sea (L6 vocabulary, PB pp. 21\u201323).",
+  marking:"1 mark per correct answer (6 marks). Items a\u2013d are detail questions; e is inference; f is vocabulary in context. No negative marking.",
+  items:[
+    {id:"a", kind:"mc", prompt:"How old is Adam?",
+     opts:["Eight","Nine","Ten","Eleven"], ans:1,
+     explain:"Detail (Lesson 1): the passage says \u201cI am nine years old\u201d."},
+    {id:"b", kind:"mc", two:true, prompt:"True or False: Sara has got short black hair.",
+     opts:["True","False"], ans:1,
+     explain:"Detail (Lesson 2): Sara has got LONG BROWN hair and green eyes, so the sentence is False."},
+    {id:"c", kind:"mc", prompt:"What time does Adam get up?",
+     opts:["At six o\u2019clock","At half past six","At seven o\u2019clock","At half past seven"], ans:2,
+     explain:"Detail (Lesson 3): \u201cI get up at seven o\u2019clock.\u201d Half past seven is the time he goes to school."},
+    {id:"d", kind:"mc", prompt:"How many bedrooms are there in the house?",
+     opts:["One","Two","Three","Four"], ans:1,
+     explain:"Detail (Lesson 4): \u201cThere are two bedrooms, a kitchen and a living room.\u201d"},
+    {id:"e", kind:"mc", prompt:"Adam draws pictures every day. His favourite subject is probably ________.",
+     opts:["maths","history","art","music"], ans:2,
+     explain:"Inference (Lesson 5): children who love drawing usually like art best. The passage does not name the subject directly \u2014 you must think."},
+    {id:"f", kind:"mc", prompt:"In the passage, \u201cby the sea\u201d means the house is ________ the sea.",
+     opts:["far from","next to","under","in"], ans:1,
+     explain:"Vocabulary in context (Lesson 6): \u201cby\u201d means next to / near, so \u201cby the sea\u201d means the house is next to the sea."}
+  ]}
+];
+
+const TOTAL_ITEMS = QS.reduce((s,q)=>s+q.items.length,0); /* 55 */
+const TOTAL_MARKS = TOTAL_ITEMS; /* 1 mark per item */
+
+/* ================= SVG ICONS & ILLUSTRATIONS ================= */
+const IC = {
+  wave:'<path d="M12 3C7 3 3 6.6 3 11c0 2.2 1 4.2 2.7 5.6L5 21l4.3-2.1c.9.2 1.8.3 2.7.3 5 0 9-3.6 9-8s-4-8-9-8z"/><path d="M8.6 12.2c.9 1.1 2.1 1.7 3.4 1.7s2.5-.6 3.4-1.7"/><path d="M9 8.6h.01M15 8.6h.01" stroke-width="2.6"/>',
+  users:'<path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 1.8"/>',
+  home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>',
+  book:'<path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/>',
+  map:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13.5 13.5 0 0 1 0 18 13.5 13.5 0 0 1 0-18z"/>',
+  pencil:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  volume:'<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.4 9.4 0 0 1 0 13"/>',
+  volumeX:'<path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6M16 9l6 6"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  x:'<path d="M18 6 6 18M6 6l12 12"/>',
+  minus:'<path d="M5 12h14"/>',
+  download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+  printer:'<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+  lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  arrowL:'<path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>',
+  arrowR:'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  arrowU:'<path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>',
+  arrowD:'<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',
+  chevD:'<path d="m6 9 6 6 6-6"/>',
+  grip:'<circle cx="9" cy="6" r="1.15" fill="currentColor" stroke="none"/><circle cx="15" cy="6" r="1.15" fill="currentColor" stroke="none"/><circle cx="9" cy="12" r="1.15" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1.15" fill="currentColor" stroke="none"/><circle cx="9" cy="18" r="1.15" fill="currentColor" stroke="none"/><circle cx="15" cy="18" r="1.15" fill="currentColor" stroke="none"/>',
+  play:'<path d="M7 4.5v15l13-7.5z" fill="currentColor" stroke="none"/>',
+  refresh:'<path d="M1 4v6h6"/><path d="M3.5 15a9 9 0 1 0 2-9.4L1 10"/>',
+  phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7a2 2 0 0 1 1.7 2.05z"/>',
+  whatsapp:'<path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>',
+  star:'<path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/>',
+  file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/>',
+  user:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  eye:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
+  alert:'<circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01" stroke-width="2.4"/>',
+  award:'<circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/>',
+  list:'<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01" stroke-width="2.6"/>',
+  save:'<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/>',
+  tool:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+  grad:'<path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v5"/>',
+  bed:'<path d="M2 18v-7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v7"/><path d="M2 18h20"/><path d="M4 9V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v4"/><path d="M6 9V7.5h5V9"/>',
+  wardrobe:'<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M12 3v18"/><path d="M10 11v2M14 11v2"/>',
+  oven:'<rect x="4" y="4" width="16" height="17" rx="1.5"/><path d="M4 9h16"/><rect x="7" y="12" width="10" height="6" rx="1"/><path d="M7 6.5h.01M10.5 6.5h.01" stroke-width="2.4"/>',
+  sofa:'<path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M3 13a2 2 0 0 1 4 0v1h10v-1a2 2 0 0 1 4 0v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M6 19v1.5M18 19v1.5"/>',
+  tub:'<path d="M4 12h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M6 12V5a2 2 0 0 1 4 0"/><path d="m7 19-1 2M17 19l1 2"/>'
+};
+function icon(name, cls){
+  return '<svg class="ic '+(cls||"")+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(IC[name]||IC.star)+'</svg>';
+}
+function clockSVG(h, m){
+  const cx=70, cy=70, ha=((h%12)+m/60)*30, ma=m*6;
+  let ticks="";
+  for(let i=0;i<12;i++){
+    const a=i*30*Math.PI/180, big=i%3===0, r1=big?52:56, r2=60;
+    ticks+='<line x1="'+(cx+r1*Math.sin(a)).toFixed(1)+'" y1="'+(cy-r1*Math.cos(a)).toFixed(1)+'" x2="'+(cx+r2*Math.sin(a)).toFixed(1)+'" y2="'+(cy-r2*Math.cos(a)).toFixed(1)+'" stroke="#3A5A66" stroke-width="'+(big?3:2)+'" stroke-linecap="round"/>';
+  }
+  const nums=[[12,70,26],[3,116,75],[6,70,124],[9,24,75]];
+  let nt="";
+  nums.forEach(n=>{ nt+='<text x="'+n[1]+'" y="'+n[2]+'" text-anchor="middle" font-family="Fredoka,Nunito,sans-serif" font-size="14" font-weight="600" fill="#23424C">'+n[0]+'</text>'; });
+  return '<svg width="140" height="140" viewBox="0 0 140 140" role="img" aria-label="A clock face">'
+    +'<circle cx="70" cy="70" r="66" fill="#F5EFDF" stroke="#2A4650" stroke-width="4"/>'
+    +ticks+nt
+    +'<line x1="70" y1="70" x2="70" y2="38" stroke="#23424C" stroke-width="6" stroke-linecap="round" transform="rotate('+ha+' 70 70)"/>'
+    +'<line x1="70" y1="70" x2="70" y2="24" stroke="#C77B2E" stroke-width="4" stroke-linecap="round" transform="rotate('+ma+' 70 70)"/>'
+    +'<circle cx="70" cy="70" r="5" fill="#23424C"/><circle cx="70" cy="70" r="2.2" fill="#FFC24B"/></svg>';
+}
+const HAIR_COLORS={black:"#2E2E38", brown:"#8A5A33"};
+const EYE_COLORS={brown:"#7A4A21", blue:"#3B82C4", green:"#3F9D5A"};
+function avatarSVG(v){
+  const hair=HAIR_COLORS[v.hairColor], eye=EYE_COLORS[v.eyes], skin="#F2C9A0";
+  let back="";
+  if(v.hair==="long"){ back='<path d="M23 58 Q23 25 60 25 Q97 25 97 58 L98 96 Q98 109 85 109 L35 109 Q22 109 22 96 Z" fill="'+hair+'"/>'; }
+  const fringe='<path d="M29 62 Q32 32 60 32 Q88 32 91 62 Q80 46 60 46 Q40 46 29 62 Z" fill="'+hair+'"/>';
+  const eyes='<g><circle cx="48" cy="64" r="5.6" fill="#fff"/><circle cx="48" cy="64" r="3.1" fill="'+eye+'"/><circle cx="48" cy="64" r="1.5" fill="#1E2A30"/><circle cx="49.2" cy="62.8" r=".8" fill="#fff"/>'
+    +'<circle cx="72" cy="64" r="5.6" fill="#fff"/><circle cx="72" cy="64" r="3.1" fill="'+eye+'"/><circle cx="72" cy="64" r="1.5" fill="#1E2A30"/><circle cx="73.2" cy="62.8" r=".8" fill="#fff"/></g>';
+  return '<svg width="120" height="130" viewBox="0 0 120 130" role="img" aria-label="A picture of a person">'
+    +'<path d="M18 130 Q60 88 102 130 Z" fill="'+v.shirt+'"/>'
+    +back
+    +'<rect x="52" y="86" width="16" height="16" rx="6" fill="'+skin+'"/>'
+    +'<circle cx="60" cy="62" r="30" fill="'+skin+'"/>'
+    +fringe+eyes
+    +'<path d="M42 55.5 q5 -3.5 10 -1.5M68 54 q5 -2 10 1.5" stroke="'+hair+'" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+    +'<circle cx="41" cy="74" r="3.4" fill="#FF8A70" opacity=".35"/><circle cx="79" cy="74" r="3.4" fill="#FF8A70" opacity=".35"/>'
+    +'<path d="M50 79 Q60 87 70 79" stroke="#B4785A" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>';
+}
+function sceneSVG(){
+  return '<svg viewBox="0 0 560 240" role="img" aria-label="A house on a hill by the sea, with a city far away">'
+    +'<defs><linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B4258"/><stop offset="1" stop-color="#2A6478"/></linearGradient>'
+    +'<linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E8FA8"/><stop offset="1" stop-color="#1F6E86"/></linearGradient></defs>'
+    +'<rect width="560" height="240" fill="url(#skyG)"/>'
+    +'<circle cx="498" cy="42" r="17" fill="#FFC24B"/><circle cx="498" cy="42" r="25" fill="#FFC24B" opacity=".18"/>'
+    +'<g fill="#EAF4F4" opacity=".16"><ellipse cx="120" cy="42" rx="34" ry="11"/><ellipse cx="150" cy="50" rx="26" ry="9"/><ellipse cx="330" cy="30" rx="30" ry="9"/></g>'
+    +'<path d="M300 60 q4 -5 8 0 M312 66 q4 -5 8 0" stroke="#EAF4F4" stroke-width="1.6" fill="none" opacity=".6" stroke-linecap="round"/>'
+    +'<rect x="0" y="196" width="560" height="44" fill="#245240"/>'
+    +'<path d="M368 150 Q420 138 560 148 L560 240 L368 240 Z" fill="url(#seaG)"/>'
+    +'<path d="M395 172 q14 6 30 0 q14 -6 30 0 M440 196 q14 6 30 0 q14 -6 30 0 M400 218 q14 6 30 0" stroke="#7FD4E8" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".7"/>'
+    +'<g fill="#16303F"><rect x="16" y="128" width="22" height="70"/><rect x="42" y="112" width="26" height="86"/><rect x="72" y="138" width="20" height="60"/><rect x="96" y="122" width="24" height="76"/><rect x="124" y="146" width="18" height="52"/></g>'
+    +'<g fill="#FFC24B" opacity=".65"><rect x="47" y="120" width="4" height="4"/><rect x="57" y="120" width="4" height="4"/><rect x="47" y="132" width="4" height="4"/><rect x="57" y="144" width="4" height="4"/><rect x="101" y="130" width="4" height="4"/><rect x="111" y="130" width="4" height="4"/><rect x="101" y="142" width="4" height="4"/><rect x="21" y="136" width="4" height="4"/><rect x="29" y="148" width="4" height="4"/><rect x="77" y="146" width="4" height="4"/></g>'
+    +'<path d="M140 240 Q200 128 280 132 Q350 136 380 240 Z" fill="#3E7D5A"/>'
+    +'<path d="M140 240 Q200 128 280 132 Q316 134 344 176 Q290 160 240 176 Q186 194 168 240 Z" fill="#4C9169" opacity=".7"/>'
+    +'<g><rect x="222" y="112" width="62" height="44" fill="#F2E7D0" stroke="#23424C" stroke-width="2.5"/>'
+    +'<path d="M216 112 L253 84 L290 112 Z" fill="#FF8A70" stroke="#23424C" stroke-width="2.5" stroke-linejoin="round"/>'
+    +'<rect x="244" y="130" width="16" height="26" rx="2" fill="#62B6E8" stroke="#23424C" stroke-width="2"/>'
+    +'<rect x="266" y="120" width="12" height="12" fill="#FFC24B" stroke="#23424C" stroke-width="2"/>'
+    +'<rect x="228" y="120" width="12" height="12" fill="#FFC24B" stroke="#23424C" stroke-width="2"/></g>'
+    +'<g font-family="Nunito,Segoe UI,sans-serif" font-size="13" font-weight="800">'
+    +'<text x="205" y="222" fill="#CFE8DD">hill</text><text x="470" y="222" fill="#D6F0F7">sea</text></g>'
+    +'</svg>';
+}
+function ringSVG(pct){
+  const r=66, c=2*Math.PI*r;
+  return '<div class="ringwrap"><svg width="158" height="158" viewBox="0 0 158 158">'
+    +'<circle class="ring-bg" cx="79" cy="79" r="'+r+'" fill="none" stroke-width="12"/>'
+    +'<circle class="ring-fg" id="ring-fg" cx="79" cy="79" r="'+r+'" fill="none" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+c.toFixed(1)+'" data-target="'+(c*(1-pct/100)).toFixed(1)+'"/>'
+    +'</svg><div class="ring-txt"><b id="ring-pct">0%</b><span>Score</span></div></div>';
+}
+function buildDoodles(){
+  const d=document.getElementById("doodles");
+  const items=[["clock","4%","12%",74,"var(--teal)","0s"],["book","88%","16%",66,"var(--amber)","2s"],["home","6%","72%",80,"var(--sky)","4s"],["star","90%","68%",58,"var(--amber)","1s"],["map","46%","88%",64,"var(--teal)","3s"]];
+  d.innerHTML=items.map(it=>'<div class="doodle" style="left:'+it[1]+';top:'+it[2]+';width:'+it[3]+'px;height:'+it[3]+'px;color:'+it[4]+';animation-delay:'+it[5]+'">'+icon(it[0])+'</div>').join("");
+}
+
+/* ================= CORE: state, storage, grading, sounds, reports ================= */
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+function arWrap(text){
+  return String(text).replace(/[\u0600-\u06FF]+(?:[\s\/]+[\u0600-\u06FF]+)*/g, function(m){ return '<span class="arword" dir="rtl" lang="ar">'+m+'</span>'; });
+}
+function letter(i){ return String.fromCharCode(65+i); }
+function safeGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function safeSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+function safeDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+
+let S = null;                 /* active exam state */
+let muted = safeGet(STORE_SOUND)==="1";
+let timerId = null;
+let teacherReturn = "welcome";
+let teacherTab = "key";
+let openAttempt = -1;
+
+function freshState(){
+  return { name:"", startTime:0, endTime:0, submitted:false, answers:{}, current:0 };
+}
+function loadState(){
+  try{
+    const raw = safeGet(STORE_STATE);
+    if(!raw) return null;
+    const st = JSON.parse(raw);
+    if(!st || typeof st!=="object" || !st.name) return null;
+    if(!st.answers) st.answers={};
+    return st;
+  }catch(e){ return null; }
+}
+function saveState(){ if(S) safeSet(STORE_STATE, JSON.stringify(S)); }
+function k(qn,id){ return qn+"."+id; }
+function getAns(qn,id){ return S && S.answers ? S.answers[k(qn,id)] : undefined; }
+function setAns(qn,id,val){ if(!S) return; S.answers[k(qn,id)]=val; saveState(); }
+function orderKey(){ return "8.order"; }
+function getOrder(){
+  if(!S) return null;
+  let o = S.answers[orderKey()];
+  if(!o || !Array.isArray(o.order)){ o={order:QS[7].order.initial.slice(), touched:false}; S.answers[orderKey()]=o; }
+  return o;
+}
+function itemAnswered(q,item){
+  if(item.kind==="pos"){ const o=getOrder(); return !!(o&&o.touched); }
+  const a=getAns(q.n,item.id);
+  if(item.kind==="mc") return typeof a==="number";
+  if(item.kind==="match") return typeof a==="string" && a!=="";
+  if(item.kind==="vocab") return typeof a==="string" && a.trim()!=="";
+  return false;
+}
+function qProgress(q){
+  let done=0;
+  q.items.forEach(it=>{ if(itemAnswered(q,it)) done++; });
+  return {done, total:q.items.length};
+}
+function answeredCount(){
+  let n=0; QS.forEach(q=>{ n+=qProgress(q).done; }); return n;
+}
+function normalizeVocab(s){
+  let t=String(s||"").toLowerCase().replace(/[\u2019']/g,"'").trim().replace(/\s+/g," ");
+  t=t.replace(/[.!?,;]+$/,"").trim();
+  t=t.replace(/^(a |an |the |to )/,"").trim();
+  return t;
+}
+function vocabCorrect(item,val){
+  const n=normalizeVocab(val);
+  if(!n) return false;
+  return item.accept.some(a=>normalizeVocab(a)===n);
+}
+function actText(id){ const a=QS[7].order.activities.find(x=>x.id===id); return a?a.text:""; }
+
+function grade(answers){
+  const prevS=S;
+  const fake={answers:answers||{}};
+  S=fake;
+  const perQ=[]; let score=0, correct=0, incorrect=0, unanswered=0;
+  QS.forEach(q=>{
+    const rows=[]; let qs=0;
+    q.items.forEach(item=>{
+      let status="unanswered", earned=0, student="\u2014", correctAns="", prompt="";
+      if(item.kind==="mc"){
+        const a=fake.answers[k(q.n,item.id)];
+        prompt=item.prompt;
+        correctAns=letter(item.ans)+") "+item.opts[item.ans];
+        if(typeof a==="number"){ student=letter(a)+") "+item.opts[a]; status=(a===item.ans)?"correct":"incorrect"; }
+      } else if(item.kind==="match"){
+        const a=fake.answers[k(q.n,item.id)];
+        prompt=item.prompt;
+        correctAns=item.ans;
+        if(typeof a==="string" && a!==""){ student=a; status=(a===item.ans)?"correct":"incorrect"; }
+      } else if(item.kind==="vocab"){
+        const a=fake.answers[k(q.n,item.id)];
+        prompt=item.ar+" (Lesson "+item.lesson+")";
+        correctAns=item.display;
+        if(typeof a==="string" && a.trim()!==""){ student=a.trim(); status=vocabCorrect(item,a)?"correct":"incorrect"; }
+      } else if(item.kind==="pos"){
+        const o=fake.answers[orderKey()];
+        prompt="Position "+(item.pos+1);
+        correctAns=actText(q.order.correct[item.pos]);
+        if(o && o.touched && Array.isArray(o.order)){
+          student=actText(o.order[item.pos]);
+          status=(o.order[item.pos]===q.order.correct[item.pos])?"correct":"incorrect";
+        }
+      }
+      if(status==="correct"){ earned=1; correct++; } else if(status==="incorrect"){ incorrect++; } else { unanswered++; }
+      qs+=earned;
+      rows.push({item, status, earned, student, correctAns, prompt});
+    });
+    score+=qs;
+    perQ.push({q, score:qs, max:q.items.length, rows});
+  });
+  S=prevS;
+  const percent=Math.round(score/TOTAL_MARKS*1000)/10;
+  return {score, total:TOTAL_MARKS, percent, correct, incorrect, unanswered, perQ};
+}
+function bandMessage(p){
+  if(p>=90) return "Excellent work!";
+  if(p>=75) return "Very good!";
+  if(p>=60) return "Good effort!";
+  if(p>=40) return "Keep practising!";
+  return "Let\u2019s review the lessons together!";
+}
+function fmtTime(ms){
+  const s=Math.max(0,Math.floor(ms/1000));
+  const h=Math.floor(s/3600), m=Math.floor((s%3600)/60), ss=s%60;
+  const p=n=>String(n).padStart(2,"0");
+  return h>0 ? h+":"+p(m)+":"+p(ss) : p(m)+":"+p(ss);
+}
+function fmtDate(ms){
+  try{ return new Date(ms).toLocaleString("en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}); }
+  catch(e){ return new Date(ms).toISOString(); }
+}
+
+/* ---------- sounds (synthesized locally, no files) ---------- */
+let AC=null;
+function audio(){ try{ if(!AC){ const C=window.AudioContext||window.webkitAudioContext; if(C) AC=new C(); } if(AC&&AC.state==="suspended") AC.resume(); }catch(e){} return AC; }
+function tone(freq, at, dur, type, vol){
+  const ctx=audio(); if(!ctx) return;
+  try{
+    const o=ctx.createOscillator(), g=ctx.createGain();
+    o.type=type||"sine"; o.frequency.value=freq;
+    const t=ctx.currentTime+at;
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.linearRampToValueAtTime(vol||0.16,t+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(t); o.stop(t+dur+0.05);
+  }catch(e){}
+}
+function playStart(){ if(muted) return; tone(523.25,0,.22,"sine",.15); tone(783.99,.13,.3,"sine",.15); }
+function playSubmit(){ if(muted) return; tone(523.25,0,.18,"sine",.14); tone(659.25,.1,.18,"sine",.14); tone(783.99,.2,.18,"sine",.14); tone(1046.5,.3,.42,"sine",.15); }
+function toggleMute(){
+  muted=!muted; safeSet(STORE_SOUND, muted?"1":"0");
+  document.querySelectorAll("[data-action='mute']").forEach(b=>{ b.innerHTML=icon(muted?"volumeX":"volume"); b.setAttribute("aria-label", muted?"Unmute sounds":"Mute sounds"); b.title=muted?"Unmute sounds":"Mute sounds"; });
+  toast(muted?"Sounds off":"Sounds on");
+}
+
+/* ---------- timer ---------- */
+function startTimer(){
+  stopTimer();
+  tickTimer();
+  timerId=setInterval(tickTimer,1000);
+}
+function stopTimer(){ if(timerId){ clearInterval(timerId); timerId=null; } }
+function tickTimer(){
+  const el=document.getElementById("timer-val");
+  if(el && S && S.startTime){ el.textContent=fmtTime(Date.now()-S.startTime); }
+}
+
+/* ---------- toast ---------- */
+let toastId=null;
+function toast(msg){
+  const t=document.getElementById("toast");
+  t.textContent=msg; t.classList.add("show");
+  if(toastId) clearTimeout(toastId);
+  toastId=setTimeout(()=>t.classList.remove("show"),2600);
+}
+
+/* ---------- attempts ---------- */
+function loadAttempts(){ try{ const a=JSON.parse(safeGet(STORE_ATTEMPTS)||"[]"); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
+function pushAttempt(rec){
+  const a=loadAttempts(); a.push(rec);
+  while(a.length>100) a.shift();
+  safeSet(STORE_ATTEMPTS, JSON.stringify(a));
+}
+
+/* ---------- TXT report (UTF-8 with BOM) ---------- */
+function buildTxt(res, name, startMs, endMs){
+  const L=[];
+  L.push("==================================================");
+  L.push(" GRADE 4 ENGLISH EXAM \u2014 UNIT 1 (LESSONS 1\u20136)");
+  L.push(" Student Report");
+  L.push("==================================================");
+  L.push("Student name : "+name);
+  L.push("Date         : "+fmtDate(endMs));
+  L.push("Time taken   : "+fmtTime(endMs-startMs));
+  L.push("Score        : "+res.score+" / "+res.total+"  ("+res.percent+"%)");
+  L.push("Correct      : "+res.correct);
+  L.push("Incorrect    : "+res.incorrect);
+  L.push("Unanswered   : "+res.unanswered);
+  L.push("Feedback     : "+bandMessage(res.percent));
+  L.push("");
+  res.perQ.forEach(pq=>{
+    L.push("--------------------------------------------------");
+    L.push("Question "+pq.q.n+" \u2014 "+pq.q.title+"   ["+pq.score+"/"+pq.max+"]");
+    L.push("--------------------------------------------------");
+    pq.rows.forEach((r,i)=>{
+      L.push("  "+(i+1)+". "+r.prompt);
+      L.push("     Your answer    : "+r.student);
+      L.push("     Correct answer : "+r.correctAns);
+      L.push("     Marks          : "+r.earned+"/1  ("+r.status+")");
+      L.push("     Explanation    : "+r.item.explain);
+      L.push("");
+    });
+  });
+  L.push("==================================================");
+  L.push("Prepared by Eng. Somer Shaheen \u00b7 Phone: 0930215022");
+  L.push("WhatsApp: https://wa.me/963930215022");
+  L.push("==================================================");
+  return "\uFEFF"+L.join("\r\n");
+}
+function downloadTxt(){
+  if(!S || !S.submitted) return;
+  const res=grade(S.answers);
+  const txt=buildTxt(res, S.name, S.startTime, S.endTime);
+  try{
+    const blob=new Blob([txt],{type:"text/plain;charset=utf-8"});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");
+    a.href=url;
+    a.download="English_Exam_Report_"+S.name.replace(/[^\w\- ]+/g,"").trim().replace(/\s+/g,"_")+".txt";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);
+    toast("Report downloaded");
+  }catch(e){ toast("Could not download the report"); }
+}
+
+/* ---------- print ---------- */
+function printDoc(html){
+  const root=document.getElementById("print-root");
+  root.innerHTML='<div class="pdoc">'+html+'</div>';
+  try{ window.print(); }catch(e){}
+}
+
+/* ---------- scroll reveal ---------- */
+function revealInit(){
+  const els=document.querySelectorAll(".reveal");
+  if(!("IntersectionObserver" in window)){ els.forEach(el=>el.classList.add("in")); return; }
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+  },{threshold:.08});
+  els.forEach(el=>io.observe(el));
+}
+
+/* ================= VIEWS ================= */
+const app = document.getElementById("app");
+
+function muteBtn(){
+  return '<button type="button" class="btn btn-soft btn-icon" data-action="mute" aria-label="'+(muted?"Unmute sounds":"Mute sounds")+'" title="'+(muted?"Unmute sounds":"Mute sounds")+'">'+icon(muted?"volumeX":"volume")+'</button>';
+}
+function contactStrip(){
+  return '<footer class="contact"><div class="contact-in">'
+    +'<span class="contact-name">'+icon("tool")+'Eng. Somer Shaheen</span>'
+    +'<span class="contact-links">'
+    +'<a class="clink tel" href="tel:0930215022" aria-label="Call Eng. Somer Shaheen">'+icon("phone")+'<span>0930215022</span></a>'
+    +'<a class="clink wa" href="https://wa.me/963930215022" target="_blank" rel="noopener" aria-label="Message on WhatsApp">'+icon("whatsapp")+'<span>WhatsApp</span></a>'
+    +'</span></div></footer>';
+}
+function lessonTag(n){
+  const L=LESSONS[n];
+  return '<span class="tag" style="color:'+L.color+';border-color:'+L.color+'44">'+icon(L.icon)+'Lesson '+n+'</span>';
+}
+
+/* ---------- welcome ---------- */
+function renderWelcome(){
+  stopTimer();
+  const syl=Object.keys(LESSONS).map(n=>{
+    const L=LESSONS[n];
+    return '<div class="syl"><span class="syl-ic" style="background:'+L.color+'1f;color:'+L.color+'">'+icon(L.icon)+'</span>'
+      +'<span><span>LESSON '+n+'</span><b>'+L.name+'</b></span></div>';
+  }).join("");
+  app.innerHTML =
+  '<div class="screen">'
+  +'<header class="topbar"><div class="topbar-in">'
+  +'<span class="brand"><span class="brand-badge">'+icon("grad")+'</span><span>English Exam<small>Grade 4 \u00b7 Unit 1</small></span></span>'
+  +'<span class="top-spacer"></span>'+muteBtn()
+  +'<button type="button" class="btn btn-ghost btn-sm" data-action="t-open">'+icon("lock")+'Teacher Area</button>'
+  +'</div></header>'
+  +'<main class="wrap">'
+  +'<section class="card cover reveal">'
+  +'<p class="eyebrow">Grade 4 \u00b7 Unit 1 \u00b7 Lessons 1\u20136</p>'
+  +'<h1 class="display cover-title">English Exam <span class="wave">'+icon("wave","ic-lg")+'</span></h1>'
+  +'<p class="cover-sub">Ten questions covering greetings, family, daily routine, my house, school subjects and where I live. Read carefully, answer every part, and good luck!</p>'
+  +'<div class="meta-chips">'
+  +'<span class="chip">'+icon("list")+'10 Questions</span>'
+  +'<span class="chip">'+icon("file")+'55 Items</span>'
+  +'<span class="chip">'+icon("clock")+'Timed</span>'
+  +'<span class="chip">'+icon("save")+'Auto-save</span>'
+  +'</div>'
+  +'<div class="syllabus">'+syl+'</div>'
+  +'</section>'
+  +'<section class="card panel reveal">'
+  +'<h2>'+icon("alert")+'Before you start</h2>'
+  +'<ol class="rules">'
+  +'<li><span>Answer <b>all 10 questions</b>. Use the numbered buttons to move between questions.</span></li>'
+  +'<li><span>The <b>timer starts</b> when you press <b>Start Exam</b>. Your answers are saved automatically on this device.</span></li>'
+  +'<li><span>You will <b>not</b> see right or wrong answers during the exam. Results appear after you submit.</span></li>'
+  +'<li><span>Press <b>Submit Exam</b> when you finish. You will see a quick summary of answered and unanswered questions, then your results appear after you confirm.</span></li>'
+  +'</ol>'
+  +'</section>'
+  +'<section class="card panel reveal">'
+  +'<h2>'+icon("pencil")+'Ready to begin?</h2>'
+  +'<div class="startform">'
+  +'<div class="field"><label for="student-name">'+icon("user")+'Student\u2019s name</label>'
+  +'<input id="student-name" type="text" maxlength="60" autocomplete="off" placeholder="Type your full name here"></div>'
+  +'<div class="start-row">'
+  +'<button type="button" class="btn btn-primary btn-start" id="start-btn" data-action="start" disabled>'+icon("play")+'Start Exam</button>'
+  +'<span class="start-note">'+icon("save")+'Your progress stays on this device.</span>'
+  +'</div></div></section>'
+  +'<div style="height:26px"></div>'
+  +'</main>'+contactStrip()+'</div>';
+  const inp=document.getElementById("student-name");
+  const btn=document.getElementById("start-btn");
+  inp.addEventListener("input",()=>{ btn.disabled = inp.value.trim()===""; });
+  inp.addEventListener("keydown",e=>{ if(e.key==="Enter" && inp.value.trim()!=="") startExam(); });
+  revealInit();
+  inp.focus();
+}
+
+/* ---------- exam ---------- */
+function navPillsHtml(){
+  return QS.map((q,i)=>{
+    const p=qProgress(q);
+    let cls="qpill";
+    if(p.done===p.total && p.total>0) cls+=" done";
+    else if(p.done>0) cls+=" part";
+    if(S && S.current===i) cls+=" cur";
+    const dot=(p.done>0)?'<span class="dot"></span>':"";
+    return '<button type="button" class="'+cls+'" data-action="nav" data-q="'+i+'" aria-label="Question '+q.n+(p.done===p.total?", answered":p.done>0?", partly answered":", not answered")+'">'+q.n+dot+'</button>';
+  }).join("");
+}
+function progressHtml(){
+  const n=answeredCount();
+  return '<div class="progress"><div class="progress-fill" id="progress-fill" style="width:'+(n/TOTAL_ITEMS*100)+'%"></div></div>'
+    +'<div class="progress-label"><span id="progress-text">Answered '+n+' of '+TOTAL_ITEMS+' items</span><span>Question '+(S.current+1)+' of 10</span></div>';
+}
+function renderExam(restored){
+  const q=QS[S.current];
+  app.innerHTML =
+  '<div class="screen">'
+  +'<header class="topbar"><div class="topbar-in">'
+  +'<span class="brand"><span class="brand-badge">'+icon("grad")+'</span><span>English Exam<small>Grade 4 \u00b7 Unit 1</small></span></span>'
+  +'<span class="top-spacer"></span>'
+  +'<span class="hchip name">'+icon("user")+'<span>'+esc(S.name)+'</span></span>'
+  +'<span class="hchip timer">'+icon("clock")+'<span id="timer-val">00:00</span></span>'
+  +muteBtn()
+  +'</div></header>'
+  +'<main class="exam-body">'
+  +'<nav class="qnav" id="qnav" aria-label="Question navigation">'+navPillsHtml()+'</nav>'
+  +'<div class="navlegend"><span><i class="lg lg-cur"></i>Current</span><span><i class="lg lg-done"></i>Answered</span><span><i class="lg lg-part"></i>Partly answered</span><span><i class="lg lg-open"></i>Not answered</span></div>'
+  +'<div id="progress-zone">'+progressHtml()+'</div>'
+  +'<div id="qcard-wrap">'+questionCard(q)+'</div>'
+  +'</main>'+contactStrip()+'</div>';
+  startTimer();
+  if(restored) toast("Welcome back, "+S.name+"! Your answers were restored.");
+}
+function updateNavUI(){
+  const nav=document.getElementById("qnav"); if(nav) nav.innerHTML=navPillsHtml();
+  const pz=document.getElementById("progress-zone"); if(pz) pz.innerHTML=progressHtml();
+  const prog=document.getElementById("submit-progress");
+  if(prog) prog.textContent="Answered "+answeredCount()+" of "+TOTAL_ITEMS+" items";
+}
+function questionCard(q){
+  const tags='<div class="qtags">'+q.lessons.map(lessonTag).join("")+'<span class="tag">'+icon("file")+esc(q.type)+'</span></div>';
+  let body="";
+  if(q.n===5) body=vocabBody(q);
+  else if(q.n===8) body=orderBody(q);
+  else if(q.n===4) body=clockBody(q);
+  else if(q.n===10) body=readingBody(q);
+  else if(q.n===9) body='<div class="scene">'+sceneSVG()+'</div>'+q.items.map((it,i)=>itemHtml(q,it,i)).join("");
+  else if(q.n===3) body=partsBody(q);
+  else if(q.n===2) body=q.items.map((it,i)=>matchRow(q,it,i)).join("");
+  else body=q.items.map((it,i)=>itemHtml(q,it,i)).join("");
+  const prevDis=S.current===0, nextDis=S.current===QS.length-1;
+  return '<section class="card qcard" id="qcard">'
+    +'<div class="qhead"><span class="qnum">'+q.n+'</span><h2 class="qtitle" id="qtitle" tabindex="-1">'+esc(q.title)+'</h2></div>'
+    +tags
+    +'<p class="qinstr">'+icon("alert")+'<span>'+esc(q.instr)+'</span></p>'
+    +body
+    +'<div class="qfoot">'
+    +'<button type="button" class="btn btn-soft" data-action="prev" '+(prevDis?"disabled":"")+'>'+icon("arrowL")+'Back</button>'
+    +'<span class="spacer"></span>'
+    +'<button type="button" class="btn btn-soft" data-action="next" '+(nextDis?"disabled":"")+'>Next'+icon("arrowR")+'</button>'
+    +'<button type="button" class="btn btn-primary" data-action="submit" id="submit-btn">'+icon("check")+'Submit Exam</button>'
+    +'</div>'
+    +'<p class="submit-progress" id="submit-progress" style="margin-top:10px">Answered '+answeredCount()+' of '+TOTAL_ITEMS+' items</p>'
+    +'</section>';
+}
+function promptHtml(q,item,i){
+  return '<p class="prompt"><span class="pnum">'+(i+1)+'.</span>'+arWrap(esc(item.prompt))+'</p>';
+}
+function optsHtml(q,item){
+  const sel=getAns(q.n,item.id);
+  return '<div class="opts'+(item.two?" two":"")+'" role="group" aria-label="Answer choices">'
+    +item.opts.map((o,oi)=>'<button type="button" class="opt'+(sel===oi?" sel":"")+'" data-action="opt" data-q="'+q.n+'" data-i="'+item.id+'" data-o="'+oi+'" aria-pressed="'+(sel===oi)+'">'
+      +'<span class="letter">'+letter(oi)+'</span><span>'+esc(o)+'</span></button>').join("")
+    +'</div>';
+}
+function itemHtml(q,item,i){
+  let visual="";
+  if(item.visual && item.visual.type==="avatar") visual='<div class="avwrap">'+avatarSVG(item.visual)+'</div>';
+  return '<div class="item">'+promptHtml(q,item,i)+visual+optsHtml(q,item)+'</div>';
+}
+function matchRow(q,item,i){
+  const sel=getAns(q.n,item.id)||"";
+  const left=item.icon
+    ? '<span class="mleft"><span class="mobj-ic">'+icon(item.icon)+'</span><span>'+esc(item.prompt)+'</span></span>'
+    : '<span class="mleft"><span class="pnum" style="color:var(--teal);font-weight:800">'+(i+1)+'.</span><span>'+esc(item.prompt)+'</span></span>';
+  return '<div class="matchrow">'+left
+    +'<select class="msel'+(sel?" filled":"")+'" data-action="match" data-q="'+q.n+'" data-i="'+item.id+'" aria-label="Choose the answer for: '+esc(item.prompt)+'">'
+    +'<option value="">Choose\u2026</option>'
+    +item.opts.map(o=>'<option value="'+esc(o)+'"'+(sel===o?" selected":"")+'>'+esc(o)+'</option>').join("")
+    +'</select></div>';
+}
+function partsBody(q){
+  let html="", lastPart=null;
+  q.items.forEach((it,i)=>{
+    if(it.part && it.part!==lastPart){
+      lastPart=it.part;
+      const p=q.parts.find(x=>x.key===it.part);
+      html+='<div class="partlabel">'+esc(p.title)+'</div>';
+    }
+    html += it.kind==="match" ? matchRow(q,it,i) : itemHtml(q,it,i);
+  });
+  return html;
+}
+function clockBody(q){
+  return '<div class="clockgrid">'+q.items.map((it,i)=>
+    '<div class="clockitem"><div class="clockface">'+clockSVG(it.visual.h,it.visual.m)+'</div>'
+    +promptHtml(q,it,i)+optsHtml(q,it)+'</div>').join("")+'</div>';
+}
+function vocabBody(q){
+  let html="", lastL=0;
+  q.items.forEach(it=>{
+    if(it.lesson!==lastL){
+      lastL=it.lesson;
+      html+='<div class="vgroup"><div class="vgroup-h" style="color:'+LESSONS[it.lesson].color+'">'+icon(LESSONS[it.lesson].icon)+'Lesson '+it.lesson+' \u00b7 '+esc(LESSONS[it.lesson].name)+'</div>';
+    }
+    const val=getAns(q.n,it.id)||"";
+    html+='<div class="vocabrow"><span class="arword" dir="rtl" lang="ar">'+it.ar+'</span>'
+      +'<input type="text" data-action="vocab" data-q="'+q.n+'" data-i="'+it.id+'" value="'+esc(val)+'" placeholder="English word" autocomplete="off" autocapitalize="off" spellcheck="false" class="'+(val.trim()?"filled":"")+'" aria-label="English translation"></div>';
+    /* close group after last item of this lesson */
+    const idx=q.items.indexOf(it);
+    if(idx===q.items.length-1 || q.items[idx+1].lesson!==it.lesson) html+='</div>';
+  });
+  return html;
+}
+function orderBody(q){
+  return '<div class="orderlist" id="orderlist">'+orderCardsHtml()+'</div>';
+}
+function orderCardsHtml(){
+  const o=getOrder();
+  return o.order.map((id,pos)=>{
+    const act=QS[7].order.activities.find(a=>a.id===id);
+    return '<div class="ocard" draggable="true" data-idx="'+pos+'">'
+      +'<span class="grip">'+icon("grip")+'</span>'
+      +'<span class="onum">'+(pos+1)+'</span>'
+      +'<span class="otext">'+esc(act.text)+'</span>'
+      +'<span class="oarrows">'
+      +'<button type="button" class="obtn" data-action="ord-up" data-idx="'+pos+'" '+(pos===0?"disabled":"")+' aria-label="Move up">'+icon("arrowU")+'</button>'
+      +'<button type="button" class="obtn" data-action="ord-down" data-idx="'+pos+'" '+(pos===o.order.length-1?"disabled":"")+' aria-label="Move down">'+icon("arrowD")+'</button>'
+      +'</span></div>';
+  }).join("");
+}
+function readingBody(q){
+  const pass='<div class="passage"><p class="ptitle">'+icon("book")+'A New Friend</p>'
+    +q.passage.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div>';
+  return pass+q.items.map((it,i)=>itemHtml(q,it,i)).join("");
+}
+
+/* ---------- results ---------- */
+function reviewHtml(res, openFirst){
+  return res.perQ.map((pq,qi)=>{
+    const chip=pq.score===pq.max?"full":pq.score>0?"part":"zero";
+    const rows=pq.rows.map((r,i)=>{
+      const st=r.status==="correct"?"ok":r.status==="incorrect"?"bad":"skip";
+      const icn=r.status==="correct"?"check":r.status==="incorrect"?"x":"minus";
+      return '<div class="ritem"><span class="rstatus '+st+'">'+icon(icn)+'</span>'
+        +'<div class="rbody"><p class="rprompt">'+(i+1)+'. '+arWrap(esc(r.prompt))+'</p>'
+        +'<div class="rans"><span>Your answer: <b class="ya">'+arWrap(esc(r.student))+'</b></span>'
+        +'<span>Correct answer: <b class="ca">'+arWrap(esc(r.correctAns))+'</b></span></div>'
+        +'<p class="rexpl">'+arWrap(esc(r.item.explain))+'</p></div>'
+        +'<span class="rmarks">'+r.earned+'/1</span></div>';
+    }).join("");
+    return '<details class="card rq"'+(openFirst&&qi===0?" open":"")+'><summary>'
+      +'<span class="rqnum">'+pq.q.n+'</span><span class="rqtitle">'+esc(pq.q.title)+'</span>'
+      +'<span class="scorechip '+chip+'">'+pq.score+' / '+pq.max+'</span>'
+      +'<span class="chev">'+icon("chevD")+'</span></summary>'
+      +'<div class="ritems">'+rows+'</div></details>';
+  }).join("");
+}
+function renderResults(){
+  stopTimer();
+  const res=grade(S.answers);
+  const taken=S.endTime-S.startTime;
+  app.innerHTML =
+  '<div class="screen">'
+  +'<header class="topbar"><div class="topbar-in">'
+  +'<span class="brand"><span class="brand-badge">'+icon("grad")+'</span><span>English Exam<small>Grade 4 \u00b7 Unit 1</small></span></span>'
+  +'<span class="top-spacer"></span>'+muteBtn()
+  +'<button type="button" class="btn btn-ghost btn-sm" data-action="t-open">'+icon("lock")+'Teacher Area</button>'
+  +'</div></header>'
+  +'<main class="results-body">'
+  +'<section class="card scorehero">'
+  +ringSVG(res.percent)
+  +'<div class="scoreinfo">'
+  +'<p class="eyebrow">Exam Results</p>'
+  +'<h1 class="display">'+esc(S.name)+'</h1>'
+  +'<p class="scoreline">Score: '+res.score+' / '+res.total+' \u00b7 '+res.percent+'%</p>'
+  +'<p class="muted" style="font-size:.88rem">'+icon("clock")+' '+fmtDate(S.endTime)+' \u00b7 Time taken: '+fmtTime(taken)+'</p>'
+  +'<span class="bandmsg">'+icon("award")+bandMessage(res.percent)+'</span>'
+  +'</div></section>'
+  +'<div class="statgrid">'
+  +'<div class="stat ok"><div class="n">'+res.correct+'</div><div class="l">'+icon("check")+'Correct</div></div>'
+  +'<div class="stat bad"><div class="n">'+res.incorrect+'</div><div class="l">'+icon("x")+'Incorrect</div></div>'
+  +'<div class="stat skip"><div class="n">'+res.unanswered+'</div><div class="l">'+icon("minus")+'Unanswered</div></div>'
+  +'<div class="stat time"><div class="n">'+fmtTime(taken)+'</div><div class="l">'+icon("clock")+'Time taken</div></div>'
+  +'</div>'
+  +'<p class="dim" style="font-size:.78rem;margin-top:8px">Counts are per item \u00b7 '+TOTAL_ITEMS+' items in total.</p>'
+  +'<div class="result-actions">'
+  +'<button type="button" class="btn btn-teal" data-action="txt">'+icon("download")+'Download TXT Report</button>'
+  +'<button type="button" class="btn btn-ghost" data-action="new">'+icon("refresh")+'Start New Attempt</button>'
+  +'<button type="button" class="btn btn-soft btn-sm" id="resend-btn" data-action="resend" hidden>'+icon("refresh")+'Resend to teacher</button>'
+  +'</div>'
+  +'<p class="sheetline" id="sheet-line" data-state="idle"></p>'
+  +lessonDistHtml(res)
+  +'<h2 class="review-h">'+icon("eye")+'Your answers, correct answers and explanations</h2>'
+  +reviewHtml(res,true)
+  +'<div style="height:26px"></div>'
+  +'</main>'+contactStrip()+'</div>';
+  /* animate ring + percent */
+  requestAnimationFrame(()=>{
+    const fg=document.getElementById("ring-fg");
+    if(fg) fg.style.strokeDashoffset=fg.getAttribute("data-target");
+    const pctEl=document.getElementById("ring-pct");
+    if(pctEl){
+      const target=res.percent, t0=performance.now();
+      const step=t=>{ const k=Math.min(1,(t-t0)/1000); pctEl.textContent=(Math.round(target*k*10)/10)+"%"; if(k<1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }
+  });
+  setSheetStatus(initialSheetStatus());
+  window.scrollTo(0,0);
+}
+
+/* ---------- teacher ---------- */
+function renderTeacherGate(){
+  stopTimer();
+  app.innerHTML =
+  '<div class="screen">'
+  +'<header class="topbar"><div class="topbar-in">'
+  +'<span class="brand"><span class="brand-badge">'+icon("grad")+'</span><span>English Exam<small>Grade 4 \u00b7 Unit 1</small></span></span>'
+  +'<span class="top-spacer"></span>'+muteBtn()+'</div></header>'
+  +'<main class="wrap"><section class="card tgate" id="tgate">'
+  +'<span class="lockbadge">'+icon("lock")+'</span>'
+  +'<h1>Teacher Area</h1>'
+  +'<p>Enter the teacher password to open the answer key, marking criteria and student attempts.</p>'
+  +'<div class="field"><label for="tpass">'+icon("lock")+'Password</label>'
+  +'<input id="tpass" type="password" autocomplete="off" placeholder="Teacher password"></div>'
+  +'<button type="button" class="btn btn-primary" data-action="t-unlock" style="width:100%">'+icon("eye")+'Unlock Teacher Area</button>'
+  +'<p class="terror" id="terror"></p>'
+  +'<button type="button" class="btn btn-ghost btn-sm" data-action="t-back">'+icon("arrowL")+'Back</button>'
+  +'<p class="tnote">This is a static page: the password is a local interface barrier only, not server-side security. Anyone with the page source can read the key.</p>'
+  +'</section></main>'+contactStrip()+'</div>';
+  const inp=document.getElementById("tpass");
+  inp.addEventListener("keydown",e=>{ if(e.key==="Enter") tryUnlock(); });
+  inp.focus();
+}
+function keyTableHtml(q){
+  const rows=q.items.map((it,i)=>{
+    let promptCell="", ansCell="";
+    if(it.kind==="vocab"){ promptCell=arWrap(it.ar)+' <span class="dim">(L'+it.lesson+')</span>'; ansCell=esc(it.display)+'<br><span class="dim" style="font-size:.75rem">Accepted: '+it.accept.map(esc).join(", ")+'</span>'; }
+    else if(it.kind==="mc"){ promptCell=esc(it.prompt); ansCell=letter(it.ans)+") "+esc(it.opts[it.ans]); }
+    else if(it.kind==="match"){ promptCell=esc(it.prompt); ansCell=esc(it.ans); }
+    else if(it.kind==="pos"){ promptCell="Position "+(it.pos+1); ansCell=esc(actText(q.order.correct[it.pos])); }
+    return '<tr><td>'+(i+1)+'</td><td>'+promptCell+'</td><td class="anscell">'+ansCell+'</td><td>1</td><td>'+arWrap(esc(it.explain))+(it.ref?'<br><span class="dim" style="font-size:.75rem">'+esc(it.ref)+'</span>':"")+'</td></tr>';
+  }).join("");
+  return '<div class="tablewrap"><table class="keytable"><thead><tr><th>#</th><th>Item</th><th>Correct answer</th><th>Marks</th><th>Explanation / source</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+}
+function renderTeacher(){
+  stopTimer();
+  const attempts=loadAttempts();
+  let content="";
+  if(teacherTab==="key"){
+    content='<section class="card panel" style="margin-top:0"><h2>'+icon("file")+'Marking overview</h2>'
+      +'<p class="muted" style="font-size:.9rem">Total: <b style="color:var(--ink)">'+TOTAL_MARKS+' marks</b> across 10 questions and '+TOTAL_ITEMS+' items (1 mark per item). No negative marking. Question 8 awards partial credit (1 mark per activity in its correct position). Question 5 requires correct spelling; capitalization, extra spaces and leading articles are ignored, and the listed alternatives are accepted. Unanswered items score 0. Difficulty progresses from everyday language (Q1\u20132) to reading and inference (Q10).</p></section>'
+      +QS.map(q=>'<section class="card keyq"><div class="keyq-h"><span class="rqnum">'+q.n+'</span><b>'+esc(q.title)+'</b>'
+        +q.lessons.map(lessonTag).join("")+'<span class="tag">'+esc(q.type)+'</span></div>'
+        +'<div class="keymeta"><span>'+icon("book")+'Skill: '+esc(q.skill)+'</span>'
+        +'<span>'+icon("file")+'Curriculum: '+esc(q.ref)+'</span>'
+        +'<span>'+icon("alert")+'Marking: '+esc(q.marking)+'</span></div>'
+        +keyTableHtml(q)+'</section>').join("")
+      +'<div class="result-actions"><button type="button" class="btn btn-teal" data-action="t-print-key">'+icon("printer")+'Print Answer Key</button></div>';
+  } else {
+    if(attempts.length===0){
+      content='<section class="card empty">'+icon("file")+'<p>No student attempts have been submitted on this device yet.</p></section>';
+    } else {
+      const rows=attempts.map((a,i)=>{
+        const res=grade(a.answers);
+        const detail = openAttempt===i ? '<tr><td colspan="9" style="white-space:normal"><div class="attempt-detail">'+reviewHtml(res,false)+'</div></td></tr>' : "";
+        return '<tr><td class="num">'+(i+1)+'</td><td>'+esc(a.name)+'</td>'
+          +'<td class="num">'+res.score+'/'+res.total+'</td><td class="num">'+res.percent+'%</td>'
+          +'<td class="num" style="color:var(--green)">'+res.correct+'</td>'
+          +'<td class="num" style="color:var(--red)">'+res.incorrect+'</td>'
+          +'<td class="num">'+res.unanswered+'</td>'
+          +'<td class="num">'+fmtTime(a.endTime-a.startTime)+'</td>'
+          +'<td><span style="display:flex;gap:6px"><button type="button" class="btn btn-soft btn-sm" data-action="t-view" data-idx="'+i+'">'+icon("eye")+(openAttempt===i?"Hide":"View")+'</button>'
+          +'<button type="button" class="btn btn-soft btn-sm" data-action="t-print-att" data-idx="'+i+'">'+icon("printer")+'Print</button></span></td></tr>'+detail;
+      }).join("");
+      content='<div class="tablewrap card" style="border-radius:14px"><table class="attempt-t"><thead><tr>'
+        +'<th>#</th><th>Student</th><th>Score</th><th>%</th><th>Correct</th><th>Incorrect</th><th>Unanswered</th><th>Time</th><th>Actions</th>'
+        +'</tr></thead><tbody>'+rows+'</tbody></table></div>'
+        +'<p class="dim" style="font-size:.78rem;margin-top:10px">'+attempts.length+' attempt(s) stored locally on this device (most recent last).</p>';
+    }
+  }
+  app.innerHTML =
+  '<div class="screen">'
+  +'<header class="topbar"><div class="topbar-in">'
+  +'<span class="brand"><span class="brand-badge">'+icon("lock")+'</span><span>Teacher Area<small>Grade 4 \u00b7 Unit 1</small></span></span>'
+  +'<span class="top-spacer"></span>'+muteBtn()
+  +'<button type="button" class="btn btn-ghost btn-sm" data-action="t-exit">'+icon("arrowL")+'Exit Teacher Area</button>'
+  +'</div></header>'
+  +'<main class="teacher-body">'
+  +'<div class="tabs">'
+  +'<button type="button" class="tab'+(teacherTab==="key"?" on":"")+'" data-action="t-tab" data-tab="key">'+icon("file")+' Answer Key & Marking</button>'
+  +'<button type="button" class="tab'+(teacherTab==="att"?" on":"")+'" data-action="t-tab" data-tab="att">'+icon("users")+' Student Attempts ('+attempts.length+')</button>'
+  +'</div>'+content
+  +'<p class="tnote" style="margin-top:18px">Static page: the password is a local interface barrier only, not server-side security. The answer key is part of the page source.</p>'
+  +'</main>'+contactStrip()+'</div>';
+}
+function printKeyHtml(){
+  let h='<h1>Grade 4 English Exam \u2014 Unit 1 (Lessons 1\u20136)</h1>'
+    +'<p class="pmeta">Teacher Answer Key & Marking Criteria \u00b7 Total: '+TOTAL_MARKS+' marks \u00b7 '+TOTAL_ITEMS+' items (1 mark each) \u00b7 Printed '+fmtDate(Date.now())+'</p>'
+    +'<p class="pmeta">No negative marking. Q8: partial credit, 1 mark per activity in its correct position. Q5: correct spelling required; capitalization, extra spaces and leading articles ignored; listed alternatives accepted.</p>';
+  QS.forEach(q=>{
+    h+='<h2>Question '+q.n+' \u2014 '+esc(q.title)+' ['+q.items.length+' marks]</h2>'
+      +'<p class="pmeta">Lessons: '+q.lessons.join(", ")+' \u00b7 Type: '+esc(q.type)+' \u00b7 Skill: '+esc(q.skill)+'<br>Curriculum: '+esc(q.ref)+'<br>Marking: '+esc(q.marking)+'</p>'
+      +'<table><thead><tr><th>#</th><th>Item</th><th>Correct answer</th><th>Marks</th><th>Explanation</th></tr></thead><tbody>';
+    q.items.forEach((it,i)=>{
+      let pc="",ac="";
+      if(it.kind==="vocab"){ pc=arWrap(it.ar)+" (L"+it.lesson+")"; ac=esc(it.display)+" \u00b7 accepted: "+it.accept.map(esc).join(", "); }
+      else if(it.kind==="mc"){ pc=esc(it.prompt); ac=letter(it.ans)+") "+esc(it.opts[it.ans]); }
+      else if(it.kind==="match"){ pc=esc(it.prompt); ac=esc(it.ans); }
+      else { pc="Position "+(it.pos+1); ac=esc(actText(q.order.correct[it.pos])); }
+      h+='<tr><td>'+(i+1)+'</td><td>'+pc+'</td><td>'+ac+'</td><td>1</td><td>'+arWrap(esc(it.explain))+'</td></tr>';
+    });
+    h+='</tbody></table>';
+  });
+  h+='<p class="pfoot">Prepared by Eng. Somer Shaheen \u00b7 Phone: 0930215022 \u00b7 WhatsApp: https://wa.me/963930215022</p>';
+  return h;
+}
+function printAttemptHtml(a){
+  const res=grade(a.answers);
+  let h='<h1>Grade 4 English Exam \u2014 Unit 1 (Lessons 1\u20136)</h1>'
+    +'<p class="pmeta">Student Report \u00b7 Teacher Copy</p>'
+    +'<table><tbody>'
+    +'<tr><th>Student name</th><td>'+esc(a.name)+'</td><th>Date</th><td>'+fmtDate(a.endTime)+'</td></tr>'
+    +'<tr><th>Score</th><td>'+res.score+' / '+res.total+' ('+res.percent+'%)</td><th>Time taken</th><td>'+fmtTime(a.endTime-a.startTime)+'</td></tr>'
+    +'<tr><th>Correct</th><td>'+res.correct+'</td><th>Incorrect / Unanswered</th><td>'+res.incorrect+' / '+res.unanswered+'</td></tr>'
+    +'</tbody></table>';
+  res.perQ.forEach(pq=>{
+    h+='<h2>Question '+pq.q.n+' \u2014 '+esc(pq.q.title)+' ['+pq.score+'/'+pq.max+']</h2>';
+    pq.rows.forEach((r,i)=>{
+      const cls=r.status==="correct"?"ok":r.status==="incorrect"?"bad":"skip";
+      h+='<div class="pitem"><span class="lbl">'+(i+1)+'. '+arWrap(esc(r.prompt))+'</span><br>'
+        +'Your answer: '+arWrap(esc(r.student))+' \u00b7 Correct answer: '+arWrap(esc(r.correctAns))+' \u00b7 <span class="'+cls+'">Marks: '+r.earned+'/1 ('+r.status+')</span><br>'
+        +'<span>Explanation: '+arWrap(esc(r.item.explain))+'</span></div>';
+    });
+  });
+  h+='<p class="pfoot">Prepared by Eng. Somer Shaheen \u00b7 Phone: 0930215022 \u00b7 WhatsApp: https://wa.me/963930215022</p>';
+  return h;
+}
+
+
+/* ================= PLATFORM ADDITIONS =================
+   Pre-submission review, lesson distribution and Google Sheets delivery.
+   These provide the repository's platform functionality; the source design,
+   questions, choices, answers, explanations and marks above are untouched. */
+
+/* ---------- lesson attribution & distribution ---------- */
+function itemLesson(q, item, index){
+  if(typeof item.lesson === "number") return item.lesson;
+  if(q.lessons.length === 1) return q.lessons[0];
+  return q.lessons[index] || q.lessons[0];
+}
+function lessonTotals(res){
+  const map = {};
+  Object.keys(LESSONS).forEach(function(n){
+    map[n] = { n:Number(n), title:LESSONS[n].name, color:LESSONS[n].color, icon:LESSONS[n].icon, awarded:0, max:0 };
+  });
+  res.perQ.forEach(function(pq){
+    pq.rows.forEach(function(r, i){
+      const n = itemLesson(pq.q, r.item, i);
+      if(map[n]){ map[n].max += 1; map[n].awarded += r.earned; }
+    });
+  });
+  return Object.keys(map).map(function(n){ return map[n]; });
+}
+function lessonDistHtml(res){
+  const rows = lessonTotals(res).map(function(L){
+    const pctv = L.max ? Math.round(L.awarded / L.max * 100) : 0;
+    return '<div class="ldRow">'
+      +'<span class="ldName">'+icon(L.icon)+'<b style="color:'+L.color+'">Lesson '+L.n+'</b><span class="dim">'+esc(L.title)+'</span></span>'
+      +'<div class="progress ldBar"><div class="progress-fill" style="width:'+pctv+'%;background:linear-gradient(90deg,'+L.color+','+L.color+'cc)"></div></div>'
+      +'<span class="ldScore">'+L.awarded+' / '+L.max+'</span>'
+      +'</div>';
+  }).join("");
+  return '<section class="card ldCard"><h2 class="review-h">'+icon("list")+'Marks by lesson</h2>'+rows
+    +'<p class="dim" style="font-size:.78rem;margin-top:10px">One mark per item \u00b7 '+TOTAL_MARKS+' marks across Lessons 1\u20136.</p></section>';
+}
+
+/* ---------- pre-submission review (never reveals answers) ---------- */
+function preReviewHtml(){
+  const answered = answeredCount();
+  const rows = QS.map(function(q, i){
+    const p = qProgress(q);
+    const cls = p.done === p.total ? "done" : p.done > 0 ? "part" : "open";
+    const label = p.done === p.total ? "Answered" : p.done > 0 ? "Partly answered" : "Not answered";
+    return '<button type="button" class="preRow" data-action="pre-jump" data-q="'+i+'">'
+      +'<span class="rqnum">'+q.n+'</span>'
+      +'<span class="preTitle">'+esc(q.title)+'</span>'
+      +'<span class="preCount dim">'+p.done+' / '+p.total+'</span>'
+      +'<span class="prechip '+cls+'">'+label+'</span></button>';
+  }).join("");
+  return '<div class="premodal" id="premodal" role="dialog" aria-modal="true" aria-labelledby="premodal-title">'
+    +'<section class="card">'
+    +'<h2 class="review-h" id="premodal-title">'+icon("eye")+'Review before you submit</h2>'
+    +'<p class="muted" style="font-size:.92rem">Answered <b style="color:var(--ink)">'+answered+' of '+TOTAL_ITEMS+'</b> items across 10 questions. This screen only shows which questions are answered \u2014 no answers or explanations are revealed before you submit.</p>'
+    +'<div class="prelist">'+rows+'</div>'
+    +'<div class="preActions">'
+    +'<button type="button" class="btn btn-ghost" data-action="pre-close">'+icon("arrowL")+'Go back and keep working</button>'
+    +'<button type="button" class="btn btn-primary" data-action="pre-confirm">'+icon("check")+'Submit Exam</button>'
+    +'</div></section></div>';
+}
+function openPreReview(){
+  if(!S || S.submitted) return;
+  closePreReview();
+  document.body.insertAdjacentHTML("beforeend", preReviewHtml());
+  const first = document.querySelector('#premodal [data-action="pre-close"]');
+  if(first) first.focus();
+}
+function closePreReview(){
+  const m = document.getElementById("premodal");
+  if(m && m.parentNode) m.parentNode.removeChild(m);
+}
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape") closePreReview();
+});
+
+/* ---------- Google Sheets delivery (12-field contract, grade5-math-unit1 reference) ---------- */
+const SHEET_CFG = Object.assign({
+  url: SHEETS_URL,
+  token: SHEETS_TOKEN,
+  retryDelays: [2000, 5000],
+  timeoutMs: 30000
+}, (typeof window !== "undefined" && window.__sheetsOverride) || {});
+const PENDING_PREFIX = "pending:" + EXAM_ID + ":";
+function pendingKey(attemptId){ return PENDING_PREFIX + attemptId; }
+function newAttemptId(){
+  try{ if(window.crypto && typeof window.crypto.randomUUID === "function") return window.crypto.randomUUID(); }catch(e){}
+  const r = function(){ return Math.random().toString(36).slice(2, 10); };
+  return Date.now() + "-" + r() + r();
+}
+function gradeLabelOf(p){
+  if(p >= 90) return "A";
+  if(p >= 80) return "B";
+  if(p >= 70) return "C";
+  if(p >= 60) return "D";
+  return "F";
+}
+function buildPayload(attemptId, res){
+  let full = 0, partial = 0, wrong = 0;
+  res.perQ.forEach(function(pq){
+    if(pq.score === pq.max) full++;
+    else if(pq.score > 0) partial++;
+    else wrong++;
+  });
+  const details = [];
+  res.perQ.forEach(function(pq){
+    pq.rows.forEach(function(r, i){
+      details.push({
+        q: pq.q.n,
+        qTitle: pq.q.title,
+        lessons: pq.q.lessons.map(function(n){ return LESSONS[n].name; }).join(" + "),
+        label: String(i + 1),
+        status: r.status,
+        awarded: r.earned,
+        marks: 1,
+        studentAnswer: r.student,
+        correctAnswer: r.correctAns
+      });
+    });
+  });
+  return {
+    token: SHEET_CFG.token,
+    attemptId: attemptId,
+    examId: EXAM_ID,
+    examTitle: EXAM_TITLE,
+    studentName: S.name,
+    startAt: new Date(S.startTime).toISOString(),
+    submitAt: new Date(S.endTime).toISOString(),
+    elapsedSec: Math.max(0, Math.floor((S.endTime - S.startTime) / 1000)),
+    summary: {
+      total: res.score,
+      max: res.total,
+      percentage: res.percent,
+      gradeLabel: gradeLabelOf(res.percent),
+      fullQuestions: full,
+      partialQuestions: partial,
+      wrongQuestions: wrong,
+      correctSubparts: res.correct,
+      partialSubparts: 0,
+      wrongSubparts: res.incorrect,
+      unansweredSubparts: res.unanswered
+    },
+    lessons: lessonTotals(res).map(function(L){
+      return { title: "Lesson " + L.n + " \u00b7 " + L.title, awarded: L.awarded, max: L.max };
+    }),
+    details: details,
+    reportText: buildTxt(res, S.name, S.startTime, S.endTime)
+  };
+}
+function sheetPostOnce(body){
+  return new Promise(function(resolve){
+    let settled = false;
+    const done = function(ok){ if(!settled){ settled = true; resolve(ok); } };
+    let ctrl = null;
+    try{ ctrl = (typeof AbortController === "function") ? new AbortController() : null; }catch(e){}
+    const timer = setTimeout(function(){
+      try{ if(ctrl) ctrl.abort(); }catch(e){}
+      done(false);
+    }, SHEET_CFG.timeoutMs);
+    try{
+      fetch(SHEET_CFG.url, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: body,
+        redirect: "follow",
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function(r){ return r.text(); }).then(function(t){
+        let ok = false;
+        try{ const d = JSON.parse(t); ok = d.ok === true || d.duplicate === true; }catch(e){}
+        clearTimeout(timer);
+        done(ok);
+      }, function(){
+        clearTimeout(timer);
+        done(false);
+      });
+    }catch(e){ clearTimeout(timer); done(false); }
+  });
+}
+async function sheetDeliver(payload){
+  const body = JSON.stringify(payload);
+  try{
+    for(let i = 0; i < SHEET_CFG.retryDelays.length + 1; i++){
+      if(i > 0) await new Promise(function(r){ setTimeout(r, SHEET_CFG.retryDelays[i - 1]); });
+      if(await sheetPostOnce(body)) return true;
+    }
+  }catch(e){}
+  return false;
+}
+function savePending(payload){
+  try{ localStorage.setItem(pendingKey(payload.attemptId), JSON.stringify(payload)); }catch(e){}
+}
+function dropPending(attemptId){
+  try{ localStorage.removeItem(pendingKey(attemptId)); }catch(e){}
+}
+function loadPending(attemptId){
+  try{ const raw = localStorage.getItem(pendingKey(attemptId)); return raw ? JSON.parse(raw) : null; }catch(e){ return null; }
+}
+function pendingIds(){
+  const out = [];
+  try{
+    for(let i = 0; i < localStorage.length; i++){
+      const key = localStorage.key(i);
+      if(key && key.indexOf(PENDING_PREFIX) === 0) out.push(key.slice(PENDING_PREFIX.length));
+    }
+  }catch(e){}
+  return out;
+}
+function deliverWithExitWatch(payload){
+  const onHide = function(){ savePending(payload); };
+  const onVis = function(){ if(document.visibilityState === "hidden") savePending(payload); };
+  try{
+    window.addEventListener("pagehide", onHide);
+    document.addEventListener("visibilitychange", onVis);
+  }catch(e){}
+  return sheetDeliver(payload).then(function(ok){
+    try{
+      window.removeEventListener("pagehide", onHide);
+      document.removeEventListener("visibilitychange", onVis);
+    }catch(e){}
+    return ok;
+  });
+}
+let sending = false;
+function setSheetStatus(state){
+  const el = document.getElementById("sheet-line");
+  if(!el) return;
+  el.setAttribute("data-state", state);
+  const btn = document.getElementById("resend-btn");
+  if(state === "sending"){ el.textContent = "Sending result to the teacher\u2026"; if(btn) btn.hidden = true; }
+  else if(state === "sent"){ el.textContent = "Result delivered to the teacher."; if(btn) btn.hidden = true; }
+  else if(state === "failed"){ el.textContent = "Not sent yet \u2014 saved on this device. Use Resend to try again."; if(btn) btn.hidden = false; }
+  else { el.textContent = ""; if(btn) btn.hidden = true; }
+}
+function initialSheetStatus(){
+  if(!S || !S.submitted || !S.attemptId) return "idle";
+  if(sending) return "sending";
+  return loadPending(S.attemptId) ? "failed" : "sent";
+}
+function deliverCurrent(){
+  if(!S || !S.submitted || !S.attemptId || sending) return Promise.resolve(false);
+  const payload = buildPayload(S.attemptId, grade(S.answers));
+  sending = true;
+  setSheetStatus("sending");
+  return deliverWithExitWatch(payload).then(function(ok){
+    sending = false;
+    if(ok){ dropPending(payload.attemptId); setSheetStatus("sent"); }
+    else { savePending(payload); setSheetStatus("failed"); }
+    return ok;
+  });
+}
+function retryPending(){
+  if(sending) return Promise.resolve(0);
+  const ids = pendingIds();
+  let chain = Promise.resolve(0);
+  ids.forEach(function(id){
+    chain = chain.then(function(sent){
+      const stored = loadPending(id);
+      if(!stored) return sent;
+      stored.token = SHEET_CFG.token;
+      return deliverWithExitWatch(stored).then(function(ok){
+        if(ok){ dropPending(id); if(S && S.attemptId === id) setSheetStatus("sent"); return sent + 1; }
+        if(S && S.attemptId === id) setSheetStatus("failed");
+        return sent;
+      });
+    });
+  });
+  return chain;
+}
+
+/* ================= BOOT: events & initialization ================= */
+function startExam(){
+  const inp=document.getElementById("student-name");
+  const name=inp?inp.value.trim():"";
+  if(!name) return;
+  S=freshState();
+  S.name=name;
+  S.startTime=Date.now();
+  S.answers[orderKey()]={order:QS[7].order.initial.slice(), touched:false};
+  saveState();
+  playStart();
+  renderExam(false);
+  window.scrollTo(0,0);
+}
+function submitExam(){
+  if(!S || S.submitted) return;
+  closePreReview();
+  S.endTime=Date.now();
+  S.submitted=true;
+  S.attemptId=S.attemptId||newAttemptId();
+  saveState();
+  pushAttempt({name:S.name, startTime:S.startTime, endTime:S.endTime, answers:JSON.parse(JSON.stringify(S.answers))});
+  playSubmit();
+  renderResults();
+  deliverCurrent();
+}
+function navTo(i){
+  if(!S || i<0 || i>=QS.length) return;
+  S.current=i; saveState();
+  const wrap=document.getElementById("qcard-wrap");
+  if(wrap){ wrap.innerHTML=questionCard(QS[i]); }
+  updateNavUI();
+  window.scrollTo({top:0,behavior:"smooth"});
+  const t=document.getElementById("qtitle"); if(t) t.focus({preventScroll:true});
+}
+function moveOrder(idx, dir){
+  const o=getOrder();
+  const j=idx+dir;
+  if(j<0 || j>=o.order.length) return;
+  const tmp=o.order[idx]; o.order[idx]=o.order[j]; o.order[j]=tmp;
+  o.touched=true; saveState();
+  const list=document.getElementById("orderlist");
+  if(list) list.innerHTML=orderCardsHtml();
+  updateNavUI();
+}
+function tryUnlock(){
+  const inp=document.getElementById("tpass");
+  const err=document.getElementById("terror");
+  if(inp && inp.value===TEACHER_PASSWORD){
+    teacherTab="key"; openAttempt=-1;
+    renderTeacher();
+    toast("Teacher Area unlocked");
+  } else {
+    if(err) err.textContent="Incorrect password. Try again.";
+    const g=document.getElementById("tgate");
+    if(g){ g.classList.remove("shake"); void g.offsetWidth; g.classList.add("shake"); }
+    if(inp){ inp.value=""; inp.focus(); }
+  }
+}
+function exitTeacher(){
+  if(S && S.submitted) renderResults(); else renderWelcome();
+}
+
+document.addEventListener("click", function(e){
+  const el=e.target.closest ? e.target.closest("[data-action]") : null;
+  if(!el) return;
+  const action=el.getAttribute("data-action");
+  if(action=="start") startExam();
+  else if(action=="submit") openPreReview();
+  else if(action==="pre-close") closePreReview();
+  else if(action==="pre-confirm") submitExam();
+  else if(action==="pre-jump"){ const qi=parseInt(el.getAttribute("data-q"),10); closePreReview(); navTo(qi); }
+  else if(action==="resend") deliverCurrent();
+  else if(action==="prev") navTo(S.current-1);
+  else if(action==="next") navTo(S.current+1);
+  else if(action==="nav") navTo(parseInt(el.getAttribute("data-q"),10));
+  else if(action==="opt"){
+    const qn=parseInt(el.getAttribute("data-q"),10), id=el.getAttribute("data-i"), oi=parseInt(el.getAttribute("data-o"),10);
+    setAns(qn,id,oi);
+    document.querySelectorAll("[data-action='opt'][data-q='"+qn+"'][data-i='"+id+"']").forEach(b=>{
+      const on=parseInt(b.getAttribute("data-o"),10)===oi;
+      b.classList.toggle("sel",on); b.setAttribute("aria-pressed",on?"true":"false");
+    });
+    updateNavUI();
+  }
+  else if(action==="mute") toggleMute();
+  else if(action==="ord-up") moveOrder(parseInt(el.getAttribute("data-idx"),10),-1);
+  else if(action==="ord-down") moveOrder(parseInt(el.getAttribute("data-idx"),10),1);
+  else if(action==="t-open"){ teacherReturn=(S&&S.submitted)?"results":"welcome"; renderTeacherGate(); }
+  else if(action==="t-unlock") tryUnlock();
+  else if(action==="t-back" || action==="t-exit") exitTeacher();
+  else if(action==="t-tab"){ teacherTab=el.getAttribute("data-tab"); openAttempt=-1; renderTeacher(); }
+  else if(action==="t-view"){ const i=parseInt(el.getAttribute("data-idx"),10); openAttempt=(openAttempt===i)?-1:i; renderTeacher(); }
+  else if(action==="t-print-att"){ const a=loadAttempts()[parseInt(el.getAttribute("data-idx"),10)]; if(a) printDoc(printAttemptHtml(a)); }
+  else if(action==="t-print-key") printDoc(printKeyHtml());
+  else if(action==="txt") downloadTxt();
+  else if(action==="new"){ safeDel(STORE_STATE); S=null; renderWelcome(); toast("New attempt ready. Good luck!"); }
+});
+document.addEventListener("change", function(e){
+  const el=e.target;
+  if(el.matches && el.matches("select[data-action='match']")){
+    setAns(parseInt(el.getAttribute("data-q"),10), el.getAttribute("data-i"), el.value);
+    el.classList.toggle("filled", el.value!=="");
+    updateNavUI();
+  }
+});
+document.addEventListener("input", function(e){
+  const el=e.target;
+  if(el.matches && el.matches("input[data-action='vocab']")){
+    setAns(parseInt(el.getAttribute("data-q"),10), el.getAttribute("data-i"), el.value);
+    el.classList.toggle("filled", el.value.trim()!=="");
+    updateNavUI();
+  }
+});
+
+/* drag & drop for the ordering question */
+let dragIdx=null;
+document.addEventListener("dragstart", function(e){
+  const card=e.target.closest ? e.target.closest(".ocard") : null;
+  if(!card) return;
+  dragIdx=parseInt(card.getAttribute("data-idx"),10);
+  card.classList.add("dragging");
+  if(e.dataTransfer){ try{ e.dataTransfer.setData("text/plain",String(dragIdx)); e.dataTransfer.effectAllowed="move"; }catch(err){} }
+});
+document.addEventListener("dragover", function(e){
+  const card=e.target.closest ? e.target.closest(".ocard") : null;
+  if(!card || dragIdx===null) return;
+  e.preventDefault();
+  card.classList.add("dragover");
+});
+document.addEventListener("dragleave", function(e){
+  const card=e.target.closest ? e.target.closest(".ocard") : null;
+  if(card) card.classList.remove("dragover");
+});
+document.addEventListener("drop", function(e){
+  const card=e.target.closest ? e.target.closest(".ocard") : null;
+  if(!card || dragIdx===null) return;
+  e.preventDefault();
+  const to=parseInt(card.getAttribute("data-idx"),10);
+  const o=getOrder();
+  if(to!==dragIdx && to>=0 && to<o.order.length){
+    const moved=o.order.splice(dragIdx,1)[0];
+    o.order.splice(to,0,moved);
+    o.touched=true; saveState();
+    const list=document.getElementById("orderlist");
+    if(list) list.innerHTML=orderCardsHtml();
+    updateNavUI();
+  }
+  dragIdx=null;
+});
+document.addEventListener("dragend", function(){
+  dragIdx=null;
+  document.querySelectorAll(".ocard").forEach(c=>c.classList.remove("dragging","dragover"));
+});
+
+/* init */
+buildDoodles();
+S=loadState();
+if(S && S.submitted && S.endTime){ renderResults(); }
+else if(S && S.startTime && S.name){ getOrder(); renderExam(true); }
+else { S=null; renderWelcome(); }
+
+/* resend any result that previously failed to reach the teacher (same attemptId) */
+retryPending();
+
+/* test hook (not part of the student UI) */
+window.__exam={QS:QS, TOTAL_ITEMS:TOTAL_ITEMS, TOTAL_MARKS:TOTAL_MARKS, LESSONS:LESSONS,
+  grade:grade, normalizeVocab:normalizeVocab, vocabCorrect:vocabCorrect,
+  lessonTotals:lessonTotals, buildPayload:buildPayload, sheetCfg:SHEET_CFG,
+  attemptIdOf:function(){ return S && S.attemptId ? S.attemptId : null; },
+  pendingIds:pendingIds, getState:function(){return S;}};
+
+</script>
+</body>
+</html>
