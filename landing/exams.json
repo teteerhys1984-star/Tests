@@ -229,6 +229,13 @@
       "subject": "english",
       "title": "Grade 4 English L1-6",
       "addedAt": "04-12-2026"
+    },
+    "grade-8-chem-l1-to-3": {
+      "grade": 8,
+      "semester": 1,
+      "subject": "chemistry",
+      "title": "Grade 8 Chem L1-3",
+      "addedAt": "04-12-2026"
     }
   }
 }
