@@ -2,7 +2,9 @@
 
 All results below were **actually executed** on 04-12-2026 in the repository sandbox
 (Node v22.22.3, npm 10.9.8, Python 3.11.2) on branch `arena/e1272769-tests`
-(branched from the latest `main` at `d06530b`).
+(branched from `main` at `d06530b`; **merged with the latest `main` at `48aecf3`**
+before the PR — which brought in PR #63 and the `5th-Math-U1-U2-L1-3` source
+exclusion — and re-verified end-to-end afterwards).
 
 ## 1. TypeScript
 
@@ -51,7 +53,7 @@ node landing/tests/gate.test.mjs           # global gate behaviour (unchanged)
 
 **Result: PASS**
 
-- `test_generate.py`: **57 tests OK** — card placed under **Grade 4 → الفصل الأول → English** with title `Grade 4 English L1-6` and fixed `addedAt` `04-12-2026`, stable across rebuilds, absent from every other grade/semester; all previously existing classes still pass.
+- `test_generate.py`: **58 tests OK** — card placed under **Grade 4 → الفصل الأول → English** with title `Grade 4 English L1-6` and fixed `addedAt` `04-12-2026`, stable across rebuilds, absent from every other grade/semester; all previously existing classes still pass.
 - `test_build_exams.py`: **6 tests OK** — `4th-Eng-L1-6` skipped by both the `deploy.yml` script and `build-exams.sh` (fixture + real-repo parity), `grade-4-english-l1-to-l6` discovered and built, source-folder integrity assertions extended, `bash -n` syntax valid.
 - `gate.test.mjs`: **10 pass / 0 fail** (global password behaviour untouched).
 
@@ -65,11 +67,13 @@ python3 landing/tests/test_build_exams.py  # RealBuiltSiteExclusion executes
 
 **Result: PASS**
 
-- All **54 exam projects** built; `_site/grade-4-english-l1-to-l6/index.html` present.
+- All **59 exam folders** built into `_site` (including the exams merged from
+  the latest `main`); `_site/grade-4-english-l1-to-l6/index.html` present.
 - `_site/4th-Eng-L1-6` does **not** exist; no `href="./4th-Eng-L1-6/"` anywhere in the index.
 - `_site/index.html` links `./grade-4-english-l1-to-l6/` with title `Grade 4 English L1-6`.
-- `test_generate.py`: **57/57 OK** with the real site (RealSite checks executed, not skipped).
-- `test_build_exams.py`: **6/6 OK** (exclusion + presence assertions against the real `_site`).
+- `test_generate.py`: **58/58 OK** with the real site (RealSite checks executed, not skipped).
+- `test_build_exams.py`: **6/6 OK** (exclusion + presence assertions against the real `_site`;
+  `4th-Eng-L1-6` **and** the newly merged `5th-Math-U1-U2-L1-3` both absent from `_site`).
 
 ## 6. Site verifier
 
@@ -77,11 +81,12 @@ python3 landing/tests/test_build_exams.py  # RealBuiltSiteExclusion executes
 python3 landing/scripts/verify-site.py _site
 ```
 
-**Result: 677 / 678 checks pass.** The single failure is **pre-existing and
-unrelated to this PR**: `grade-4-english-curriculum1n5-exam-23-11-2026` does not
-embed its folder name / `EXAM_ID` anywhere in its source or build (verified by
-grep), so the verifier's `EXAM_ID` presence check can never pass for it on `main`
-either. That unrelated exam was **not** modified, per scope rules.
+**Result: 694 / 696 checks pass.** The 2 failures are **pre-existing and
+unrelated to this PR**: `grade-4-english-curriculum1n5-exam-23-11-2026` and
+`8th-Chem-L1-3` do not embed their folder name / `EXAM_ID` anywhere in their
+sources or builds (verified by grep), so the verifier's `EXAM_ID` presence check
+can never pass for them on `main` either. Those unrelated exams were **not**
+modified, per scope rules.
 
 ## 7. Source integrity
 
