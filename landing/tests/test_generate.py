@@ -1199,5 +1199,43 @@ class AddedAtDateFeature(Landing):
         self.assertIn('class="exam-card__date" dir="ltr">15-12-2026<', page)
 
 
+class Grade5EnglishGrammar1To5And16To18Index(Landing):
+    """اختبار قواعد الإنجليزية التأسيسي للصف الخامس 1~~5 & 16~~18 — الصف الخامس ← الفصل الأول ← الإنجليزية."""
+
+    FOLDER = "grade-5-english-grammar-1-to-5-and-16-to-18"
+    SOURCE = "5th-English-Grammar-1-7-16-17-18"
+    TITLE = "Grade 5 English Grammar 1~~5 & 16~~18"
+    ESCAPED_TITLE = "Grade 5 English Grammar 1~~5 &amp; 16~~18"
+
+    def test_card_placement_title_and_fixed_added_date(self):
+        page = self.build([(self.FOLDER, "placeholder")])
+        self.assertIn('id="view-exams-5-s1-english"', page)
+        self.assertEqual(self.exam_cards(page, 5, "s1", "english"), [self.FOLDER])
+        card = re.search(
+            r'<a class="exam-card\b[^>]*href="\./' + re.escape(self.FOLDER) + r'/".*?</a>',
+            page,
+            re.S,
+        ).group(0)
+        self.assertIn(self.ESCAPED_TITLE, card)
+        self.assertIn('data-added-at="05-12-2026"', card)
+        self.assertIn('class="exam-card__date" dir="ltr">05-12-2026<', card)
+        self.assertNotIn(self.FOLDER, self.exam_cards(page, 5, "s2", "english"))
+        for grade in range(1, 10):
+            if grade != 5:
+                self.assertNotIn(self.FOLDER, self.exam_cards(page, grade, "s1", "english"))
+
+    def test_override_is_complete_and_source_folder_is_not_registered(self):
+        with open(os.path.join(ROOT, "landing", "exams.json"), "r", encoding="utf-8") as fh:
+            overrides = json.load(fh)["overrides"]
+        self.assertIn(self.FOLDER, overrides)
+        self.assertNotIn(self.SOURCE, overrides)
+        entry = overrides[self.FOLDER]
+        self.assertEqual(entry["grade"], 5)
+        self.assertEqual(entry["semester"], 1)
+        self.assertEqual(entry["subject"], "english")
+        self.assertEqual(entry["title"], self.TITLE)
+        self.assertEqual(entry["addedAt"], "05-12-2026")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

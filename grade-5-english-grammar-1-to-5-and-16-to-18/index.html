@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="exam-id" content="grade-5-english-grammar-1-to-5-and-16-to-18">
+<meta name="exam-added-at" content="05-12-2026">
+<title>Grade 5 English Grammar 1~~5 &amp; 16~~18</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F8FC; --surface:#FFFFFF; --primary:#355C9A; --primary-d:#2A4A7E;
+  --secondary:#6D83B8; --accent:#E5A85B; --teal:#70AAA3;
+  --text:#20283A; --muted:#778196; --border:#E6EAF1;
+  --ok:#3E9B6E; --warn:#C98A3D; --bad:#C25B5B;
+  --ring:rgba(53,92,154,.16); --shadow:0 1px 2px rgba(32,40,58,.05), 0 10px 30px rgba(32,40,58,.07);
+  --r:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',system-ui,-apple-font,'Segoe UI',Tahoma,sans-serif;
+  background:var(--bg); color:var(--text); min-height:100vh;
+  font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,.display{font-family:'Sora','Inter',sans-serif}
+.bg-deco{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(circle at 12% -4%, rgba(109,131,184,.14), transparent 34%),
+    radial-gradient(circle at 96% 12%, rgba(112,170,163,.13), transparent 30%),
+    radial-gradient(rgba(53,92,154,.055) 1px, transparent 1px);
+  background-size:auto,auto,22px 22px;
+}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 40px}
+.hidden{display:none!important}
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;
+  font-family:'Sora',sans-serif;font-weight:600;font-size:15px;border-radius:11px;padding:11px 20px;
+  transition:transform .16s ease, box-shadow .16s ease, background .16s ease, color .16s ease;}
+.btn:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.btn-primary{background:var(--primary);color:#fff;box-shadow:0 6px 16px rgba(53,92,154,.28)}
+.btn-primary:hover{background:var(--primary-d);transform:translateY(-1px);box-shadow:0 9px 20px rgba(53,92,154,.32)}
+.btn-primary:active{transform:translateY(0)}
+.btn-ghost{background:var(--surface);color:var(--primary);border:1.5px solid var(--border)}
+.btn-ghost:hover{border-color:var(--secondary);background:#F2F5FB;transform:translateY(-1px)}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-teal:hover{background:#5E968F;transform:translateY(-1px)}
+.btn-sm{padding:7px 13px;font-size:13px;border-radius:9px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+/* ---------- topbar ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--border)}
+.topbar-in{max-width:900px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{width:34px;height:34px;border-radius:9px;background:var(--primary);display:grid;place-items:center;flex:none;
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.brand-mark svg{width:19px;height:19px;stroke:#fff}
+.brand-txt{font-family:'Sora';font-weight:700;font-size:15px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-sub{font-size:11px;color:var(--muted);font-weight:500}
+.topbar .spacer{flex:1}
+.name-chip{display:inline-flex;align-items:center;gap:6px;background:#EEF2F9;border:1px solid var(--border);
+  color:var(--primary);font-weight:600;font-size:13px;padding:5px 12px;border-radius:999px;max-width:190px}
+.name-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.icon-btn{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface);
+  display:grid;place-items:center;cursor:pointer;transition:all .15s;flex:none}
+.icon-btn:hover{border-color:var(--secondary);background:#F2F5FB;transform:translateY(-1px)}
+.icon-btn svg{width:18px;height:18px;stroke:var(--primary)}
+.savedot{font-size:11.5px;color:var(--teal);font-weight:600;opacity:0;transition:opacity .4s;white-space:nowrap}
+.savedot.on{opacity:1}
+/* ---------- progress ---------- */
+.prog-wrap{max-width:900px;margin:0 auto;padding:10px 16px 12px;display:flex;align-items:center;gap:14px}
+.prog-count{font-family:'Sora';font-weight:700;font-size:13px;color:var(--primary);white-space:nowrap}
+.prog-track{flex:1;height:7px;border-radius:99px;background:#E9EDF5;overflow:hidden}
+.prog-fill{height:100%;border-radius:99px;background:var(--primary);width:0%;transition:width .45s cubic-bezier(.6,0,.2,1)}
+.prog-marks{font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}
+/* ---------- palette ---------- */
+.palette{display:grid;grid-template-columns:repeat(11,1fr);gap:6px;margin:14px 0 18px}
+@media(max-width:640px){.palette{grid-template-columns:repeat(8,1fr)}}
+.pal-btn{height:38px;border-radius:9px;border:1.5px solid var(--border);background:var(--surface);cursor:pointer;
+  font-family:'Sora';font-weight:600;font-size:13px;color:var(--muted);transition:all .16s;position:relative}
+.pal-btn:hover{border-color:var(--secondary);color:var(--primary);transform:translateY(-1px)}
+.pal-btn.answered{background:#E4EAF5;border-color:#C9D4EA;color:var(--primary)}
+.pal-btn.current{border-color:var(--primary);box-shadow:0 0 0 3px var(--ring);color:var(--primary)}
+.pal-btn.current.answered{background:var(--primary);color:#fff}
+.pal-legend{display:flex;gap:16px;font-size:11.5px;color:var(--muted);margin:-10px 0 16px;flex-wrap:wrap}
+.pal-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1.5px solid var(--border)}
+.pal-legend .l-a{background:#E4EAF5;border-color:#C9D4EA}.pal-legend .l-c{background:var(--surface);border-color:var(--primary);box-shadow:0 0 0 2px var(--ring)}
+/* ---------- cards ---------- */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow)}
+.qcard{padding:22px 22px 18px;animation:cardIn .35s ease both}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.qhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.qnum{font-family:'Sora';font-weight:800;font-size:15px;color:var(--primary);background:#EEF2F9;
+  padding:5px 12px;border-radius:9px}
+.badge{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.b-blue{background:#E7EDF8;color:var(--primary)} .b-teal{background:#E4F1EF;color:#417D76}
+.b-amber{background:#FBF0DF;color:#A9742F} .b-slate{background:#EDEFF4;color:#5A6478}
+.qmarks{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--warn);background:#FBF0DF;padding:4px 10px;border-radius:999px}
+.qintro{color:var(--text);font-weight:500;margin-bottom:6px}
+.qar{color:var(--muted);font-size:13px;margin-bottom:14px}
+.part-h{display:flex;align-items:center;gap:9px;margin:20px 0 10px;font-family:'Sora';font-weight:700;font-size:13.5px;color:var(--primary-d)}
+.part-h .letter{width:24px;height:24px;border-radius:7px;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:12px;flex:none}
+.item{padding:10px 0 14px;border-bottom:1px dashed var(--border)}
+.item:last-child{border-bottom:none;padding-bottom:4px}
+.sent{font-size:17.5px;font-weight:600;letter-spacing:.01em;margin:4px 0 10px}
+.sent .blank{display:inline-block;min-width:74px;border-bottom:2.5px solid var(--secondary);margin:0 3px;text-align:center}
+.sent u{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:4px}
+.token-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.token{background:#F1F4FA;border:1.5px solid var(--border);border-radius:9px;padding:7px 12px;font-weight:700;font-size:15px}
+/* ---------- inputs ---------- */
+input[type=text]{font-family:'Inter';font-size:15.5px;padding:9px 13px;border:1.5px solid var(--border);border-radius:10px;
+  background:#FBFCFE;color:var(--text);transition:border .15s, box-shadow .15s;width:100%}
+input[type=text]:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3.5px var(--ring);background:#fff}
+.inline-input{width:110px;text-align:center;display:inline-block;padding:5px 8px;font-weight:600;border-radius:8px}
+.ans-input{margin-top:8px;max-width:560px}
+select.role-sel{font-family:'Inter';font-size:13.5px;font-weight:600;padding:6px 9px;border-radius:8px;
+  border:1.5px solid var(--border);background:#FBFCFE;color:var(--muted);cursor:pointer;transition:all .15s}
+select.role-sel:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--ring)}
+select.role-sel.filled{color:var(--primary);border-color:#C9D4EA;background:#EEF2F9}
+/* ---------- mcq ---------- */
+.mcq{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.opt{display:flex;align-items:center;gap:11px;padding:10px 14px;border:1.5px solid var(--border);border-radius:11px;
+  cursor:pointer;background:#FBFCFE;transition:all .15s;font-size:15px;font-weight:500}
+.opt:hover{border-color:var(--secondary);background:#F4F7FC;transform:translateX(3px)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .key{width:26px;height:26px;flex:none;border-radius:8px;border:1.5px solid var(--border);background:#fff;
+  display:grid;place-items:center;font-family:'Sora';font-weight:700;font-size:12.5px;color:var(--muted);transition:all .15s}
+.opt.selected{border-color:var(--primary);background:#EDF2FA;box-shadow:0 0 0 3px var(--ring)}
+.opt.selected .key{background:var(--primary);border-color:var(--primary);color:#fff}
+/* ---------- toggle chips ---------- */
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+@media(max-width:560px){.tgrid{grid-template-columns:1fr}}
+.trow{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1.5px solid var(--border);
+  border-radius:11px;padding:8px 12px;background:#FBFCFE;transition:border .15s}
+.trow .w{font-weight:700;font-size:15px}
+.seg{display:flex;border:1.5px solid var(--border);border-radius:8px;overflow:hidden;background:#fff}
+.seg button{border:none;background:transparent;font-family:'Inter';font-size:12px;font-weight:600;padding:5px 10px;
+  cursor:pointer;color:var(--muted);transition:all .14s}
+.seg button:hover{color:var(--primary)}
+.seg button.on{background:var(--primary);color:#fff}
+/* ---------- reorder ---------- */
+.reorder{margin-top:8px}
+.ro-built{min-height:52px;border:2px dashed #CBD5E6;border-radius:11px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;
+  align-items:center;background:#FAFBFE;transition:border .2s;margin-bottom:10px}
+.ro-built.has{border-style:solid;border-color:#C9D4EA}
+.ro-ph{color:#A7B0C2;font-size:13px;font-weight:500;padding:0 4px}
+.ro-pool{display:flex;flex-wrap:wrap;gap:8px;min-height:44px;padding:4px 2px}
+.chip{font-family:'Inter';font-weight:600;font-size:14.5px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--secondary);
+  background:#fff;color:var(--primary);cursor:pointer;transition:all .15s;box-shadow:0 2px 5px rgba(32,40,58,.08)}
+.chip:hover{transform:translateY(-2px);box-shadow:0 5px 10px rgba(53,92,154,.2);background:#F2F6FC}
+.chip.in-built{background:var(--primary);border-color:var(--primary);color:#fff}
+.ro-reset{font-size:12px;color:var(--muted);background:none;border:none;cursor:pointer;text-decoration:underline;margin-top:6px}
+.ro-reset:hover{color:var(--bad)}
+/* ---------- nav row ---------- */
+.navrow{display:flex;align-items:center;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}
+.navrow .spacer{flex:1}
+.submit-ar{font-size:16px;padding:12px 26px}
+/* ---------- start screen ---------- */
+.cover{padding:30px 28px 26px;position:relative;overflow:hidden}
+.cover::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;
+  background:linear-gradient(90deg,var(--primary) 0 55%,var(--teal) 55% 80%,var(--accent) 80% 100%)}
+.exam-tag{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--primary);background:#EEF2F9;border:1px solid #DCE4F2;padding:5px 12px;border-radius:999px;margin-bottom:16px}
+.exam-tag .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.cover h1{font-size:clamp(27px,5vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.12;margin-bottom:8px}
+.cover .lede{color:var(--muted);font-size:15.5px;max-width:560px;margin-bottom:20px}
+.topics{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.topic{font-size:12.5px;font-weight:600;color:var(--primary-d);background:#F1F5FB;border:1px solid var(--border);
+  padding:5px 11px;border-radius:999px;transition:all .15s;cursor:default}
+.topic:hover{border-color:var(--secondary);transform:translateY(-1px)}
+.facts{display:flex;flex-wrap:wrap;border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:24px;background:#FBFCFE}
+.fact{flex:1 1 150px;padding:12px 16px;border-right:1px solid var(--border)}
+.fact:last-child{border-right:none}
+.fact b{display:block;font-family:'Sora';font-size:17px;color:var(--primary);letter-spacing:-.01em}
+.fact span{font-size:12px;color:var(--muted);font-weight:500}
+.start-form{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.start-form input[type=text]{flex:1 1 260px}
+.err{color:var(--bad);font-size:13px;font-weight:600;margin-top:9px;display:none}
+.err.on{display:block;animation:shake .3s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.rules{margin-top:22px;padding-top:18px;border-top:1px dashed var(--border)}
+.rules h3{font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:10px}
+.rules li{list-style:none;display:flex;gap:10px;font-size:14px;color:var(--text);padding:4px 0}
+.rules li svg{width:16px;height:16px;stroke:var(--teal);flex:none;margin-top:3px}
+/* ---------- results ---------- */
+.score-hero{display:flex;gap:24px;align-items:center;padding:26px;flex-wrap:wrap}
+.ring-box{position:relative;width:150px;height:150px;flex:none}
+.ring-box svg{transform:rotate(-90deg)}
+.ring-bg{stroke:#E9EDF5}
+.ring-fg{stroke:var(--primary);stroke-linecap:round;transition:stroke-dashoffset 1.2s cubic-bezier(.5,0,.2,1)}
+.ring-txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-txt b{font-family:'Sora';font-size:31px;font-weight:800;letter-spacing:-.02em}
+.ring-txt span{font-size:12px;color:var(--muted);font-weight:600}
+.hero-info{flex:1;min-width:230px}
+.hero-info .nm{font-family:'Sora';font-weight:800;font-size:23px;letter-spacing:-.01em;margin-bottom:2px}
+.hero-info .sc{color:var(--muted);font-size:14.5px;margin-bottom:14px}
+.hero-info .sc b{color:var(--text)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{border:1px solid var(--border);border-radius:11px;padding:10px 12px;background:#FBFCFE}
+.stat b{display:block;font-family:'Sora';font-size:20px;font-weight:800}
+.stat span{font-size:11.5px;color:var(--muted);font-weight:600}
+.stat.s-ok b{color:var(--ok)} .stat.s-part b{color:var(--warn)} .stat.s-bad b{color:var(--bad)} .stat.s-skip b{color:var(--muted)}
+.res-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 22px}
+.qsum{margin-bottom:10px;border:1px solid var(--border);border-radius:12px;background:var(--surface);overflow:hidden;transition:box-shadow .2s}
+.qsum:hover{box-shadow:var(--shadow)}
+.qsum-h{width:100%;display:flex;align-items:center;gap:12px;padding:13px 16px;background:none;border:none;cursor:pointer;text-align:left;font-family:'Inter'}
+.qsum-h:hover{background:#FAFBFE}
+.qdot{width:10px;height:10px;border-radius:50%;flex:none}
+.d-ok{background:var(--ok)} .d-part{background:var(--warn)} .d-bad{background:var(--bad)} .d-skip{background:#C6CDDA}
+.qsum-t{flex:1;font-weight:600;font-size:14.5px;min-width:0}
+.qsum-t small{display:block;color:var(--muted);font-weight:500;font-size:12px}
+.qsum-score{font-family:'Sora';font-weight:700;font-size:14px;color:var(--primary)}
+.chev{width:18px;height:18px;stroke:var(--muted);transition:transform .25s;flex:none}
+.qsum.open .chev{transform:rotate(180deg)}
+.qsum-b{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.qsum.open .qsum-b{max-height:2400px}
+.qsum-bi{padding:4px 16px 16px;border-top:1px solid var(--border)}
+.ans-block{padding:11px 0;border-bottom:1px dashed var(--border)}
+.ans-block:last-child{border-bottom:none}
+.ab-h{font-weight:700;font-size:13.5px;margin-bottom:6px;color:var(--primary-d)}
+.ab-row{font-size:14px;padding:2px 0;display:flex;gap:8px;flex-wrap:wrap}
+.ab-row .lbl{font-weight:700;flex:none;width:110px;color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;padding-top:1px}
+.ab-row .val{font-weight:600}
+.val.ok{color:var(--ok)} .val.bad{color:var(--bad)} .val.part{color:var(--warn)} .val.skip{color:var(--muted);font-style:italic;font-weight:500}
+.expl{margin-top:8px;background:#F6F8FC;border-left:3px solid var(--teal);border-radius:0 9px 9px 0;padding:9px 12px;font-size:13.5px;color:#414B60}
+.expl b{color:var(--primary-d)}
+.expl .wr{margin-top:5px;color:var(--muted)}
+/* ---------- teacher ---------- */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}
+.tab{font-family:'Sora';font-weight:600;font-size:13.5px;padding:9px 16px;border-radius:10px;border:1.5px solid var(--border);
+  background:var(--surface);color:var(--muted);cursor:pointer;transition:all .15s}
+.tab:hover{color:var(--primary);border-color:var(--secondary)}
+.tab.on{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 5px 14px rgba(53,92,154,.3)}
+.tcard{padding:20px 22px;margin-bottom:14px}
+.tcard h3{font-size:16.5px;margin-bottom:4px;letter-spacing:-.01em}
+.tmeta{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 10px}
+.tmeta span{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:#EEF2F9;color:var(--primary)}
+.tmeta .ref{background:#E4F1EF;color:#417D76;font-weight:600;font-family:ui-monospace,monospace;font-size:11px}
+.key-item{border:1px solid var(--border);border-radius:11px;padding:12px 14px;margin-top:10px;background:#FBFCFE}
+.key-item .ki-h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700;font-size:14px}
+.key-item .ki-h .m{color:var(--warn);font-size:12.5px}
+.kv{font-size:13.5px;margin-top:5px}
+.kv b{color:var(--primary-d)}
+.kv .ca{color:var(--ok);font-weight:700}
+.kv ul{margin:4px 0 0 18px;color:var(--muted)}
+table.matrix{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+table.matrix th,table.matrix td{border:1px solid var(--border);padding:7px 9px;text-align:center}
+table.matrix th{background:#F2F5FB;font-family:'Sora';font-size:12px;color:var(--primary-d)}
+table.matrix td.lname{text-align:left;font-weight:600;background:#FBFCFE;min-width:190px}
+table.matrix .m-dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--primary)}
+table.matrix .m-dot.soft{background:var(--teal)}
+.att-row{border:1px solid var(--border);border-radius:11px;margin-bottom:9px;overflow:hidden;background:#FBFCFE}
+.att-h{width:100%;display:flex;gap:12px;align-items:center;padding:11px 14px;background:none;border:none;cursor:pointer;text-align:left}
+.att-h:hover{background:#F4F7FC}
+.att-h .nm{font-weight:700;flex:1}
+.att-h .dt{font-size:12px;color:var(--muted)}
+.att-h .pc{font-family:'Sora';font-weight:800;font-size:15px;color:var(--primary)}
+.att-b{max-height:0;overflow:hidden;transition:max-height .3s}
+.att-row.open .att-b{max-height:1600px}
+.att-bi{padding:10px 14px 14px;border-top:1px solid var(--border);font-size:13px}
+.mini-q{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed var(--border)}
+.mini-q:last-child{border:none}
+.notice{font-size:12.5px;color:var(--muted);background:#FBF0DF;border:1px solid #F0DFC3;border-radius:10px;padding:9px 13px;margin-top:12px}
+/* ---------- modal ---------- */
+.overlay{position:fixed;inset:0;background:rgba(32,40,58,.45);z-index:100;display:grid;place-items:center;padding:16px;
+  opacity:0;pointer-events:none;transition:opacity .22s}
+.overlay.on{opacity:1;pointer-events:auto}
+.modal{background:var(--surface);border-radius:16px;box-shadow:0 24px 60px rgba(32,40,58,.28);width:100%;max-width:380px;
+  padding:26px;transform:translateY(14px) scale(.97);transition:transform .25s cubic-bezier(.34,1.4,.5,1)}
+.overlay.on .modal{transform:none}
+.modal h3{font-size:18px;margin-bottom:5px}
+.modal p{font-size:13.5px;color:var(--muted);margin-bottom:14px}
+.modal .mrow{display:flex;gap:9px;margin-top:12px}
+.modal .mrow .btn{flex:1}
+/* ---------- footer ---------- */
+footer{background:var(--text);color:#D7DCE8;margin-top:40px}
+.foot-in{max-width:900px;margin:0 auto;padding:20px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.foot-name{font-weight:700;font-size:15px;color:#fff}
+.foot-links{display:flex;align-items:center;gap:14px;margin-inline-start:auto;flex-wrap:wrap}
+.foot-link{display:inline-flex;align-items:center;gap:8px;color:#D7DCE8;text-decoration:none;font-weight:600;font-size:14px;
+  padding:7px 13px;border-radius:10px;border:1px solid rgba(255,255,255,.16);transition:all .16s;direction:ltr}
+.foot-link:hover{background:rgba(255,255,255,.09);transform:translateY(-1px);color:#fff}
+.foot-link svg{width:17px;height:17px;flex:none}
+.wa-link:hover{border-color:#25D366}
+.wa-link svg{fill:#25D366}
+.teacher-link{font-size:13px;color:#9AA3B8;border-color:rgba(255,255,255,.1)}
+.teacher-link:hover{color:#fff}
+/* ---------- print ---------- */
+#print-area{display:none}
+@media print{
+  body.printing>*:not(#print-area){display:none!important}
+  body.printing #print-area{display:block;color:#000;font-size:12.5px;padding:10px}
+  #print-area h1{font-size:20px;margin-bottom:2px}
+  #print-area h2{font-size:15px;margin:16px 0 6px;border-bottom:2px solid #333;padding-bottom:3px}
+  #print-area h3{font-size:13.5px;margin:12px 0 4px}
+  #print-area .p-sub{color:#444;margin-bottom:10px}
+  #print-area .p-item{margin:8px 0;padding:6px 0;border-bottom:1px dashed #bbb}
+  #print-area table{width:100%;border-collapse:collapse;margin:8px 0}
+  #print-area th,#print-area td{border:1px solid #999;padding:4px 7px;font-size:12px;text-align:left}
+  #print-area .p-line{display:block;border-bottom:1px solid #888;min-height:20px;margin:6px 0}
+}
+/* ---------- platform review & send status ---------- */
+.rev-hero{padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.rev-list{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
+.rev-card{padding:18px 20px}
+.rev-items{display:flex;flex-direction:column;gap:6px}
+.rev-row{display:grid;grid-template-columns:minmax(180px,1fr) 1.2fr;gap:10px;padding:6px 0;border-bottom:1px dashed var(--border);font-size:14px}
+.rev-row:last-child{border-bottom:none}
+.rev-prompt{color:var(--muted);font-weight:500}
+.rev-val{font-weight:600;color:var(--primary-d);overflow-wrap:anywhere}
+.rev-val.empty{color:var(--bad);font-style:italic;font-weight:500}
+@media(max-width:600px){.rev-row{grid-template-columns:1fr;gap:2px}}
+.send-status{flex-basis:100%;font-size:13px;font-weight:600;color:var(--muted);min-height:18px}
+.send-status.sending{color:var(--primary)}
+.send-status.success{color:var(--ok)}
+.send-status.failed{color:var(--bad)}
+.lesson-bd{margin:0 0 20px;padding:18px 20px}
+.lesson-bd h3{font-size:15.5px;margin-bottom:10px;letter-spacing:-.01em}
+.lesson-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:9px}
+.lesson-pill{border:1px solid var(--border);border-radius:10px;padding:9px 12px;background:#FBFCFE;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
+.lesson-pill b{font-family:"Sora",sans-serif;color:var(--primary);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div class="bg-deco" aria-hidden="true"></div>
+
+<!-- ================= START SCREEN ================= -->
+<section id="screen-start">
+  <div class="wrap">
+    <div class="card cover">
+      <span class="exam-tag"><span class="dot"></span>English Foundation · Lessons 1–5 &amp; 16–18</span>
+      <h1>Grade 5 English Grammar 1~~5 &amp; 16~~18</h1>
+      <p class="lede">A complete assessment of your foundation grammar: sentence structure, pronouns, the verb <b>to be</b>, nouns &amp; articles, adjectives, possessive adjectives &amp; pronouns, and plural nouns.</p>
+      <div class="topics" id="topic-chips"></div>
+      <div class="facts">
+        <div class="fact"><b>11</b><span>main questions</span></div>
+        <div class="fact"><b>54</b><span>total marks</span></div>
+        <div class="fact"><b>8</b><span>lessons covered</span></div>
+        <div class="fact"><b>No limit</b><span>work at your own pace</span></div>
+      </div>
+      <form id="start-form" class="start-form" autocomplete="off">
+        <input type="text" id="inp-name" placeholder="Enter your full name — اكتب اسمك الكامل" maxlength="60">
+        <button type="submit" class="btn btn-primary">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          Start Exam
+        </button>
+      </form>
+      <div class="err" id="name-err">Please enter your name before starting. · الرجاء كتابة الاسم قبل البدء</div>
+      <div class="rules">
+        <h3>Before you begin</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Questions are mixed across all lessons — read each one carefully.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Your answers are saved automatically on this device — you can refresh safely.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Move freely between questions using the number grid.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>When you finish, press <b>&nbsp;تسليم الاختبار&nbsp;</b> to see your result immediately.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXAM SCREEN ================= -->
+<section id="screen-exam" class="hidden">
+  <div class="topbar">
+    <div class="topbar-in">
+      <div class="brand">
+        <div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+        <div><div class="brand-txt">Grade 5 English Grammar 1~~5 &amp; 16~~18</div><div class="brand-sub">Lessons 1–5 &amp; 16–18</div></div>
+      </div>
+      <div class="spacer"></div>
+      <span class="savedot" id="save-dot">✓ Saved</span>
+      <span class="name-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span id="chip-name"></span></span>
+      <button class="icon-btn" id="mute-btn" title="Sound on / off" aria-label="Toggle sound"></button>
+    </div>
+    <div class="prog-wrap">
+      <span class="prog-count" id="prog-count">Question 1 of 11</span>
+      <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+      <span class="prog-marks" id="prog-marks"></span>
+    </div>
+  </div>
+  <div class="wrap" style="padding-top:6px">
+    <div class="palette" id="palette"></div>
+    <div class="pal-legend"><span><i class="l-a"></i>answered</span><span><i class="l-c"></i>current question</span></div>
+    <div class="card qcard" id="qcard"></div>
+    <div class="navrow">
+      <button class="btn btn-ghost" id="btn-prev">← Previous</button>
+      <div class="spacer"></div>
+      <button class="btn btn-ghost" id="btn-next">Next →</button>
+      <button class="btn btn-primary submit-ar" id="btn-submit" dir="rtl" lang="ar">تسليم الاختبار</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REVIEW SCREEN ================= -->
+<section id="screen-review" class="hidden">
+  <div class="topbar">
+    <div class="topbar-in">
+      <div class="brand">
+        <div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        <div><div class="brand-txt">Review Answers</div><div class="brand-sub">Grade 5 English Grammar 1~~5 &amp; 16~~18</div></div>
+      </div>
+      <div class="spacer"></div>
+      <span class="name-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span id="rev-chip-name"></span></span>
+    </div>
+  </div>
+  <div class="wrap" id="review-shell"></div>
+</section>
+
+<!-- ================= RESULTS SCREEN ================= -->
+<section id="screen-results" class="hidden">
+  <div class="topbar">
+    <div class="topbar-in">
+      <div class="brand">
+        <div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="M22 4L12 14l-3-3"/></svg></div>
+        <div><div class="brand-txt">Exam Results</div><div class="brand-sub">Grade 5 English Grammar 1~~5 &amp; 16~~18</div></div>
+      </div>
+      <div class="spacer"></div>
+      <button class="icon-btn" id="mute-btn2" title="Sound on / off" aria-label="Toggle sound"></button>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="card score-hero">
+      <div class="ring-box">
+        <svg width="150" height="150" viewBox="0 0 150 150">
+          <circle class="ring-bg" cx="75" cy="75" r="64" fill="none" stroke-width="12"/>
+          <circle class="ring-fg" id="ring-fg" cx="75" cy="75" r="64" fill="none" stroke-width="12" stroke-dasharray="402.1" stroke-dashoffset="402.1"/>
+        </svg>
+        <div class="ring-txt"><b id="ring-pct">0%</b><span id="ring-raw">0 / 54</span></div>
+      </div>
+      <div class="hero-info">
+        <div class="nm" id="res-name"></div>
+        <div class="sc">Final score: <b id="res-scoreline"></b></div>
+        <div class="stats">
+          <div class="stat s-ok"><b id="st-ok">0</b><span>Correct</span></div>
+          <div class="stat s-part"><b id="st-part">0</b><span>Partial</span></div>
+          <div class="stat s-bad"><b id="st-bad">0</b><span>Incorrect</span></div>
+          <div class="stat s-skip"><b id="st-skip">0</b><span>Unanswered</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="res-actions">
+      <button class="btn btn-teal" id="btn-download">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        Download TXT Report
+      </button>
+      <button class="btn btn-ghost" id="btn-resend">↻ Resend Result</button>
+      <button class="btn btn-ghost" id="btn-newattempt">Start a New Attempt</button>
+      <button class="btn btn-ghost" id="btn-backstart">Back to Start</button>
+      <span class="send-status" id="send-status" role="status" aria-live="polite"></span>
+    </div>
+    <div class="card lesson-bd" id="res-lessons"></div>
+    <h3 class="display" style="font-size:16px;margin:4px 0 12px;letter-spacing:-.01em">Question-by-question breakdown</h3>
+    <div id="res-list"></div>
+  </div>
+</section>
+
+<!-- ================= TEACHER SCREEN ================= -->
+<section id="screen-teacher" class="hidden">
+  <div class="topbar">
+    <div class="topbar-in">
+      <div class="brand">
+        <div class="brand-mark" style="background:var(--teal)"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <div><div class="brand-txt">Teacher Area</div><div class="brand-sub">Answer key · coverage · attempts</div></div>
+      </div>
+      <div class="spacer"></div>
+      <button class="btn btn-ghost btn-sm" id="btn-exit-teacher">Exit</button>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="tabs">
+      <button class="tab on" data-tab="cov">Coverage Matrix</button>
+      <button class="tab" data-tab="key">Answer Key</button>
+      <button class="tab" data-tab="att">Student Attempts</button>
+      <button class="tab" data-tab="set">Settings</button>
+    </div>
+    <div id="tab-cov"></div>
+    <div id="tab-key" class="hidden"></div>
+    <div id="tab-att" class="hidden"></div>
+    <div id="tab-set" class="hidden"></div>
+  </div>
+</section>
+
+<!-- ================= PASSWORD MODAL ================= -->
+<div class="overlay" id="pass-overlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Teacher login">
+    <h3>Teacher Area</h3>
+    <p>Enter the teacher password to open the answer key, coverage matrix and student attempts.</p>
+    <input type="password" id="inp-pass" placeholder="Password" dir="ltr">
+    <div class="err" id="pass-err">Incorrect password. Try again.</div>
+    <div class="mrow">
+      <button class="btn btn-ghost" id="btn-pass-cancel">Cancel</button>
+      <button class="btn btn-primary" id="btn-pass-ok">Open</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="foot-in">
+    <span class="foot-name" dir="rtl" lang="ar">المهندس سومر شاهين</span>
+    <div class="foot-links">
+      <a class="foot-link" href="tel:0930215022">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.5 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+        0930215022
+      </a>
+      <a class="foot-link wa-link" href="https://wa.me/963930215022" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.9C8.8 2.9 3 8.7 3 15.9c0 2.3.6 4.5 1.7 6.5L3 29.1l6.9-1.8c1.9 1 4 1.6 6.1 1.6 7.2 0 13-5.8 13-13S23.2 2.9 16 2.9zm0 23.7c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4a10.6 10.6 0 0 1-1.6-5.7c0-5.9 4.8-10.6 10.7-10.6 5.9 0 10.6 4.8 10.6 10.6 0 5.9-4.7 10.7-10.6 10.7zm5.9-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-2-1.8-2.3-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.8-1-2.4-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+        WhatsApp
+      </a>
+      <button class="foot-link teacher-link" id="btn-teacher">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Teacher Area
+      </button>
+    </div>
+  </div>
+</footer>
+
+<div id="print-area"></div>
+
+<script>
+"use strict";
+/* =========================================================
+   EXAM DATA — 11 questions covering Lessons 1–5 & 16–18 (54 marks).
+   Curriculum source: github.com/johntaylorjt8870-cell/English-Course
+   (lessons 1-5, 16-18). Lessons 6, 7 and 19 are excluded.
+   ========================================================= */
+const EXAM_ID = "grade-5-english-grammar-1-to-5-and-16-to-18";
+const EXAM_TITLE = "Grade 5 English Grammar 1~~5 & 16~~18";
+const LESSONS = {
+  L1:{n:1,  name:"Sentence Structure",                ref:"src/lessons/lesson1/data.ts"},
+  L2:{n:2,  name:"Pronouns & Verb to Be",             ref:"src/lessons/lesson2/data.ts"},
+  L3:{n:3,  name:"Verb to Be: Negatives & Questions", ref:"src/lessons/lesson3/data.ts"},
+  L4:{n:4,  name:"Nouns & Articles",                  ref:"src/lessons/lesson4/data.ts"},
+  L5:{n:5,  name:"Adjectives",                        ref:"src/lessons/lesson5/data.ts"},
+  L16:{n:16,name:"Possessive Adjectives",             ref:"src/lessons/lesson16/data.ts"},
+  L17:{n:17,name:"Possessive Pronouns",               ref:"src/lessons/lesson17/data.ts"},
+  L18:{n:18,name:"Plural Nouns",                      ref:"src/lessons/lesson18/data.ts"},
+};
+const ROLE_OPTS = ["Subject","Verb","Object"];
+
+const QUESTIONS = [
+/* ---------- Q1 ---------- */
+{n:1, type:"Identify the Roles", badge:"b-slate", lessons:["L1"], marks:8,
+ intro:"Look at each sentence and choose the role of every part: Subject, Verb or Object.",
+ ar:"اختر دور كل جزء في الجملة: فاعل / فعل / مفعول به",
+ items:[
+  {id:"q1a", kind:"selects", part:"a", partTitle:"Salma sings a song.", sentence:"Salma sings a song.",
+   tokens:["Salma","sings","a song"], answers:["Subject","Verb","Object"], marks:3,
+   ex:{why:"Salma does the action → Subject. sings is the action → Verb. a song receives the action → Object.",
+       wrongs:["Mixing up the object (a song) with the subject (Salma).","Calling the action word (sings) the object."]}},
+  {id:"q1b", kind:"selects", part:"b", partTitle:"The baby kicks the ball.", sentence:"The baby kicks the ball.",
+   tokens:["The baby","kicks","the ball"], answers:["Subject","Verb","Object"], marks:3,
+   ex:{why:"'The baby' is who does the action → Subject. kicks → Verb. 'the ball' is what gets kicked → Object.",
+       wrongs:["Forgetting that 'The baby' (both words together) is the complete subject."]}},
+  {id:"q1c", kind:"mcq", part:"c", partTitle:"Read and choose.",
+   prompt:"'Birds fly.' — Does this sentence have an object?",
+   options:["Yes — 'Birds' is the object.","No — this sentence is complete with no object.","Yes — 'fly' is the object.","Yes — 'Birds fly' is the object."],
+   answer:1, marks:1,
+   ex:{why:"Some verbs need no object. 'fly' is complete by itself, so the pattern is Subject + Verb only.",
+       notes:["'Birds' is the subject, not the object.","Correct: nothing receives the action here.","'fly' is the verb, not the object.","A sentence cannot be its own object."]}},
+  {id:"q1d", kind:"mcq", part:"d", partTitle:"Word order.",
+   prompt:"Which sentence has the correct English word order?",
+   options:["The soup cooks my mother.","My mother cooks the soup.","Cooks the soup my mother.","My mother the soup cooks."],
+   answer:1, marks:1,
+   ex:{why:"Basic English order is fixed: Subject + Verb + Object → My mother (S) + cooks (V) + the soup (O).",
+       notes:["This says the soup is cooking the mother!","Correct order.","The verb cannot start a statement.","The object cannot come before the verb."]}},
+ ]},
+/* ---------- Q2 ---------- */
+{n:2, type:"Choose the Article", badge:"b-blue", lessons:["L4"], marks:5,
+ intro:"Complete each sentence with a, an or the.",
+ ar:"أكمل كل جملة بـ a أو an أو the",
+ items:[
+  {id:"q2a", kind:"fill", before:"My aunt is", after:"artist.", accept:["an"], marks:1,
+   ex:{why:"an — 'artist' begins with a vowel sound /ɑː/.", wrongs:["'a artist' — use a before consonant sounds only."]}},
+  {id:"q2b", kind:"fill", before:"He eats", after:"banana every morning.", accept:["a"], marks:1,
+   ex:{why:"a — 'banana' begins with the consonant sound /b/.", wrongs:["'an banana' — an is for vowel sounds."]}},
+  {id:"q2c", kind:"fill", before:"You need", after:"umbrella today.", accept:["an"], marks:1,
+   ex:{why:"an — 'umbrella' begins with the vowel sound /ʌ/.", wrongs:["'a umbrella' — the first sound is a vowel."]}},
+  {id:"q2d", kind:"fill", before:"The film starts in", after:"hour.", accept:["an"], marks:1,
+   ex:{why:"an — the h in 'hour' is silent; the word starts with the vowel sound /aʊ/. We follow the sound, not the letter.",
+       wrongs:["'a hour' — a very common mistake: the h here is not pronounced."]}},
+  {id:"q2e", kind:"fill", before:"", after:"moon is beautiful tonight.", accept:["the"], marks:1, cap:true,
+   ex:{why:"the — there is only one moon; it is a specific thing that everyone knows.",
+       wrongs:["'a moon' — we are not talking about any moon, but the one we can all see."]}},
+ ]},
+/* ---------- Q3 ---------- */
+{n:3, type:"Replace with a Pronoun", badge:"b-teal", lessons:["L2"], marks:4,
+ intro:"Replace the underlined words with one pronoun: He, She, It, We or They.",
+ ar:"استبدل الكلمات التي تحتها خط بضمير واحد مناسب",
+ items:[
+  {id:"q3a", kind:"fill", before:"", after:"is in the garden.", lead:"<u>Ziad</u>", accept:["he"], marks:1,
+   ex:{why:"Ziad is one boy → He.", wrongs:["'She' is for a girl. 'They' is for more than one."]}},
+  {id:"q3b", kind:"fill", before:"", after:"is open.", lead:"<u>The window</u>", accept:["it"], marks:1,
+   ex:{why:"A window is a thing → It.", wrongs:["'He'/'She' are only for people."]}},
+  {id:"q3c", kind:"fill", before:"", after:"are here.", lead:"<u>Rana and I</u>", accept:["we"], marks:1,
+   ex:{why:"'Rana and I' includes me → We.", wrongs:["'They' does not include the speaker. 'I' alone leaves Rana out."]}},
+  {id:"q3d", kind:"fill", before:"", after:"are hungry.", lead:"<u>The children</u>", accept:["they"], marks:1,
+   ex:{why:"'The children' = more than one person, not including me → They.", wrongs:["'It' is for one thing. 'We' would include the speaker."]}},
+ ]},
+/* ---------- Q4 ---------- */
+{n:4, type:"Make it Negative", badge:"b-amber", lessons:["L3"], marks:3,
+ intro:"Rewrite each sentence in the negative. Write the full sentence.",
+ ar:"أعد كتابة كل جملة في صيغة النفي (جملة كاملة)",
+ items:[
+  {id:"q4a", kind:"sentence", given:"The soup is hot.",
+   accept:["the soup is not hot","the soup isn't hot","the soup's not hot"], marks:1,
+   ex:{why:"With the verb to be, put not after is/are: is → is not / isn't.",
+       wrongs:["'The soup not is hot' — not comes after the verb to be.","'The soup doesn't hot' — do/does is never used with the verb to be."]}},
+  {id:"q4b", kind:"sentence", given:"We are at the park.",
+   accept:["we are not at the park","we aren't at the park","we're not at the park"], marks:1,
+   ex:{why:"are → are not / aren't. The rest of the sentence stays the same.",
+       wrongs:["'We is not…' — We always takes are.","Adding don't: 'We don't are…' is impossible in English."]}},
+  {id:"q4c", kind:"sentence", given:"My shoes are new.",
+   accept:["my shoes are not new","my shoes aren't new"], marks:1,
+   ex:{why:"'My shoes' = they → are not / aren't.",
+       wrongs:["'My shoes is not new' — a plural subject takes are.","'My shoes are no new' — English uses not, not no, after the verb."]}},
+ ]},
+/* ---------- Q5 ---------- */
+{n:5, type:"Multiple Choice", badge:"b-blue", lessons:["L5"], marks:3,
+ intro:"Choose the correct answer.",
+ ar:"اختر الإجابة الصحيحة",
+ items:[
+  {id:"q5a", kind:"mcq", prompt:"Which word is the adjective in this sentence?  'Lama has a red bag.'",
+   options:["has","Lama","bag","red"], answer:3, marks:1,
+   ex:{why:"'red' tells us how the bag looks — it describes a thing, so it is an adjective.",
+       notes:["'has' is a verb.","'Lama' is a name → a noun.","'bag' is a thing → a noun.","Correct: red describes the bag."]}},
+  {id:"q5b", kind:"mcq", prompt:"Which of these words is an adjective?",
+   options:["kitchen","cold","window","sister"], answer:1, marks:1,
+   ex:{why:"'cold' answers 'How is it?' — it describes something, so it is an adjective.",
+       notes:["kitchen = a place (noun).","Correct.","window = a thing (noun).","sister = a person (noun)."]}},
+  {id:"q5c", kind:"mcq", prompt:"Which sentence uses the adjective in the correct place?",
+   options:["She is a kind girl.","She is a girl kind.","She is girl a kind.","A kind girl she is."], answer:0, marks:1,
+   ex:{why:"In English the adjective comes before its noun: a kind girl.",
+       notes:["Correct: adjective before the noun.","In English the adjective never follows the noun like in Arabic.","This order is scrambled.","This order is scrambled."]}},
+ ]},
+/* ---------- Q6 ---------- */
+{n:6, type:"Complete with a Possessive", badge:"b-teal", lessons:["L16"], marks:5,
+ intro:"Complete each sentence with a possessive adjective: my, your, his, her, its, our or their.",
+ ar:"أكمل كل جملة بصفة ملكية مناسبة",
+ items:[
+  {id:"q6a", kind:"fill", before:"Ziad has a test today.", after:"bag is ready.", accept:["his"], marks:1,
+   ex:{why:"The owner is Ziad (a boy) → his. Look at the owner, not the thing owned.",
+       wrongs:["'her' — the owner is a boy.","'he bag' — a personal pronoun can never come before a noun."]}},
+  {id:"q6b", kind:"fill", before:"Rana washed", after:"hands before lunch.", accept:["her"], marks:1,
+   ex:{why:"The owner is Rana (a girl) → her.", wrongs:["'his' — the owner is a girl.","'she hands' — you need the possessive adjective, not the pronoun."]}},
+  {id:"q6c", kind:"fill", before:"We visit", after:"grandmother on Fridays.", accept:["our"], marks:1,
+   ex:{why:"The owners are 'we' → our.", wrongs:["'their' — that would mean other people's grandmother."]}},
+  {id:"q6d", kind:"fill", before:"The children eat", after:"lunch at school.", accept:["their"], marks:1,
+   ex:{why:"The owners are 'the children' = they → their.", wrongs:["'they lunch' — a pronoun cannot stand before a noun.","'his' — there is more than one child."]}},
+  {id:"q6e", kind:"fill", before:"I need", after:"coat because it is cold.", accept:["my"], marks:1,
+   ex:{why:"The speaker talks about himself → my.", wrongs:["'I coat' — never put the personal pronoun before the noun."]}},
+ ]},
+/* ---------- Q7 ---------- */
+{n:7, type:"Identify the Nouns", badge:"b-slate", lessons:["L4"], marks:5,
+ intro:"A noun names a person, a place, a thing or an animal.",
+ ar:"الاسم يدل على شخص أو مكان أو شيء أو حيوان",
+ items:[
+  {id:"q10a", kind:"toggle", part:"a", partTitle:"Is each word a noun? Choose Noun or Not a noun.",
+   words:[["kitchen",true],["swim",false],["window",true],["angry",false],["farmer",true],["write",false],["spoon",true],["lazy",false]],
+   marks:4,
+   ex:{why:"kitchen (place), window (thing), farmer (person) and spoon (thing) are nouns. swim and write are verbs; angry and lazy are adjectives.",
+       wrongs:["Treating action words (swim, write) as nouns.","Treating describing words (angry, lazy) as nouns."]}},
+  {id:"q10b", kind:"mcq", part:"b", partTitle:"Choose the correct row.",
+   prompt:"Which row contains only nouns?",
+   options:["spoon — kitchen — farmer","table — run — happy","jump — sing — write","angry — lazy — cold"], answer:0, marks:1,
+   ex:{why:"spoon (thing), kitchen (place) and farmer (person) are all nouns.",
+       notes:["Correct.","run is a verb and happy is an adjective.","These are all verbs.","These are all adjectives."]}},
+ ]},
+/* ---------- Q8 ---------- */
+{n:8, type:"Correct the Mistakes", badge:"b-amber", lessons:["L5"], marks:3,
+ intro:"Each sentence has one mistake. Rewrite the sentence correctly.",
+ ar:"في كل جملة خطأ واحد — أعد كتابتها بشكل صحيح",
+ items:[
+  {id:"q11a", kind:"sentence", given:"The flowers are beautifuls.",
+   accept:["the flowers are beautiful"], marks:1,
+   ex:{why:"Adjectives never take s. Plural or singular, the adjective stays the same: beautiful.",
+       wrongs:["'beautifuls' — only nouns take plural s."]}},
+  {id:"q11b", kind:"sentence", given:"She has a bag red.",
+   accept:["she has a red bag"], marks:1,
+   ex:{why:"In English the adjective comes before the noun: a red bag.",
+       wrongs:["Putting the adjective after the noun, as in Arabic."]}},
+  {id:"q11c", kind:"sentence", given:"The children is hungry.",
+   accept:["the children are hungry"], marks:1,
+   ex:{why:"'The children' is plural (child → children), so the verb to be must be are.",
+       wrongs:["'children' is already plural — it can never take is."]}},
+ ]},
+/* ---------- Q9 ---------- */
+{n:9, type:"Make Questions & Short Answers", badge:"b-teal", lessons:["L3"], marks:4,
+ intro:"Change each statement into a question, then write the short answer shown.",
+ ar:"حوّل الجملة إلى سؤال ثم اكتب الإجابة القصيرة المطلوبة",
+ items:[
+  {id:"q12a1", kind:"sentence", given:"The garden is big.", label:"Write the question:",
+   accept:["is the garden big"], marks:1,
+   ex:{why:"Move is before the subject: The garden is → Is the garden…?",
+       wrongs:["'Does the garden big?' — there is no ordinary verb here, so do/does is impossible."]}},
+  {id:"q12a2", kind:"sentence", given:"The garden is big.", label:"Short answer (Yes):",
+   accept:["yes it is"], marks:1,
+   ex:{why:"'The garden' = it, and the question uses is → Yes, it is.",
+       wrongs:["'Yes, the garden is big' is a long answer, not a short one.","'Yes, it does' mixes do with the verb to be."]}},
+  {id:"q12b1", kind:"sentence", given:"The boys are outside.", label:"Write the question:",
+   accept:["are the boys outside"], marks:1,
+   ex:{why:"Move are before the subject: The boys are → Are the boys…?",
+       wrongs:["'Is the boys…?' — the boys = they, so we need are."]}},
+  {id:"q12b2", kind:"sentence", given:"The boys are outside.", label:"Short answer (No):",
+   accept:["no they aren't","no they are not","no they're not"], marks:1,
+   ex:{why:"'The boys' = they → No, they aren't / No, they are not.",
+       wrongs:["'No, they isn't' — they takes are.","'No, they don't' — wrong auxiliary for the verb to be."]}},
+ ]},
+/* ---------- Q10 ---------- */
+{n:10, type:"Plural Nouns", badge:"b-blue", lessons:["L18"], marks:10,
+ intro:"Write the plural of each noun, then complete with is or are.",
+ ar:"اكتب جمع كل اسم، ثم أكمل بـ is أو are",
+ items:[
+  {id:"q13a1", kind:"fill", before:"garden →", after:"", accept:["gardens"], marks:1, list:true,
+   ex:{why:"Most nouns simply add s: gardens.", wrongs:[]}},
+  {id:"q13a2", kind:"fill", before:"glass →", after:"", accept:["glasses"], marks:1, list:true,
+   ex:{why:"glass ends in ss → add es: glasses.", wrongs:["'glasss' — after s-sounds add es."]}},
+  {id:"q13a3", kind:"fill", before:"church →", after:"", accept:["churches"], marks:1, list:true,
+   ex:{why:"church ends in ch → add es: churches.", wrongs:["'churchs' — ch needs es."]}},
+  {id:"q13a4", kind:"fill", before:"story →", after:"", accept:["stories"], marks:1, list:true,
+   ex:{why:"story ends in consonant + y → change y to ies: stories.", wrongs:["'storys' — consonant + y becomes ies."]}},
+  {id:"q13a5", kind:"fill", before:"toy →", after:"", accept:["toys"], marks:1, list:true,
+   ex:{why:"toy ends in vowel + y → just add s: toys.", wrongs:["'toies' — after a vowel, y stays."]}},
+  {id:"q13a6", kind:"fill", before:"shelf →", after:"", accept:["shelves"], marks:1, list:true,
+   ex:{why:"shelf ends in f → change f to ves: shelves (the same pattern as knife → knives).", wrongs:["'shelfs' — f changes to ves."]}},
+  {id:"q13a7", kind:"fill", before:"tooth →", after:"", accept:["teeth"], marks:1, list:true,
+   ex:{why:"tooth has an irregular plural: teeth. You cannot add s.", wrongs:["'tooths' — tooth is irregular."]}},
+  {id:"q13a8", kind:"fill", before:"fish →", after:"", accept:["fish"], marks:1, list:true,
+   ex:{why:"fish is one of the nouns whose singular and plural are the same: one fish, two fish.", wrongs:["'fishes' is not the regular plural taught at this level."]}},
+  {id:"q13b1", kind:"fill", before:"My feet", after:"cold.", accept:["are"], marks:1,
+   ex:{why:"foot → feet (plural) → My feet are cold.", wrongs:["is — feet is plural."]}},
+  {id:"q13b2", kind:"fill", before:"The child", after:"in the garden.", accept:["is"], marks:1,
+   ex:{why:"'The child' = one person → is.", wrongs:["are — there is only one child."]}},
+ ]},
+/* ---------- Q11 ---------- */
+{n:11, type:"Possessive Pronouns", badge:"b-teal", lessons:["L17"], marks:4,
+ intro:"mine, yours, his, hers, ours, theirs — the pronouns that stand alone, with no noun after them.",
+ ar:"ضمائر الملكية التي تأتي بدون اسم بعدها",
+ items:[
+  {id:"q14a1", kind:"sentence", given:"This is our classroom.", label:"Rewrite with the same meaning, using a possessive pronoun:",
+   accept:["this classroom is ours"], marks:1,
+   ex:{why:"our + noun → ours alone: This is our classroom → This classroom is ours.",
+       wrongs:["'This is ours classroom' — a possessive pronoun is never followed by a noun."]}},
+  {id:"q14a2", kind:"sentence", given:"That is his watch.", label:"Rewrite with the same meaning, using a possessive pronoun:",
+   accept:["that watch is his"], marks:1,
+   ex:{why:"his keeps the same form as adjective and as pronoun; only its position changes: That watch is his.",
+       wrongs:["'That watch is him' — him is an object pronoun, not a possessive."]}},
+  {id:"q14b", kind:"fill", before:"These keys are not mine. Are they", after:"? (you)", accept:["yours"], marks:1,
+   ex:{why:"No noun follows the blank, and the owner is 'you' → yours.", wrongs:["'your' — a possessive adjective needs a noun after it."]}},
+  {id:"q14c", kind:"mcq", prompt:"Choose the correct answer:  'Whose bag is this?' — 'It's ___. (Rana)'",
+   options:["her","she","hers","his"], answer:2, marks:1,
+   ex:{why:"The answer stands alone with no noun after it, and the owner is a girl → hers.",
+       notes:["'her' needs a noun after it (her bag).","'she' is a subject pronoun.","Correct — a possessive pronoun, standing alone.","'his' would mean a boy owns it."]}},
+ ]},
+];
+
+/* =========================================================
+   ENGINE
+   ========================================================= */
+const LS_KEY=EXAM_ID+":state", LS_PASS=EXAM_ID+":teacher_pass", LS_ATT=EXAM_ID+":attempts", LS_MUTE=EXAM_ID+":muted";
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+let store={name:"",answers:{},current:0,state:"start",startAt:null,attemptId:"",submitAt:""};
+let lastGrade=null;
+
+function loadStore(){try{const raw=localStorage.getItem(LS_KEY);if(raw){const d=JSON.parse(raw);if(d&&typeof d==="object")store=Object.assign(store,d);}}catch(e){}}
+function saveStore(){try{localStorage.setItem(LS_KEY,JSON.stringify(store));flashSaved();}catch(e){}}
+let saveT=null;
+function flashSaved(){const d=$("#save-dot");if(!d)return;d.classList.add("on");clearTimeout(saveT);saveT=setTimeout(()=>d.classList.remove("on"),1200);}
+
+/* ---------- sound (WebAudio, local only) ---------- */
+function muted(){return localStorage.getItem(LS_MUTE)==="1";}
+function tone(freq,start,dur,type,vol){
+  const ctx=tone.ctx||(tone.ctx=new (window.AudioContext||window.webkitAudioContext)());
+  const o=ctx.createOscillator(),g=ctx.createGain();
+  o.type=type||"sine";o.frequency.value=freq;
+  g.gain.setValueAtTime(0.0001,ctx.currentTime+start);
+  g.gain.exponentialRampToValueAtTime(vol||0.12,ctx.currentTime+start+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+start+dur);
+  o.connect(g);g.connect(ctx.destination);
+  o.start(ctx.currentTime+start);o.stop(ctx.currentTime+start+dur+0.05);
+}
+function playStart(){if(muted())return;try{tone(523.25,0,.18,"sine",.12);tone(659.25,.14,.22,"sine",.12);}catch(e){}}
+function playSubmit(){if(muted())return;try{tone(523.25,0,.16,"triangle",.11);tone(659.25,.12,.16,"triangle",.11);tone(783.99,.24,.3,"triangle",.11);}catch(e){}}
+const ICON_SND='<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/></svg>';
+const ICON_MUTE='<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+function syncMuteIcons(){$$("#mute-btn,#mute-btn2").forEach(b=>{if(b)b.innerHTML=muted()?ICON_MUTE:ICON_SND;});}
+function bindMute(id){const b=$(id);if(!b)return;b.addEventListener("click",()=>{localStorage.setItem(LS_MUTE,muted()?"0":"1");syncMuteIcons();});}
+
+/* ---------- grading ---------- */
+function norm(s){return String(s).toLowerCase().replace(/[\u2018\u2019\u201A]/g,"'").replace(/[.!?,;]/g,"").replace(/\s+/g," ").trim();}
+function dispCap(s){s=String(s).trim();return s.charAt(0).toUpperCase()+s.slice(1);}
+function itemAnswered(it,val){
+  if(val===undefined||val===null||val==="")return false;
+  if(it.kind==="selects"){const p=String(val).split("|");return p.length===it.tokens.length&&p.every(v=>v!=="");}
+  if(it.kind==="toggle"){try{const o=JSON.parse(val);return it.words.every(w=>o[w[0]]!==undefined);}catch(e){return false;}}
+  if(it.kind==="reorder")return String(val).split(" ").filter(Boolean).length===it.tokens.length;
+  return String(val).trim()!=="";
+}
+function gradeItem(it){
+  const val=store.answers[it.id];
+  const answered=itemAnswered(it,val);
+  const res={id:it.id,marks:it.marks,earned:0,status:answered?"bad":"skip",student:"",correct:""};
+  if(it.kind==="mcq"){
+    res.correct=String.fromCharCode(65+it.answer)+" — "+it.options[it.answer];
+    if(!answered){res.student="(no answer)";return res;}
+    const pick=parseInt(val,10);
+    res.student=String.fromCharCode(65+pick)+" — "+it.options[pick];
+    if(pick===it.answer){res.earned=it.marks;res.status="ok";}
+    return res;
+  }
+  if(it.kind==="fill"){
+    res.correct=it.accept.join(" / ");
+    if(it.list)res.correct=it.accept[0];
+    if(!answered){res.student="(no answer)";return res;}
+    res.student=String(val).trim();
+    if(it.accept.some(a=>norm(a)===norm(val))){res.earned=it.marks;res.status="ok";}
+    return res;
+  }
+  if(it.kind==="sentence"){
+    res.correct=dispCap(it.accept[0])+(it.accept.length>1?"  (or: "+it.accept.slice(1).map(dispCap).join(" / ")+")":"");
+    if(!answered){res.student="(no answer)";return res;}
+    res.student=dispCap(String(val));
+    if(it.accept.some(a=>norm(a)===norm(val))){res.earned=it.marks;res.status="ok";}
+    return res;
+  }
+  if(it.kind==="selects"){
+    const parts=String(val||"").split("|");
+    res.correct=it.tokens.map((t,i)=>t+" → "+it.answers[i]).join("  ·  ");
+    if(!answered){res.student="(no answer)";return res;}
+    res.student=it.tokens.map((t,i)=>t+" → "+(parts[i]||"—")).join("  ·  ");
+    let ok=0;it.answers.forEach((a,i)=>{if(parts[i]===a)ok++;});
+    res.earned=ok;res.status=ok===it.marks?"ok":(ok>0?"part":"bad");
+    return res;
+  }
+  if(it.kind==="toggle"){
+    let o={};try{o=JSON.parse(val||"{}");}catch(e){}
+    res.correct=it.words.map(w=>w[0]+": "+(w[1]?"Noun":"Not a noun")).join("  ·  ");
+    if(!answered){res.student="(no answer)";return res;}
+    res.student=it.words.map(w=>w[0]+": "+(o[w[0]]==="noun"?"Noun":o[w[0]]==="not"?"Not a noun":"—")).join("  ·  ");
+    let ok=0;it.words.forEach(w=>{const c=o[w[0]];if((c==="noun")===w[1])ok++;});
+    res.earned=ok*0.5;res.status=ok===it.words.length?"ok":(ok>0?"part":"bad");
+    return res;
+  }
+  if(it.kind==="reorder"){
+    res.correct=dispCap(it.answer)+".";
+    if(!answered){res.student="(no answer)";return res;}
+    res.student=dispCap(String(val))+ ".";
+    if(norm(val)===norm(it.answer)){res.earned=it.marks;res.status="ok";}
+    return res;
+  }
+  return res;
+}
+function gradeAll(){
+  const out={total:0,earned:0,questions:[]};
+  QUESTIONS.forEach(q=>{
+    const qr={n:q.n,type:q.type,marks:q.marks,earned:0,status:"skip",items:[]};
+    q.items.forEach(it=>{const r=gradeItem(it);qr.items.push(r);qr.earned+=r.earned;out.total+=it.marks;});
+    const answeredAny=qr.items.some(r=>r.status!=="skip");
+    qr.status=qr.earned>=qr.marks?"ok":(qr.earned>0?"part":(answeredAny?"bad":"skip"));
+    out.earned+=qr.earned;out.questions.push(qr);
+  });
+  return out;
+}
+
+/* ---------- rendering: exam ---------- */
+function qById(n){return QUESTIONS.find(q=>q.n===n);}
+function renderPalette(){
+  const p=$("#palette");p.innerHTML="";
+  QUESTIONS.forEach((q,idx)=>{
+    const b=document.createElement("button");
+    b.className="pal-btn";b.textContent=q.n;b.type="button";
+    const done=q.items.every(it=>itemAnswered(it,store.answers[it.id]));
+    if(done)b.classList.add("answered");
+    if(idx===store.current)b.classList.add("current");
+    b.addEventListener("click",()=>{store.current=idx;saveStore();renderExam();window.scrollTo({top:0,behavior:"smooth"});});
+    p.appendChild(b);
+  });
+}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function renderQuestion(){
+  const q=qById(store.current+1);
+  const card=$("#qcard");
+  let html='<div class="qhead"><span class="qnum">Question '+q.n+' of '+QUESTIONS.length+'</span>'+
+    '<span class="badge '+q.badge+'">'+esc(q.type)+'</span>'+
+    '<span class="qmarks">'+q.marks+' marks</span></div>'+
+    '<div class="qintro">'+esc(q.intro)+'</div><div class="qar" dir="rtl" lang="ar">'+esc(q.ar)+'</div>';
+  let lastPart=null;
+  q.items.forEach(it=>{
+    if(it.part&&it.part!==lastPart){
+      html+='<div class="part-h"><span class="letter">'+it.part.toUpperCase()+'</span>'+esc(it.partTitle||"")+'</div>';
+      lastPart=it.part;
+    }
+    html+=renderItem(it);
+  });
+  card.innerHTML=html;
+  card.style.animation="none";void card.offsetHeight;card.style.animation="";
+  bindItemEvents(q);
+}
+function renderItem(it){
+  const val=store.answers[it.id];
+  let h='<div class="item" data-item="'+it.id+'">';
+  if(it.kind==="mcq"){
+    if(it.prompt)h+='<div class="sent">'+esc(it.prompt)+'</div>';
+    h+='<div class="mcq">';
+    it.options.forEach((op,i)=>{
+      const sel=val!==undefined&&parseInt(val,10)===i;
+      h+='<label class="opt'+(sel?" selected":"")+'"><input type="radio" name="'+it.id+'" value="'+i+'"'+(sel?" checked":"")+'><span class="key">'+String.fromCharCode(65+i)+'</span><span>'+esc(op)+'</span></label>';
+    });
+    h+='</div>';
+  }
+  else if(it.kind==="fill"){
+    if(it.list){
+      h+='<div class="sent">'+esc(it.before)+' <input type="text" class="inline-input" data-inp="'+it.id+'" value="'+esc(val||"")+'" maxlength="24" autocomplete="off" spellcheck="false"></div>';
+    }else{
+      h+='<div class="sent">'+(it.lead?it.lead+" ":"")+(it.before?esc(it.before)+" ":"")+'<span class="blank"><input type="text" class="inline-input" data-inp="'+it.id+'" value="'+esc(val||"")+'" maxlength="24" autocomplete="off" spellcheck="false"></span>'+(it.after?" "+esc(it.after):"")+'</div>';
+    }
+  }
+  else if(it.kind==="sentence"){
+    h+='<div class="sent">'+esc(it.given)+'</div>';
+    if(it.label)h+='<div style="font-size:13.5px;font-weight:600;color:var(--muted);margin-top:2px">'+esc(it.label)+'</div>';
+    h+='<input type="text" class="ans-input" data-inp="'+it.id+'" value="'+esc(val||"")+'" maxlength="120" autocomplete="off" spellcheck="false" placeholder="Write the full sentence here…">';
+  }
+  else if(it.kind==="selects"){
+    h+='<div class="sent">'+esc(it.sentence)+'</div><div class="token-row">';
+    const parts=(val||"").split("|");
+    it.tokens.forEach((t,i)=>{
+      h+='<span class="token">'+esc(t)+'</span><select class="role-sel'+(parts[i]?" filled":"")+'" data-sel="'+it.id+'" data-idx="'+i+'"><option value="">role?</option>';
+      ROLE_OPTS.forEach(r=>{h+='<option value="'+r+'"'+(parts[i]===r?" selected":"")+'> '+r+'</option>';});
+      h+='</select>';
+    });
+    h+='</div>';
+  }
+  else if(it.kind==="toggle"){
+    let o={};try{o=JSON.parse(val||"{}");}catch(e){}
+    h+='<div class="tgrid">';
+    it.words.forEach(w=>{
+      const c=o[w[0]];
+      h+='<div class="trow"><span class="w">'+esc(w[0])+'</span><span class="seg">'+
+        '<button type="button" data-tg="'+it.id+'" data-w="'+esc(w[0])+'" data-v="noun" class="'+(c==="noun"?"on":"")+'">Noun</button>'+
+        '<button type="button" data-tg="'+it.id+'" data-w="'+esc(w[0])+'" data-v="not" class="'+(c==="not"?"on":"")+'">Not a noun</button></span></div>';
+    });
+    h+='</div>';
+  }
+  else if(it.kind==="reorder"){
+    const placed=(val||"").split(" ").filter(Boolean);
+    const pool=it.tokens.filter(t=>{const i=placed.indexOf(t);if(i>-1){placed.splice(i,1);return false;}return true;});
+    const built=(val||"").split(" ").filter(Boolean);
+    h+='<div class="reorder"><div class="ro-built'+(built.length?" has":"")+'" data-built="'+it.id+'">'+
+      (built.length?built.map(t=>'<button type="button" class="chip in-built" data-rm="'+it.id+'" data-w="'+esc(t)+'">'+esc(t)+'</button>').join(""):'<span class="ro-ph">Tap the words below in the correct order…</span>')+
+      '</div><div class="ro-pool" data-pool="'+it.id+'">'+
+      pool.map(t=>'<button type="button" class="chip" data-add="'+it.id+'" data-w="'+esc(t)+'">'+esc(t)+'</button>').join("")+
+      '</div><button type="button" class="ro-reset" data-reset="'+it.id+'">reset order</button></div>';
+  }
+  return h+'</div>';
+}
+function bindItemEvents(q){
+  const card=$("#qcard");
+  card.querySelectorAll(".opt input").forEach(inp=>{
+    inp.addEventListener("change",()=>{
+      store.answers[inp.name]=inp.value;saveStore();
+      card.querySelectorAll('.opt').forEach(o=>o.classList.remove("selected"));
+      inp.closest(".opt").classList.add("selected");
+      renderPalette();updateProg();
+    });
+  });
+  card.querySelectorAll("[data-inp]").forEach(inp=>{
+    inp.addEventListener("input",()=>{store.answers[inp.dataset.inp]=inp.value;saveStore();renderPalette();updateProg();});
+  });
+  card.querySelectorAll("[data-sel]").forEach(sel=>{
+    sel.addEventListener("change",()=>{
+      const id=sel.dataset.sel;
+      const it=q.items.find(i=>i.id===id);
+      const parts=(store.answers[id]||"").split("|");
+      while(parts.length<it.tokens.length)parts.push("");
+      parts[+sel.dataset.idx]=sel.value;
+      store.answers[id]=parts.join("|");
+      sel.classList.toggle("filled",!!sel.value);
+      saveStore();renderPalette();updateProg();
+    });
+  });
+  card.querySelectorAll("[data-tg]").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      const id=btn.dataset.tg;let o={};try{o=JSON.parse(store.answers[id]||"{}");}catch(e){}
+      o[btn.dataset.w]=btn.dataset.v;
+      store.answers[id]=JSON.stringify(o);saveStore();
+      btn.parentElement.querySelectorAll("button").forEach(b=>b.classList.remove("on"));
+      btn.classList.add("on");
+      renderPalette();updateProg();
+    });
+  });
+  const refreshReorder=(id)=>{const it=q.items.find(i=>i.id===id);renderQuestion();
+    const el=card.querySelector('[data-item="'+id+'"]');if(el)el.scrollIntoView({block:"nearest"});};
+  card.querySelectorAll("[data-add]").forEach(ch=>{
+    ch.addEventListener("click",()=>{
+      const id=ch.dataset.add,it=q.items.find(i=>i.id===id);
+      const cur=(store.answers[id]||"").split(" ").filter(Boolean);
+      const rem=it.tokens.slice();cur.forEach(t=>{const i=rem.indexOf(t);if(i>-1)rem.splice(i,1);});
+      const w=ch.dataset.w;const i=rem.indexOf(w);if(i>-1)rem.splice(i,1);
+      cur.push(w);store.answers[id]=cur.join(" ");saveStore();renderPalette();updateProg();refreshReorder(id);
+    });
+  });
+  card.querySelectorAll("[data-rm]").forEach(ch=>{
+    ch.addEventListener("click",()=>{
+      const id=ch.dataset.rm;
+      const cur=(store.answers[id]||"").split(" ").filter(Boolean);
+      const i=cur.indexOf(ch.dataset.w);if(i>-1)cur.splice(i,1);
+      store.answers[id]=cur.join(" ");saveStore();renderPalette();updateProg();refreshReorder(id);
+    });
+  });
+  card.querySelectorAll("[data-reset]").forEach(btn=>{
+    btn.addEventListener("click",()=>{const id=btn.dataset.reset;store.answers[id]="";saveStore();renderPalette();updateProg();refreshReorder(id);});
+  });
+}
+function updateProg(){
+  const totalQ=QUESTIONS.length;
+  const answeredCount=QUESTIONS.filter(q=>q.items.every(it=>itemAnswered(it,store.answers[it.id]))).length;
+  $("#prog-count").textContent="Question "+(store.current+1)+" of "+totalQ;
+  $("#prog-fill").style.width=((store.current+1)/totalQ*100)+"%";
+  $("#prog-marks").textContent=answeredCount+" of "+totalQ+" answered";
+  $("#btn-prev").disabled=store.current===0;
+  $("#btn-next").disabled=store.current>=totalQ-1;
+}
+function renderExam(){
+  $("#chip-name").textContent=store.name;
+  renderPalette();renderQuestion();updateProg();
+}
+function showScreen(id){
+  ["screen-start","screen-exam","screen-review","screen-results","screen-teacher"].forEach(s=>$("#"+s).classList.add("hidden"));
+  $("#"+id).classList.remove("hidden");
+  window.scrollTo({top:0});
+}
+
+/* ---------- flow ---------- */
+function newId(){
+  if(window.ExamPlatform&&window.ExamPlatform.newAttemptId)return window.ExamPlatform.newAttemptId();
+  try{if(crypto&&crypto.randomUUID)return crypto.randomUUID();}catch(e){}
+  return Date.now()+"-"+Math.random().toString(36).slice(2,10);
+}
+function startExam(){
+  if(!store.startAt)store.startAt=new Date().toISOString();
+  if(!store.attemptId)store.attemptId=newId();
+  store.state="exam";saveStore();
+  showScreen("screen-exam");renderExam();playStart();
+}
+function goToQuestion(idx){
+  store.current=Math.max(0,Math.min(QUESTIONS.length-1,idx));
+  store.state="exam";saveStore();
+  showScreen("screen-exam");renderExam();
+}
+function openReview(){
+  store.state="review";saveStore();
+  $("#rev-chip-name").textContent=store.name;
+  if(window.ExamPlatform&&window.ExamPlatform.renderReview)window.ExamPlatform.renderReview();
+  showScreen("screen-review");
+}
+function finalizeSubmission(){
+  playSubmit();
+  lastGrade=gradeAll();
+  const nowIso=new Date().toISOString();
+  if(!store.startAt)store.startAt=nowIso;
+  if(!store.attemptId)store.attemptId=newId();
+  store.submitAt=nowIso;
+  store.state="done";saveStore();
+  const elapsedSec=Math.max(0,Math.floor((Date.parse(store.submitAt)-Date.parse(store.startAt))/1000))||0;
+  recordAttempt(lastGrade);
+  renderResults(lastGrade);
+  showScreen("screen-results");
+  if(window.ExamPlatform&&window.ExamPlatform.onSubmitted){
+    window.ExamPlatform.onSubmitted(
+      {attemptId:store.attemptId,name:store.name,startAt:store.startAt,submitAt:store.submitAt,elapsedSec:elapsedSec},
+      lastGrade,
+      buildReportText(lastGrade)
+    );
+  }
+}
+$("#start-form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const nm=$("#inp-name").value.trim();
+  if(!nm){$("#name-err").classList.add("on");$("#inp-name").focus();return;}
+  $("#name-err").classList.remove("on");
+  if(store.state==="done"||store.name!==nm){store.startAt=new Date().toISOString();store.attemptId=newId();store.submitAt="";}
+  store.name=nm;startExam();
+});
+$("#btn-prev").addEventListener("click",()=>{if(store.current>0){store.current--;saveStore();renderExam();}});
+$("#btn-next").addEventListener("click",()=>{if(store.current<QUESTIONS.length-1){store.current++;saveStore();renderExam();}});
+$("#btn-submit").addEventListener("click",()=>openReview());
+
+/* ---------- results ---------- */
+function renderResults(g){
+  $("#res-name").textContent=store.name;
+  const pct=Math.round(g.earned/g.total*100);
+  $("#res-scoreline").textContent=g.earned+" / "+g.total+" marks ("+pct+"%)";
+  $("#ring-raw").textContent=g.earned+" / "+g.total;
+  const c=2*Math.PI*64;
+  const ring=$("#ring-fg");ring.style.strokeDasharray=c;ring.style.strokeDashoffset=c;
+  requestAnimationFrame(()=>{requestAnimationFrame(()=>{ring.style.strokeDashoffset=c*(1-g.earned/g.total);});});
+  let shown=0;const target=pct;
+  const t0=performance.now();
+  (function tick(t){const p=Math.min((t-t0)/1000,1);shown=Math.round(target*(1-Math.pow(1-p,3)));$("#ring-pct").textContent=shown+"%";if(p<1)requestAnimationFrame(tick);})(t0);
+  const cnt={ok:0,part:0,bad:0,skip:0};g.questions.forEach(q=>cnt[q.status]++);
+  $("#st-ok").textContent=cnt.ok;$("#st-part").textContent=cnt.part;$("#st-bad").textContent=cnt.bad;$("#st-skip").textContent=cnt.skip;
+  const lbox=$("#res-lessons");
+  if(lbox){
+    const pills=Object.keys(LESSONS).map(k=>{
+      const L=LESSONS[k];
+      let er=0,mx=0;
+      QUESTIONS.forEach((q,qi)=>{if(q.lessons.includes(k)){er+=g.questions[qi].earned;mx+=q.marks;}});
+      return '<div class="lesson-pill"><span>L'+L.n+" · "+esc(L.name)+'</span><b>'+er+" / "+mx+'</b></div>';
+    }).join("");
+    lbox.innerHTML='<h3>Marks by Lesson (Lessons 1–5 &amp; 16–18)</h3><div class="lesson-grid">'+pills+'</div>';
+  }
+  if(window.ExamPlatform&&window.ExamPlatform.paintSendStatus)window.ExamPlatform.paintSendStatus();
+  const list=$("#res-list");list.innerHTML="";
+  QUESTIONS.forEach((q,qi)=>{
+    const qr=g.questions[qi];
+    const box=document.createElement("div");box.className="qsum";
+    const statusTxt={ok:"Full marks",part:"Partial credit",bad:"Incorrect",skip:"Unanswered"}[qr.status];
+    let inner='<button class="qsum-h" type="button"><span class="qdot d-'+qr.status+'"></span>'+
+      '<span class="qsum-t">Question '+q.n+' — '+esc(q.type)+'<small>'+statusTxt+'</small></span>'+
+      '<span class="qsum-score">'+qr.earned+' / '+qr.marks+'</span>'+
+      '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>'+
+      '<div class="qsum-b"><div class="qsum-bi">'+itemBreakdown(q,qr)+'</div></div>';
+    box.innerHTML=inner;
+    box.querySelector(".qsum-h").addEventListener("click",()=>box.classList.toggle("open"));
+    list.appendChild(box);
+  });
+}
+function itemBreakdown(q,qr){
+  let h="";let lastPart=null;
+  q.items.forEach((it,i)=>{
+    const r=qr.items[i];
+    if(it.part&&it.part!==lastPart){h+='<div class="part-h" style="margin-top:12px"><span class="letter">'+it.part.toUpperCase()+'</span>'+esc(it.partTitle||"")+'</div>';lastPart=it.part;}
+    h+='<div class="ans-block"><div class="ab-h">'+itemPromptShort(it)+' <span style="color:var(--muted);font-weight:600;font-size:12px">('+r.earned+' / '+it.marks+')</span></div>';
+    h+='<div class="ab-row"><span class="lbl">Your answer</span><span class="val '+r.status+'">'+esc(r.student)+'</span></div>';
+    h+='<div class="ab-row"><span class="lbl">Correct answer</span><span class="val ok">'+esc(r.correct)+'</span></div>';
+    h+='<div class="expl"><b>Why:</b> '+esc(it.ex.why);
+    if(it.ex.wrongs&&it.ex.wrongs.length)h+='<div class="wr">Common mistakes: '+it.ex.wrongs.map(esc).join(" · ")+'</div>';
+    h+='</div></div>';
+  });
+  return h;
+}
+function itemPromptShort(it){
+  if(it.kind==="mcq")return it.prompt;
+  if(it.kind==="fill")return it.list?it.before+" ___":((it.lead?it.lead+" ":"")+(it.before?esc(it.before)+" ":"")+"___"+(it.after?" "+esc(it.after):""));
+  if(it.kind==="sentence")return esc(it.given)+(it.label?" — "+esc(it.label):"");
+  if(it.kind==="selects")return esc(it.sentence);
+  if(it.kind==="toggle")return "Classify the words";
+  if(it.kind==="reorder")return "Reorder: "+esc(it.tokens.join(" / "));
+  return "";
+}
+function buildReportText(g){
+  const pct=Math.round(g.earned/g.total*100);
+  const cnt={ok:0,part:0,bad:0,skip:0};g.questions.forEach(q=>cnt[q.status]++);
+  const L=[];
+  L.push("==============================================");
+  L.push("   GRADE 5 ENGLISH GRAMMAR 1~~5 & 16~~18");
+  L.push("   Lessons 1-5 & 16-18 — REPORT");
+  L.push("==============================================");
+  L.push("Student name : "+store.name);
+  L.push("Final score  : "+g.earned+" / "+g.total+"  ("+pct+"%)");
+  L.push("Correct (full marks) : "+cnt.ok+" of "+QUESTIONS.length);
+  L.push("Partial credit       : "+cnt.part);
+  L.push("Incorrect            : "+cnt.bad);
+  L.push("Unanswered           : "+cnt.skip);
+  L.push("----------------------------------------------");
+  L.push("MARKS BY LESSON:");
+  Object.keys(LESSONS).forEach(k=>{
+    const les=LESSONS[k];
+    let er=0,mx=0;
+    QUESTIONS.forEach((q,qi)=>{if(q.lessons.includes(k)){er+=g.questions[qi].earned;mx+=q.marks;}});
+    L.push("  Lesson "+les.n+" ("+les.name+"): "+er+" / "+mx);
+  });
+  L.push("----------------------------------------------");
+  QUESTIONS.forEach((q,qi)=>{
+    const qr=g.questions[qi];
+    L.push("");
+    L.push("QUESTION "+q.n+" — "+q.type.toUpperCase()+"   ["+qr.earned+" / "+qr.marks+" marks]");
+    q.items.forEach((it,i)=>{
+      const r=qr.items[i];
+      L.push("  * "+stripHtml(itemPromptShort(it)));
+      L.push("      Your answer    : "+stripHtml(r.student));
+      L.push("      Correct answer : "+stripHtml(r.correct));
+      L.push("      Marks          : "+r.earned+" / "+it.marks);
+      L.push("      Explanation    : "+it.ex.why);
+    });
+  });
+  L.push("");
+  L.push("----------------------------------------------");
+  L.push("Contact: المهندس سومر شاهين — 0930215022");
+  L.push("==============================================");
+  return L.join("\r\n");
+}
+$("#btn-download").addEventListener("click",()=>{
+  if(!lastGrade)lastGrade=gradeAll();
+  const txt=buildReportText(lastGrade);
+  const blob=new Blob(["\ufeff"+txt],{type:"text/plain;charset=utf-8"});
+  const a=document.createElement("a");
+  const safe=store.name.replace(/[^\w\u0600-\u06FF-]+/g,"_").slice(0,40)||"Student";
+  a.href=URL.createObjectURL(blob);
+  a.download="Grade_5_English_Grammar_1_5_16_18_Report_"+safe+".txt";
+  document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},400);
+});
+$("#btn-resend").addEventListener("click",()=>{
+  if(window.ExamPlatform&&window.ExamPlatform.resendLast)window.ExamPlatform.resendLast();
+});
+function stripHtml(s){const d=document.createElement("div");d.innerHTML=s;return d.textContent||"";}
+let newAttemptArmed=false;
+$("#btn-newattempt").addEventListener("click",function(){
+  if(!newAttemptArmed){newAttemptArmed=true;this.textContent="Click again to confirm";this.classList.add("btn-primary");this.classList.remove("btn-ghost");
+    setTimeout(()=>{newAttemptArmed=false;this.textContent="Start a New Attempt";this.classList.remove("btn-primary");this.classList.add("btn-ghost");},2600);return;}
+  store.answers={};store.current=0;store.startAt=new Date().toISOString();store.attemptId=newId();store.submitAt="";lastGrade=null;startExam();
+  newAttemptArmed=false;this.textContent="Start a New Attempt";this.classList.remove("btn-primary");this.classList.add("btn-ghost");
+});
+$("#btn-backstart").addEventListener("click",()=>{store.state="start";saveStore();showScreen("screen-start");});
+
+/* ---------- attempts storage ---------- */
+function getAttempts(){try{return JSON.parse(localStorage.getItem(LS_ATT)||"[]");}catch(e){return[];}}
+function recordAttempt(g){
+  const arr=getAttempts();
+  arr.unshift({name:store.name,date:new Date().toLocaleString("en-GB"),answers:Object.assign({},store.answers),earned:g.earned,total:g.total});
+  try{localStorage.setItem(LS_ATT,JSON.stringify(arr.slice(0,200)));}catch(e){}
+}
+
+/* ---------- teacher area ---------- */
+const DEFAULT_PASS="somer173";
+function currentPass(){return localStorage.getItem(LS_PASS)||DEFAULT_PASS;}
+$("#btn-teacher").addEventListener("click",()=>{$("#pass-overlay").classList.add("on");$("#inp-pass").value="";$("#pass-err").classList.remove("on");setTimeout(()=>$("#inp-pass").focus(),120);});
+$("#btn-pass-cancel").addEventListener("click",()=>$("#pass-overlay").classList.remove("on"));
+$("#pass-overlay").addEventListener("click",e=>{if(e.target.id==="pass-overlay")$("#pass-overlay").classList.remove("on");});
+function tryPass(){
+  if($("#inp-pass").value===currentPass()){$("#pass-overlay").classList.remove("on");openTeacher();}
+  else{$("#pass-err").classList.add("on");$("#inp-pass").value="";$("#inp-pass").focus();}
+}
+$("#btn-pass-ok").addEventListener("click",tryPass);
+$("#inp-pass").addEventListener("keydown",e=>{if(e.key==="Enter")tryPass();});
+$("#btn-exit-teacher").addEventListener("click",()=>{
+  if(store.state==="exam"){showScreen("screen-exam");renderExam();}
+  else if(store.state==="review"){openReview();}
+  else if(store.state==="done"){if(!lastGrade)lastGrade=gradeAll();renderResults(lastGrade);showScreen("screen-results");}
+  else showScreen("screen-start");
+});
+$$(".tab").forEach(t=>t.addEventListener("click",()=>{
+  $$(".tab").forEach(x=>x.classList.remove("on"));t.classList.add("on");
+  ["cov","key","att","set"].forEach(k=>$("#tab-"+k).classList.add("hidden"));
+  $("#tab-"+t.dataset.tab).classList.remove("hidden");
+}));
+function openTeacher(){
+  renderCoverage();renderKey();renderAttempts();renderSettings();
+  showScreen("screen-teacher");
+}
+function renderCoverage(){
+  let h='<div class="card tcard"><h3>Lesson Coverage Matrix</h3>'+
+  '<p style="color:var(--muted);font-size:13.5px">Every requested lesson (1–5, 16–18) is assessed. Lessons 6, 7, 8–15 and 19 are completely excluded. ● = primary assessment of that lesson.</p>'+
+  '<table class="matrix"><tr><th>Lesson</th><th>Marks</th><th>Source file</th>';
+  for(let i=1;i<=QUESTIONS.length;i++)h+='<th>Q'+i+'</th>';
+  h+='</tr>';
+  Object.keys(LESSONS).forEach(k=>{
+    const L=LESSONS[k];
+    const lm=QUESTIONS.filter(q=>q.lessons.includes(k)).reduce((s,q)=>s+q.marks,0);
+    h+='<tr><td class="lname">Lesson '+L.n+' — '+L.name+'</td><td><b>'+lm+'</b></td><td style="font-family:monospace;font-size:11px">'+L.ref+'</td>';
+    for(let i=1;i<=QUESTIONS.length;i++){
+      const q=qById(i);
+      h+='<td>'+(q.lessons.includes(k)?'<span class="m-dot"></span>':"")+'</td>';
+    }
+    h+='</tr>';
+  });
+  h+='</table><div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">'+
+  '<button class="btn btn-ghost btn-sm" onclick="printPaper()">🖨 Print Exam Paper</button>'+
+  '<button class="btn btn-ghost btn-sm" onclick="printKey()">🖨 Print Answer Key</button>'+
+  '<button class="btn btn-ghost btn-sm" onclick="printAttempts()">🖨 Print Attempts Report</button></div>'+
+  '<div class="notice">Security note: the teacher password is stored in this static HTML page / localStorage. It is a user-interface barrier only — not real server-side security.</div></div>';
+  $("#tab-cov").innerHTML=h;
+}
+function renderKey(){
+  let h='<div class="card tcard"><h3>Complete Answer Key &amp; Marking Guide</h3>'+
+  '<p style="color:var(--muted);font-size:13.5px">Partial credit: "selects" items score 1 mark per correct role · "toggle" items score 0.5 per correct classification · all other items are all-or-nothing. Accept contractions (isn\'t / aren\'t) and their full forms equally; ignore case and end punctuation.</p></div>';
+  QUESTIONS.forEach(q=>{
+    h+='<div class="card tcard"><h3>Question '+q.n+' — '+esc(q.type)+'</h3>';
+    h+='<div class="tmeta"><span>'+q.marks+' marks</span>';
+    q.lessons.forEach(k=>{h+='<span class="ref">Lesson '+LESSONS[k].n+' — '+LESSONS[k].name+' · '+LESSONS[k].ref+'</span>';});
+    h+='</div><p style="font-size:14px;font-weight:600">'+esc(q.intro)+'</p>';
+    q.items.forEach(it=>{
+      h+='<div class="key-item"><div class="ki-h"><span>'+itemPromptShort(it)+'</span><span class="m">'+it.marks+' mark'+(it.marks>1?"s":"")+'</span></div>';
+      h+='<div class="kv"><b>Correct answer:</b> <span class="ca">'+esc(fullCorrect(it))+'</span></div>';
+      h+='<div class="kv"><b>Concept assessed:</b> '+esc(it.ex.why)+'</div>';
+      if(it.kind==="mcq"&&it.ex.notes){
+        h+='<div class="kv"><b>Why the other options are wrong:</b><ul>';
+        it.options.forEach((op,i)=>{if(i!==it.answer)h+='<li><b>'+String.fromCharCode(65+i)+'</b> '+esc(op)+' — '+esc(it.ex.notes[i])+'</li>';});
+        h+='</ul></div>';
+      }
+      if(it.ex.wrongs&&it.ex.wrongs.length){
+        h+='<div class="kv"><b>Why common wrong answers fail:</b><ul>'+it.ex.wrongs.map(w=>'<li>'+esc(w)+'</li>').join("")+'</ul></div>';
+      }
+      h+='</div>';
+    });
+    h+='</div>';
+  });
+  $("#tab-key").innerHTML=h;
+}
+function fullCorrect(it){
+  if(it.kind==="mcq")return String.fromCharCode(65+it.answer)+" — "+it.options[it.answer];
+  if(it.kind==="fill")return it.accept.join(" / ");
+  if(it.kind==="sentence")return it.accept.map(dispCap).join("  OR  ");
+  if(it.kind==="selects")return it.tokens.map((t,i)=>t+" → "+it.answers[i]).join(" · ");
+  if(it.kind==="toggle")return it.words.map(w=>w[0]+" → "+(w[1]?"Noun":"Not a noun")).join(" · ");
+  if(it.kind==="reorder")return dispCap(it.answer)+".";
+  return "";
+}
+function renderAttempts(){
+  const arr=getAttempts();
+  let h='<div class="card tcard"><h3>Student Attempts ('+arr.length+')</h3>'+
+  '<p style="color:var(--muted);font-size:13.5px">Stored locally on this device (localStorage). Click an attempt to expand the full breakdown.</p>';
+  if(!arr.length)h+='<p style="margin-top:10px;font-weight:600;color:var(--muted)">No attempts recorded yet.</p>';
+  arr.forEach((a,i)=>{
+    const pct=Math.round(a.earned/a.total*100);
+    h+='<div class="att-row" data-att="'+i+'"><button class="att-h" type="button"><span class="nm">'+esc(a.name)+'</span><span class="dt">'+esc(a.date)+'</span><span class="pc">'+a.earned+' / '+a.total+' · '+pct+'%</span>'+
+    '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;stroke:var(--muted)"><path d="M6 9l6 6 6-6"/></svg></button>'+
+    '<div class="att-b"><div class="att-bi">'+attemptDetail(a)+'</div></div></div>';
+  });
+  if(arr.length)h+='<button class="btn btn-ghost btn-sm" id="btn-clear-att" style="margin-top:8px">Clear all attempts</button>';
+  h+='</div>';
+  $("#tab-att").innerHTML=h;
+  $$("#tab-att .att-h").forEach(b=>b.addEventListener("click",()=>b.closest(".att-row").classList.toggle("open")));
+  const cl=$("#btn-clear-att");
+  if(cl)cl.addEventListener("click",()=>{localStorage.removeItem(LS_ATT);renderAttempts();});
+}
+function attemptDetail(a){
+  const saved=store.answers;const savedName=store.name;
+  store.answers=a.answers||{};store.name=a.name;
+  const g=gradeAll();
+  store.answers=saved;store.name=savedName;
+  let h='';
+  g.questions.forEach((qr,qi)=>{
+    const q=QUESTIONS[qi];
+    h+='<div style="font-weight:700;margin-top:8px">Q'+q.n+' — '+esc(q.type)+' <span style="color:var(--primary)">('+qr.earned+' / '+qr.marks+')</span></div>';
+    q.items.forEach((it,i)=>{
+      const r=qr.items[i];
+      h+='<div class="mini-q"><span>'+esc(stripHtml(itemPromptShort(it)))+'</span><span style="text-align:right"><span style="color:'+(r.status==="ok"?"var(--ok)":r.status==="skip"?"var(--muted)":"var(--bad)")+'">'+esc(stripHtml(r.student))+'</span> → <b style="color:var(--ok)">'+esc(stripHtml(r.correct))+'</b> ('+r.earned+'/'+it.marks+')</span></div>';
+    });
+  });
+  return h;
+}
+function renderSettings(){
+  $("#tab-set").innerHTML='<div class="card tcard"><h3>Settings</h3>'+
+  '<p style="color:var(--muted);font-size:13.5px;margin-bottom:12px">Change the Teacher Area password (default: <b>somer173</b>). Stored only in this browser.</p>'+
+  '<div style="display:flex;gap:9px;flex-wrap:wrap;max-width:460px">'+
+  '<input type="password" id="inp-newpass" placeholder="New password" dir="ltr">'+
+  '<button class="btn btn-primary btn-sm" id="btn-savepass">Save Password</button></div>'+
+  '<div class="err" id="pass-msg" style="display:none"></div>'+
+  '<div class="notice">Reminder: a password embedded in a static HTML file is only a user-interface barrier, not genuine server-side security.</div></div>';
+  $("#btn-savepass").addEventListener("click",()=>{
+    const v=$("#inp-newpass").value.trim();
+    const m=$("#pass-msg");
+    if(v.length<4){m.textContent="Password must be at least 4 characters.";m.classList.add("on");m.style.display="block";return;}
+    localStorage.setItem(LS_PASS,v);
+    m.textContent="Password updated.";m.classList.remove("on");m.style.display="block";m.style.color="var(--ok)";
+    $("#inp-newpass").value="";
+  });
+}
+
+/* ---------- printing ---------- */
+function doPrint(html){
+  $("#print-area").innerHTML=html;
+  document.body.classList.add("printing");
+  const done=()=>{document.body.classList.remove("printing");window.removeEventListener("afterprint",done);};
+  window.addEventListener("afterprint",done);
+  setTimeout(()=>window.print(),60);
+}
+window.printPaper=function(){
+  let h='<h1>Grade 5 English Grammar 1~~5 &amp; 16~~18</h1><div class="p-sub">Lessons 1–5 &amp; 16–18 · '+QUESTIONS.length+' questions · '+QUESTIONS.reduce((s,q)=>s+q.marks,0)+' marks<br>Name: ______________________________</div>';
+  QUESTIONS.forEach(q=>{
+    h+='<h2>Question '+q.n+' — '+esc(q.type)+' ('+q.marks+' marks)</h2><p>'+esc(q.intro)+'</p>';
+    q.items.forEach((it,i)=>{
+      h+='<div class="p-item">'+esc(stripHtml(itemPromptShort(it)));
+      if(it.kind==="mcq"){h+='<br>'+it.options.map((o,j)=>String.fromCharCode(65+j)+") "+esc(o)).join(" &nbsp; ")+"";}
+      else{h+='<span class="p-line"></span>';}
+      h+='</div>';
+    });
+  });
+  h+='<div class="p-sub">Contact: المهندس سومر شاهين — 0930215022</div>';
+  doPrint(h);
+};
+window.printKey=function(){
+  let h='<h1>Grade 5 English Grammar 1~~5 &amp; 16~~18 — Answer Key</h1><div class="p-sub">Complete marking guide with explanations</div>';
+  QUESTIONS.forEach(q=>{
+    h+='<h2>Question '+q.n+' — '+esc(q.type)+' ('+q.marks+' marks)</h2>';
+    h+='<p style="font-size:12px;color:#444">'+q.lessons.map(k=>"Lesson "+LESSONS[k].n+" — "+LESSONS[k].name+" · "+LESSONS[k].ref).join(" · ")+'</p>';
+    q.items.forEach(it=>{
+      h+='<div class="p-item"><b>'+esc(stripHtml(itemPromptShort(it)))+'</b> ['+it.marks+' mark'+(it.marks>1?"s":"")+']<br>'+
+      'Answer: <b>'+esc(fullCorrect(it))+'</b><br>Why: '+esc(it.ex.why)+
+      (it.ex.wrongs&&it.ex.wrongs.length?'<br>Common errors: '+it.ex.wrongs.map(esc).join(" · "):"")+'</div>';
+    });
+  });
+  doPrint(h);
+};
+window.printAttempts=function(){
+  const arr=getAttempts();
+  let h='<h1>Student Attempts Report</h1><div class="p-sub">'+arr.length+' attempt(s) recorded on this device</div>';
+  if(!arr.length){h+='<p>No attempts yet.</p>';}
+  else{
+    h+='<table><tr><th>#</th><th>Student</th><th>Date</th><th>Score</th><th>%</th></tr>';
+    arr.forEach((a,i)=>{h+='<tr><td>'+(i+1)+'</td><td>'+esc(a.name)+'</td><td>'+esc(a.date)+'</td><td>'+a.earned+' / '+a.total+'</td><td>'+Math.round(a.earned/a.total*100)+'%</td></tr>';});
+    h+='</table>';
+  }
+  doPrint(h);
+};
+
+/* ---------- init ---------- */
+window.ExamSource={
+  EXAM_ID,LESSONS,QUESTIONS,
+  getStore:()=>store,
+  gradeAll,itemAnswered,itemPromptShort,stripHtml,buildReportText,
+  goToQuestion,openReview,finalizeSubmission
+};
+(function init(){
+  const topics=["Sentence Structure","Pronouns","Verb to Be","Negatives & Questions","Nouns & Articles","Adjectives","Possessive Adjectives","Possessive Pronouns","Plural Nouns"];
+  $("#topic-chips").innerHTML=topics.map(t=>'<span class="topic">'+t+'</span>').join("");
+  bindMute("#mute-btn");bindMute("#mute-btn2");syncMuteIcons();
+  loadStore();
+  if(store.state==="exam"&&store.name){showScreen("screen-exam");renderExam();}
+  else if(store.state==="review"&&store.name){$("#rev-chip-name").textContent=store.name;showScreen("screen-review");}
+  else if(store.state==="done"&&store.name){lastGrade=gradeAll();renderResults(lastGrade);showScreen("screen-results");}
+  else{showScreen("screen-start");if(store.name)$("#inp-name").value=store.name;}
+})();
+</script>
+<script type="module" src="/src/platform.ts"></script>
+</body>
+</html>
