@@ -257,6 +257,13 @@
       "subject": "math",
       "title": "Grade 7 Math U1-U2-U3",
       "addedAt": "05-12-2026"
+    },
+    "grade-5-english-curriculum-l1-4": {
+      "grade": 5,
+      "semester": 1,
+      "subject": "english",
+      "title": "Grade 5 English L1-4",
+      "addedAt": "05-12-2026"
     }
   }
 }
