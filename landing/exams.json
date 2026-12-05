@@ -250,6 +250,13 @@
       "subject": "arabic",
       "title": "Grade 5 Arabic U1&U2&U3L1",
       "addedAt": "05-12-2026"
+    },
+    "grade-7-math-u1-u2-u3": {
+      "grade": 7,
+      "semester": 1,
+      "subject": "math",
+      "title": "Grade 7 Math U1-U2-U3",
+      "addedAt": "05-12-2026"
     }
   }
 }
