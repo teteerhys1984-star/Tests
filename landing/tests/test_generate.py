@@ -593,6 +593,28 @@ class Grade5MathNewExamIndex(Landing):
         self.assertNotIn(folder, self.exam_cards(page, 5, "s2", "math"))
 
 
+class Grade7MathU1U2U3Index(Landing):
+    FOLDER = "grade-7-math-u1-u2-u3"
+    TITLE = "Grade 7 Math U1-U2-U3"
+
+    def test_card_placement_title_and_fixed_added_date(self):
+        page = self.build([(self.FOLDER, "placeholder")])
+        self.assertIn('id="view-exams-7-s1-math"', page)
+        self.assertEqual(self.exam_cards(page, 7, "s1", "math"), [self.FOLDER])
+        card = re.search(r'<a class="exam-card\b[^>]*href="\./' + re.escape(self.FOLDER) + r'/".*?</a>', page, re.S).group(0)
+        self.assertIn(self.TITLE, card)
+        self.assertIn('data-added-at="05-12-2026"', card)
+        self.assertIn('class="exam-card__date" dir="ltr">05-12-2026<', card)
+        self.assertNotIn(self.FOLDER, self.exam_cards(page, 7, "s2", "math"))
+
+    def test_source_folder_is_not_registered_as_an_exam(self):
+        page = self.build([(self.FOLDER, self.TITLE)])
+        self.assertNotIn("7th-Math-U1-U2-U3", page)
+        with open(os.path.join(ROOT, "landing", "exams.json"), "r", encoding="utf-8") as fh:
+            overrides = json.load(fh)["overrides"]
+        self.assertNotIn("7th-Math-U1-U2-U3", overrides)
+
+
 class Grade5EnglishExamIndex(Landing):
     """اختبار اللغة الإنجليزية للصف الخامس — المسار: الصف الخامس ← الفصل الأول ← الإنجليزية."""
 
