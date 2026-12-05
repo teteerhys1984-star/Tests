@@ -526,6 +526,61 @@ class Grade4EnglishL1ToL6Index(Landing):
         self.assertNotIn("01-01-2030", rebuilt)
 
 
+class Grade5ArabicU1U2U3L1Index(Landing):
+    """اختبار اللغة العربية للصف الخامس (U1&U2&U3L1) — الصف الخامس ← الفصل الأول ← العربية."""
+
+    FOLDER = "grade-5-arabic-u1-u2-u3-l1"
+    TITLE = "Grade 5 Arabic U1&U2&U3L1"
+
+    def test_card_placement_title_and_fixed_added_date(self):
+        page = self.build([(self.FOLDER, "placeholder")])
+        self.assertEqual(self.exam_cards(page, 5, "s1", "arabic"), [self.FOLDER])
+        card = re.search(
+            r'<a class="exam-card\b[^>]*href="\./' + re.escape(self.FOLDER) + r'/".*?</a>',
+            page,
+            re.S,
+        ).group(0)
+        self.assertIn("Grade 5 Arabic U1&amp;U2&amp;U3L1", card)
+        self.assertIn('data-added-at="05-12-2026"', card)
+        self.assertIn('class="exam-card__date" dir="ltr">05-12-2026<', card)
+        self.assertNotIn(self.FOLDER, self.exam_cards(page, 5, "s2", "arabic"))
+        for grade in range(1, 10):
+            if grade != 5:
+                self.assertNotIn(self.FOLDER, self.exam_cards(page, grade, "s1", "arabic"))
+
+    def test_card_is_placed_by_the_repository_override_and_stable_across_rebuilds(self):
+        with open(os.path.join(ROOT, "landing", "exams.json"), "r", encoding="utf-8") as fh:
+            overrides = json.load(fh)["overrides"]
+        self.assertIn(self.FOLDER, overrides)
+        entry = overrides[self.FOLDER]
+        self.assertEqual(entry["grade"], 5)
+        self.assertEqual(entry["subject"], "arabic")
+        self.assertEqual(entry["semester"], 1)
+        self.assertEqual(entry["title"], self.TITLE)
+        self.assertEqual(entry["addedAt"], "05-12-2026")
+
+        site = make_site(self.tmp, [(self.FOLDER, self.TITLE)])
+        generate.main(["generate.py", site])
+        with open(os.path.join(site, self.FOLDER, "index.html"), "w", encoding="utf-8") as fh:
+            fh.write(
+                '<!doctype html><html><head>'
+                '<meta name="exam-added-at" content="01-01-2030">'
+                '<title>Grade 5 Arabic U1&amp;U2&amp;U3L1</title></head><body>rebuilt</body></html>'
+            )
+        generate.main(["generate.py", site])
+        with open(os.path.join(site, "index.html"), "r", encoding="utf-8") as fh:
+            rebuilt = fh.read()
+        self.assertIn('data-added-at="05-12-2026"', rebuilt)
+        self.assertNotIn("01-01-2030", rebuilt)
+
+    def test_source_folder_is_not_registered_as_an_exam(self):
+        page = self.build([(self.FOLDER, self.TITLE)])
+        self.assertNotIn("5th-Arabic-U1U2U3L1", page)
+        with open(os.path.join(ROOT, "landing", "exams.json"), "r", encoding="utf-8") as fh:
+            overrides = json.load(fh)["overrides"]
+        self.assertNotIn("5th-Arabic-U1U2U3L1", overrides)
+
+
 class Grade5MathNewExamIndex(Landing):
     def test_card_placement_title_and_fixed_added_date(self):
         folder = "grade-5-math-test-u1-u2-l1-l2"
