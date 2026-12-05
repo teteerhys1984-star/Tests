@@ -116,6 +116,9 @@ EXCLUDED_SOURCE_DIRS = (
     # Source upload of the Grade 5 Arabic U1&U2&U3L1 exam; published as
     # grade-5-arabic-u1-u2-u3-l1 instead (never built on its own).
     "5th-Arabic-U1U2U3L1",
+    # Source upload of Grade 5 English L1-4; published as
+    # grade-5-english-curriculum-l1-4 instead (never built on its own).
+    "5th-English-Curriculum-L1-4",
 )
 
 
