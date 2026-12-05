@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Interactive English Exam for Grade 5 — Lessons 1 to 4: At School, Family, Daily Routines, The Five Senses.">
+<title>English Exam – Grade 5</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23355C9A'/%3E%3Cpath d='M9 22.5 20.5 11l2.5 2.5L11.5 25H9v-2.5z' fill='%23E5A85B'/%3E%3Cpath d='M21.5 10l1.5-1.5 2.5 2.5L24 12.5z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============ design tokens ============ */
+:root{
+  --bg:#F7F8FC; --surface:#FFFFFF;
+  --primary:#355C9A; --primary-ink:#2A4A7D; --primary-soft:rgba(53,92,154,.07);
+  --secondary:#6D83B8; --secondary-soft:rgba(109,131,184,.12);
+  --accent:#E5A85B; --accent-ink:#C98B3B; --accent-soft:rgba(229,168,91,.14);
+  --teal:#70AAA3; --teal-soft:rgba(112,170,163,.14);
+  --ink:#20283A; --muted:#778196; --line:#E6EAF1;
+  --ok:#3E8E63; --ok-soft:rgba(62,142,99,.12);
+  --bad:#C25B5B; --bad-soft:rgba(194,91,91,.12);
+  --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:22px;
+  --sh-sm:0 1px 2px rgba(32,40,58,.05),0 1px 6px rgba(32,40,58,.05);
+  --sh-md:0 2px 6px rgba(32,40,58,.06),0 10px 28px rgba(32,40,58,.08);
+  --sh-lg:0 4px 12px rgba(32,40,58,.08),0 22px 48px rgba(32,40,58,.12);
+  --f-display:'Sora',Inter,sans-serif;
+  --f-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-ar:'Tajawal','Segoe UI',Tahoma,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--f-body); color:var(--ink); background:var(--bg);
+  font-size:16px; line-height:1.55; min-height:100vh; display:flex; flex-direction:column;
+  -webkit-font-smoothing:antialiased;
+}
+/* layered ambient background */
+body::before{
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:
+    radial-gradient(900px 480px at 8% -5%, rgba(53,92,154,.07), transparent 60%),
+    radial-gradient(820px 460px at 100% 0%, rgba(112,170,163,.08), transparent 55%),
+    radial-gradient(700px 500px at 50% 110%, rgba(229,168,91,.06), transparent 60%);
+}
+body::after{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.5;
+  background-image:radial-gradient(rgba(53,92,154,.10) 1px, transparent 1.4px);
+  background-size:26px 26px;
+  mask-image:linear-gradient(to bottom, rgba(0,0,0,.5), transparent 42%);
+  -webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,.5), transparent 42%);
+}
+::selection{background:rgba(53,92,154,.22)}
+h1,h2,h3,.f-display{font-family:var(--f-display)}
+.ar{font-family:var(--f-ar); direction:rtl}
+button{font-family:inherit; cursor:pointer}
+input,select{font-family:inherit}
+a{color:var(--primary)}
+:focus-visible{outline:2px solid var(--primary); outline-offset:2px; border-radius:4px}
+
+/* ============ header / footer ============ */
+#appHeader{
+  position:sticky; top:0; z-index:50; background:rgba(255,255,255,.92);
+  backdrop-filter:blur(8px); border-bottom:1px solid var(--line);
+}
+.header-in{max-width:1120px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; gap:12px}
+.mark{
+  width:40px;height:40px;border-radius:11px;background:var(--primary);flex:none;
+  display:grid;place-items:center; box-shadow:0 4px 12px rgba(53,92,154,.35);
+}
+.mark svg{width:22px;height:22px}
+.ht-title{font-family:var(--f-display); font-weight:800; font-size:17px; letter-spacing:-.01em}
+.ht-sub{font-size:12px; color:var(--muted); font-weight:500; margin-top:1px}
+.ht-spacer{flex:1}
+.icon-btn{
+  width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);
+  display:grid;place-items:center;color:var(--muted);transition:all .18s ease;
+}
+.icon-btn:hover{color:var(--primary);border-color:var(--secondary);transform:translateY(-1px);box-shadow:var(--sh-sm)}
+.icon-btn svg{width:19px;height:19px}
+#appFooter{margin-top:auto; border-top:1px solid var(--line); background:var(--surface)}
+.footer-in{
+  max-width:1120px;margin:0 auto;padding:18px 20px;display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;justify-content:space-between;
+}
+.foot-author{display:flex;align-items:center;gap:10px;font-weight:700}
+.foot-author .ar{font-size:17px;font-weight:800}
+.foot-chips{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.foot-chip{
+  display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;
+  border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;
+  font-size:13.5px;font-weight:600;transition:all .18s ease;
+}
+.foot-chip svg{width:16px;height:16px;flex:none}
+.foot-chip:hover{transform:translateY(-1px);box-shadow:var(--sh-sm);border-color:var(--secondary)}
+.foot-chip.wa:hover{border-color:#5fb37a;color:#2f7d4f}
+.foot-chip.tel:hover{border-color:var(--secondary);color:var(--primary)}
+.foot-teacher{font-size:13px;color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--secondary);padding-bottom:1px;transition:color .15s}
+.foot-teacher:hover{color:var(--primary)}
+
+/* ============ layout shell ============ */
+main{flex:1}
+.view{display:none}
+.view.active{display:block; animation:viewIn .35s ease both}
+@keyframes viewIn{from{opacity:0; transform:translateY(8px)}to{opacity:1;transform:none}}
+.shell{max-width:1120px;margin:0 auto;padding:28px 20px 56px}
+
+/* ============ buttons & chips ============ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;border:none;border-radius:var(--r-md);
+  font-weight:700;font-size:15px;padding:12px 22px;transition:all .18s ease;text-decoration:none;
+}
+.btn svg{width:17px;height:17px}
+.btn-primary{background:var(--primary);color:#fff;box-shadow:0 4px 14px rgba(53,92,154,.30)}
+.btn-primary:hover{background:var(--primary-ink);transform:translateY(-1px);box-shadow:0 6px 18px rgba(53,92,154,.38)}
+.btn-accent{background:var(--accent);color:#3d2c10;box-shadow:0 4px 14px rgba(229,168,91,.40)}
+.btn-accent:hover{background:var(--accent-ink);color:#fff;transform:translateY(-1px)}
+.btn-ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--secondary);color:var(--primary);transform:translateY(-1px);box-shadow:var(--sh-sm)}
+.btn-sm{padding:8px 14px;font-size:13.5px;border-radius:10px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.chip{
+  display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;
+  font-size:12.5px;font-weight:600;letter-spacing:.01em;
+}
+.chip-blue{background:var(--primary-soft);color:var(--primary)}
+.chip-teal{background:var(--teal-soft);color:#47837c}
+.chip-amber{background:var(--accent-soft);color:#a86f27}
+.chip-violet{background:var(--secondary-soft);color:#54689c}
+
+/* ============ cards ============ */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);box-shadow:var(--sh-md)}
+.card-pad{padding:26px}
+.rise{opacity:0;transform:translateY(14px);animation:rise .55s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* ============ start view ============ */
+.start-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:26px;align-items:stretch}
+.cover{position:relative;overflow:hidden;padding:34px}
+.cover .ruled{
+  position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:repeating-linear-gradient(to bottom, transparent 0 34px, rgba(109,131,184,.10) 34px 35px);
+  mask-image:linear-gradient(to bottom, transparent, black 18%, black 85%, transparent);
+  -webkit-mask-image:linear-gradient(to bottom, transparent, black 18%, black 85%, transparent);
+}
+.cover .watermark{
+  position:absolute;right:-14px;bottom:-46px;font-family:var(--f-display);font-weight:800;font-size:230px;
+  color:rgba(53,92,154,.05);line-height:1;pointer-events:none;user-select:none;
+}
+.cover-top{display:flex;gap:10px;flex-wrap:wrap;position:relative}
+.cover h1{font-size:clamp(30px,4.4vw,44px);line-height:1.08;letter-spacing:-.02em;margin:18px 0 10px;position:relative}
+.cover h1 .dash{color:var(--accent)}
+.cover .lede{color:var(--muted);max-width:52ch;font-size:15.5px;position:relative}
+.meta-row{display:flex;flex-wrap:wrap;gap:18px;margin:22px 0 6px;position:relative}
+.meta-item{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600}
+.meta-item svg{width:18px;height:18px;color:var(--primary)}
+.meta-item .n{font-family:var(--f-display);font-weight:800;font-size:19px;color:var(--primary)}
+.scope-label{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:20px 0 10px;position:relative}
+.scope-chips{display:flex;flex-wrap:wrap;gap:9px;position:relative}
+.quote-strip{
+  margin-top:26px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--bg);
+  border-radius:0 var(--r-md) var(--r-md) 0;font-size:14px;color:var(--muted);position:relative;
+}
+.quote-strip b{color:var(--ink);font-weight:600}
+.name-card{padding:30px;display:flex;flex-direction:column}
+.name-card h2{font-size:20px;letter-spacing:-.01em}
+.name-card .hint{font-size:13.5px;color:var(--muted);margin:6px 0 18px}
+.field{position:relative}
+.field svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:19px;height:19px;color:var(--muted);pointer-events:none}
+.text-in{
+  width:100%;padding:14px 16px 14px 44px;font-size:16px;border:1.5px solid var(--line);border-radius:var(--r-md);
+  background:var(--bg);color:var(--ink);transition:all .18s ease;
+}
+.text-in:hover{border-color:var(--secondary)}
+.text-in:focus{outline:none;border-color:var(--primary);background:#fff;box-shadow:0 0 0 4px var(--primary-soft)}
+.text-in.err{border-color:var(--bad);box-shadow:0 0 0 4px var(--bad-soft)}
+.field-err{display:none;font-size:12.5px;color:var(--bad);font-weight:600;margin-top:7px}
+.field-err.show{display:block;animation:rise .3s ease both}
+.how-list{list-style:none;margin:22px 0 24px;display:grid;gap:12px}
+.how-list li{display:flex;gap:11px;align-items:flex-start;font-size:13.5px;color:var(--muted)}
+.how-list .dot{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--teal-soft);color:#47837c}
+.how-list .dot svg{width:14px;height:14px}
+.how-list b{color:var(--ink);font-weight:600}
+
+/* ============ exam view ============ */
+.exam-grid{display:grid;grid-template-columns:264px 1fr;gap:22px;align-items:start}
+.side{position:sticky;top:84px;display:grid;gap:14px}
+.side-card{padding:20px}
+.ring-wrap{display:flex;align-items:center;gap:14px}
+.ring-box{position:relative;width:74px;height:74px;flex:none}
+.ring-box svg{transform:rotate(-90deg)}
+.ring-track{fill:none;stroke:var(--line);stroke-width:7}
+.ring-fill{fill:none;stroke:var(--teal);stroke-width:7;stroke-linecap:round;stroke-dasharray:188.5;stroke-dashoffset:188.5;transition:stroke-dashoffset .5s cubic-bezier(.2,.7,.3,1)}
+.ring-num{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:15px;color:var(--primary)}
+.ring-side .lbl{font-size:12px;color:var(--muted);font-weight:600}
+.ring-side .val{font-family:var(--f-display);font-weight:800;font-size:17px}
+.qmap{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:16px}
+.qmap button{
+  aspect-ratio:1;border-radius:9px;border:1.5px solid var(--line);background:var(--surface);
+  font-family:var(--f-display);font-weight:700;font-size:13.5px;color:var(--muted);transition:all .16s ease;
+}
+.qmap button:hover{border-color:var(--secondary);color:var(--primary);transform:translateY(-1px)}
+.qmap button.done{background:var(--teal-soft);border-color:rgba(112,170,163,.55);color:#3f7a73}
+.qmap button.cur{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 3px 10px rgba(53,92,154,.35)}
+.map-legend{display:flex;gap:14px;margin-top:12px;font-size:11.5px;color:var(--muted);font-weight:600}
+.map-legend span{display:inline-flex;align-items:center;gap:6px}
+.lg{display:inline-block;width:11px;height:11px;border-radius:4px;border:1.5px solid var(--line);background:#fff}
+.lg.done{background:var(--teal-soft);border-color:rgba(112,170,163,.55)}
+.lg.cur{background:var(--primary);border-color:var(--primary)}
+.save-note{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-top:14px;min-height:18px}
+.save-note svg{width:13px;height:13px;color:var(--teal)}
+.save-note.flash{color:#3f7a73;animation:flash 1.2s ease}
+@keyframes flash{0%{opacity:0}20%{opacity:1}100%{opacity:1}}
+.submit-ar{font-family:var(--f-ar);font-size:18px;font-weight:800;padding:14px 18px;width:100%}
+
+.qcard{padding:0;overflow:hidden}
+.qhead{display:flex;align-items:center;gap:12px;padding:18px 26px;border-bottom:1px solid var(--line);background:linear-gradient(to right, var(--primary-soft), transparent 70%)}
+.qhead .qno{font-family:var(--f-display);font-weight:800;font-size:15px;color:var(--primary);white-space:nowrap}
+.qhead .qcount{margin-left:auto;font-size:12.5px;color:var(--muted);font-weight:600;white-space:nowrap}
+.qbody{padding:26px}
+.qbody.anim{animation:qIn .32s cubic-bezier(.2,.7,.3,1) both}
+@keyframes qIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.q-instr{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--secondary);margin-bottom:12px}
+.q-stem{font-size:17.5px;font-weight:600;line-height:1.6;margin-bottom:20px}
+.q-stem .blank{display:inline-block;min-width:90px;border-bottom:2px dashed var(--secondary);margin:0 3px}
+.q-note{font-size:13px;color:var(--muted);margin-bottom:18px}
+.q-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 26px;border-top:1px solid var(--line);background:var(--bg)}
+
+/* options */
+.opts{display:grid;gap:10px}
+.opt{
+  display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:13px 16px;border-radius:var(--r-md);
+  border:1.5px solid var(--line);background:var(--surface);font-size:15.5px;font-weight:500;color:var(--ink);transition:all .16s ease;
+}
+.opt:hover{border-color:var(--secondary);background:var(--primary-soft);transform:translateX(3px)}
+.opt .letter{
+  flex:none;width:30px;height:30px;border-radius:9px;background:var(--bg);border:1.5px solid var(--line);
+  display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:13px;color:var(--muted);transition:all .16s ease;
+}
+.opt[aria-pressed="true"]{border-color:var(--primary);background:var(--primary-soft);box-shadow:0 2px 10px rgba(53,92,154,.14)}
+.opt[aria-pressed="true"] .letter{background:var(--primary);border-color:var(--primary);color:#fff}
+
+/* text answers */
+.ans-in{
+  width:100%;padding:13px 15px;font-size:16px;border:1.5px solid var(--line);border-radius:var(--r-md);background:var(--bg);
+  transition:all .18s ease;color:var(--ink);
+}
+.ans-in:hover{border-color:var(--secondary)}
+.ans-in:focus{outline:none;border-color:var(--primary);background:#fff;box-shadow:0 0 0 4px var(--primary-soft)}
+textarea.ans-in{resize:vertical;min-height:56px}
+.vocab-row{display:grid;grid-template-columns:44px minmax(150px,.9fr) 1.3fr;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.vocab-row:last-child{border-bottom:none}
+.vocab-idx{font-family:var(--f-display);font-weight:700;font-size:13px;color:var(--muted);background:var(--bg);border-radius:8px;height:30px;display:grid;place-items:center}
+.vocab-ar{font-family:var(--f-ar);font-size:18.5px;font-weight:700;color:var(--ink);text-align:right}
+.vocab-row .ans-in{padding:10px 13px;font-size:15px}
+
+/* reorder chips */
+.wordbank{display:flex;flex-wrap:wrap;gap:9px;margin:6px 0 18px}
+.word-chip{
+  display:inline-block;padding:9px 16px;border-radius:999px;border:1.5px solid var(--secondary-soft);background:var(--secondary-soft);
+  font-weight:700;font-size:15px;color:#45598f;user-select:none;
+}
+
+/* dialogue */
+.dlg{display:grid;gap:14px}
+.dlg-line{display:flex;gap:12px;align-items:flex-start}
+.dlg-who{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:13px;color:#fff}
+.dlg-who.a{background:var(--primary)} .dlg-who.b{background:var(--teal)}
+.dlg-text{font-size:16px;line-height:2.1;padding-top:3px}
+.gap-sel{
+  min-width:130px;padding:6px 12px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);
+  font-weight:600;font-size:14.5px;color:var(--ink);transition:all .16s ease;
+}
+.gap-sel:hover{border-color:var(--secondary)}
+.gap-sel:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+.bank-box{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;border-radius:var(--r-md);background:var(--accent-soft);margin-bottom:20px}
+.bank-box .bl{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#a86f27;margin-right:4px}
+.bank-box .word-chip{background:#fff;border-color:rgba(229,168,91,.5);color:#a86f27}
+
+/* reading */
+.passage{
+  border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:var(--r-md);background:var(--bg);
+  padding:20px 22px;margin-bottom:22px;font-size:15.5px;line-height:1.9;
+}
+.passage p{margin-bottom:10px}
+.passage p:last-child{margin-bottom:0}
+.passage-title{font-family:var(--f-display);font-weight:700;font-size:14px;color:#47837c;letter-spacing:.02em;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.passage-title svg{width:15px;height:15px}
+.sub-q{border-top:1px dashed var(--line);padding-top:18px;margin-top:18px}
+.sub-q:first-of-type{border-top:none;padding-top:0;margin-top:0}
+.sub-label{font-size:12px;font-weight:800;color:var(--secondary);letter-spacing:.06em;margin-bottom:8px}
+
+/* tf pills */
+.tf-row{display:flex;gap:10px}
+.tf-btn{
+  flex:1;max-width:150px;padding:10px;border-radius:var(--r-md);border:1.5px solid var(--line);background:var(--surface);
+  font-weight:700;font-size:14.5px;color:var(--muted);transition:all .16s ease;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+}
+.tf-btn svg{width:15px;height:15px}
+.tf-btn:hover{border-color:var(--secondary);transform:translateY(-1px)}
+.tf-btn[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 3px 10px rgba(53,92,154,.3)}
+
+/* match selects */
+.match-row{display:grid;grid-template-columns:1fr 170px;gap:14px;align-items:center;padding:11px 0;border-bottom:1px dashed var(--line)}
+.match-row:last-child{border-bottom:none}
+.match-prompt{font-size:15.5px}
+
+/* ============ results ============ */
+.res-hero{padding:34px;display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center}
+.score-ring{position:relative;width:170px;height:170px}
+.score-ring svg{transform:rotate(-90deg)}
+.sr-track{fill:none;stroke:var(--line);stroke-width:11}
+.sr-fill{fill:none;stroke:var(--primary);stroke-width:11;stroke-linecap:round;stroke-dasharray:452.4;stroke-dashoffset:452.4;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.7,.3,1)}
+.sr-num{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.sr-num .pct{font-family:var(--f-display);font-weight:800;font-size:34px;letter-spacing:-.02em}
+.sr-num .of{font-size:12px;color:var(--muted);font-weight:600}
+.res-hero h2{font-size:24px;letter-spacing:-.015em}
+.res-hero .res-name{color:var(--muted);font-size:15px;margin:4px 0 16px}
+.res-hero .res-name b{color:var(--ink)}
+.stat-row{display:flex;flex-wrap:wrap;gap:10px}
+.stat{display:flex;align-items:center;gap:9px;padding:9px 15px;border-radius:var(--r-md);border:1px solid var(--line);background:var(--bg);font-size:13.5px;font-weight:600}
+.stat .n{font-family:var(--f-display);font-weight:800;font-size:17px}
+.stat.ok{background:var(--ok-soft);border-color:rgba(62,142,99,.3);color:#2e6b4a}
+.stat.bad{background:var(--bad-soft);border-color:rgba(194,91,91,.3);color:#984545}
+.stat.na{background:var(--secondary-soft);border-color:rgba(109,131,184,.3);color:#54689c}
+.res-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.qrev{margin-top:14px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);overflow:hidden;transition:box-shadow .2s}
+.qrev[open]{box-shadow:var(--sh-md)}
+.qrev summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:16px 20px;user-select:none}
+.qrev summary::-webkit-details-marker{display:none}
+.qrev .caret{margin-left:auto;transition:transform .25s;color:var(--muted)}
+.qrev[open] .caret{transform:rotate(180deg)}
+.rev-badge{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:13.5px;color:#fff}
+.rev-badge.full{background:var(--ok)} .rev-badge.part{background:var(--accent);color:#3d2c10} .rev-badge.zero{background:var(--bad)} .rev-badge.skip{background:var(--secondary)}
+.rev-tt{font-weight:700;font-size:15px}
+.rev-sc{margin-left:6px;font-size:13px;color:var(--muted);font-weight:600}
+.rev-body{padding:4px 20px 20px;border-top:1px solid var(--line)}
+.part{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.part:last-of-type{border-bottom:none}
+.part .pi{margin-top:2px}
+.pi svg{width:17px;height:17px}
+.pi.ok{color:var(--ok)} .pi.bad{color:var(--bad)} .pi.na{color:var(--muted)}
+.part .given{font-size:14.5px}
+.part .given b{font-weight:600}
+.part .given .bad-t{color:var(--bad);font-weight:600}
+.part .given .ok-t{color:var(--ok);font-weight:600}
+.part .expect{font-size:13.5px;color:var(--muted);margin-top:3px}
+.part .expect b{color:var(--ok);font-weight:600}
+.expl-box{margin-top:14px;padding:13px 16px;border-radius:var(--r-md);background:var(--teal-soft);border:1px solid rgba(112,170,163,.35);font-size:13.5px;color:#38645e}
+.expl-box b{display:flex;align-items:center;gap:7px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px;color:#2f5752}
+.expl-box svg{width:14px;height:14px}
+.rule-line{margin-top:9px;font-size:12.5px;color:var(--muted)}
+.rule-line b{color:var(--secondary)}
+.voc-table{width:100%;border-collapse:collapse;font-size:14px}
+.voc-table th{text-align:left;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:8px 10px;border-bottom:2px solid var(--line)}
+.voc-table td{padding:9px 10px;border-bottom:1px dashed var(--line);vertical-align:top}
+.voc-table .ar-cell{font-family:var(--f-ar);font-size:16.5px;font-weight:700;text-align:right}
+.tbl-wrap{overflow-x:auto}
+.mk{font-family:var(--f-display);font-weight:800;font-size:13px;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.mk.ok{background:var(--ok-soft);color:#2e6b4a} .mk.bad{background:var(--bad-soft);color:#984545} .mk.na{background:var(--secondary-soft);color:#54689c}
+
+/* ============ teacher ============ */
+.gate{max-width:430px;margin:40px auto;padding:34px;text-align:center}
+.gate .lock{width:58px;height:58px;border-radius:18px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;margin:0 auto 16px}
+.gate .lock svg{width:26px;height:26px}
+.gate h2{font-size:21px}
+.gate p{font-size:13.5px;color:var(--muted);margin:8px 0 20px}
+.gate .field svg{left:14px}
+.gate .text-in{text-align:center;padding-left:16px}
+.gate-err{display:none;color:var(--bad);font-size:13px;font-weight:700;margin-top:10px}
+.gate-err.show{display:block}
+.gate.shake{animation:shake .4s ease}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+.sec-note{margin-top:16px;font-size:11.5px;color:var(--muted);line-height:1.5}
+.t-head{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:18px}
+.t-head h2{font-size:23px;letter-spacing:-.015em}
+.t-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.t-tab{
+  padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);
+  font-size:13.5px;font-weight:700;color:var(--muted);transition:all .16s ease;display:inline-flex;gap:7px;align-items:center;
+}
+.t-tab svg{width:14px;height:14px}
+.t-tab:hover{border-color:var(--secondary);color:var(--primary);transform:translateY(-1px)}
+.t-tab.on{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 3px 10px rgba(53,92,154,.3)}
+.t-panel{display:none}
+.t-panel.on{display:block;animation:viewIn .3s ease both}
+.t-q{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);padding:20px 22px;margin-bottom:14px}
+.t-q h4{font-size:15.5px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.t-q .ref{font-size:12px;color:var(--muted);font-family:ui-monospace,'Cascadia Code',Consolas,monospace;background:var(--bg);padding:3px 9px;border-radius:7px;border:1px solid var(--line)}
+.t-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.t-cell{padding:11px 14px;border-radius:var(--r-md);background:var(--bg);border:1px solid var(--line);font-size:13px}
+.t-cell .l{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.t-cell .v{color:var(--ink)}
+.t-ans{margin-top:12px;font-size:14px}
+.t-ans .k{font-weight:800;color:var(--ok)}
+.t-var{font-size:12.5px;color:var(--muted);margin-top:4px}
+.rules-list{display:grid;gap:12px}
+.rule-card{padding:16px 18px;border-radius:var(--r-lg);border:1px solid var(--line);background:var(--surface);font-size:13.5px}
+.rule-card b{display:block;margin-bottom:4px;font-size:14px}
+.att-tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.att-tbl th{text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:2px solid var(--line)}
+.att-tbl td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.att-tbl tr:hover td{background:var(--primary-soft)}
+.mini-btn{padding:5px 11px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-size:12px;font-weight:700;color:var(--muted);transition:all .15s}
+.mini-btn:hover{color:var(--bad);border-color:var(--bad)}
+.empty{padding:34px;text-align:center;color:var(--muted);font-size:14px;border:1.5px dashed var(--line);border-radius:var(--r-lg)}
+
+/* ============ print ============ */
+#printSheet{display:none}
+@media print{
+  body{background:#fff}
+  body.printing > *:not(#printSheet){display:none !important}
+  #printSheet{display:block !important;font-size:12.5px;color:#000}
+  #printSheet h1{font-size:20px;margin-bottom:2px}
+  #printSheet h2{font-size:15px;margin:16px 0 6px;border-bottom:2px solid #000;padding-bottom:3px}
+  #printSheet h3{font-size:13px;margin:12px 0 4px}
+  #printSheet table{width:100%;border-collapse:collapse;margin:6px 0}
+  #printSheet th,#printSheet td{border:1px solid #999;padding:4px 7px;text-align:left;font-size:12px;vertical-align:top}
+  #printSheet .pline{border-bottom:1px dotted #666;display:inline-block;min-width:160px}
+  #printSheet .pmeta{color:#333;font-size:12px;margin-bottom:10px}
+}
+
+/* ============ responsive ============ */
+@media (max-width:960px){
+  .start-grid{grid-template-columns:1fr}
+  .exam-grid{grid-template-columns:1fr}
+  .side{position:static;grid-template-columns:1fr 1fr;align-items:stretch}
+  .side .side-submit{grid-column:1/-1}
+  .res-hero{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .stat-row,.res-actions{justify-content:center}
+}
+@media (max-width:640px){
+  .shell{padding:18px 14px 44px}
+  .cover{padding:24px 20px}
+  .qhead{padding:14px 18px}
+  .qbody{padding:20px 18px}
+  .q-foot{padding:14px 18px}
+  .vocab-row{grid-template-columns:34px 1fr;grid-template-rows:auto auto}
+  .vocab-row .ans-in{grid-column:1/-1}
+  .match-row{grid-template-columns:1fr}
+  .side{grid-template-columns:1fr}
+  .qmap{grid-template-columns:repeat(8,1fr)}
+  .footer-in{justify-content:center;text-align:center}
+  .t-grid{grid-template-columns:1fr}
+  .score-ring{width:150px;height:150px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header id="appHeader">
+  <div class="header-in">
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    </div>
+    <div>
+      <div class="ht-title">English Exam – Grade 5</div>
+      <div class="ht-sub">Lessons 1–4 · At School · Family · Daily Routines · The Five Senses</div>
+    </div>
+    <div class="ht-spacer"></div>
+    <button class="icon-btn" id="muteBtn" type="button" aria-label="Toggle sound" title="Sound on / off">
+      <svg id="sndOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+      <svg id="sndOff" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<!-- ================= START ================= -->
+<section class="view" id="view-start">
+  <div class="shell">
+    <div class="start-grid">
+      <div class="card cover rise" style="animation-delay:.05s">
+        <div class="ruled" aria-hidden="true"></div>
+        <div class="watermark" aria-hidden="true">Aa</div>
+        <div class="cover-top">
+          <span class="chip chip-blue">Subject · English</span>
+          <span class="chip chip-amber">Grade 5</span>
+          <span class="chip chip-teal">Interactive paper</span>
+        </div>
+        <h1>English Exam <span class="dash">–</span> Grade 5</h1>
+        <p class="lede">One paper covering your first four lessons. Vocabulary, grammar, matching, dialogue, and a short reading — answered right on this page, at your own pace.</p>
+        <div class="meta-row">
+          <div class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span class="n">15</span> questions</div>
+          <div class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span class="n">4</span> lessons</div>
+          <div class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg><span class="n">12</span> vocabulary words</div>
+          <div class="meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>at your own pace</div>
+        </div>
+        <div class="scope-label">What this paper covers</div>
+        <div class="scope-chips">
+          <span class="chip chip-blue">At School</span>
+          <span class="chip chip-violet">Family</span>
+          <span class="chip chip-teal">Daily Routines</span>
+          <span class="chip chip-amber">The Five Senses</span>
+        </div>
+        <div class="quote-strip">“The beautiful thing about learning is that no one can take it away from you.” — <b>B.&nbsp;B.&nbsp;King</b></div>
+      </div>
+
+      <div class="card name-card rise" style="animation-delay:.15s">
+        <h2>Before you begin</h2>
+        <p class="hint">Enter your name — it will appear on your results and report. Nothing else is needed.</p>
+        <label for="nameInput" style="font-size:13px;font-weight:700;color:var(--muted);display:block;margin-bottom:8px">STUDENT NAME</label>
+        <div class="field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <input class="text-in" id="nameInput" type="text" autocomplete="name" maxlength="60" placeholder="e.g. Adam Khoury">
+        </div>
+        <div class="field-err" id="nameErr">Please write your name first.</div>
+        <ul class="how-list">
+          <li><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span><b>Answer freely.</b> Click, type, or choose — one question at a time, with a map to jump around.</span></li>
+          <li><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg></span><span><b>Everything saves itself.</b> Refresh the page and your work is still here.</span></li>
+          <li><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></span><span><b>Submit when ready.</b> You will see your full mark, corrections and explanations.</span></li>
+        </ul>
+        <button class="btn btn-primary" id="startBtn" type="button" style="width:100%;padding:15px">
+          Start the exam
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXAM ================= -->
+<section class="view" id="view-exam">
+  <div class="shell">
+    <div class="exam-grid">
+      <aside class="side">
+        <div class="card side-card">
+          <div class="ring-wrap">
+            <div class="ring-box">
+              <svg width="74" height="74" viewBox="0 0 74 74">
+                <circle class="ring-track" cx="37" cy="37" r="30"/>
+                <circle class="ring-fill" id="ringFill" cx="37" cy="37" r="30"/>
+              </svg>
+              <div class="ring-num" id="ringNum">0/15</div>
+            </div>
+            <div class="ring-side">
+              <div class="lbl">Answered</div>
+              <div class="val" id="answeredLbl">0 of 15</div>
+              <div class="lbl" style="margin-top:6px" id="qPosLbl">Question 1 of 15</div>
+            </div>
+          </div>
+          <div class="qmap" id="qMap" aria-label="Question map"></div>
+          <div class="map-legend">
+            <span><i class="lg cur"></i>current</span>
+            <span><i class="lg done"></i>answered</span>
+            <span><i class="lg"></i>not answered</span>
+          </div>
+          <div class="save-note" id="saveNote">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Answers save automatically</span>
+          </div>
+        </div>
+        <div class="card side-card side-submit">
+          <button class="btn btn-accent submit-ar" id="submitSide" type="button">تسليم الاختبار</button>
+          <button class="btn btn-ghost btn-sm" id="saveExitBtn" type="button" style="width:100%;margin-top:10px">Save &amp; exit</button>
+        </div>
+      </aside>
+
+      <div class="card qcard">
+        <div class="qhead">
+          <span class="chip chip-blue" id="qSkill">—</span>
+          <span class="qno" id="qNo">Question 1</span>
+          <span class="qcount" id="qCount">1 of 15</span>
+        </div>
+        <div class="qbody" id="qBody"><!-- rendered --></div>
+        <div class="q-foot">
+          <button class="btn btn-ghost" id="prevBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            Previous
+          </button>
+          <button class="btn btn-primary" id="nextBtn" type="button">
+            Next
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESULTS ================= -->
+<section class="view" id="view-results">
+  <div class="shell" id="resShell"><!-- rendered --></div>
+</section>
+
+<!-- ================= TEACHER ================= -->
+<section class="view" id="view-teacher">
+  <div class="shell" id="tShell"><!-- rendered --></div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer id="appFooter">
+  <div class="footer-in">
+    <div class="foot-author">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      <span class="ar">المهندس سومر شاهين</span>
+    </div>
+    <div class="foot-chips">
+      <a class="foot-chip tel" href="tel:0930215022">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span dir="ltr">0930 215 022</span>
+      </a>
+      <a class="foot-chip wa" href="https://wa.me/963930215022" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+      <a class="foot-teacher" href="#teacher">Teacher Area</a>
+    </div>
+  </div>
+</footer>
+
+<div id="printSheet" aria-hidden="true"></div>
+
+<script>
+"use strict";
+/* ================================================================
+   English Exam – Grade 5 · Lessons 1–4
+   Curriculum source: github.com/jakm92331-debug/English-Curriculum-SY
+   (syrian-english-curriculum-platform/src/data/grade5Lesson1..4.ts)
+   No time limits of any kind. Answers persist in localStorage.
+   ================================================================ */
+
+/* ---------------- tiny utils ---------------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const norm = s => {
+  let t = String(s==null?"":s)
+    .replace(/[\u2018\u2019\u02BC]/g,"'")
+    .replace(/["“”']/g,"")
+    .replace(/\s+/g," ")
+    .trim()
+    .toLowerCase();
+  t = t.replace(/^[.!!?؟،,;: ]+/,"").replace(/[.!!?؟،,;: ]+$/,"");
+  return t.trim();
+};
+const matchesAny = (given, accept) => {
+  const g = norm(given);
+  if(!g) return false;
+  return accept.some(a => norm(a) === g);
+};
+const store = {
+  get(k){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+const KEY_STATE = "g5exam.v1.state";
+const KEY_ATTEMPTS = "g5exam.v1.attempts";
+const KEY_MUTED = "g5exam.v1.muted";
+const MAXMARK = 48;
+
+/* ---------------- icons ---------------- */
+const I = {
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+  minus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+  bulb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+  dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+  print:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>',
+  redo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>',
+  caret:'<svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>'
+};
+
+/* ================================================================
+   CURRICULUM DATA — Grade 5, Lessons 1–4 only
+   English items verified against the repository lesson files:
+   grade5Lesson1.ts · grade5Lesson2.ts · grade5Lesson3.ts · grade5Lesson4.ts
+   ================================================================ */
+
+const VOCAB = [
+  {ar:"مكتبة",            ans:"library",        accept:["library","the library"],            lesson:"L1", src:"grade5Lesson1.ts — Pupil's Book, Speaking: “I borrow books from the library.”"},
+  {ar:"زوج",              ans:"husband",        accept:["husband"],                          lesson:"L2", src:"grade5Lesson2.ts — Pupil's Book, Listening script: “this smiling man is my husband, Marc.”"},
+  {ar:"ينهض من النوم",    ans:"get up",         accept:["get up","gets up"],                 lesson:"L3", src:"grade5Lesson3.ts — Pupil's Book, Listening script: “I get up at six o'clock.”"},
+  {ar:"أنف",              ans:"nose",           accept:["nose"],                             lesson:"L4", src:"grade5Lesson4.ts — Pupil's Book, Listening script: “I smell the lovely flowers with my nose.”"},
+  {ar:"ملعب المدرسة",     ans:"playground",     accept:["playground","the playground","play ground"], lesson:"L1", src:"grade5Lesson1.ts — Pupil's Book, Listening: “The children run and play football here at break.” → playground"},
+  {ar:"عمة أو خالة",      ans:"aunt",           accept:["aunt"],                             lesson:"L2", src:"grade5Lesson2.ts — Pupil's Book, family-relationships table & pronunciation board: aunt /ɑː/"},
+  {ar:"يتناول الإفطار",   ans:"have breakfast", accept:["have breakfast","has breakfast"],   lesson:"L3", src:"grade5Lesson3.ts — Pupil's Book, Speaking model: “I usually have breakfast.”"},
+  {ar:"لسان",             ans:"tongue",         accept:["tongue"],                           lesson:"L4", src:"grade5Lesson4.ts — Pupil's Book, Listening script: “I taste cold, sweet ice cream with my tongue.”"},
+  {ar:"مقصف المدرسة",     ans:"canteen",        accept:["canteen","the canteen"],            lesson:"L1", src:"grade5Lesson1.ts — Pupil's Book, Speaking: “I have lunch in the canteen.”"},
+  {ar:"زوجة",             ans:"wife",           accept:["wife"],                             lesson:"L2", src:"grade5Lesson2.ts — Pupil's Book, family-relationships table (female row: wife)"},
+  {ar:"يذهب إلى النوم",   ans:"go to bed",      accept:["go to bed","goes to bed"],          lesson:"L3", src:"grade5Lesson3.ts — Pupil's Book, Eve's routine: “I never go to bed late.”"},
+  {ar:"حامض",             ans:"sour",           accept:["sour"],                             lesson:"L4", src:"grade5Lesson4.ts — Pupil's Book, Listening: “Lemons taste sour.”"}
+];
+
+const PASSAGE = [
+  "Hello! My name is Adam. I live in Latakia with my family. I have got two brothers and one sister, and I have got a small dog called Max.",
+  "At school, we have to wear a school uniform, and we have to be quiet in the library. I usually borrow a story from the library at break.",
+  "Every day, I get up at six o'clock and I have breakfast with my family. I sometimes play computer games in the afternoon, but I never go to bed late — I always sleep at nine o'clock.",
+  "My favourite food is oranges. They look bright, they smell nice and they taste sweet!"
+];
+
+const QUESTIONS = [
+  { /* Q1 — mandatory vocabulary task */
+    id:1, skill:"Vocabulary · Arabic → English", type:"vocab", marks:12,
+    lesson:"Lessons 1–4", unit:"Units 1–4",
+    ref:"grade5Lesson1.ts … grade5Lesson4.ts — Vocabulary and Grammar sections (3 words from each lesson)",
+    rule:"Vocabulary of Lessons 1–4: school places, family members, daily routines and sense words, each matched with its Arabic meaning as taught.",
+    expl:"All twelve words come from the vocabulary lists of Lessons 1–4 (three from each lesson). Correct spelling matters; capital letters and extra spaces do not.",
+    instr:"Write the English for each Arabic word.",
+    note:"Write the exact English word you learned. Spelling counts — the correct form is shown after submission."
+  },
+  { /* Q2 */
+    id:2, skill:"Choose the correct verb form", type:"mcq", marks:2,
+    lesson:"Lesson 3 · Daily Routines", unit:"Unit 3",
+    ref:"grade5Lesson3.ts — Pupil's Book p. 9 (listening scripts) & Grammar: present simple",
+    rule:"Present simple — third-person singular: he / she / it → verb + s (“I get up” → “He gets up”).",
+    expl:"“My little brother” = he, so the verb takes -s: “gets up at six o'clock”, exactly like the lesson pattern “I get up at six o'clock.”",
+    stem:"My little brother ………… up at six o'clock every day.",
+    options:["get","gets","getting","is get"], answer:1
+  },
+  { /* Q3 */
+    id:3, skill:"Correct the mistake", type:"text", marks:2,
+    lesson:"Lesson 1 · At School", unit:"Unit 1",
+    ref:"grade5Lesson1.ts — Pupil's Book p. 4 ex. 4 (“We have to wear a school uniform.”) & Grammar: have to / has to",
+    rule:"have to / has to for obligation: I / you / we / they + have to · he / she / it + has to.",
+    expl:"With “we” the correct form is have to, not has to. “Has to” is used only with he / she / it.",
+    stem:"One word in this sentence is wrong. Rewrite the whole sentence correctly:",
+    wrong:"We has to wear a school uniform.",
+    accept:["we have to wear a school uniform","we have to wear school uniform"],
+    partial:/have to wear/, expected:"We have to wear a school uniform."
+  },
+  { /* Q4 */
+    id:4, skill:"Multiple choice", type:"mcq", marks:2,
+    lesson:"Lesson 2 · Family", unit:"Unit 2",
+    ref:"grade5Lesson2.ts — Pupil's Book, Speaking: “Have you got any cousins?” & Grammar: have got / has got",
+    rule:"have got / has got — questions: Has + he / she / it + got …? · Have + I / you / we / they + got …?",
+    expl:"Salma = she, so the question begins with “Has”: “Has Salma got a cousin…?” With got we never use do / does.",
+    stem:"………… Salma got a cousin in Aleppo?",
+    options:["Has","Have","Does","Do"], answer:0
+  },
+  { /* Q5 */
+    id:5, skill:"Matching", type:"match", marks:5,
+    lesson:"Lesson 4 · The Five Senses", unit:"Unit 4",
+    ref:"grade5Lesson4.ts — Pupil's Book p. 12 ex. 2 (listening script: the five senses and their organs)",
+    rule:"The five senses and their organs: sight → eyes · hearing → ears · smell → nose · taste → tongue · touch → hand.",
+    expl:"These are the lesson's own sentences: we see with our eyes, hear with our ears, smell with our nose, taste with our tongue, and touch with our hand.",
+    instr:"Complete each sentence with the correct body organ.",
+    options:["eyes","ears","nose","tongue","hand"],
+    items:[
+      {p:"I see the house and the green trees with my …………", a:"eyes"},
+      {p:"I hear music on the radio with my …………", a:"ears"},
+      {p:"I smell the lovely flowers with my …………", a:"nose"},
+      {p:"I taste cold, sweet ice cream with my …………", a:"tongue"},
+      {p:"I touch and hold my pencil with my …………", a:"hand"}
+    ]
+  },
+  { /* Q6 */
+    id:6, skill:"Multiple choice", type:"mcq", marks:2,
+    lesson:"Lesson 3 · Daily Routines", unit:"Unit 3",
+    ref:"grade5Lesson3.ts — Pupil's Book p. 9 ex. 1: “I don't chat online on school nights.” & Grammar: time prepositions",
+    rule:"Time prepositions: at + clock time (at six o'clock) · in + part of the day (in the morning) · on + day / named night (on school nights).",
+    expl:"The lesson's own sentence is “I don't chat online on school nights.” — we use on with days and named nights.",
+    stem:"I don't chat online ………… school nights.",
+    options:["in","at","on","to"], answer:2
+  },
+  { /* Q7 */
+    id:7, skill:"Reorder the words", type:"reorder", marks:2,
+    lesson:"Lesson 2 · Family", unit:"Unit 2",
+    ref:"grade5Lesson2.ts — Pupil's Book, Speaking: “I've got one brother.” & Grammar: have got affirmative",
+    rule:"have got — affirmative order: subject + has / have got + noun phrase.",
+    expl:"The correct order is: Salem + has got + a cousin → “Salem has got a cousin.”",
+    instr:"Put the words in the correct order to make a sentence.",
+    bank:["got","Salem","a","cousin","has"],
+    accept:["salem has got a cousin"], partial:/has got a cousin/,
+    expected:"Salem has got a cousin."
+  },
+  { /* Q8 */
+    id:8, skill:"Multiple choice", type:"mcq", marks:2,
+    lesson:"Lesson 1 · At School", unit:"Unit 1",
+    ref:"grade5Lesson1.ts — Pupil's Book, Listening: “We put on white coats and do experiments here.” → science lab",
+    rule:"School places and what we do in them (classroom, library, playground, canteen, science lab, bathroom, corridor).",
+    expl:"In the lesson's listening task, the place where pupils put on white coats and do experiments is the science lab.",
+    stem:"Pupils put on white coats and do experiments in the ………….",
+    options:["canteen","library","playground","science lab"], answer:3
+  },
+  { /* Q9 */
+    id:9, skill:"Complete the sentences", type:"fill", marks:2,
+    lesson:"Lesson 4 · The Five Senses", unit:"Unit 4",
+    ref:"grade5Lesson4.ts — Pupil's Book, Speaking: “How does the apple taste? — It tastes sweet.” & Grammar: sense verbs + adjectives",
+    rule:"Sense verbs + adjectives, with subject–verb agreement: plural subject → smell · he / she / it → smells; questions with does + base verb.",
+    expl:"“The flowers” is plural, so the verb stays “smell” (no -s). In “How does the cake taste?” we use does because “the cake” = it, and the main verb keeps its base form.",
+    instr:"Write one word in each gap.",
+    items:[
+      {p:"The flowers ………… (smell) very nice.", a:"smell", hint:"smell"},
+      {p:"How ………… the cake taste?", a:"does", hint:"do / does"}
+    ]
+  },
+  { /* Q10 */
+    id:10, skill:"True or False", type:"tf", marks:4,
+    lesson:"Lesson 3 · Daily Routines", unit:"Unit 3",
+    ref:"grade5Lesson3.ts — Pupil's Book, Eve's routine (frequency adverbs) & Grammar: present simple negative and questions",
+    rule:"Present simple — negatives with don't / doesn't; adverbs of frequency (always, usually, sometimes, never) go before the main verb; after do / does the verb stays in the base form.",
+    expl:"(a) correct — she + doesn't + base verb. (b) wrong — I + don't, not doesn't. (c) correct — “always” stands before “sleep”. (d) wrong — after Do, the verb stays “get up”, never “gets up”.",
+    instr:"Decide if each statement is True or False.",
+    items:[
+      {p:"The sentence “She doesn't chat online on school nights.” is correct.", a:"T"},
+      {p:"The sentence “I doesn't go to bed late.” is correct.", a:"F"},
+      {p:"In “I always sleep at nine o'clock.”, the adverb “always” comes before the main verb “sleep”.", a:"T"},
+      {p:"The question “Do you gets up at six o'clock?” is correct.", a:"F"}
+    ]
+  },
+  { /* Q11 */
+    id:11, skill:"Multiple choice", type:"mcq", marks:2,
+    lesson:"Lesson 2 · Family", unit:"Unit 2",
+    ref:"grade5Lesson2.ts — Pupil's Book p. 7 ex. 5 (family relationships) & Grammar: the possessive 's and irregular plurals",
+    rule:"Possessive 's with irregular plurals: child → children → the children's (irregular plurals that do not end in -s take 's).",
+    expl:"“Children” is an irregular plural with no -s, so the possessive adds 's: “the children's toys”.",
+    stem:"These are the ………… toys. (children)",
+    options:["childrens","children's","childrens'","childrens's"], answer:1
+  },
+  { /* Q12 */
+    id:12, skill:"Complete the dialogue", type:"dialogue", marks:3,
+    lesson:"Lesson 1 · At School", unit:"Unit 1",
+    ref:"grade5Lesson1.ts — Pupil's Book p. 4 ex. 4: “Don't run in the corridor, you have to walk.” & speaking tasks about school places",
+    rule:"School places and classroom rules with have to (corridor, library, walk, be quiet).",
+    expl:"The rule in the book is “Don't run in the corridor — you have to walk.”, and we read stories in the library.",
+    instr:"Choose the correct word from the box for each gap.",
+    bank:["corridor","walk","library"],
+    lines:[
+      {who:"A", html:"Don't run in the {0}! You have to {1}.", gaps:[0,1]},
+      {who:"B", html:"OK, Miss. Can I read a story in the {2}?", gaps:[2]}
+    ],
+    answers:["corridor","walk","library"]
+  },
+  { /* Q13 */
+    id:13, skill:"Reading comprehension", type:"reading", marks:4,
+    lesson:"Lessons 1–4 (mixed)", unit:"Units 1–4",
+    ref:"Original passage written for this exam using only the vocabulary and grammar of Lessons 1–4 (have got · have to · present simple + frequency adverbs · sense verbs + adjectives).",
+    rule:"Reading built strictly from taught language: have got, have to, present simple with adverbs of frequency, and sense verbs + adjectives.",
+    expl:"(1) “I have got two brothers and one sister.” (2) “I usually borrow a story from the library at break.” (3) “I never go to bed late.” → the statement is false. (4) “They taste sweet!”",
+    parts:[
+      {type:"mcq", q:"How many brothers and sisters has Adam got?",
+       options:["Two brothers and one sister","One brother and two sisters","Three sisters","Two brothers and two sisters"], answer:0},
+      {type:"mcq", q:"What does Adam usually do at break?",
+       options:["He plays football in the playground","He borrows a story from the library","He chats online with his friends","He does experiments in the science lab"], answer:1},
+      {type:"tf", q:"Adam sometimes goes to bed late.", a:"F"},
+      {type:"fill", q:"Oranges look bright, smell nice and taste ………….", a:"sweet", accept:["sweet"]}
+    ]
+  },
+  { /* Q14 */
+    id:14, skill:"Multiple choice", type:"mcq", marks:2,
+    lesson:"Lesson 4 · The Five Senses", unit:"Unit 4",
+    ref:"grade5Lesson4.ts — Pupil's Book, Listening: “Salma doesn't like loud music.” & Grammar: sense verbs + adjectives",
+    rule:"Sense verbs (look, sound, smell, taste, feel) are followed by adjectives: “sound loud”, “taste sour”, “feel soft”.",
+    expl:"Drums make a strong noise, so they “sound loud”. After a sense verb we use an adjective — all four options are lesson adjectives, but only loud fits drums.",
+    stem:"The drums in the school band sound very ………….",
+    options:["soft","quiet","loud","sweet"], answer:2
+  },
+  { /* Q15 */
+    id:15, skill:"Apply the grammar rule", type:"fill", marks:2,
+    lesson:"Lesson 3 · Daily Routines", unit:"Unit 3",
+    ref:"grade5Lesson3.ts — Grammar: present simple in a new context (affirmative with -s, negative with don't / doesn't)",
+    rule:"Present simple applied to new sentences: Rami = he → plays · “his sisters” = they → don't like.",
+    expl:"Rami = he, so the verb takes -s: “usually plays”. “His sisters” = they, so the negative is “don't like” (do not like).",
+    instr:"Complete each sentence with the correct form of the verb between brackets.",
+    items:[
+      {p:"Rami usually ………… (play) football on Fridays.", a:"plays", hint:"play"},
+      {p:"His sisters ………… (not / like) loud music.", a:"don't like", accept:["don't like","do not like"], hint:"not / like"}
+    ]
+  }
+];
+
+/* ================================================================
+   STATE — answers + progress only (no time data of any kind)
+   ================================================================ */
+let state = { name:"", answers:{}, current:0, submitted:false };
+const savedState = store.get(KEY_STATE);
+if(savedState && typeof savedState === "object"){
+  state.name = String(savedState.name||"");
+  state.answers = savedState.answers||{};
+  state.current = Math.min(14, Math.max(0, parseInt(savedState.current)||0));
+  state.submitted = !!savedState.submitted;
+}
+const persist = () => store.set(KEY_STATE, state);
+
+/* ---------------- sound (Web Audio, local only) ---------------- */
+let audioCtx = null, muted = store.get(KEY_MUTED) === true;
+function ctx(){
+  if(!audioCtx){ try{ audioCtx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ audioCtx = null; } }
+  if(audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+  return audioCtx;
+}
+function tone(freq, start, dur, vol){
+  const c = ctx(); if(!c || muted) return;
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = "sine"; o.frequency.value = freq;
+  g.gain.setValueAtTime(0.0001, c.currentTime + start);
+  g.gain.exponentialRampToValueAtTime(vol, c.currentTime + start + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + start + dur);
+  o.connect(g); g.connect(c.destination);
+  o.start(c.currentTime + start); o.stop(c.currentTime + start + dur + 0.05);
+}
+const soundStart  = () => { tone(523.25, 0, .16, .14); tone(783.99, .12, .22, .14); };
+const soundSubmit = () => { tone(523.25, 0, .14, .13); tone(659.25, .11, .14, .13); tone(783.99, .22, .16, .13); tone(1046.5, .34, .3, .12); };
+function paintMute(){
+  $("#sndOn").style.display = muted ? "none" : "";
+  $("#sndOff").style.display = muted ? "" : "none";
+}
+$("#muteBtn").addEventListener("click", () => {
+  muted = !muted; store.set(KEY_MUTED, muted); paintMute();
+  if(!muted) tone(659.25, 0, .12, .12);
+});
+paintMute();
+
+/* ================================================================
+   ROUTER
+   ================================================================ */
+const views = ["start","exam","results","teacher"];
+function showView(v){
+  views.forEach(x => $("#view-"+x).classList.toggle("active", x === v));
+  window.scrollTo({top:0, behavior:"auto"});
+}
+function route(){
+  const h = (location.hash||"#start").replace("#","");
+  if(h === "exam"){
+    if(state.submitted){ location.hash = "#results"; return; }
+    if(!state.name){ location.hash = "#start"; return; }
+    renderQuestion(state.current); paintProgress(); showView("exam");
+  } else if(h === "results"){
+    if(!state.submitted){ location.hash = state.name ? "#exam" : "#start"; return; }
+    renderResults(); showView("results");
+  } else if(h === "teacher"){
+    renderTeacher(); showView("teacher");
+  } else {
+    if(state.submitted){ location.hash = "#results"; return; }
+    showView("start");
+    setTimeout(()=> $("#nameInput").focus(), 250);
+  }
+}
+window.addEventListener("hashchange", route);
+
+/* ================================================================
+   START
+   ================================================================ */
+$("#startBtn").addEventListener("click", startExam);
+$("#nameInput").addEventListener("keydown", e => { if(e.key === "Enter") startExam(); });
+$("#nameInput").addEventListener("input", () => { $("#nameInput").classList.remove("err"); $("#nameErr").classList.remove("show"); });
+function startExam(){
+  const name = $("#nameInput").value.trim();
+  if(!name){
+    $("#nameInput").classList.add("err");
+    $("#nameErr").classList.add("show");
+    $("#nameInput").focus();
+    return;
+  }
+  state.name = name;
+  persist();
+  soundStart();
+  location.hash = "#exam";
+}
+/* if returning with a saved name (not submitted), prefill + offer resume */
+if(state.name && !state.submitted){
+  $("#nameInput").value = state.name;
+}
+
+/* ================================================================
+   EXAM RENDERING
+   ================================================================ */
+const LETTERS = ["A","B","C","D"];
+const qBody = () => $("#qBody");
+
+function renderQuestion(idx){
+  const q = QUESTIONS[idx];
+  $("#qSkill").textContent = q.skill;
+  $("#qNo").textContent = "Question " + q.id;
+  $("#qCount").textContent = q.id + " of " + QUESTIONS.length;
+  $("#prevBtn").style.visibility = idx === 0 ? "hidden" : "visible";
+  $("#nextBtn").style.visibility = idx === QUESTIONS.length - 1 ? "hidden" : "visible";
+
+  let html = "";
+  if(q.type === "vocab") html = htmlVocab(q);
+  else if(q.type === "mcq") html = htmlMcq(q);
+  else if(q.type === "text") html = htmlText(q);
+  else if(q.type === "match") html = htmlMatch(q);
+  else if(q.type === "reorder") html = htmlReorder(q);
+  else if(q.type === "fill") html = htmlFill(q);
+  else if(q.type === "tf") html = htmlTf(q);
+  else if(q.type === "dialogue") html = htmlDialogue(q);
+  else if(q.type === "reading") html = htmlReading(q);
+
+  qBody().innerHTML = html;
+  qBody().classList.remove("anim"); void qBody().offsetWidth; qBody().classList.add("anim");
+  bindQuestion(q);
+  restoreAnswers(q);
+}
+
+const instr = t => '<div class="q-instr">' + esc(t) + "</div>";
+const note  = t => t ? '<div class="q-note">' + esc(t) + "</div>" : "";
+
+function htmlVocab(q){
+  let rows = "";
+  VOCAB.forEach((v,i) => {
+    rows += '<div class="vocab-row">' +
+      '<span class="vocab-idx">' + (i+1) + '</span>' +
+      '<span class="vocab-ar" lang="ar" dir="rtl">' + esc(v.ar) + '</span>' +
+      '<input class="ans-in vocab-in" type="text" data-i="' + i + '" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Write it in English…" aria-label="English for ' + esc(v.ar) + '">' +
+      "</div>";
+  });
+  return instr(q.instr) + note(q.note) + '<div>' + rows + "</div>";
+}
+
+function htmlMcq(q){
+  let opts = "";
+  q.options.forEach((o,i) => {
+    opts += '<button class="opt" type="button" data-i="' + i + '" aria-pressed="false">' +
+      '<span class="letter">' + LETTERS[i] + '</span><span>' + esc(o) + "</span></button>";
+  });
+  return '<div class="q-stem">' + esc(q.stem) + '</div><div class="opts">' + opts + "</div>";
+}
+
+function htmlText(q){
+  return '<div class="q-stem">' + esc(q.stem) + '</div>' +
+    '<div class="passage" style="border-left-color:var(--bad);margin-bottom:18px"><p style="margin:0;font-weight:600">“' + esc(q.wrong) + '”</p></div>' +
+    '<label style="font-size:13px;font-weight:700;color:var(--muted);display:block;margin-bottom:8px">YOUR CORRECTED SENTENCE</label>' +
+    '<textarea class="ans-in" id="txtAns" rows="2" spellcheck="false" placeholder="Write the full correct sentence…"></textarea>';
+}
+
+function htmlMatch(q){
+  let rows = "";
+  q.items.forEach((m,i) => {
+    let opts = '<option value="">choose…</option>';
+    q.options.forEach(o => { opts += '<option value="' + esc(o) + '">' + esc(o) + "</option>"; });
+    rows += '<div class="match-row"><span class="match-prompt">' + esc(m.p) + '</span>' +
+      '<select class="gap-sel match-sel" data-i="' + i + '" aria-label="Organ for sentence ' + (i+1) + '">' + opts + "</select></div>";
+  });
+  return instr(q.instr) + rows;
+}
+
+function htmlReorder(q){
+  const chips = q.bank.map(w => '<span class="word-chip">' + esc(w) + "</span>").join("");
+  return instr(q.instr) + '<div class="wordbank">' + chips + "</div>" +
+    '<textarea class="ans-in" id="txtAns" rows="2" spellcheck="false" placeholder="Write the sentence in the correct order…"></textarea>';
+}
+
+function htmlFill(q){
+  let rows = "";
+  q.items.forEach((f,i) => {
+    rows += '<div style="margin-bottom:16px"><div class="q-stem" style="margin-bottom:9px">' + esc(f.p) + "</div>" +
+      '<input class="ans-in fill-in" type="text" data-i="' + i + '" autocomplete="off" autocapitalize="off" spellcheck="false" style="max-width:340px" placeholder="' + esc(f.hint||"your answer") + '"></div>';
+  });
+  return instr(q.instr) + rows;
+}
+
+function htmlTf(q){
+  let rows = "";
+  q.items.forEach((t,i) => {
+    rows += '<div style="margin-bottom:18px"><div class="q-stem" style="margin-bottom:10px">' + esc(t.p) + "</div>" +
+      '<div class="tf-row">' +
+      '<button class="tf-btn" type="button" data-i="' + i + '" data-v="T" aria-pressed="false">' + I.check + " True</button>" +
+      '<button class="tf-btn" type="button" data-i="' + i + '" data-v="F" aria-pressed="false">' + I.x + " False</button>" +
+      "</div></div>";
+  });
+  return instr(q.instr) + rows;
+}
+
+function htmlDialogue(q){
+  let gapIdx = 0;
+  const bankHtml = '<div class="bank-box"><span class="bl">Word box</span>' +
+    q.bank.map(w => '<span class="word-chip">' + esc(w) + "</span>").join("") + "</div>";
+  let lines = "";
+  q.lines.forEach(line => {
+    let text = line.html;
+    line.gaps.forEach(() => {
+      const gi = gapIdx++;
+      let opts = '<option value="">choose…</option>';
+      q.bank.forEach(w => { opts += '<option value="' + esc(w) + '">' + esc(w) + "</option>"; });
+      text = text.replace("{" + gi + "}", '<select class="gap-sel dlg-sel" data-i="' + gi + '" aria-label="Gap ' + (gi+1) + '">' + opts + "</select>");
+    });
+    lines += '<div class="dlg-line"><span class="dlg-who ' + line.who.toLowerCase() + '">' + line.who + '</span>' +
+      '<span class="dlg-text">' + text + "</span></div>";
+  });
+  return instr(q.instr) + bankHtml + '<div class="dlg">' + lines + "</div>";
+}
+
+function htmlReading(q){
+  const paras = PASSAGE.map(p => "<p>" + esc(p) + "</p>").join("");
+  let parts = "";
+  q.parts.forEach((pt,i) => {
+    let inner = "";
+    if(pt.type === "mcq"){
+      pt.options.forEach((o,j) => {
+        inner += '<button class="opt" type="button" data-p="' + i + '" data-i="' + j + '" aria-pressed="false">' +
+          '<span class="letter">' + LETTERS[j] + '</span><span>' + esc(o) + "</span></button>";
+      });
+      inner = '<div class="opts">' + inner + "</div>";
+    } else if(pt.type === "tf"){
+      inner = '<div class="tf-row">' +
+        '<button class="tf-btn" type="button" data-p="' + i + '" data-v="T" aria-pressed="false">' + I.check + " True</button>" +
+        '<button class="tf-btn" type="button" data-p="' + i + '" data-v="F" aria-pressed="false">' + I.x + " False</button></div>";
+    } else if(pt.type === "fill"){
+      inner = '<input class="ans-in rd-fill" type="text" data-p="' + i + '" autocomplete="off" autocapitalize="off" spellcheck="false" style="max-width:320px" placeholder="one word">';
+    }
+    parts += '<div class="sub-q"><div class="sub-label">' + (i+1) + " · " +
+      (pt.type === "mcq" ? "Choose A, B, C or D" : pt.type === "tf" ? "True or False" : "Complete") +
+      '</div><div class="q-stem">' + esc(pt.q) + "</div>" + inner + "</div>";
+  });
+  return '<div class="passage"><div class="passage-title">' + I.book + " Read the text, then answer the questions below.</div>" + paras + "</div>" + parts;
+}
+
+/* ---------------- binding & restoring ---------------- */
+function bindQuestion(q){
+  const box = qBody();
+  if(q.type === "vocab"){
+    box.querySelectorAll(".vocab-in").forEach(inp =>
+      inp.addEventListener("input", () => { setAns(q.id, "v"+inp.dataset.i, inp.value); }));
+  } else if(q.type === "mcq"){
+    box.querySelectorAll(".opt").forEach(b =>
+      b.addEventListener("click", () => {
+        box.querySelectorAll(".opt").forEach(x => x.setAttribute("aria-pressed","false"));
+        b.setAttribute("aria-pressed","true");
+        setAns(q.id, "sel", parseInt(b.dataset.i));
+      }));
+  } else if(q.type === "text" || q.type === "reorder"){
+    box.querySelector("#txtAns").addEventListener("input", e => setAns(q.id, "txt", e.target.value));
+  } else if(q.type === "match"){
+    box.querySelectorAll(".match-sel").forEach(s =>
+      s.addEventListener("change", () => setAns(q.id, "m"+s.dataset.i, s.value)));
+  } else if(q.type === "fill"){
+    box.querySelectorAll(".fill-in").forEach(inp =>
+      inp.addEventListener("input", () => setAns(q.id, "f"+inp.dataset.i, inp.value)));
+  } else if(q.type === "tf"){
+    box.querySelectorAll(".tf-btn").forEach(b =>
+      b.addEventListener("click", () => {
+        box.querySelectorAll('.tf-btn[data-i="' + b.dataset.i + '"]').forEach(x => x.setAttribute("aria-pressed","false"));
+        b.setAttribute("aria-pressed","true");
+        setAns(q.id, "t"+b.dataset.i, b.dataset.v);
+      }));
+  } else if(q.type === "dialogue"){
+    box.querySelectorAll(".dlg-sel").forEach(s =>
+      s.addEventListener("change", () => setAns(q.id, "d"+s.dataset.i, s.value)));
+  } else if(q.type === "reading"){
+    box.querySelectorAll(".opt").forEach(b =>
+      b.addEventListener("click", () => {
+        box.querySelectorAll('.opt[data-p="' + b.dataset.p + '"]').forEach(x => x.setAttribute("aria-pressed","false"));
+        b.setAttribute("aria-pressed","true");
+        setAns(q.id, "r"+b.dataset.p, parseInt(b.dataset.i));
+      }));
+    box.querySelectorAll(".tf-btn").forEach(b =>
+      b.addEventListener("click", () => {
+        box.querySelectorAll('.tf-btn[data-p="' + b.dataset.p + '"]').forEach(x => x.setAttribute("aria-pressed","false"));
+        b.setAttribute("aria-pressed","true");
+        setAns(q.id, "r"+b.dataset.p, b.dataset.v);
+      }));
+    box.querySelectorAll(".rd-fill").forEach(inp =>
+      inp.addEventListener("input", () => setAns(q.id, "r"+inp.dataset.p, inp.value)));
+  }
+}
+
+function restoreAnswers(q){
+  const a = state.answers["q"+q.id] || {};
+  const box = qBody();
+  if(q.type === "vocab"){
+    box.querySelectorAll(".vocab-in").forEach(inp => { inp.value = a["v"+inp.dataset.i] || ""; });
+  } else if(q.type === "mcq"){
+    if(Number.isInteger(a.sel)){
+      const b = box.querySelectorAll(".opt")[a.sel];
+      if(b) b.setAttribute("aria-pressed","true");
+    }
+  } else if(q.type === "text" || q.type === "reorder"){
+    box.querySelector("#txtAns").value = a.txt || "";
+  } else if(q.type === "match"){
+    box.querySelectorAll(".match-sel").forEach(s => { s.value = a["m"+s.dataset.i] || ""; });
+  } else if(q.type === "fill"){
+    box.querySelectorAll(".fill-in").forEach(inp => { inp.value = a["f"+inp.dataset.i] || ""; });
+  } else if(q.type === "tf"){
+    box.querySelectorAll(".tf-btn").forEach(b => {
+      b.setAttribute("aria-pressed", a["t"+b.dataset.i] === b.dataset.v ? "true" : "false");
+    });
+  } else if(q.type === "dialogue"){
+    box.querySelectorAll(".dlg-sel").forEach(s => { s.value = a["d"+s.dataset.i] || ""; });
+  } else if(q.type === "reading"){
+    q.parts.forEach((pt,i) => {
+      const v = a["r"+i];
+      if(pt.type === "mcq" && Number.isInteger(v)){
+        const b = box.querySelectorAll('.opt[data-p="' + i + '"]')[v];
+        if(b) b.setAttribute("aria-pressed","true");
+      } else if(pt.type === "tf" && v){
+        box.querySelectorAll('.tf-btn[data-p="' + i + '"]').forEach(b =>
+          b.setAttribute("aria-pressed", b.dataset.v === v ? "true" : "false"));
+      } else if(pt.type === "fill"){
+        const inp = box.querySelector('.rd-fill[data-p="' + i + '"]');
+        if(inp) inp.value = v || "";
+      }
+    });
+  }
+}
+
+/* ---------------- save + progress ---------------- */
+let saveFlash = null;
+function setAns(qid, key, val){
+  if(!state.answers["q"+qid]) state.answers["q"+qid] = {};
+  state.answers["q"+qid][key] = val;
+  persist(); paintProgress();
+  const n = $("#saveNote");
+  n.classList.remove("flash"); void n.offsetWidth; n.classList.add("flash");
+  n.querySelector("span").textContent = "Saved · " + new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+}
+function questionAnswered(q){
+  const a = state.answers["q"+q.id] || {};
+  if(q.type === "vocab")  return VOCAB.every((_,i) => String(a["v"+i]||"").trim() !== "");
+  if(q.type === "mcq")    return Number.isInteger(a.sel);
+  if(q.type === "text" || q.type === "reorder") return String(a.txt||"").trim() !== "";
+  if(q.type === "match")  return q.items.every((_,i) => String(a["m"+i]||"") !== "");
+  if(q.type === "fill")   return q.items.every((_,i) => String(a["f"+i]||"").trim() !== "");
+  if(q.type === "tf")     return q.items.every((_,i) => a["t"+i] === "T" || a["t"+i] === "F");
+  if(q.type === "dialogue") return q.answers.every((_,i) => String(a["d"+i]||"") !== "");
+  if(q.type === "reading") return q.parts.every((pt,i) => {
+    const v = a["r"+i];
+    return pt.type === "mcq" ? Number.isInteger(v) : pt.type === "tf" ? (v==="T"||v==="F") : String(v||"").trim() !== "";
+  });
+  return false;
+}
+function paintProgress(){
+  const done = QUESTIONS.filter(questionAnswered).length;
+  $("#ringNum").textContent = done + "/" + QUESTIONS.length;
+  $("#answeredLbl").textContent = done + " of " + QUESTIONS.length;
+  $("#qPosLbl").textContent = "Question " + (state.current+1) + " of " + QUESTIONS.length;
+  const C = 188.5;
+  $("#ringFill").style.strokeDashoffset = String(C - C * (done / QUESTIONS.length));
+  const map = $("#qMap");
+  map.innerHTML = "";
+  QUESTIONS.forEach((q,i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = String(q.id);
+    b.className = (i === state.current ? "cur " : "") + (questionAnswered(q) ? "done" : "");
+    b.setAttribute("aria-label", "Go to question " + q.id);
+    b.addEventListener("click", () => { state.current = i; persist(); renderQuestion(i); paintProgress(); });
+    map.appendChild(b);
+  });
+}
+$("#prevBtn").addEventListener("click", () => {
+  if(state.current > 0){ state.current--; persist(); renderQuestion(state.current); paintProgress(); }
+});
+$("#nextBtn").addEventListener("click", () => {
+  if(state.current < QUESTIONS.length - 1){ state.current++; persist(); renderQuestion(state.current); paintProgress(); }
+});
+$("#saveExitBtn").addEventListener("click", () => { persist(); location.hash = "#start"; });
+
+/* ================================================================
+   GRADING
+   ================================================================ */
+function gradeAll(){
+  const perQ = [];
+  QUESTIONS.forEach(q => {
+    const a = state.answers["q"+q.id] || {};
+    const parts = [];
+    let awarded = 0;
+    const push = (given, expected, ok, m, label) => {
+      if(ok) awarded += m;
+      parts.push({label: label||null, given, expected, ok, m});
+    };
+
+    if(q.type === "vocab"){
+      VOCAB.forEach((v,i) => {
+        const given = String(a["v"+i]||"");
+        push(given, v.ans, matchesAny(given, v.accept), 1, v.ar);
+      });
+    } else if(q.type === "mcq"){
+      const sel = a.sel;
+      const given = Number.isInteger(sel) ? LETTERS[sel] + ". " + q.options[sel] : "";
+      push(given, LETTERS[q.answer] + ". " + q.options[q.answer], sel === q.answer, q.marks);
+    } else if(q.type === "text"){
+      const given = String(a.txt||"");
+      const full = matchesAny(given, q.accept);
+      const half = !full && q.partial.test(norm(given));
+      push(given, q.expected, full, full ? 2 : half ? 1 : 0);
+    } else if(q.type === "reorder"){
+      const given = String(a.txt||"");
+      const full = matchesAny(given, q.accept);
+      const half = !full && q.partial.test(norm(given));
+      push(given, q.expected, full, full ? 2 : half ? 1 : 0);
+    } else if(q.type === "match"){
+      q.items.forEach((m,i) => {
+        const given = String(a["m"+i]||"");
+        push(given, m.a, norm(given) === norm(m.a), 1, m.p);
+      });
+    } else if(q.type === "fill"){
+      q.items.forEach((f,i) => {
+        const given = String(a["f"+i]||"");
+        const acc = f.accept || [f.a];
+        push(given, f.a, matchesAny(given, acc), 1, f.p);
+      });
+    } else if(q.type === "tf"){
+      q.items.forEach((t,i) => {
+        const given = a["t"+i] === "T" ? "True" : a["t"+i] === "F" ? "False" : "";
+        push(given, t.a === "T" ? "True" : "False", a["t"+i] === t.a, 1, t.p);
+      });
+    } else if(q.type === "dialogue"){
+      q.answers.forEach((ans,i) => {
+        const given = String(a["d"+i]||"");
+        push(given, ans, norm(given) === norm(ans), 1, "Gap " + (i+1));
+      });
+    } else if(q.type === "reading"){
+      q.parts.forEach((pt,i) => {
+        const v = a["r"+i];
+        if(pt.type === "mcq"){
+          const given = Number.isInteger(v) ? LETTERS[v] + ". " + pt.options[v] : "";
+          push(given, LETTERS[pt.answer] + ". " + pt.options[pt.answer], v === pt.answer, 1, pt.q);
+        } else if(pt.type === "tf"){
+          const given = v === "T" ? "True" : v === "F" ? "False" : "";
+          push(given, pt.a === "T" ? "True" : "False", v === pt.a, 1, pt.q);
+        } else {
+          const given = String(v||"");
+          push(given, pt.a, matchesAny(given, pt.accept), 1, pt.q);
+        }
+      });
+    }
+    const answered = questionAnswered(q);
+    perQ.push({q, parts, awarded, max: q.marks, answered});
+  });
+  const score = perQ.reduce((s,r) => s + r.awarded, 0);
+  const correct = perQ.filter(r => r.awarded === r.max).length;
+  const unanswered = perQ.filter(r => !r.answered).length;
+  const incorrect = QUESTIONS.length - correct - unanswered;
+  return {perQ, score, correct, incorrect, unanswered, pct: Math.round((score / MAXMARK) * 100)};
+}
+
+/* ================================================================
+   SUBMISSION + RESULTS
+   ================================================================ */
+function submitExam(){
+  state.submitted = true;
+  state.current = 0;
+  persist();
+  const att = gradeAll();
+  const attempts = store.get(KEY_ATTEMPTS) || [];
+  attempts.unshift({
+    at: new Date().toISOString(),
+    name: state.name, score: att.score, max: MAXMARK, pct: att.pct,
+    correct: att.correct, incorrect: att.incorrect, unanswered: att.unanswered,
+    perQ: att.perQ.map(r => ({id: r.q.id, awarded: r.awarded, max: r.max}))
+  });
+  store.set(KEY_ATTEMPTS, attempts.slice(0, 50));
+  soundSubmit();
+  location.hash = "#results";
+}
+$("#submitSide").addEventListener("click", submitExam);
+
+function partIcon(ok, given){
+  if(given === "" || given == null) return '<span class="pi na">' + I.minus + "</span>";
+  return ok ? '<span class="pi ok">' + I.check + "</span>" : '<span class="pi bad">' + I.x + "</span>";
+}
+function badgeClass(r){
+  if(!r.answered) return "skip";
+  if(r.awarded === r.max) return "full";
+  if(r.awarded === 0) return "zero";
+  return "part";
+}
+
+function renderResults(){
+  const R = gradeAll();
+  let html = "";
+  html += '<div class="card res-hero rise">' +
+    '<div class="score-ring"><svg width="170" height="170" viewBox="0 0 170 170">' +
+    '<circle class="sr-track" cx="85" cy="85" r="72"/>' +
+    '<circle class="sr-fill" id="srFill" cx="85" cy="85" r="72"/></svg>' +
+    '<div class="sr-num"><div><div class="pct">' + R.pct + '%</div><div class="of">' + R.score + " of " + MAXMARK + " marks</div></div></div></div>" +
+    "<div><h2>Well done, the paper is complete.</h2>" +
+    '<div class="res-name">Student: <b>' + esc(state.name) + "</b> · English Exam – Grade 5</div>" +
+    '<div class="stat-row">' +
+    '<div class="stat ok"><span class="n">' + R.correct + "</span> correct</div>" +
+    '<div class="stat bad"><span class="n">' + R.incorrect + "</span> incorrect</div>" +
+    '<div class="stat na"><span class="n">' + R.unanswered + "</span> unanswered</div>" +
+    '<div class="stat"><span class="n">' + R.score + "/" + MAXMARK + "</span> score</div>" +
+    "</div>" +
+    '<div class="res-actions">' +
+    '<button class="btn btn-primary" id="dlTxt" type="button">' + I.dl + " Download report (TXT)</button>" +
+    '<button class="btn btn-ghost" id="printRes" type="button">' + I.print + " Print results</button>" +
+    '<button class="btn btn-ghost" id="retake" type="button">' + I.redo + " Start a new attempt</button>" +
+    "</div></div></div>";
+
+  html += '<div style="margin-top:26px" class="rise" >';
+  R.perQ.forEach((r, idx) => {
+    const q = r.q;
+    let body = "";
+    if(q.type === "vocab"){
+      body += '<div class="tbl-wrap"><table class="voc-table"><thead><tr>' +
+        "<th>#</th><th style=\"text-align:right\">Arabic</th><th>Your answer</th><th>Correct answer</th><th>Mark</th></tr></thead><tbody>";
+      r.parts.forEach((p,i) => {
+        const given = String(p.given||"").trim();
+        body += "<tr><td>" + (i+1) + '</td><td class="ar-cell" lang="ar">' + esc(VOCAB[i].ar) + "</td>" +
+          "<td>" + (given ? '<span class="' + (p.ok ? "ok-t" : "bad-t") + '">' + esc(given) + "</span>" : '<span style="color:var(--muted)">— not answered —</span>') + "</td>" +
+          "<td><b>" + esc(p.expected) + "</b></td>" +
+          '<td><span class="mk ' + (p.ok ? "ok" : given ? "bad" : "na") + '">' + p.m + "/1</span></td></tr>";
+      });
+      body += "</tbody></table></div>";
+    } else {
+      r.parts.forEach((p,i) => {
+        const given = String(p.given||"").trim();
+        const showLabel = r.parts.length > 1 && p.label && q.type !== "dialogue";
+        body += '<div class="part">' + partIcon(p.ok, given) + "<div>" +
+          (showLabel ? '<div style="font-size:13px;color:var(--muted);margin-bottom:3px">' + esc(p.label) + "</div>" : "") +
+          '<div class="given">Your answer: ' +
+          (given ? '<b class="' + (p.ok ? "ok-t" : "bad-t") + '">' + esc(given) + "</b>" : '<span style="color:var(--muted)">— not answered —</span>') +
+          (q.type === "dialogue" ? ' <span style="color:var(--muted)">(gap ' + (i+1) + ")</span>" : "") +
+          "</div>" +
+          (p.ok ? "" : '<div class="expect">Correct answer: <b>' + esc(p.expected) + "</b></div>") +
+          "</div></div>";
+      });
+    }
+    body += '<div class="expl-box"><b>' + I.bulb + " Explanation</b>" + esc(q.expl) +
+      '<div class="rule-line"><b>Grammar / skill:</b> ' + esc(q.rule) + "</div></div>";
+
+    html += '<details class="qrev"' + (idx < 2 ? "" : "") + ">" +
+      "<summary>" +
+      '<span class="rev-badge ' + badgeClass(r) + '">' + q.id + "</span>" +
+      '<span class="rev-tt">' + esc(q.skill) + '<span class="rev-sc"> · ' + r.awarded + "/" + r.max + " marks</span></span>" +
+      I.caret +
+      "</summary>" +
+      '<div class="rev-body">' + body + "</div></details>";
+  });
+  html += "</div>";
+
+  $("#resShell").innerHTML = html;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const c = 452.4, el = $("#srFill");
+    if(el) el.style.strokeDashoffset = String(c - c * (R.pct / 100));
+  }));
+
+  $("#dlTxt").addEventListener("click", () => downloadTxt(R));
+  $("#printRes").addEventListener("click", () => printHtml(buildResultsPrint(R)));
+  $("#retake").addEventListener("click", () => {
+    const name = state.name;
+    state = { name:"", answers:{}, current:0, submitted:false };
+    store.del(KEY_STATE);
+    $("#nameInput").value = name || "";
+    location.hash = "#start";
+  });
+}
+
+/* ---------------- TXT report ---------------- */
+function downloadTxt(R){
+  const L = [];
+  L.push("ENGLISH EXAM – GRADE 5 · STUDENT REPORT");
+  L.push("=========================================");
+  L.push("Student name : " + state.name);
+  L.push("Score        : " + R.score + " / " + MAXMARK + "  (" + R.pct + "%)");
+  L.push("Correct      : " + R.correct + " question(s)");
+  L.push("Incorrect    : " + R.incorrect + " question(s)");
+  L.push("Unanswered   : " + R.unanswered + " question(s)");
+  L.push("");
+  R.perQ.forEach(r => {
+    const q = r.q;
+    L.push("-----------------------------------------");
+    L.push("Question " + q.id + " — " + q.skill + "  [" + r.awarded + "/" + r.max + "]");
+    r.parts.forEach((p,i) => {
+      const given = String(p.given||"").trim() || "(not answered)";
+      const pre = q.type === "vocab" ? (i+1) + ". " + VOCAB[i].ar + "  →" : (r.parts.length > 1 ? (i+1) + ". " : "   ");
+      L.push("  " + pre + " your answer: " + given + " | correct: " + p.expected + " | " + p.m + (q.type === "vocab" || r.parts.length > 1 ? "/1" : "/" + r.max));
+    });
+    L.push("  Explanation: " + q.expl);
+  });
+  L.push("-----------------------------------------");
+  L.push("Curriculum: Grade 5, Lessons 1–4 (At School · Family · Daily Routines · The Five Senses)");
+  L.push("Report generated by the English Exam – Grade 5 interactive paper.");
+  const blob = new Blob(["\uFEFF" + L.join("\r\n")], {type:"text/plain;charset=utf-8"});
+  const a = document.createElement("a");
+  const safe = state.name.replace(/[^\p{L}\p{N} _-]/gu,"").trim().replace(/\s+/g,"-") || "student";
+  a.href = URL.createObjectURL(blob);
+  a.download = "English-Exam-Grade5-" + safe + ".txt";
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+}
+
+/* ================================================================
+   PRINT HELPERS
+   ================================================================ */
+function printHtml(html){
+  const sheet = $("#printSheet");
+  sheet.innerHTML = html;
+  document.body.classList.add("printing");
+  const done = () => { document.body.classList.remove("printing"); sheet.innerHTML = ""; window.removeEventListener("afterprint", done); };
+  window.addEventListener("afterprint", done);
+  window.print();
+  setTimeout(done, 1500);
+}
+function examPaperPrint(){
+  let h = "<h1>English Exam – Grade 5</h1>" +
+    '<div class="pmeta">Lessons 1–4 · At School · Family · Daily Routines · The Five Senses · ' + MAXMARK + " marks</div>" +
+    '<div>Student name: <span class="pline"></span> &nbsp; Date: <span class="pline" style="min-width:110px"></span></div>';
+  QUESTIONS.forEach(q => {
+    h += "<h3>Question " + q.id + " — " + esc(q.skill) + " (" + q.marks + " marks)</h3>";
+    if(q.type === "vocab"){
+      h += "<table><tr><th>#</th><th>Arabic</th><th>English answer</th></tr>";
+      VOCAB.forEach((v,i) => { h += "<tr><td>" + (i+1) + "</td><td>" + esc(v.ar) + "</td><td style='height:22px'></td></tr>"; });
+      h += "</table>";
+    } else if(q.type === "mcq"){
+      h += "<p>" + esc(q.stem) + "</p><p>" + q.options.map((o,i) => LETTERS[i] + ". " + esc(o)).join(" &nbsp;&nbsp; ") + "</p>";
+    } else if(q.type === "text"){
+      h += "<p>" + esc(q.stem) + '</p><p>“' + esc(q.wrong) + '”</p><p>Answer: <span class="pline" style="min-width:340px"></span></p>';
+    } else if(q.type === "reorder"){
+      h += "<p>" + esc(q.instr) + " <b>" + q.bank.join(" · ") + "</b></p><p>Answer: <span class='pline' style='min-width:340px'></span></p>";
+    } else if(q.type === "match"){
+      h += "<p>" + esc(q.instr) + " Options: " + q.options.join(", ") + "</p>";
+      q.items.forEach((m,i) => { h += "<p>" + (i+1) + ". " + esc(m.p) + "</p>"; });
+    } else if(q.type === "fill"){
+      q.items.forEach((f,i) => { h += "<p>" + (i+1) + ". " + esc(f.p) + "</p>"; });
+    } else if(q.type === "tf"){
+      q.items.forEach((t,i) => { h += "<p>" + (i+1) + ". " + esc(t.p) + " &nbsp; ( True / False )</p>"; });
+    } else if(q.type === "dialogue"){
+      h += "<p>Word box: <b>" + q.bank.join(" · ") + "</b></p>";
+      q.lines.forEach(line => {
+        let t = line.html.replace(/\{(\d+)\}/g, (_,g) => "(" + (parseInt(g)+1) + ") …………");
+        h += "<p><b>" + line.who + ":</b> " + esc(t) + "</p>";
+      });
+    } else if(q.type === "reading"){
+      h += "<p><i>" + PASSAGE.join(" ") + "</i></p>";
+      q.parts.forEach((pt,i) => {
+        let extra = "";
+        if(pt.type === "mcq") extra = " — " + pt.options.map((o,j) => LETTERS[j] + ". " + esc(o)).join("  ");
+        if(pt.type === "tf") extra = " — ( True / False )";
+        h += "<p>" + (i+1) + ". " + esc(pt.q) + extra + "</p>";
+      });
+    }
+  });
+  printHtml(h);
+}
+function answerKeyPrint(){
+  let h = "<h1>English Exam – Grade 5 · Answer Key</h1>" +
+    '<div class="pmeta">Total: ' + MAXMARK + " marks · Teacher copy</div><table>" +
+    "<tr><th>Q</th><th>Type</th><th>Answer key</th><th>Marks</th></tr>";
+  QUESTIONS.forEach(q => {
+    let key = "";
+    if(q.type === "vocab") key = VOCAB.map((v,i) => (i+1) + ". " + v.ar + " = " + v.ans).join(" · ");
+    else if(q.type === "mcq") key = LETTERS[q.answer] + ". " + q.options[q.answer];
+    else if(q.type === "text" || q.type === "reorder") key = q.expected;
+    else if(q.type === "match") key = q.items.map(m => m.a).join(" · ");
+    else if(q.type === "fill") key = q.items.map(f => f.a).join(" · ");
+    else if(q.type === "tf") key = q.items.map(t => t.a === "T" ? "True" : "False").join(" · ");
+    else if(q.type === "dialogue") key = q.answers.join(" · ");
+    else if(q.type === "reading") key = q.parts.map(pt => pt.type === "mcq" ? LETTERS[pt.answer] + ". " + pt.options[pt.answer] : pt.type === "tf" ? (pt.a === "T" ? "True" : "False") : pt.a).join(" · ");
+    h += "<tr><td>" + q.id + "</td><td>" + esc(q.skill) + "</td><td>" + esc(key) + "</td><td>" + q.marks + "</td></tr>";
+  });
+  h += "</table>";
+  printHtml(h);
+}
+function attemptsPrint(){
+  const attempts = store.get(KEY_ATTEMPTS) || [];
+  let h = "<h1>English Exam – Grade 5 · Student Attempts Report</h1>" +
+    '<div class="pmeta">' + attempts.length + " recorded attempt(s)</div>";
+  if(attempts.length){
+    h += "<table><tr><th>#</th><th>Student</th><th>Score</th><th>%</th><th>Correct</th><th>Incorrect</th><th>Unanswered</th><th>Date</th></tr>";
+    attempts.forEach((at,i) => {
+      h += "<tr><td>" + (i+1) + "</td><td>" + esc(at.name) + "</td><td>" + at.score + "/" + at.max + "</td><td>" + at.pct + "%</td><td>" +
+        at.correct + "</td><td>" + at.incorrect + "</td><td>" + at.unanswered + "</td><td>" + new Date(at.at).toLocaleString("en-GB") + "</td></tr>";
+    });
+    h += "</table>";
+  } else h += "<p>No attempts recorded yet.</p>";
+  printHtml(h);
+}
+function buildResultsPrint(R){
+  let h = "<h1>English Exam – Grade 5 · Results</h1>" +
+    '<div class="pmeta">Student: ' + esc(state.name) + " · Score: " + R.score + "/" + MAXMARK + " (" + R.pct + "%) · Correct " + R.correct +
+    " · Incorrect " + R.incorrect + " · Unanswered " + R.unanswered + "</div><table>" +
+    "<tr><th>Q</th><th>Type</th><th>Student answers</th><th>Correct answers</th><th>Marks</th></tr>";
+  R.perQ.forEach(r => {
+    const giv = r.parts.map(p => String(p.given||"").trim() || "—").join(" · ");
+    const cor = r.parts.map(p => p.expected).join(" · ");
+    h += "<tr><td>" + r.q.id + "</td><td>" + esc(r.q.skill) + "</td><td>" + esc(giv) + "</td><td>" + esc(cor) + "</td><td>" + r.awarded + "/" + r.max + "</td></tr>";
+  });
+  h += "</table>";
+  return h;
+}
+
+/* ================================================================
+   TEACHER AREA
+   ================================================================ */
+const T_PASS = "somer173";
+let teacherUnlocked = false;
+try{ teacherUnlocked = sessionStorage.getItem("g5exam.v1.teacher") === "1"; }catch(e){}
+
+function renderTeacher(){
+  const shell = $("#tShell");
+  if(!teacherUnlocked){
+    shell.innerHTML =
+      '<div class="card gate rise" id="gateCard">' +
+      '<div class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>' +
+      "<h2>Teacher Area</h2><p>Answer key, explanations, mark allocation, curriculum references and student attempts.</p>" +
+      '<div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>' +
+      '<input class="text-in" id="tPass" type="password" placeholder="Enter password" autocomplete="off"></div>' +
+      '<div class="gate-err" id="gateErr">Incorrect password. Please try again.</div>' +
+      '<button class="btn btn-primary" id="unlockBtn" type="button" style="width:100%;margin-top:14px">Unlock</button>' +
+      '<div class="sec-note">Note: this password is a user-interface barrier only. A password stored in a static HTML file is not genuine server-side security.</div>' +
+      "</div>";
+    const tryUnlock = () => {
+      if($("#tPass").value === T_PASS){
+        teacherUnlocked = true;
+        try{ sessionStorage.setItem("g5exam.v1.teacher","1"); }catch(e){}
+        renderTeacher();
+      } else {
+        $("#gateErr").classList.add("show");
+        const g = $("#gateCard");
+        g.classList.remove("shake"); void g.offsetWidth; g.classList.add("shake");
+      }
+    };
+    $("#unlockBtn").addEventListener("click", tryUnlock);
+    $("#tPass").addEventListener("keydown", e => { if(e.key === "Enter") tryUnlock(); });
+    setTimeout(()=> $("#tPass").focus(), 200);
+    return;
+  }
+  shell.innerHTML =
+    '<div class="t-head rise"><h2>Teacher Area</h2>' +
+    '<span class="chip chip-teal">English Exam – Grade 5</span>' +
+    '<span class="chip chip-blue">' + MAXMARK + ' marks · 15 questions</span>' +
+    '<div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap">' +
+    '<button class="btn btn-ghost btn-sm" id="tPrintExam" type="button">' + I.print + " Exam paper</button>" +
+    '<button class="btn btn-ghost btn-sm" id="tPrintKey" type="button">' + I.print + " Answer key</button>" +
+    '<button class="btn btn-ghost btn-sm" id="tPrintAtt" type="button">' + I.print + " Attempts</button>" +
+    '<button class="btn btn-ghost btn-sm" id="tLock" type="button">Lock</button>' +
+    "</div></div>" +
+    '<div class="t-tabs">' +
+    '<button class="t-tab on" data-t="blueprint" type="button">' + I.book + " Blueprint &amp; Answer Key</button>" +
+    '<button class="t-tab" data-t="vocab" type="button">Vocabulary Key (12)</button>' +
+    '<button class="t-tab" data-t="marking" type="button">Marking &amp; Partial Credit</button>' +
+    '<button class="t-tab" data-t="attempts" type="button">Student Attempts</button>' +
+    "</div>" +
+    '<div class="t-panel on" id="tp-blueprint">' + teacherBlueprint() + "</div>" +
+    '<div class="t-panel" id="tp-vocab">' + teacherVocab() + "</div>" +
+    '<div class="t-panel" id="tp-marking">' + teacherMarking() + "</div>" +
+    '<div class="t-panel" id="tp-attempts">' + teacherAttempts() + "</div>";
+
+  shell.querySelectorAll(".t-tab").forEach(b => b.addEventListener("click", () => {
+    shell.querySelectorAll(".t-tab").forEach(x => x.classList.remove("on"));
+    shell.querySelectorAll(".t-panel").forEach(x => x.classList.remove("on"));
+    b.classList.add("on");
+    $("#tp-" + b.dataset.t).classList.add("on");
+  }));
+  $("#tPrintExam").addEventListener("click", examPaperPrint);
+  $("#tPrintKey").addEventListener("click", answerKeyPrint);
+  $("#tPrintAtt").addEventListener("click", attemptsPrint);
+  $("#tLock").addEventListener("click", () => {
+    teacherUnlocked = false;
+    try{ sessionStorage.removeItem("g5exam.v1.teacher"); }catch(e){}
+    renderTeacher();
+  });
+}
+
+function teacherBlueprint(){
+  let h = "";
+  QUESTIONS.forEach(q => {
+    let keyHtml = "";
+    if(q.type === "vocab"){
+      keyHtml = '<div class="t-ans">12 items — see the <b>Vocabulary Key</b> tab. Each item: 1 mark (3 words from each lesson).</div>';
+    } else if(q.type === "mcq"){
+      keyHtml = '<div class="t-ans">Correct option: <span class="k">' + LETTERS[q.answer] + ". " + esc(q.options[q.answer]) + "</span></div>" +
+        '<div class="t-var">Options: ' + q.options.map((o,i) => LETTERS[i] + ". " + esc(o)).join(" &nbsp;·&nbsp; ") + "</div>";
+    } else if(q.type === "text" || q.type === "reorder"){
+      keyHtml = '<div class="t-ans">Expected: <span class="k">' + esc(q.expected) + "</span></div>" +
+        '<div class="t-var">Partial credit (1/2): answer contains “' + esc(q.partial.source.replace(/\\/g,"")) + '”. 2/2 requires the full correct sentence.</div>';
+    } else if(q.type === "match"){
+      keyHtml = '<div class="t-ans">' + q.items.map((m,i) => (i+1) + ". → <span class='k'>" + esc(m.a) + "</span>").join(" &nbsp;·&nbsp; ") + "</div>";
+    } else if(q.type === "fill"){
+      keyHtml = '<div class="t-ans">' + q.items.map((f,i) => (i+1) + ". <span class='k'>" + esc(f.a) + "</span>").join(" &nbsp;·&nbsp; ") + "</div>" +
+        '<div class="t-var">Accepted variants listed under Marking rules.</div>';
+    } else if(q.type === "tf"){
+      keyHtml = '<div class="t-ans">' + q.items.map((t,i) => (i+1) + ". <span class='k'>" + (t.a === "T" ? "True" : "False") + "</span>").join(" &nbsp;·&nbsp; ") + "</div>";
+    } else if(q.type === "dialogue"){
+      keyHtml = '<div class="t-ans">' + q.answers.map((ans,i) => "Gap " + (i+1) + ": <span class='k'>" + esc(ans) + "</span>").join(" &nbsp;·&nbsp; ") + "</div>" +
+        '<div class="t-var">Word box: ' + q.bank.join(" · ") + "</div>";
+    } else if(q.type === "reading"){
+      keyHtml = '<div class="t-ans">' + q.parts.map((pt,i) => {
+        const k = pt.type === "mcq" ? LETTERS[pt.answer] + ". " + pt.options[pt.answer] : pt.type === "tf" ? (pt.a === "T" ? "True" : "False") : pt.a;
+        return (i+1) + ". <span class='k'>" + esc(k) + "</span>";
+      }).join(" &nbsp;·&nbsp; ") + "</div>";
+    }
+    h += '<div class="t-q"><h4><span class="chip chip-blue">Q' + q.id + "</span> " + esc(q.skill) +
+      ' <span class="chip chip-amber">' + q.marks + (q.marks === 1 ? " mark" : " marks") + "</span>" +
+      ' <span class="chip chip-violet">' + esc(q.lesson) + "</span></h4>" +
+      '<div style="margin-top:8px;font-size:14px">' + esc(q.stem || q.instr || (q.type === "reading" ? "Read the text (Adam from Latakia) and answer 4 questions." : q.wrong || "")) + "</div>" +
+      keyHtml +
+      '<div class="t-grid">' +
+      '<div class="t-cell"><div class="l">Grammar rule assessed</div><div class="v">' + esc(q.rule) + "</div></div>" +
+      '<div class="t-cell"><div class="l">Explanation (shown after submission)</div><div class="v">' + esc(q.expl) + "</div></div>" +
+      "</div>" +
+      '<div style="margin-top:10px;font-size:12.5px;color:var(--muted)">Curriculum reference: <b>' + esc(q.lesson) + " (" + esc(q.unit) + ")</b> · source file: <span class='ref'>" + esc(q.ref) + "</span></div>" +
+      "</div>";
+  });
+  return h;
+}
+
+function teacherVocab(){
+  let h = '<div class="t-q"><h4><span class="chip chip-amber">Question 1</span> Vocabulary — Arabic → English <span class="chip chip-teal">12 marks · 1 mark each</span></h4>' +
+    '<div class="t-var" style="margin-top:6px">Three words from each lesson, taken from the lessons\u2019 vocabulary lists. No English hint, first letter or multiple choice is shown to the student. Correct spelling appears only after submission.</div>' +
+    '<div class="tbl-wrap" style="margin-top:12px"><table class="voc-table"><thead><tr>' +
+    "<th>#</th><th style=\"text-align:right\">Arabic prompt</th><th>Expected English</th><th>Accepted variants (after normalization)</th><th>Lesson</th><th>Curriculum source</th></tr></thead><tbody>";
+  VOCAB.forEach((v,i) => {
+    h += "<tr><td>" + (i+1) + '</td><td class="ar-cell" lang="ar">' + esc(v.ar) + "</td><td><b>" + esc(v.ans) + "</b></td>" +
+      "<td>" + v.accept.map(esc).join(" · ") + "</td>" +
+      "<td>" + esc(v.lesson === "L1" ? "L1 · At School" : v.lesson === "L2" ? "L2 · Family" : v.lesson === "L3" ? "L3 · Daily Routines" : "L4 · The Five Senses") + "</td>" +
+      "<td style='font-size:12px;color:var(--muted)'>" + esc(v.src) + "</td></tr>";
+  });
+  h += "</tbody></table></div></div>";
+  return h;
+}
+
+function teacherMarking(){
+  const rules = [
+    ["Automatic normalization (all typed answers)", "Answers are trimmed, lower-cased, extra spaces collapsed, curly apostrophes converted to straight ones, and trailing punctuation (. ! ? ، ؟) removed before comparison. So “ Library ”, “library.” and “LIBRARY” all count as “library”."],
+    ["Vocabulary (Q1) — full mark or zero per item", "Each of the 12 items is 1 mark. The typed word must match the expected item or one of its accepted variants exactly (after normalization). No letter hints are given during the exam; correct spelling is revealed only after submission. Phrases (e.g. “have breakfast”, “go to bed”) are judged as whole phrases — both base and third-person -s verb forms are accepted."],
+    ["Partial credit — Q3 Correct the mistake (2 marks)", "2/2: the complete corrected sentence “We have to wear a school uniform.” (article optional). 1/2: the answer contains the corrected core “have to wear” but the rest of the sentence is incomplete or faulty. 0: the error remains (“has to”)."],
+    ["Partial credit — Q7 Reorder the words (2 marks)", "2/2: “Salem has got a cousin.” 1/2: the answer contains the correct predicate “has got a cousin” but the subject is misplaced or missing. 0: otherwise."],
+    ["Multiple choice (Q2, Q4, Q6, Q8, Q11, Q14 + reading Q13.1–13.2)", "Exactly one correct option, labelled A–D. Full marks only; no negative marking. Correct positions are distributed across A, B, C and D in the key."],
+    ["True / False (Q10 — 4×1 mark; Q13.3 — 1 mark)", "Each statement is 1 mark, exact True/False match required."],
+    ["Matching (Q5) and dialogue gaps (Q12)", "Each pair / gap is 1 mark, exact word match after normalization. Options are offered as dropdowns with the same word pool for every row."],
+    ["Sentence completion (Q9, Q15, Q13.4)", "Each gap is 1 mark. Accepted variants: Q9 — “smell”, “does”. Q15 — “plays”; “don't like” or “do not like”. Q13.4 — “sweet”. Contractions and full forms are both accepted."],
+    ["Question status in results", "A question counts as Correct at full marks, Incorrect when answered but below full marks (partial credit included), or Unanswered when no sub-item received any input."],
+    ["Storage", "Student answers and progress persist in localStorage; attempts are stored locally (up to 50). No time-related data is stored anywhere, and the exam never ends automatically."],
+    ["Total", "48 marks: Q1 = 12 · Q2 = 2 · Q3 = 2 · Q4 = 2 · Q5 = 5 · Q6 = 2 · Q7 = 2 · Q8 = 2 · Q9 = 2 · Q10 = 4 · Q11 = 2 · Q12 = 3 · Q13 = 4 · Q14 = 2 · Q15 = 2."]
+  ];
+  let h = '<div class="rules-list">';
+  rules.forEach(r => { h += '<div class="rule-card"><b>' + esc(r[0]) + "</b>" + esc(r[1]) + "</div>"; });
+  h += "</div>";
+  return h;
+}
+
+function teacherAttempts(){
+  const attempts = store.get(KEY_ATTEMPTS) || [];
+  if(!attempts.length){
+    return '<div class="empty">No student attempts recorded on this device yet.<br>Attempts appear here automatically after each submission.</div>';
+  }
+  let h = '<div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">' +
+    '<button class="btn btn-ghost btn-sm" id="clearAtt" type="button">Clear all attempts</button></div>' +
+    '<div class="tbl-wrap"><table class="att-tbl"><thead><tr>' +
+    "<th>#</th><th>Student</th><th>Score</th><th>%</th><th>Correct</th><th>Incorrect</th><th>Unanswered</th><th>Date</th><th>Per question</th><th></th></tr></thead><tbody>";
+  attempts.forEach((at,i) => {
+    const per = at.perQ.map(p => "Q" + p.id + ": " + p.awarded + "/" + p.max).join(" · ");
+    h += "<tr><td>" + (i+1) + "</td><td><b>" + esc(at.name) + "</b></td>" +
+      "<td><b>" + at.score + "/" + at.max + "</b></td><td>" + at.pct + "%</td>" +
+      '<td style="color:var(--ok);font-weight:700">' + at.correct + "</td>" +
+      '<td style="color:var(--bad);font-weight:700">' + at.incorrect + "</td>" +
+      '<td style="color:var(--secondary);font-weight:700">' + at.unanswered + "</td>" +
+      "<td>" + new Date(at.at).toLocaleString("en-GB") + "</td>" +
+      "<td style='font-size:11.5px;color:var(--muted);max-width:340px'>" + esc(per) + "</td>" +
+      '<td><button class="mini-btn del-att" type="button" data-i="' + i + '">Delete</button></td></tr>';
+  });
+  h += "</tbody></table></div>";
+  setTimeout(() => {
+    const c = $("#clearAtt");
+    if(c) c.addEventListener("click", () => { store.set(KEY_ATTEMPTS, []); renderTeacher(); });
+    document.querySelectorAll(".del-att").forEach(b => b.addEventListener("click", () => {
+      const arr = store.get(KEY_ATTEMPTS) || [];
+      arr.splice(parseInt(b.dataset.i), 1);
+      store.set(KEY_ATTEMPTS, arr);
+      renderTeacher();
+    }));
+  }, 0);
+  return h;
+}
+
+/* ================================================================
+   INIT
+   ================================================================ */
+route();
+</script>
+</body>
+</html>
