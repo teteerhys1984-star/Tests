@@ -1,0 +1,29 @@
+{
+  "name": "grade-5-arabic-u1-u2-u3-l1",
+  "private": true,
+  "version": "1.0.0",
+  "description": "اختبار اللغة العربية — الصف الخامس — الوحدتان الأولى والثانية والدرس الأول من الوحدة الثالثة (10 أسئلة، 30 فرعًا، 40 علامة)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.17",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "5.1.1",
+    "jsdom": "^29.1.1",
+    "typescript": "5.9.3",
+    "vite": "7.3.7",
+    "vite-plugin-singlefile": "2.3.0",
+    "vitest": "^4.1.12"
+  }
+}

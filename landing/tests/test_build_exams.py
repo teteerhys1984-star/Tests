@@ -112,6 +112,9 @@ EXCLUDED_SOURCE_DIRS = (
     # Source upload of the Grade 8 Physics U1 exam; published as
     # grade-8-physics-u1 instead (never built on its own).
     "8th-Phy-U1",
+    # Source upload of the Grade 5 Arabic U1&U2&U3L1 exam; published as
+    # grade-5-arabic-u1-u2-u3-l1 instead (never built on its own).
+    "5th-Arabic-U1U2U3L1",
 )
 
 
@@ -315,7 +318,8 @@ class BuildExclusionLogic(unittest.TestCase):
         self.assertIn("grade-4-english-l1-to-l6", actual_exams)
         self.assertIn("grade-8-chem-l1-to-3", actual_exams)
         self.assertIn("grade-8-physics-u1", actual_exams)
-        self.assertGreaterEqual(len(actual_exams), 35)
+        self.assertIn("grade-5-arabic-u1-u2-u3-l1", actual_exams)
+        self.assertGreaterEqual(len(actual_exams), 36)
 
         ws = os.path.join(self.tmp, "ws-real-mirror")
         os.makedirs(ws, exist_ok=True)
@@ -404,6 +408,16 @@ class BuildExclusionLogic(unittest.TestCase):
         g8_phy_u1_src = os.path.join(ROOT, "8th-Phy-U1")
         self.assertTrue(os.path.isdir(g8_phy_u1_src))
         self.assertTrue(os.path.isfile(os.path.join(g8_phy_u1_src, "index.html")))
+        g5_ar_u123_src = os.path.join(ROOT, "5th-Arabic-U1U2U3L1")
+        self.assertTrue(os.path.isdir(g5_ar_u123_src))
+        self.assertTrue(os.path.isfile(os.path.join(g5_ar_u123_src, "index.html")))
+        self.assertEqual(
+            sorted(os.listdir(g5_ar_u123_src)), ["index.html"],
+            "the Arabic source folder must stay a single untouched index.html",
+        )
+        published_src = os.path.join(ROOT, "grade-5-arabic-u1-u2-u3-l1")
+        self.assertTrue(os.path.isfile(os.path.join(published_src, "src", "exam", "questions.ts")))
+        self.assertTrue(os.path.isfile(os.path.join(published_src, "src", "config.ts")))
 
 
 class RealBuiltSiteExclusion(unittest.TestCase):
@@ -439,6 +453,7 @@ class RealBuiltSiteExclusion(unittest.TestCase):
             "grade-4-english-l1-to-l6",
             "grade-8-chem-l1-to-3",
             "grade-8-physics-u1",
+            "grade-5-arabic-u1-u2-u3-l1",
         ):
             self.assertTrue(
                 os.path.isfile(os.path.join(site_dir, real_exam, "index.html")),
@@ -465,6 +480,7 @@ class RealBuiltSiteExclusion(unittest.TestCase):
         self.assertIn("grade-4-english-l1-to-l6", hrefs)
         self.assertIn("grade-8-chem-l1-to-3", hrefs)
         self.assertIn("grade-8-physics-u1", hrefs)
+        self.assertIn("grade-5-arabic-u1-u2-u3-l1", hrefs)
         self.assertIn("Grade 3 English Curriculum Exam L1-5 A", page)
         self.assertIn("Grade 3 English Curriculum Exam L1-5 B", page)
         self.assertIn("Grade 4 English Curriculum Exam L1-5 A", page)
@@ -502,6 +518,7 @@ class RealBuiltSiteExclusion(unittest.TestCase):
             "5th-Math-U1-U2-L1-3",
             "8th-Chem-L1-3",
             "8th-Phy-U1",
+            "5th-Arabic-U1U2U3L1",
         ):
             self.assertNotIn(forbidden_href, hrefs)
 
