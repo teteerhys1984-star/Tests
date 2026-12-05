@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار اللغة العربية – الصف الخامس الأساسي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style>
+:root{
+  --bg:#F7F7FB; --surface:#FFFFFF; --primary:#51447A; --primary-deep:#403563;
+  --secondary:#8C79B8; --warm:#D9A86C; --teal:#79AFA5; --ink:#252338;
+  --muted:#77758A; --line:#E8E6EF; --teal-soft:#EDF5F3; --warm-soft:#FAF3E8;
+  --primary-soft:#F1EEF8; --danger:#C0564F; --danger-soft:#F9EEEC;
+  --r-lg:18px; --r-md:14px; --r-sm:10px;
+  --shadow:0 1px 2px rgba(37,35,56,.04),0 10px 30px rgba(81,68,122,.07);
+  --shadow-sm:0 1px 2px rgba(37,35,56,.05),0 3px 10px rgba(81,68,122,.05);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Tajawal',system-ui,sans-serif;font-size:16px;line-height:1.75;min-height:100vh;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit}
+::selection{background:rgba(140,121,184,.25)}
+:focus-visible{outline:2px solid var(--secondary);outline-offset:2px;border-radius:6px}
+
+/* ---------- ambient background ---------- */
+.ambient{position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(700px 420px at 88% -60px, rgba(121,175,165,.10), transparent 65%),
+   radial-gradient(640px 420px at 6% 22%, rgba(140,121,184,.09), transparent 65%),
+   radial-gradient(560px 400px at 78% 92%, rgba(217,168,108,.10), transparent 65%),
+   var(--bg);}
+.ambient::after{content:"";position:absolute;inset:0;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M28 6l5.2 10.6L44 22l-10.8 5.4L28 38l-5.2-10.6L12 22l10.8-5.4z' fill='none' stroke='%2351447A' stroke-width='1'/%3E%3C/svg%3E");}
+.glyphs{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.glyphs span{position:absolute;font-family:'Amiri',serif;color:var(--primary);opacity:.05;font-size:clamp(120px,20vw,240px);line-height:1;animation:drift 26s ease-in-out infinite alternate}
+.glyphs span:nth-child(1){top:6%;left:3%}
+.glyphs span:nth-child(2){bottom:8%;right:4%;animation-delay:-9s;color:var(--warm);opacity:.07}
+.glyphs span:nth-child(3){top:44%;left:46%;animation-delay:-17s;color:var(--teal);opacity:.05;font-size:clamp(90px,14vw,170px)}
+@keyframes drift{from{transform:translateY(-14px) rotate(-3deg)}to{transform:translateY(16px) rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- layout ---------- */
+.app-header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.app-header .inner{max-width:980px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{width:38px;height:38px;flex:none;border-radius:12px;background:var(--primary);color:#fff;display:grid;place-items:center;font-family:'Amiri',serif;font-size:22px;font-weight:700;box-shadow:var(--shadow-sm)}
+.brand h1{font-size:15px;font-weight:800;margin:0;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{display:block;color:var(--muted);font-size:11.5px;font-weight:500}
+.header-actions{margin-inline-start:auto;display:flex;gap:8px;align-items:center}
+.icon-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--muted);display:grid;place-items:center;transition:.18s}
+.icon-btn:hover{color:var(--primary);border-color:var(--secondary);transform:translateY(-1px)}
+.icon-btn svg{width:19px;height:19px}
+main{max-width:980px;margin:0 auto;padding:22px 16px 40px}
+.view{display:none;animation:viewIn .45s cubic-bezier(.22,.8,.36,1)}
+.view.active{display:block}
+@keyframes viewIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow)}
+.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;border:1px solid transparent;font-weight:700;font-size:15px;padding:11px 22px;transition:.18s;line-height:1.4}
+.btn svg{width:17px;height:17px;flex:none}
+.btn-primary{background:var(--primary);color:#fff;box-shadow:0 6px 16px rgba(81,68,122,.22)}
+.btn-primary:hover{background:var(--primary-deep);transform:translateY(-1px);box-shadow:0 9px 20px rgba(81,68,122,.28)}
+.btn-primary:active{transform:translateY(0)}
+.btn-ghost{background:var(--surface);color:var(--primary);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--secondary);background:var(--primary-soft)}
+.btn-warm{background:var(--warm);color:#3d2f18;box-shadow:0 6px 16px rgba(217,168,108,.3)}
+.btn-warm:hover{filter:brightness(.96);transform:translateY(-1px)}
+.btn-soft{background:var(--primary-soft);color:var(--primary)}
+.btn-soft:hover{background:#E7E1F3}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+.btn-sm{padding:7px 14px;font-size:13.5px;border-radius:10px}
+
+/* ---------- chips & badges ---------- */
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700;border:1px solid var(--line);background:var(--surface);color:var(--muted)}
+.chip .dot{width:7px;height:7px;border-radius:50%;flex:none}
+.sec-reading{background:var(--teal-soft);color:#3E7268;border-color:#D5E7E3}
+.sec-grammar{background:var(--primary-soft);color:var(--primary);border-color:#E0DAEE}
+.sec-spelling{background:var(--warm-soft);color:#9A6F33;border-color:#F0E2CC}
+.badge{display:inline-flex;align-items:center;gap:5px;border-radius:8px;padding:2.5px 9px;font-size:11.5px;font-weight:700;line-height:1.6}
+.badge svg{width:12px;height:12px;flex:none}
+.b-official{background:var(--teal-soft);color:#3E7268}
+.b-proposed{background:var(--primary-soft);color:var(--primary)}
+.b-manual{background:var(--warm-soft);color:#9A6F33}
+.b-correct{background:var(--teal-soft);color:#3E7268}
+.b-wrong{background:var(--danger-soft);color:var(--danger)}
+.b-partial{background:var(--warm-soft);color:#9A6F33}
+.b-blank{background:#F1F0F5;color:var(--muted)}
+
+/* ---------- start screen ---------- */
+.start-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:stretch}
+.start-main{padding:30px 30px 26px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--secondary);font-weight:700;font-size:13px;letter-spacing:.3px}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--warm);border-radius:2px}
+.start-main h2{font-size:clamp(26px,4.4vw,38px);font-weight:800;line-height:1.3;margin:8px 0 4px}
+.start-main h2 em{font-style:normal;color:var(--primary)}
+.epigraph{font-family:'Amiri',serif;font-size:19px;color:var(--muted);border-inline-start:3px solid var(--warm);padding-inline-start:14px;margin:14px 0 18px;line-height:2}
+.epigraph small{display:block;font-family:'Tajawal';font-size:11.5px;color:var(--secondary);margin-top:2px}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.meta-chip{display:inline-flex;align-items:center;gap:7px;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:7px 13px;font-size:13px;font-weight:700;color:var(--ink)}
+.meta-chip svg{width:15px;height:15px;color:var(--secondary)}
+.skills-list{display:grid;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.skills-list li{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:8px 13px}
+.skills-list .dot{width:9px;height:9px;border-radius:50%;flex:none}
+.skills-list b{color:var(--ink)}
+.skills-list .cnt{margin-inline-start:auto;font-weight:800;color:var(--primary);font-size:13px}
+.field label{display:block;font-weight:700;font-size:14px;margin-bottom:7px}
+.field label .req{color:var(--danger)}
+.field input{width:100%;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);padding:13px 16px;font-size:16px;font-weight:500;color:var(--ink);transition:.18s}
+.field input:focus{outline:none;border-color:var(--secondary);box-shadow:0 0 0 4px rgba(140,121,184,.14)}
+.field .err{color:var(--danger);font-size:12.5px;font-weight:700;margin-top:6px;display:none}
+.field.invalid input{border-color:var(--danger)}
+.field.invalid .err{display:block}
+.start-actions{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.autosave-note{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px;margin-top:14px}
+.autosave-note svg{width:14px;height:14px;color:var(--teal)}
+.start-side{background:linear-gradient(160deg,var(--primary) 0%,var(--primary-deep) 100%);border-radius:var(--r-lg);color:#fff;padding:28px 26px;position:relative;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.start-side::before{content:"ض";position:absolute;font-family:'Amiri',serif;font-size:230px;line-height:1;color:rgba(217,168,108,.14);bottom:-70px;left:-30px;pointer-events:none}
+.start-side::after{content:"";position:absolute;inset:0;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M24 4l4.5 9.2L38 18l-9.5 4.8L24 32l-4.5-9.2L10 18l9.5-4.8z' fill='none' stroke='%23ffffff' stroke-width='1'/%3E%3C/svg%3E")}
+.start-side>*{position:relative;z-index:1}
+.side-verse{font-family:'Amiri',serif;font-size:21px;line-height:2.15;text-align:center;margin:10px 0 4px}
+.side-verse .sep{color:var(--warm);margin:0 8px;font-size:15px}
+.side-attr{text-align:center;color:rgba(255,255,255,.65);font-size:11.5px;margin-bottom:20px}
+.side-title{font-size:13px;font-weight:700;color:rgba(255,255,255,.8);display:flex;align-items:center;gap:8px}
+.side-title::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.18)}
+.meters{display:grid;gap:12px;margin:14px 0 20px}
+.meter .m-head{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:5px}
+.meter .m-head .num{color:rgba(255,255,255,.75)}
+.meter .m-track{height:7px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.meter .m-fill{height:100%;border-radius:99px;width:0;transition:width 1.1s cubic-bezier(.22,.8,.36,1)}
+.coverage{margin-top:auto;font-size:12px;color:rgba(255,255,255,.72);line-height:2}
+.coverage b{color:#fff}
+.resume-box{margin-top:16px;border:1.5px dashed var(--secondary);background:var(--primary-soft);border-radius:12px;padding:13px 16px;font-size:13.5px}
+.resume-box b{color:var(--primary)}
+.resume-box .row{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
+
+/* ---------- exam ---------- */
+.exam-hud{position:sticky;top:60px;z-index:30;padding:13px 18px 12px;margin-bottom:14px}
+.hud-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hud-q{font-weight:800;font-size:15px}
+.hud-q .num{color:var(--primary)}
+.timer-chip{margin-inline-start:auto;display:inline-flex;align-items:center;gap:7px;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:6px 13px;font-weight:800;font-size:15px;color:var(--ink)}
+.timer-chip svg{width:16px;height:16px;color:var(--secondary)}
+.timer-chip.low{background:var(--warm-soft);border-color:#EBD7BC;color:#9A6F33;animation:pulse 1.2s ease-in-out infinite}
+.timer-chip.low svg{color:var(--warm)}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.progress-track{height:6px;background:var(--bg);border:1px solid var(--line);border-radius:99px;margin:11px 0 9px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--secondary),var(--primary));border-radius:99px;width:0;transition:width .5s cubic-bezier(.22,.8,.36,1)}
+.hud-sub{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.save-dot{display:inline-flex;align-items:center;gap:5px}
+.save-dot i{width:7px;height:7px;border-radius:50%;background:var(--teal);display:inline-block}
+.save-dot.flash i{animation:saveFlash .7s ease}
+@keyframes saveFlash{0%{transform:scale(1);opacity:1}40%{transform:scale(1.7);opacity:.6}100%{transform:scale(1);opacity:1}}
+.palette{display:flex;gap:6px;margin-inline-start:auto;overflow-x:auto;padding:2px}
+.pal-btn{width:32px;height:32px;flex:none;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);font-weight:700;font-size:13px;position:relative;transition:.15s}
+.pal-btn:hover{border-color:var(--secondary);color:var(--primary)}
+.pal-btn.full{background:var(--primary);border-color:var(--primary);color:#fff}
+.pal-btn.partial{border-color:var(--secondary);color:var(--primary)}
+.pal-btn.partial::after{content:"";position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:var(--secondary)}
+.pal-btn.current{box-shadow:0 0 0 3px rgba(140,121,184,.3)}
+.q-card{padding:24px 26px;animation:qIn .4s cubic-bezier(.22,.8,.36,1)}
+@keyframes qIn{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+.q-head{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.q-title{font-size:19px;font-weight:800;line-height:1.5;margin:2px 0}
+.q-ref{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;margin-bottom:14px}
+.q-ref svg{width:13px;height:13px;color:var(--secondary);flex:none}
+.stimulus{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 19px;margin-bottom:16px}
+.stimulus .st-label{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--secondary);margin-bottom:9px}
+.stimulus .st-label svg{width:14px;height:14px}
+.stimulus p{margin:0 0 10px;font-size:15.5px;line-height:2}
+.stimulus p:last-child{margin-bottom:0}
+.poem{font-family:'Amiri',serif;text-align:center}
+.poem .verse{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;font-size:19.5px;line-height:2.2;padding:3px 0}
+.poem .verse .sep{color:var(--warm);font-size:13px;flex:none}
+.poem .poet{font-family:'Tajawal';font-size:11.5px;color:var(--muted);margin-top:8px}
+.poem-block+.poem-block{margin-top:14px;border-top:1px dashed var(--line);padding-top:13px}
+.branch{border:1px solid var(--line);border-radius:var(--r-md);padding:16px 18px;margin-bottom:12px;background:#FDFDFE;transition:border-color .2s}
+.branch:hover{border-color:#DCD9E8}
+.branch-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.branch-letter{width:26px;height:26px;border-radius:8px;background:var(--primary-soft);color:var(--primary);font-weight:800;font-size:13px;display:grid;place-items:center;flex:none}
+.branch-marks{margin-inline-start:auto;font-size:11.5px;color:var(--muted);font-weight:700;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:2px 9px}
+.branch-prompt{font-weight:700;font-size:15.5px;line-height:1.9;margin:0 0 11px}
+.branch-prompt .q-text{color:var(--primary)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:11px;width:100%;text-align:start;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 14px;font-size:14.5px;font-weight:500;color:var(--ink);transition:.16s;line-height:1.8}
+.opt:hover{border-color:var(--secondary);transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+.opt .opt-letter{width:27px;height:27px;flex:none;border-radius:9px;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--muted);transition:.16s}
+.opt.selected{border-color:var(--primary);background:var(--primary-soft)}
+.opt.selected .opt-letter{background:var(--primary);border-color:var(--primary);color:#fff}
+.tf-row{display:flex;gap:8px;margin-bottom:10px}
+.tf-btn{flex:1;max-width:170px;display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:10px;font-weight:700;font-size:14.5px;color:var(--ink);transition:.16s}
+.tf-btn svg{width:16px;height:16px;color:var(--muted)}
+.tf-btn:hover{border-color:var(--secondary)}
+.tf-btn.selected{border-color:var(--primary);background:var(--primary-soft);color:var(--primary)}
+.tf-btn.selected svg{color:var(--primary)}
+.fix-area{border-top:1px dashed var(--line);padding-top:11px;margin-top:4px;animation:viewIn .3s ease}
+.fix-area .fix-label{font-size:13px;font-weight:700;color:var(--secondary);margin-bottom:8px}
+.fill-input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 15px;font-size:15.5px;background:var(--surface);color:var(--ink);transition:.18s}
+.fill-input:focus{outline:none;border-color:var(--secondary);box-shadow:0 0 0 4px rgba(140,121,184,.13)}
+textarea.fill-input{min-height:96px;resize:vertical;line-height:1.9}
+.classify-grid{display:grid;gap:8px}
+.classify-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line);border-radius:11px;background:var(--surface);padding:8px 12px}
+.classify-item{font-weight:700;font-size:14.5px;flex:1;min-width:130px;line-height:1.8}
+.cat-btns{display:flex;gap:6px;flex-wrap:wrap}
+.cat-btn{border:1.5px solid var(--line);background:var(--bg);border-radius:9px;padding:5px 13px;font-size:12.5px;font-weight:700;color:var(--muted);transition:.15s}
+.cat-btn:hover{border-color:var(--secondary);color:var(--primary)}
+.cat-btn.selected{background:var(--primary);border-color:var(--primary);color:#fff}
+.slots-grid{display:grid;gap:8px}
+.slot-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.slot-label{font-weight:800;font-size:13.5px;color:var(--primary);min-width:96px;background:var(--primary-soft);border-radius:9px;padding:5px 11px;text-align:center}
+.slot-row select{flex:1;min-width:150px;border:1.5px solid var(--line);border-radius:11px;padding:9px 13px;font-size:14.5px;font-weight:600;background:var(--surface);color:var(--ink)}
+.slot-row select:focus{outline:none;border-color:var(--secondary)}
+.word-chips{display:flex;gap:8px;flex-wrap:wrap}
+.word-chip{font-family:'Amiri',serif;font-size:19px;border:1.5px solid var(--line);background:var(--surface);border-radius:11px;padding:6px 18px;color:var(--ink);transition:.15s;line-height:1.9}
+.word-chip:hover{border-color:var(--secondary);transform:translateY(-1px)}
+.word-chip.selected{border-color:var(--primary);background:var(--primary-soft);color:var(--primary);font-weight:700}
+.exam-nav{display:flex;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap}
+.exam-nav .spacer{flex:1}
+.submit-btn{background:var(--warm);color:#3d2f18;font-weight:800;box-shadow:0 6px 16px rgba(217,168,108,.32)}
+.submit-btn:hover{filter:brightness(.96);transform:translateY(-1px)}
+
+/* ---------- results ---------- */
+.res-hero{padding:26px 28px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.ring-wrap{position:relative;width:132px;height:132px;flex:none;margin:0 auto}
+.ring-wrap svg{transform:rotate(-90deg)}
+.ring-bg{stroke:var(--line)}
+.ring-fg{stroke:var(--primary);stroke-linecap:round;transition:stroke-dashoffset 1.3s cubic-bezier(.22,.8,.36,1)}
+.ring-center{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring-center .pct{font-size:27px;font-weight:800;color:var(--primary);line-height:1.1}
+.ring-center small{font-size:10.5px;color:var(--muted);font-weight:700}
+.res-info{flex:1;min-width:230px}
+.res-info h2{margin:0 0 3px;font-size:23px;font-weight:800}
+.res-name{color:var(--secondary);font-weight:700;font-size:14.5px;margin-bottom:12px}
+.res-counts{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.count-chip{border-radius:10px;padding:6px 12px;font-size:12.5px;font-weight:700;border:1px solid var(--line);background:var(--bg)}
+.count-chip b{font-size:14px}
+.c-correct{color:#3E7268;background:var(--teal-soft);border-color:#D5E7E3}
+.c-wrong{color:var(--danger);background:var(--danger-soft);border-color:#F0DAD7}
+.c-partial{color:#9A6F33;background:var(--warm-soft);border-color:#F0E2CC}
+.c-blank{color:var(--muted)}
+.c-pending{color:#9A6F33;background:var(--warm-soft);border-color:#F0E2CC}
+.res-score-line{font-size:15px;font-weight:700}
+.res-score-line .num{color:var(--primary);font-size:18px;font-weight:800}
+.res-time{color:var(--muted);font-size:12.5px;margin-top:5px;display:flex;align-items:center;gap:6px}
+.res-time svg{width:13px;height:13px}
+.pending-banner{margin-top:14px;border:1.5px solid #EBD7BC;background:var(--warm-soft);border-radius:12px;padding:12px 16px;font-size:13.5px;font-weight:600;color:#7A5827;display:flex;gap:10px;align-items:flex-start;line-height:1.9}
+.pending-banner svg{width:18px;height:18px;flex:none;color:var(--warm);margin-top:3px}
+.res-actions{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0 20px}
+.review-q{margin-bottom:12px;overflow:hidden}
+.review-q summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:11px;padding:15px 20px;flex-wrap:wrap;transition:.15s}
+.review-q summary::-webkit-details-marker{display:none}
+.review-q summary:hover{background:var(--bg)}
+.review-q summary .rq-num{width:30px;height:30px;border-radius:10px;background:var(--primary-soft);color:var(--primary);font-weight:800;display:grid;place-items:center;font-size:13.5px;flex:none}
+.review-q summary .rq-title{font-weight:700;font-size:14.5px;flex:1;min-width:170px;line-height:1.6}
+.review-q summary .rq-score{font-weight:800;font-size:13.5px;color:var(--primary)}
+.review-q summary .chev{width:16px;height:16px;color:var(--muted);transition:.25s;flex:none}
+.review-q[open] summary .chev{transform:rotate(180deg)}
+.review-body{border-top:1px solid var(--line);padding:16px 20px;background:#FDFDFE}
+.rb{border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-bottom:10px;background:var(--surface)}
+.rb:last-child{margin-bottom:0}
+.rb-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px}
+.rb-prompt{font-weight:700;font-size:14px;line-height:1.9;margin-bottom:9px}
+.rb-lines{display:grid;gap:6px;font-size:13.5px}
+.rb-line{display:flex;gap:8px;align-items:flex-start;line-height:1.9}
+.rb-line .lbl{flex:none;font-weight:800;font-size:12px;border-radius:7px;padding:1px 9px;margin-top:3px}
+.lbl-you{background:var(--primary-soft);color:var(--primary)}
+.lbl-key{background:var(--teal-soft);color:#3E7268}
+.lbl-key.proposed{background:var(--primary-soft);color:var(--primary)}
+.lbl-key.manual{background:var(--warm-soft);color:#9A6F33}
+.rb-explain{margin-top:9px;border-top:1px dashed var(--line);padding-top:9px;font-size:13px;color:var(--muted);line-height:1.95}
+.rb-explain b{color:var(--ink)}
+.rb-explain .rule-tag{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:0 8px;font-size:11.5px;font-weight:700;color:var(--secondary);margin-inline-end:5px}
+
+/* ---------- teacher ---------- */
+.teacher-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.teacher-head h2{margin:0;font-size:22px;font-weight:800}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.tab-btn{border:1.5px solid var(--line);background:var(--surface);border-radius:11px;padding:8px 17px;font-weight:700;font-size:13.5px;color:var(--muted);transition:.15s}
+.tab-btn:hover{border-color:var(--secondary);color:var(--primary)}
+.tab-btn.active{background:var(--primary);border-color:var(--primary);color:#fff}
+.t-panel{display:none;animation:viewIn .35s ease}
+.t-panel.active{display:block}
+.alert-box{border:1.5px solid #EBD7BC;background:var(--warm-soft);border-radius:var(--r-md);padding:15px 19px;margin-bottom:16px;font-size:13.5px;line-height:2;color:#6B4E22}
+.alert-box h3{margin:0 0 6px;font-size:15px;color:#7A5827;display:flex;gap:8px;align-items:center}
+.alert-box h3 svg{width:17px;height:17px;color:var(--warm);flex:none}
+.alert-box code{background:rgba(255,255,255,.7);border-radius:6px;padding:0 6px;font-size:11.5px;direction:ltr;unicode-bidi:isolate;display:inline-block}
+.t-q{padding:19px 22px;margin-bottom:13px}
+.t-q-head{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.t-q-head h3{margin:0;font-size:16.5px;font-weight:800;flex:1;min-width:200px}
+.t-ref{font-size:12px;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:7px 12px;margin:8px 0 12px;line-height:2}
+.t-ref b{color:var(--secondary)}
+.t-ref code{direction:ltr;unicode-bidi:isolate;display:inline-block;font-size:11px;background:var(--surface);border-radius:5px;padding:0 5px;border:1px solid var(--line)}
+.t-branch{border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-bottom:10px;background:#FDFDFE}
+.t-branch .tb-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.t-branch .tb-prompt{font-weight:700;font-size:14px;line-height:1.9;margin-bottom:8px}
+.kv{display:grid;gap:5px;font-size:13px;line-height:1.95}
+.kv .k{font-weight:800;color:var(--secondary);font-size:12px}
+.kv .row{display:flex;gap:8px;align-items:flex-start}
+.kv .row .k{flex:none;margin-top:2px;background:var(--primary-soft);border-radius:6px;padding:0 8px}
+.dist-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+.dist-table th,.dist-table td{border:1px solid var(--line);padding:7px 11px;text-align:right}
+.dist-table th{background:var(--bg);font-weight:800;color:var(--primary);font-size:12.5px}
+.dist-table tfoot td{font-weight:800;background:var(--primary-soft);color:var(--primary)}
+.attempt-row{display:flex;align-items:center;gap:11px;padding:13px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap;cursor:pointer;transition:.15s}
+.attempt-row:hover{background:var(--bg)}
+.attempt-row:last-child{border-bottom:none}
+.attempt-row .a-name{font-weight:800;font-size:14.5px}
+.attempt-row .a-meta{font-size:12px;color:var(--muted)}
+.attempt-row .a-score{margin-inline-start:auto;font-weight:800;color:var(--primary);font-size:14px}
+.empty-state{text-align:center;color:var(--muted);padding:36px 20px;font-size:14px}
+.empty-state svg{width:38px;height:38px;color:var(--line);margin-bottom:8px}
+.grade-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line);border-radius:11px;padding:10px 14px;margin-bottom:8px;background:var(--surface)}
+.grade-row .g-prompt{flex:1;min-width:180px;font-size:13px;font-weight:700;line-height:1.8}
+.grade-row input{width:86px;border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;font-size:14px;font-weight:700;text-align:center}
+.grade-row input:focus{outline:none;border-color:var(--secondary)}
+.grade-row .g-max{font-size:12px;color:var(--muted);font-weight:700}
+
+/* ---------- modal ---------- */
+.modal-overlay{position:fixed;inset:0;z-index:90;background:rgba(37,35,56,.45);backdrop-filter:blur(3px);display:none;place-items:center;padding:18px}
+.modal-overlay.open{display:grid;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{background:var(--surface);border-radius:var(--r-lg);box-shadow:0 24px 60px rgba(37,35,56,.25);padding:26px 26px 22px;max-width:400px;width:100%;animation:viewIn .3s cubic-bezier(.22,.8,.36,1)}
+.modal h3{margin:0 0 4px;font-size:18px;font-weight:800;display:flex;align-items:center;gap:9px}
+.modal h3 svg{width:20px;height:20px;color:var(--primary)}
+.modal p{margin:0 0 15px;font-size:13px;color:var(--muted);line-height:1.9}
+.modal .err{color:var(--danger);font-size:12.5px;font-weight:700;margin-top:7px;display:none}
+.modal.invalid .err{display:block}
+.modal.invalid input{border-color:var(--danger)}
+.modal-actions{display:flex;gap:8px;margin-top:16px}
+.tech-note{font-size:11px;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 12px;margin-top:14px;line-height:1.8}
+
+/* ---------- footer ---------- */
+.app-footer{border-top:1px solid var(--line);background:var(--surface);margin-top:auto}
+.app-footer .inner{max-width:980px;margin:0 auto;padding:15px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.foot-id{display:flex;align-items:center;gap:10px}
+.foot-avatar{width:36px;height:36px;border-radius:11px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+.foot-id .f-name{font-weight:800;font-size:13.5px;line-height:1.4}
+.foot-id small{display:block;color:var(--muted);font-size:11px;font-weight:500}
+.foot-links{margin-inline-start:auto;display:flex;gap:8px;align-items:center}
+.foot-link{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:11px;padding:7px 14px;font-size:13px;font-weight:700;color:var(--ink);text-decoration:none;transition:.16s;background:var(--surface)}
+.foot-link:hover{transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+.foot-link svg{width:16px;height:16px;flex:none}
+.foot-link.tel:hover{border-color:var(--secondary);color:var(--primary)}
+.foot-link.tel svg{color:var(--secondary)}
+.foot-link.wa{color:#1D7A46}
+.foot-link.wa:hover{border-color:#25D366;background:#F0FBF4}
+.foot-link.wa svg{color:#25D366}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);z-index:120;background:var(--ink);color:#fff;border-radius:12px;padding:10px 20px;font-size:13.5px;font-weight:700;opacity:0;transition:.35s cubic-bezier(.22,.8,.36,1);pointer-events:none;box-shadow:0 12px 30px rgba(37,35,56,.3);max-width:90vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+/* ---------- print ---------- */
+#printRoot{display:none}
+@media print{
+  body{background:#fff}
+  body>*:not(#printRoot){display:none!important}
+  #printRoot{display:block!important;font-family:'Tajawal',sans-serif;color:#000;font-size:12.5px;line-height:1.9}
+  #printRoot h1{font-size:19px;margin:0 0 4px}
+  #printRoot h2{font-size:15.5px;margin:16px 0 6px;border-bottom:1.5px solid #999;padding-bottom:4px}
+  #printRoot h3{font-size:13.5px;margin:11px 0 4px}
+  #printRoot .p-meta{color:#444;font-size:11.5px;margin-bottom:10px}
+  #printRoot .p-q{border:1px solid #bbb;border-radius:8px;padding:9px 13px;margin-bottom:9px;page-break-inside:avoid}
+  #printRoot .p-verse{font-family:'Amiri',serif;text-align:center;font-size:15px}
+  #printRoot .p-line{border-bottom:1px dotted #999;height:22px;margin:5px 0}
+  #printRoot table{width:100%;border-collapse:collapse;font-size:11.5px}
+  #printRoot th,#printRoot td{border:1px solid #aaa;padding:4px 8px;text-align:right}
+  #printRoot .p-note{font-size:10.5px;color:#555}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:820px){
+  .start-grid{grid-template-columns:1fr}
+  .start-side{order:2}
+  .exam-hud{top:56px}
+  .brand h1{font-size:13px}
+  .brand small{display:none}
+}
+@media (max-width:560px){
+  body{font-size:15px}
+  main{padding:14px 11px 30px}
+  .start-main{padding:22px 18px}
+  .q-card{padding:18px 15px}
+  .exam-hud{padding:11px 13px 10px}
+  .palette{margin-inline-start:0;width:100%;order:5}
+  .hud-sub{gap:7px}
+  .poem .verse{font-size:17px;gap:8px}
+  .res-hero{padding:20px 17px}
+  .review-q summary{padding:13px 15px}
+  .review-body{padding:13px 14px}
+  .t-q{padding:15px 14px}
+  .exam-nav .btn{flex:1;min-width:110px}
+  .exam-nav .spacer{display:none}
+  .submit-btn{flex-basis:100%;order:3}
+  .foot-links{margin-inline-start:0;width:100%}
+  .foot-link{flex:1;justify-content:center}
+}
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"></div>
+<div class="glyphs" aria-hidden="true"><span>ض</span><span>ع</span><span>ق</span></div>
+
+<header class="app-header">
+  <div class="inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">ض</div>
+      <div style="min-width:0">
+        <h1>اختبار اللغة العربية – الصف الخامس الأساسي</h1>
+        <small>الفهم القرائي · قواعد اللغة · الإملاء</small>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="icon-btn" id="soundBtn" aria-label="كتم الصوت أو تشغيله" title="الصوت">
+        <svg id="soundOnIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+        <svg id="soundOffIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+      </button>
+      <button type="button" class="icon-btn" id="teacherBtn" aria-label="منطقة المعلم" title="منطقة المعلم">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ==================== START ==================== -->
+  <section class="view active" id="view-start">
+    <div class="start-grid">
+      <div class="card start-main">
+        <span class="eyebrow">الوحدتان الأولى والثانية · الدرس الأول من الوحدة الثالثة</span>
+        <h2>اختبار اللغة العربية<br><em>الصف الخامس الأساسي</em></h2>
+        <div class="epigraph">لُغَةٌ إِذا وَقَعَت عَلى أَسماعِنا <span style="color:var(--warm)">✦</span> كانَت لَنا بَرداً عَلى الأَكبادِ
+          <small>من قصيدة «لغتي» لحليم دموس — كتاب الصف الخامس، ص 26</small>
+        </div>
+        <div class="meta-row">
+          <span class="meta-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span class="num">10</span>&nbsp;أسئلة · <span class="num">30</span>&nbsp;فرعًا</span>
+          <span class="meta-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span class="num">40</span>&nbsp;دقيقة</span>
+          <span class="meta-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z"/></svg><span class="num">40</span>&nbsp;علامة</span>
+        </div>
+        <ul class="skills-list">
+          <li><span class="dot" style="background:var(--teal)"></span><span><b>الفهم القرائي</b> — نصوص الدروس وقصائدها: المفردات، الأفكار، الاستنتاج</span><span class="cnt num">4 أسئلة</span></li>
+          <li><span class="dot" style="background:var(--primary)"></span><span><b>قواعد اللغة</b> — الجملة وأركانها، المصادر، بناء الماضي، إعراب المضارع</span><span class="cnt num">3 أسئلة</span></li>
+          <li><span class="dot" style="background:var(--warm)"></span><span><b>الإملاء</b> — همزتا القطع والوصل، التاءان، الهمزة المتوسطة</span><span class="cnt num">3 أسئلة</span></li>
+        </ul>
+        <div class="field" id="nameField">
+          <label for="studentName">اسم الطالب <span class="req">*</span></label>
+          <input type="text" id="studentName" autocomplete="name" placeholder="اكتب اسمك الكامل هنا" maxlength="60">
+          <div class="err">الاسم إلزامي لبدء الاختبار.</div>
+        </div>
+        <div class="start-actions">
+          <button type="button" class="btn btn-primary" id="startBtn" style="min-width:190px">
+            بدء الاختبار
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          </button>
+        </div>
+        <div class="resume-box" id="resumeBox" style="display:none"></div>
+        <div class="autosave-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          تُحفظ إجاباتك تلقائيًا على هذا الجهاز، ويمكنك متابعة المحاولة إذا أُغلقت الصفحة. لا يبدأ المؤقت إلا عند الضغط على «بدء الاختبار».
+        </div>
+      </div>
+      <aside class="start-side">
+        <div class="side-title">من نصوص المنهاج</div>
+        <div class="side-verse">أَنا كَيفَ سِرْتُ أَرى الأَنامَ أَحِبَّتي<span class="sep">✦</span>وَالقَومُ قَومي وَالبِلادُ بِلادي</div>
+        <div class="side-attr">حليم دموس — «لغتي»، ص 26</div>
+        <div class="side-title">توزيع الأسئلة</div>
+        <div class="meters">
+          <div class="meter"><div class="m-head"><span>الفهم القرائي</span><span class="num">4 / 10</span></div><div class="m-track"><div class="m-fill" data-w="40%" style="background:var(--teal)"></div></div></div>
+          <div class="meter"><div class="m-head"><span>قواعد اللغة</span><span class="num">3 / 10</span></div><div class="m-track"><div class="m-fill" data-w="30%" style="background:var(--warm)"></div></div></div>
+          <div class="meter"><div class="m-head"><span>الإملاء</span><span class="num">3 / 10</span></div><div class="m-track"><div class="m-fill" data-w="30%" style="background:#fff"></div></div></div>
+        </div>
+        <div class="coverage">
+          <b>نطاق الاختبار:</b><br>
+          الوحدة الأولى: السمكة الذهبية · بالرأي والرأي الآخر · لغتي<br>
+          الوحدة الثانية: مخترع من بلادي · الذكاء الاصطناعي · بالعلم ترقى<br>
+          الوحدة الثالثة: العلماء الصغار (الدرس الأول فقط)
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ==================== EXAM ==================== -->
+  <section class="view" id="view-exam">
+    <div class="card exam-hud">
+      <div class="hud-top">
+        <span class="hud-q">السؤال <span class="num" id="hudNum">1</span> من <span class="num">10</span></span>
+        <span class="chip" id="hudSection"></span>
+        <span class="timer-chip" id="timerChip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span class="num" id="timerText">40:00</span></span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="hud-sub">
+        <span>أجبت عن <b class="num" id="answeredCount">0</b> من <span class="num">10</span></span>
+        <span class="save-dot" id="saveDot"><i></i>حفظ تلقائي</span>
+        <div class="palette" id="palette" role="navigation" aria-label="التنقل بين الأسئلة"></div>
+      </div>
+    </div>
+    <div class="card q-card" id="qCard"></div>
+    <div class="exam-nav">
+      <button type="button" class="btn btn-ghost" id="prevBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>السابق</button>
+      <button type="button" class="btn btn-soft" id="nextBtn">التالي<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <span class="spacer"></span>
+      <button type="button" class="btn submit-btn" id="submitBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>تسليم الاختبار</button>
+    </div>
+  </section>
+
+  <!-- ==================== RESULTS ==================== -->
+  <section class="view" id="view-results">
+    <div id="resultsRoot"></div>
+  </section>
+
+  <!-- ==================== TEACHER ==================== -->
+  <section class="view" id="view-teacher">
+    <div class="teacher-head">
+      <h2>منطقة المعلم</h2>
+      <span class="chip sec-grammar">مستقلة عن واجهة الطالب</span>
+      <button type="button" class="btn btn-ghost btn-sm" id="teacherExit" style="margin-inline-start:auto">عودة إلى واجهة الطالب</button>
+    </div>
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="keys">الأسئلة والإجابات النموذجية</button>
+      <button type="button" class="tab-btn" data-tab="attempts">المحاولات والنتائج</button>
+      <button type="button" class="tab-btn" data-tab="print">الطباعة</button>
+    </div>
+    <div class="t-panel active" id="tPanel-keys"></div>
+    <div class="t-panel" id="tPanel-attempts"></div>
+    <div class="t-panel" id="tPanel-print"></div>
+  </section>
+</main>
+
+<footer class="app-footer">
+  <div class="inner">
+    <div class="foot-id">
+      <div class="foot-avatar">س</div>
+      <div>
+        <div class="f-name">المهندس سومر شاهين</div>
+        <small>تصميم وتطوير الاختبار التفاعلي</small>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a class="foot-link tel" href="tel:0930215022" aria-label="اتصال هاتفي">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span class="num">0930215022</span>
+      </a>
+      <a class="foot-link wa" href="https://wa.me/963930215022" target="_blank" rel="noopener" aria-label="محادثة واتساب">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+        واتساب
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- teacher gate modal -->
+<div class="modal-overlay" id="teacherModal" role="dialog" aria-modal="true" aria-label="دخول منطقة المعلم">
+  <div class="modal" id="teacherModalCard">
+    <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>منطقة المعلم</h3>
+    <p>أدخل كلمة المرور لعرض الأسئلة والإجابات النموذجية ومراجعة محاولات الطلاب.</p>
+    <div class="field">
+      <label for="teacherPass">كلمة المرور</label>
+      <input type="password" id="teacherPass" autocomplete="off">
+      <div class="err">كلمة المرور غير صحيحة.</div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-primary btn-sm" id="teacherLogin">دخول</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="teacherCancel">إلغاء</button>
+    </div>
+    <div class="tech-note">ملاحظة تقنية: كلمة المرور في ملف HTML ثابت هي حاجز واجهة فقط، وليست حماية خادمية حقيقية ولا تشفيرًا آمنًا.</div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<div id="printRoot"></div>
+
+<script>
+"use strict";
+/* ============================================================
+   بيانات الأسئلة — مبنية حصراً على محتوى المستودع:
+   teteerhys1984-star/Interactive-arabic-grade5
+   (أقفال المصادر docs/source-locks + src/data/*)
+   ============================================================ */
+const QUESTIONS = [
+/* ===================== السؤال 1: الفهم القرائي — السمكة الذهبية ===================== */
+{
+  id:'q1', section:'reading', title:'من نصِّ «السَّمَكَةُ الذَّهَبِيَّةُ»',
+  studentRef:'الوحدة الأولى – الدرس الأول «السَّمَكَةُ الذَّهَبِيَّةُ» — الفهم القرائي (ص 5–6)',
+  refText:'الوحدة الأولى – الدرس الأول: الفهم القرائي ص5–6 (المقطعان L1-013 وL1-014 من نص القراءة ص5).',
+  refFiles:['docs/source-locks/lesson-01-al-smaka-al-dhahabia.md','src/data/lesson1/lessonTest.ts (l1-t-02، l1-t-11)'],
+  stimulus:{label:'مقتطف موثّق من نصِّ الدرس (ص 5) — أقفال المصدر', blocks:[
+    {kind:'passage', paragraphs:[
+      'على الشّاطئِ يعيشُ صيّادٌ فقيرٌ، يذهبُ كلَّ يومٍ إلى البحرِ ويصطادُ بضعَ سمكاتٍ، ثمّ يبيعُها بدراهمَ قليلةٍ. ولكنّه ما زال يحلمُ باصطيادِ سمكةٍ ذهبيّةٍ ليشتريَ بثمنها زورقًا للصّيدِ.',
+      'كان الصّيّادُ يقفُ أمام البحرِ ويخاطبُهُ قائلاً: يا صديقي، امنحني - ولو مرّةً واحدةً - سمكةً ذهبيّةً، فعندي خمسةُ أولادٍ وزوجةٌ يحتاجون إلى طعامٍ كثيرٍ وثيابٍ جديدةٍ... سأشتري بثمنِ السمكةِ الذهبيّةِ زورقًا للصّيدِ... لقد مللتُ الوقوفَ كلَّ يومٍ... أريدُ أنْ أسافرَ على أمواجِكَ بعيدًا لأحصلَ على سمكٍ وفيرٍ.'
+    ]}
+  ]},
+  branches:[
+    {id:'q1a', type:'mcq', marks:1, difficulty:'أساسي',
+     prompt:'ما الحُلْمُ الَّذي كانَ يُراوِدُ الصَّيّادَ؟',
+     options:['بِناءُ بَيْتٍ كَبيرٍ','اصْطِيادُ سَمَكَةٍ ذَهَبِيَّةٍ','شِراءُ سَيّارَةٍ','السَّفَرُ جَوًّا'],
+     correct:1, keyStatus:'official',
+     keyNote:'سؤال معتمد من اختبار المستودع lesson1-test (l1-t-02) بمفتاحه، وجوابه مطابق للمقطع الأول المعروض.',
+     rule:'استرجاع المعلومات من النص',
+     explain:'ذكر المقطع الأول أن الصياد الفقير ما زال يحلم باصطياد سمكة ذهبية ليشتري بثمنها زورقًا للصيد.',
+     whyWrong:'بقية البدائل لم ترد في النص؛ فلم يرد أنه أراد بيتًا أو سيارة أو سفرًا جوًّا.'},
+    {id:'q1b', type:'mcq', marks:1, difficulty:'أساسي',
+     prompt:'في عبارةِ «لِأَحْصُلَ عَلى سَمَكٍ وَفيرٍ»، ما معنى «وَفيرٍ»؟',
+     options:['قَليلٍ','صَغيرٍ','كَثيرٍ','مَطْبوخٍ'],
+     correct:2, keyStatus:'official',
+     keyNote:'سؤال معتمد من اختبار المستودع (l1-t-11) بمفتاحه؛ المعنى يُفهم من سياق النص المطبوع. تنبيه موثق: معجم الدرس المطبوع (L1-031) يحمل مدخلًا واحدًا فقط هو «المَغْزى: المَقْصَدُ».',
+     rule:'مفردات في السياق',
+     explain:'الصياد يريد السفر بعيدًا ليحصل على سمك كثير، مقابل «بضع سمكات» يبيعها «بدراهم قليلة».',
+     whyWrong:'«قليل» ضد المعنى المطلوب، و«صغير» و«مطبوخ» لا يدل عليهما السياق.'},
+    {id:'q1c', type:'tf', marks:2, judgeMarks:1, fixMarks:1, difficulty:'متوسط',
+     prompt:'العبارة الآتية صحيحة أم خاطئة؟ وإذا كانت خاطئةً فاخترِ التصحيحَ المناسبَ: «كان الصيادُ غنيًّا يملكُ زورقًا كبيرًا للصَّيدِ.»',
+     isTrue:false,
+     fixes:['كان تاجرًا يبيعُ السمكَ في السوقِ','كان صيّادًا فقيرًا يحلمُ باصطيادِ سمكةٍ ذهبيّةٍ ليشتريَ بثمنها زورقًا','كان يملكُ زورقًا ويصطادُ كلَّ يومٍ دونَ مللٍ'],
+     correctFix:1, keyStatus:'proposed',
+     keyNote:'مفتاح من إعداد المنصة استنادًا إلى المقطع المطبوع L1-013 المعروض في السؤال.',
+     rule:'فهم التفاصيل الواردة في النص',
+     explain:'المقطع الأول يصفه بأنه «صياد فقير» يحلم بالزورق؛ أي إنه لا يملكه. نصف العلامة للحكم بالخطأ ونصفها لاختيار التصحيح الدقيق.',
+     whyWrong:'التصحيح الأول يغيّر مهنته إلى تاجر، والثالث يثبت له ملك الزورق وينفي الملل؛ وكلاهما يناقض النص: فهو فقير يحلم بالزورق وقد ملّ الوقوف كل يوم.'}
+  ]
+},
+/* ===================== السؤال 2: الفهم القرائي — لغتي + بالرأي والرأي الآخر ===================== */
+{
+  id:'q2', section:'reading', title:'من الشعر: «لُغَتي» و«بالرأي والرأي الآخر»',
+  studentRef:'الوحدة الأولى – الدرس الثالث «لُغَتي» (ص 26) والدرس الثاني «بالرأي والرأي الآخر» (ص 13)',
+  refText:'الوحدة الأولى – الدرس الثالث: قصيدة «لغتي» لحليم دموس ومعجمها (ص26، الأبيات مثبتة بتحقيق بصري) · الدرس الثاني: نص «بالرأي والرأي الآخر» لصالح هواري ومعجمه (ص13).',
+  refFiles:['docs/source-locks/lesson-03-lughati.md','docs/source-locks/lesson-02-bil-rayi-wal-rayi-al-akhar.md'],
+  stimulus:{label:'أبيات موثّقة من القصيدتين المقررتين', blocks:[
+    {kind:'poem', title:'قصيدة «لُغَتي» — الأبيات 1 و2 و5 من 6', poet:'حليم دموس — ص 26', verses:[
+      ['لَو لَم تَكُن أُمُّ اللُّغاتِ هيَ المُنى','لَكَسَرتُ أَقلامي وَعِفتُ مِدادي'],
+      ['لُغَةٌ إِذا وَقَعَت عَلى أَسماعِنا','كانَت لَنا بَرداً عَلى الأَكبادِ'],
+      ['أَفَما رَأَيتَ الشَّمسَ وَهيَ بَعِيدَةٌ','تُهدي الشُّعاعَ لِأَنجُدٍ وَوِهادِ']
+    ]},
+    {kind:'poem', title:'من نص «بالرأي والرأي الآخر» — البيتان 3 و4', poet:'صالح هواري — ص 13', verses:[
+      ['ماذا لو نحنُ تجادَلْنا؟','لا نتخاصمْ لا نتشاجرْ'],
+      ['فالحكمةُ لا تنضجُ إلّا','بالرأيِ والرأيِ الآخرْ']
+    ]}
+  ]},
+  branches:[
+    {id:'q2a', type:'mcq', marks:1, difficulty:'أساسي',
+     prompt:'ما معنى «مِداد» كما ورد في معجم كلمات درسِ «لغتي» ص 26؟',
+     options:['سائلٌ يُكتَبُ بِهِ (حِبرٌ)','ماءُ البَحْرِ','ضَوْءُ الشَّمْسِ','وَرَقُ الكِتابَةِ'],
+     correct:0, keyStatus:'official',
+     keyNote:'المعنى مطبوع في معجم الكلمات ص26: «مِداد: سائل يُكتب به (حبر)».',
+     rule:'معاني المفردات من المعجم المقرر',
+     explain:'مداد الشاعر هو الحبر؛ وعَيْفُه (تركُه) كناية عن هجر الكتابة.',
+     whyWrong:'بقية البدائل معانٍ لا يدل عليها اللفظ في المعجم المطبوع.'},
+    {id:'q2b', type:'wordpick', marks:1, difficulty:'متوسط',
+     prompt:'من البيت الخامس: انقرِ الكلمةَ التي تدلُّ على ما تُهديهِ الشَّمسُ للأرضِ:',
+     words:['تُهدي','الشُّعاعَ','لِأَنجُدٍ','وَوِهادِ'],
+     correct:1, keyStatus:'proposed',
+     keyNote:'الجواب استخراج مباشر من البيت المطبوع المعروض (مثبت بتحقيق بصري ص26).',
+     rule:'استخراج من النص الشعري',
+     explain:'الشمس تهدي «الشعاع» للأنجُد (المرتفعات من الأرض) والوهاد (المنخفضات).',
+     whyWrong:'«تهدي» فعل، و«لأنجد» و«وهاد» مكانا الإهداء لا الشيء المُهدى.'},
+    {id:'q2c', type:'mcq', marks:2, difficulty:'تطبيقي',
+     prompt:'ماذا يُفيد البيتان: «فالحكمةُ لا تنضجُ إلّا / بالرأيِ والرأيِ الآخرْ»؟',
+     options:['التمسّكُ برأيٍ واحدٍ دائمًا','الابتعادُ عن النقاشِ مع الآخرين','قَبولُ الاختلافِ والحوارُ دونَ خِصامٍ أو شِجارٍ','رفعُ الصَّوتِ عندَ الاختلافِ'],
+     correct:2, keyStatus:'proposed',
+     keyNote:'الفكرة مدعومة بالأفكار الموثقة في قفل الدرس الثاني ص13–15: الحوار الإيجابي، قبول الاختلاف من دون خصام أو شجار، حكمة تنمو بتعدد الآراء.',
+     rule:'تحديد الفكرة التي يدعو إليها النص الشعري',
+     explain:'الشاعر يجعل نضج الحكمة مشروطًا بالرأي والرأي الآخر، وهو ما أكده البيت السابق «لا نتخاصم لا نتشاجر»؛ فالحوار الإيجابي طريق الحكمة.',
+     whyWrong:'(أ) يناقض فكرة تعدد الآراء، و(ب) يناقض الدعوة إلى الجدال البنّاء «ماذا لو نحن تجادلنا؟»، و(د) يناقض أدب الحوار في النص.'}
+  ]
+},
+/* ===================== السؤال 3: الفهم القرائي — مخترع من بلادي + الذكاء الاصطناعي ===================== */
+{
+  id:'q3', section:'reading', title:'من نصَّي «مُخْتَرِعٌ مِنْ بِلَادِي» و«الذَّكاءُ الاصطِناعيُّ»',
+  studentRef:'الوحدة الثانية – الدرس الأول (ص 41–43) والدرس الثاني (ص 52–53)',
+  refText:'الوحدة الثانية – الدرس الأول: نص القراءة ص41 والفهم القرائي ص42–43 · الدرس الثاني: نص القراءة والحوار ص51 والفهم القرائي ص52–53 ومعجم ص51.',
+  refFiles:['docs/source-locks/unit2-lesson-01-mukhtari-min-biladi.md','docs/source-locks/unit2-lesson-02-aldhaka-al-istinaai.md'],
+  stimulus:{label:'مقتطفات موثّقة من النصين (الوحدة الثانية)', blocks:[
+    {kind:'passage', title:'مُخْتَرِعٌ مِنْ بِلَادِي (ص 41)', paragraphs:[
+      'كَانَ الْمُخْتَرِعُ السُّورِيُّ (سُلَيْمَان مَحْمُود) يَسْتَثْمِرُ اللَّحَظَاتِ فِي الْبَحْثِ عَنْ أَسْرَارِ الْأَشْيَاءِ، فَتَتَجَلَّى لِعَيْنَيْهِ أَفْكَارٌ طَالَمَا تَرْجَمَهَا اخْتِرَاعًا يُقَدِّمُ النَّفْعَ لِلْبَشَرِيَّةِ جَمْعَاءَ. رَأَى أُمَّهُ تَخِيطُ ثَوْبًا بِالْإِبْرَةِ فَابْتَكَرَ مَاكِينَةَ آلَةِ خِيَاطَةٍ، وَرَافَقَتْ تَرَدُّدَاتُ الصَّوْتِ ذِهْنَهُ فَأَنْشَأَ مَحَطَّةَ إِذَاعَةٍ وَمِذْيَاعًا يَعْمَلُ بِالطَّاقَةِ الْبَدِيلَةِ.'
+    ]},
+    {kind:'passage', title:'الذَّكاءُ الاصطِناعيُّ (ص 51 — من الحوار)', paragraphs:[
+      'سامي: لكنَّكَ آلةٌ، والآلةُ لا تُبدِعُ؛ لأنَّ الإبداعَ يَحتاجُ إلى فكْرٍ، وأَنتَ لا تقدِّمُ إلَّا ما أودَعَكَ الإنسانُ إيَّاهُ، ووُجودُك قائمٌ بوجودِ العَقْلِ الإنسانيِّ.',
+      'أطرَقَ الحاسِبُ حَزيناً ثمَّ قال: إذن لا مُسوِّغَ لوجودي في حياتِكُم.',
+      'سامي: على العكسِ يا صديقي! فأنتَ أذكى مُنتَجٍ أبدَعَهُ العقلُ البَشَريُّ، ولا يمكِنُ لنا أنْ نَنْتَقِصَ من أهميَّةِ اختراعٍ نتباهى به.',
+      'الحاسِبُ: أنا ذكيٌّ حقاً؟ — سامي: نعم، لكنَّني الأذكى.'
+    ]}
+  ]},
+  branches:[
+    {id:'q3a', type:'mcq', marks:1, difficulty:'أساسي',
+     prompt:'ماذا ابتكرَ سليمان محمود عندما رأى أمَّهُ تخيطُ ثوبًا بالإبرةِ؟',
+     options:['محطَّةَ إذاعةٍ','ماكينةَ آلةِ خياطةٍ','الغِرْبالَ للدَّرَّاساتِ','سيَّارةً تعملُ بالطَّاقةِ الشَّمسيَّةِ'],
+     correct:1, keyStatus:'proposed',
+     keyNote:'الجواب وارد حرفيًّا في النص المطبوع ص41 المعروض أعلاه؛ والمفتاح من إعداد المنصة لعدم وجود مفتاح معتمد منفصل لهذا السؤال.',
+     rule:'فهم التفاصيل الواردة في النص',
+     explain:'النص: «رأى أمه تخيط ثوبًا بالإبرة فابتكر ماكينة آلة خياطة».',
+     whyWrong:'بقية الاختراعات وردت في النص لكنها مرتبطة بمواقف أخرى: الإذاعة بترددات الصوت، والدراسات بتنمية الزراعة، والسيارة باختصار المسافات.'},
+    {id:'q3b', type:'mcq', marks:1, difficulty:'أساسي',
+     prompt:'ما معنى «أَطرَقَ» كما ورد في معجم كلمات درسِ «الذكاء الاصطناعي» ص 51؟',
+     options:['ضَحِكَ','نامَ','غَضِبَ','سَكَتَ'],
+     correct:3, keyStatus:'official',
+     keyNote:'المعنى مطبوع في معجم الكلمات ص51: «أَطرَقَ: سَكَتَ».',
+     rule:'معاني المفردات من المعجم المقرر',
+     explain:'في الحوار «أطرق الحاسب حزينًا» أي سكت؛ والمعجم المطبوع يثبت هذا المعنى.',
+     whyWrong:'«ضحك» وردت في موضع آخر من النص (ضحك سامي)، و«نام» و«غضب» لا يدل عليهما الفعل في السياق.'},
+    {id:'q3c', type:'mcq', marks:2, difficulty:'تطبيقي',
+     prompt:'ما الفكرةُ التي انتهى إليها حوارُ سامي مع الحاسِبِ؟',
+     options:['الآلةُ أبدعُ من الإنسانِ لأنَّها تحفظُ كلَّ شيءٍ','الحاسِبُ يملكُ مشاعرَ البشرِ وأفكارَهُم','الإنسانُ أذكى؛ فالآلةُ لا تُبدِعُ ولا تُقَدِّمُ إلَّا ما أودعها الإنسانُ إيَّاهُ','لا فائدةَ من الحاسِبِ في حياةِ البشَرِ'],
+     correct:2, keyStatus:'proposed',
+     keyNote:'استنتاج مدعوم بمقاطع الحوار المطبوعة ص51 والمعروضة أعلاه؛ والمفتاح من إعداد المنصة.',
+     rule:'تحديد الفكرة الرئيسة والاستنتاج من النص',
+     explain:'سامي يقرّ بأن الحاسب أذكى منتج أبدعه العقل البشري، لكنه يبقى آلة مبرمجة لا تملك الشعور ولا تقدّم إلا ما أودعه الإنسان فيها؛ فالإنسان أذكى لأنه يبدع ويحب عمله.',
+     whyWrong:'(أ) يناقض قوله «الآلة لا تبدع»، و(ب) يناقض «أنت آلة من معدن ونواقل ودارات»، و(د) يناقض «لا يمكن لنا أن ننتقص من أهمية اختراع نتباهى به».'}
+  ]
+},
+/* ===================== السؤال 4: الفهم القرائي — بالعلم نرقى + العلماء الصغار ===================== */
+{
+  id:'q4', section:'reading', title:'من قصيدتَي «بالعلم نرقى» و«العُلَماءُ الصِّغارُ»',
+  studentRef:'الوحدة الثانية – الدرس الثالث «بالعلم ترقى» (ص 62–63) · الوحدة الثالثة – الدرس الأول «العلماء الصغار» (ص 74–75)',
+  refText:'الوحدة الثانية – الدرس الثالث: قصيدة «بالعلم نرقى» لفالح فلوح ومعجمها ص62 والفهم القرائي ص63 (عنوان القصيدة بالنون كما طُبع ص62، وعنوان الدرس بالتاء) · الوحدة الثالثة – الدرس الأول: قصيدة «العلماء الصغار» لإبراهيم فهد منصور ص74 والفهم القرائي ص75.',
+  refFiles:['docs/source-locks/unit2-lesson-03-bil-ilmi-tarqa.md','src/data/unit3Lesson1/content.ts (U3L1_POEM)','src/data/unit3Lesson1/solutions.ts (سجل الغياب المعلن)'],
+  stimulus:{label:'أبيات موثّقة من القصيدتين المقررتين', blocks:[
+    {kind:'poem', title:'قصيدة «بالعلم نرقى» — البيت الثاني', poet:'فالح فلوح — ص 62', verses:[
+      ['واتَّخِذْ مِنْهُ صَديقاً','تَجْنِ شَهْداً مُسْتَطابا']
+    ]},
+    {kind:'poem', title:'قصيدة «العُلَماءُ الصِّغارُ» — البيتان الثالث والرابع', poet:'إبراهيم فهد منصور — ص 74', verses:[
+      ['نَبْحَثُ في أَيَّةِ مُشْكَلَةٍ','وَسَرِيعاً يَأْتينا الحَلُّ!'],
+      ['نَدْرُسُ في جِدٍّ وَنَشَاطٍ','نِعْمَ القَوْلُ، وَنِعْمَ الفِعْلُ']
+    ]}
+  ]},
+  branches:[
+    {id:'q4a', type:'mcq', marks:1, difficulty:'أساسي',
+     prompt:'ما معنى «مُسْتَطابا» كما ورد في معجم كلمات درسِ «بالعلم ترقى» ص 62؟',
+     options:['طَيِّباً','مُرّاً','قاسِياً','بَعيداً'],
+     correct:0, keyStatus:'proposed',
+     keyNote:'المعنى مطبوع في معجم ص62 («مُسْتَطابٌ: طَيِّبٌ»)، لكن لا مفتاح إجابة معتمدًا لهذا الدرس في المصدر (تقرير التغطية unit2-lesson-03-coverage.md)، فالكلي مقترح من المنصة اعتمادًا على المعجم المطبوع.',
+     rule:'معاني المفردات من المعجم المقرر',
+     explain:'الشاعر يدعو إلى اتخاذ الكتاب صديقًا نجني منه شهدًا مستطابًا أي طيّبًا.',
+     whyWrong:'بقية البدائل أضداد أو معانٍ لا يدل عليها المعجم المطبوع.'},
+    {id:'q4b', type:'open', marks:2, difficulty:'تطبيقي', keyStatus:'manual',
+     prompt:'استنادًا إلى البيتين المعروضين من قصيدة «العُلَماءُ الصِّغار»: اكتب جملةً تُبيِّنُ فيها كيف يتعاملُ العلماءُ الصِّغارُ مع المشكلات، ثمَّ اذكر صفةً يتحلَّونَ بها في دراستهم. (علامتان: جملة التعامل مع المشكلات — الصفة في الدراسة)',
+     guidance:'إجابة استرشادية مقترحة من المنصة (غير معتمدة رسميًّا): يبحثون في أي مشكلة تواجههم حتى يأتيهم الحل سريعًا، ويدرسون بجدٍّ ونشاط. يُقترح منح علامة لكل شقٍّ يجيب عنه الطالب إجابة يدعمها البيتان.',
+     rule:'الاستنتاج والتعبير عن الأفكار بلغة الطالب',
+     explain:'البيت الثالث يدل على البحث في المشكلات حتى إيجاد الحل، والرابع على الجد والنشاط في الدراسة. لا يتوفر مفتاح رسمي معتمد لدرس «العلماء الصغار» في المصدر، لذا يُحال هذا الفرع إلى التصحيح اليدوي ولا تُحتسب له علامة آلية.',
+     keyNote:'القصيدة مثبتة في src/data/unit3Lesson1/content.ts (نص قراءة ص74)؛ وسجل الغياب المعلن في solutions.ts يصرّح بعدم وجود مفتاح رسمي.'},
+    {id:'q4c', type:'wordpick', marks:1, difficulty:'متوسط',
+     prompt:'من البيت «نَبْحَثُ في أَيَّةِ مُشْكَلَةٍ / وَسَرِيعاً يَأْتينا الحَلُّ!» — انقرِ الكلمةَ التي هي ضدُّ «ببطء»:',
+     words:['نَبْحَثُ','وَسَرِيعاً','يَأْتينا','الحَلُّ'],
+     correct:1, keyStatus:'proposed',
+     keyNote:'الجواب استخراج مباشر من البيت المطبوع ص74 المعروض؛ لا مفتاح رسميًا للدرس فالكلي مقترح من المنصة.',
+     rule:'الأضداد من سياق النص',
+     explain:'«سريعًا» ضد «ببطء»؛ فالحل يأتيهم بسرعة لا ببطء.',
+     whyWrong:'بقية الكلمات فعل واسمان لا تدل على السرعة.'}
+  ]
+},
+/* ===================== السؤال 5: قواعد اللغة — أنواع الجملة وأركانها ===================== */
+{
+  id:'q5', section:'grammar', title:'أنواع الجملة وأركانها',
+  studentRef:'الوحدة الأولى – الدرس الأول (ص 8) والدرس الثالث (ص 28–29) · الوحدة الثانية – الدرس الأول (ص 44–45)',
+  refText:'الوحدة الأولى – الدرس الأول: الجملة الاسمية والفعلية (ص8، L1-055) · الدرس الثالث: أركان الجملة الفعلية والمثال المعرب (ص28–29) · الوحدة الثانية – الدرس الأول: الجملة الاسمية والمبتدأ والخبر والمثالان المعربان (ص44–45) · والدرس الثاني: جملة تطبيق التحويل المطبوعة (ص54).',
+  refFiles:['docs/source-locks/lesson-01-al-smaka-al-dhahabia.md','docs/source-locks/lesson-03-lughati.md','docs/source-locks/unit2-lesson-01-mukhtari-min-biladi.md','docs/source-locks/unit2-lesson-02-aldhaka-al-istinaai.md'],
+  stimulus:null,
+  branches:[
+    {id:'q5a', type:'classify', marks:2, difficulty:'متوسط',
+     prompt:'صنِّفِ الجملَ الآتيةَ (المأخوذة من نصوص الدروس المقررة) إلى اسميةٍ وفعليةٍ:',
+     categories:['اسمية','فعلية'],
+     items:[
+       {text:'الْعِلْمُ أَسَاسٌ لِتَحَضُّرِ الْمُجْتَمَعَاتِ', correct:0},
+       {text:'يقدِّرُ العلماءُ أهميّةَ اللغةِ', correct:1},
+       {text:'الْقَمَرُ مُنِيرٌ', correct:0},
+       {text:'يَبرمِجُ الخَبيرُ الحاسِبَ', correct:1}
+     ],
+     keyStatus:'proposed',
+     keyNote:'القاعدتان مطبوعتان: «الجملة الاسمية: جملة تبدأ باسم» (ص45) و«تتألف الجملة الفعلية من فعل وفاعل، أو من فعل وفاعل ومفعول به» (ص29). الجمل الأربع مطبوعة في فقرة الاستقراء ص44 والمثال المعرب ص29 والمثالين المعربين ص45 وتطبيق ص54.',
+     rule:'التمييز بين الجملة الاسمية والفعلية بحسب الكلمة التي تبدأ بها الجملة',
+     explain:'ما بدأ باسم فهو اسمية: «العلم أساس...» و«القمر منير»؛ وما بدأ بفعل فهو فعلية: «يقدِّر...» و«يبرمج...».',
+     whyWrong:'الخطأ الشائع النظر إلى نوع أول كلمة دون الانتباه إلى موقعها؛ فالعبرة ببداية الجملة.'},
+    {id:'q5b', type:'slots', marks:1.5, difficulty:'أساسي',
+     prompt:'حدِّد أركانَ الجملةِ الفعليةِ: «يقدِّرُ العلماءُ أهميّةَ اللغةِ» (المثال المعرب — ص 29):',
+     bank:['يقدِّرُ','العلماءُ','أهميّةَ','اللغةِ'],
+     slots:[{label:'الفعل',correct:0},{label:'الفاعل',correct:1},{label:'المفعول به',correct:2}],
+     keyStatus:'official',
+     keyNote:'مطابق للمثال المعرب المطبوع ص29 حرفيًّا: «يقدِّرُ فعل مضارع مرفوع بالضمة الظاهرة؛ العلماءُ فاعل مرفوع بالضمة الظاهرة؛ أهميّةَ مفعول به منصوب بالفتحة الظاهرة وهو مضاف؛ اللغةِ مضاف إليه مجرور».',
+     rule:'الجملة الفعلية تتألف من فعل وفاعل، أو من فعل وفاعل ومفعول به',
+     explain:'«يقدِّر» هو الفعل، و«العلماء» من قام بالفعل (الفاعل)، و«أهميّة» ما وقع عليه الفعل (المفعول به)؛ أما «اللغة» فهي مضاف إليه خارج الأركان الثلاثة.',
+     whyWrong:'«اللغةِ» مضاف إليه مجرور وليست من أركان الجملة الفعلية الثلاثة.'},
+    {id:'q5c', type:'slots', marks:1.5, difficulty:'أساسي',
+     prompt:'حدِّد ركنَيِ الجملةِ الاسميةِ: «الْقَمَرُ مُنِيرٌ» (المثال المعرب — ص 45):',
+     bank:['الْقَمَرُ','مُنِيرٌ','الْعَامِلَاتُ','نَشِيطَاتٌ'],
+     slots:[{label:'المبتدأ',correct:0},{label:'الخبر',correct:1}],
+     keyStatus:'official',
+     keyNote:'مطابق للمثالين المعربين المطبوعين ص45: «الْقَمَرُ مُنِيرٌ» و«الْعَامِلَاتُ نَشِيطَاتٌ»؛ والكلمتان الأخريان في القائمة مأخوذتان من المثال الثاني للتمويه.',
+     rule:'الجملة الاسمية جملة تبدأ باسم وتتكون من مبتدأ وخبر، وكلاهما اسم مرفوع علامته الضمة',
+     explain:'«القمر»: اسم بدأت به الجملة (المبتدأ)، و«منير»: الاسم الذي أخبرنا به عن المبتدأ (الخبر).',
+     whyWrong:'«العاملات» و«نشيطات» من المثال المعرب الآخر وليستا من كلمات الجملة المعروضة.'}
+  ]
+},
+/* ===================== السؤال 6: قواعد اللغة — المصادر وتحويل الجملة ===================== */
+{
+  id:'q6', section:'grammar', title:'المصادر وتحويل الجملة الفعلية إلى اسمية',
+  studentRef:'الوحدة الأولى – الدرس الثاني (ص 17–18) · الوحدة الثانية – الدرس الثاني (ص 54)',
+  refText:'الوحدة الأولى – الدرس الثاني: قاعدة المصدر وأزواج المطابقة المطبوعة (ص17–18) · الوحدة الثانية – الدرس الثاني: تحويل الجملة الفعلية إلى اسمية وتطبيقه المطبوع (ص54).',
+  refFiles:['docs/source-locks/lesson-02-bil-rayi-wal-rayi-al-akhar.md','docs/source-locks/unit2-lesson-02-aldhaka-al-istinaai.md'],
+  stimulus:null,
+  branches:[
+    {id:'q6a', type:'fill', marks:1, difficulty:'أساسي',
+     prompt:'اكتب مصدرَ الفعلِ «ذَهَبَ» كما ورد في أزواج المطابقة المطبوعة ص 18:',
+     accept:['ذهاب','الذهاب','ذهابًا','ذهابا'],
+     keyStatus:'official',
+     keyNote:'الزوج «ذهب/ذهاب» مطبوع في أزواج المطابقة ص18 (إلى جوار: اشترك/اشتراك، انتشر/انتشار، رأى/رؤية).',
+     rule:'المصدر: اسم من جنس الفعل يدل على حدث مجرد من الزمن',
+     explain:'مصدر «ذهب» هو «الذهاب»؛ فالمصدر يدل على حدث مجرد من الزمن، بخلاف الفعل الدال على زمن.'},
+    {id:'q6b', type:'mcq', marks:1, difficulty:'متوسط',
+     prompt:'ما مصدرُ الفعلِ «انتَشَرَ»؟',
+     options:['مُنتَشِر','نَشَرَ','مَنْشور','انتِشار'],
+     correct:3, keyStatus:'official',
+     keyNote:'الزوج «انتشر/انتشار» مطبوع في أزواج المطابقة ص18.',
+     rule:'المصدر: اسم من جنس الفعل يدل على حدث مجرد من الزمن',
+     explain:'«انتشار» مصدر على وزن افتعال؛ يدل على الحدث مجردًا من الزمن.',
+     whyWrong:'«منتشر» اسم فاعل، و«نشر» فعل ماضٍ، و«منشور» اسم مفعول — وجميعها ليست مصادر.'},
+    {id:'q6c', type:'mcq', marks:2, difficulty:'متوسط',
+     prompt:'حوِّلِ الجملةَ الفعليةَ «يَبرمِجُ الخَبيرُ الحاسِبَ» (تطبيق ص 54) إلى جملةٍ اسميةٍ:',
+     options:['الخَبيرُ يُبرمِجُ الحاسِبَ','الحاسِبُ يُبرمِجُ الخَبيرَ','يُبرمِجُ الحاسِبَ الخَبيرُ','الخَبيرُ الحاسِبُ يُبرمِجُ'],
+     correct:0, keyStatus:'proposed',
+     keyNote:'القاعدة مطبوعة ص54: «لِتَحويلِ الجُملَةِ الفِعليَّةِ إلى جُمْلَةٍ اسميَّةٍ نُقَدِّمُ الفاعِلَ على الفِعلِ»، والجملة من تطبيق الكتاب المطبوع (الفعل مطبوع «يَبرمِجُ»).',
+     rule:'نحوّل الجملة الفعلية إلى اسمية بتقديم الفاعل على الفعل',
+     explain:'الفاعل «الخبير» يُقدَّم فيصدر الجملةَ وتبقى دلالتها كما هي، على نحو المثالين المطبوعين: «يحتاج الإبداعُ إلى فكر» ← «الإبداعُ يحتاجُ...».',
+     whyWrong:'(ب) يعكس المعنى فيجعل الحاسبَ مبرمجًا للخبير، و(ج) بقيت جملةً فعليةً، و(د) تركيب غير مستقيم.'}
+  ]
+},
+/* ===================== السؤال 7: قواعد اللغة — بناء الماضي وإعراب المضارع ===================== */
+{
+  id:'q7', section:'grammar', title:'بناء الفعل الماضي الصحيح وإعراب الفعل المضارع',
+  studentRef:'الوحدة الثانية – الدرس الثالث (ص 64–65) · الوحدة الثالثة – الدرس الأول (ص 76–78)',
+  refText:'الوحدة الثانية – الدرس الثالث: بناء الفعل الماضي الصحيح على الفتح وحالاته (ص64–65) · الوحدة الثالثة – الدرس الأول: إعراب الفعل المضارع رفعًا ونصبًا وجزمًا وعلامات كل حالة وأدوات النصب والجزم (ص76–78)، مع الفقرتين المطبوعتين ص76 وص77 والمثال المعرب ص78.',
+  refFiles:['docs/source-locks/unit2-lesson-03-bil-ilmi-tarqa.md','src/data/unit3Lesson1/content.ts (grammarRule، grammarPassage، jazmPassage، parsedExample)'],
+  stimulus:null,
+  branches:[
+    {id:'q7a', type:'classify', marks:2, difficulty:'متوسط',
+     prompt:'صنِّفِ الأفعالَ الماضية الصحيحةَ الآتيةَ بحسبِ ما اتَّصلَ بها (جميعُها مبنيةٌ على الفتح):',
+     categories:['لم يتصل به شيء','ألف الاثنين','تاء التأنيث الساكنة'],
+     items:[
+       {text:'كَتَبَ', correct:0},
+       {text:'كَتَبَا', correct:1},
+       {text:'كَتَبَتْ', correct:2},
+       {text:'ذَهَبَ', correct:0},
+       {text:'نَجَحَا', correct:1},
+       {text:'حَفِظَتْ', correct:2}
+     ],
+     keyStatus:'proposed',
+     keyNote:'القاعدة مطبوعة ص64: «الفعل الماضي فعل مبني دائمًا» ويبنى على الفتح إذا: لم يتصل به شيء، اتصلت به ألف الاثنين، اتصلت به تاء التأنيث الساكنة. الجمل الجديدة من إعداد المنصة لقياس القاعدة نفسها دون إدخال قاعدة جديدة.',
+     rule:'يُبنى الفعل الماضي الصحيح على الفتح في ثلاث حالات: إذا لم يتصل به شيء، أو اتصلت به ألف الاثنين، أو اتصلت به تاء التأنيث الساكنة',
+     explain:'كتب/ذهب: لم يتصل بهما شيء؛ كتبا/نجحا: اتصلت بهما ألف الاثنين؛ كتبت/حفِظت: اتصلت بهما تاء التأنيث الساكنة؛ وجميعها مبنية على الفتح.'},
+    {id:'q7b', type:'mcq', marks:1.5, difficulty:'متوسط',
+     prompt:'في الفقرة المطبوعة ص 76: «نَحْنُ نَعْرِفُ تَماماً أَنَّهُ لَنْ يَسْتَطِيعَ الجَهْلُ أَنْ يَغْلِبَ المُتَعَلِّمَ الَّذي واظَبَ على دِراسَتِهِ...» — ما حالةُ الفعلِ «يَسْتَطِيعَ» وعلامةُ ذلك؟',
+     options:['مرفوعٌ وعلامةُ رفعِهِ الضَّمَّةُ','منصوبٌ وعلامةُ نصبِهِ الفتحةُ','مجزومٌ وعلامةُ جزمِهِ السُّكونُ','مبنيٌّ على الفتحِ'],
+     correct:1, keyStatus:'proposed',
+     keyNote:'الفقرة مطبوعة ص76؛ والقاعدة مطبوعة ص77: «أَنْ، لَنْ، كَيْ: أحرف ناصبة تسبق الفعل المضارع وتغير حركة آخره» و«علامة نصب المضارع الفتحة الظاهرة». لا مفتاح رسميًّا لدرس «العلماء الصغار» في المصدر، فالكلي مقترح من المنصة.',
+     rule:'«لن» حرف ناصب؛ الفعل المضارع المنصوب علامته الفتحة الظاهرة',
+     explain:'سبق الفعلَ حرفُ النصب «لن» فنُصب وظهرت الفتحة على آخره: لن يستطيعَ.',
+     whyWrong:'لم يسبقه حرف جازم فلا يُجزم، وحرف النصب يمنع بقاءه مرفوعًا، والمضارع هنا معرب لا مبني.'},
+    {id:'q7c', type:'mcq', marks:1.5, difficulty:'متوسط',
+     prompt:'في الفقرة المطبوعة ص 77: «لَمْ يَصِلْ أَحَدٌ إِلى التَّمَيُّزِ مِنْ دونِ جُهْدٍ...» — ما حالةُ الفعلِ «يَصِلْ» وعلامةُ ذلك؟',
+     options:['مرفوعٌ وعلامةُ رفعِهِ الضَّمَّةُ','منصوبٌ وعلامةُ نصبِهِ الفتحةُ','مبنيٌّ على السُّكونِ','مجزومٌ وعلامةُ جزمِهِ السُّكونُ'],
+     correct:3, keyStatus:'proposed',
+     keyNote:'الفقرة مطبوعة ص77؛ والقاعدة: «لَمْ، لا النّاهِيَة، لامُ الأمر: أحرف جازمة» و«علامة جزم الفعل المضارع السكون». المفتاح مقترح من المنصة لغياب مفتاح رسمي للدرس.',
+     rule:'«لم» حرف جازم؛ الفعل المضارع المجزوم علامته السكون',
+     explain:'سبق الفعلَ حرفُ الجزم «لم» فجُزم وسكن آخره: لم يصلْ.',
+     whyWrong:'«مبني على السكون» غير صحيح لأن المضارع هنا معرب لا مبني؛ فالسكون هنا علامة جزم (إعراب) لا بناء.'}
+  ]
+},
+/* ===================== السؤال 8: الإملاء — همزتا القطع والوصل ===================== */
+{
+  id:'q8', section:'spelling', title:'الهمزة الأولية: همزة القطع وهمزة الوصل',
+  studentRef:'الوحدة الأولى – الدرس الأول (ص 9)، الدرس الثاني (ص 19–20)، الدرس الثالث (ص 30–32) · الوحدة الثانية – الدرس الأول (ص 46)',
+  refText:'الوحدة الأولى – الدرس الأول: الهمزة الأولية (ص9) · الدرس الثاني: همزة القطع ومواضعها وأمثلة استقرائها (ص18–20) · الدرس الثالث: همزة الوصل ومواضعها (ص30–32) · الوحدة الثانية – الدرس الأول: الهمزة الأولية وفقرة الاستخراج (ص46).',
+  refFiles:['docs/source-locks/lesson-01-al-smaka-al-dhahabia.md','docs/source-locks/lesson-02-bil-rayi-wal-rayi-al-akhar.md','docs/source-locks/lesson-03-lughati.md','docs/source-locks/unit2-lesson-01-mukhtari-min-biladi.md','src/data/lesson1/lessonTest.ts (l1-t-13)'],
+  stimulus:null,
+  branches:[
+    {id:'q8a', type:'classify', marks:2, difficulty:'متوسط',
+     prompt:'صنِّفِ الكلماتِ الآتيةَ إلى همزةِ قطعٍ وهمزةِ وصلٍ:',
+     categories:['همزة قطع','همزة وصل'],
+     items:[
+       {text:'أَكْرَمَ', correct:0},
+       {text:'اسْم', correct:1},
+       {text:'إِلَى', correct:0},
+       {text:'ابْن', correct:1},
+       {text:'أَخَذَ', correct:0},
+       {text:'امْرَأَة', correct:1}
+     ],
+     keyStatus:'proposed',
+     keyNote:'القاعدتان مطبوعتان: مواضع القطع ص19 (تأتي همزة القطع في أول الحروف والأسماء والأفعال؛ ومن مواضعها الماضي الثلاثي المبدوء بهمزة ومصدره، والرباعي وأمره ومصدره، وكل الحروف والأسماء؛ وأمثلة استقرائها: أقبل، إقبالًا، أخذ، أملًا، أساس، أن، إلى)؛ ومواضع الوصل ص30–31 (أمر الثلاثي، وماضي الخماسي والسداسي وأمرهما ومصدرهما، والأسماء: ابن، ابنة، امرؤ، امرأة، اثنان، اثنتان، اسم). «أخذ» و«إلى» من أمثلة الاستقراء المطبوعة، و«اسم» و«ابن» و«امرأة» من الأسماء المخصوصة المطبوعة، و«أكرم» كلمة جديدة من المنصة لقياس موضع الماضي الرباعي نفسه.',
+     rule:'همزة القطع في أول الحروف والأسماء، وفي ماضي الثلاثي المبدوء بهمزة ومصدره، والرباعي وأمره ومصدره؛ وهمزة الوصل في أمر الثلاثي وماضي الخماسي والسداسي وأمرهما ومصدرهما، وفي أسماء مخصوصة',
+     explain:'«أكرم» ماضٍ رباعي، و«أخذ» ثلاثي مبدوء بهمزة، و«إلى» حرف — فجميعها قطع؛ و«اسم» و«ابن» و«امرأة» من الأسماء المخصوصة بهمزة الوصل.'},
+    {id:'q8b', type:'mcq', marks:1, difficulty:'أساسي',
+     prompt:'ما نوعُ الهمزةِ في كلمةِ «انْظُرْ»؟',
+     options:['همزةُ قطعٍ','همزةُ وصلٍ','همزةٌ متوسِّطةٌ','لا همزةَ فيها'],
+     correct:1, keyStatus:'official',
+     keyNote:'سؤال معتمد من اختبار المستودع lesson1-test (l1-t-13) بمفتاحه، ويقيس مهارة الهمزة الأولية المقررة ص9.',
+     rule:'أمرُ الفعلِ الثلاثيِّ يبدأُ بهمزةِ وصلٍ',
+     explain:'«انظر» أمرُ الفعل الثلاثي (نظر)، فهمزته همزة وصل تُكتب ألفًا ولا تُلفظ في درج الكلام.',
+     whyWrong:'ليست قطعًا لأنها أمر ثلاثي، وليست متوسطة لأنها في أول الكلمة، والكلمة تبدأ بهمزة فعلًا فلا يصح نفي وجودها.'},
+    {id:'q8c', type:'tf', marks:1, judgeMarks:0.5, fixMarks:0.5, difficulty:'تطبيقي',
+     prompt:'العبارة الآتية صحيحة أم خاطئة؟ وإذا كانت خاطئةً فاخترِ التصحيحَ المناسبَ: «تقعُ همزةُ الوصلِ في جميعِ الأسماءِ المبدوءةِ بهمزةٍ.»',
+     isTrue:false,
+     fixes:['همزةُ الوصلِ تقعُ في كلِّ الأسماءِ والحروفِ والأفعالِ المبدوءةِ بهمزةٍ','لا تأتي همزةُ الوصلِ في الأسماءِ أبدًا','تقعُ همزةُ الوصلِ في أسماءٍ مخصوصةٍ (ابن، ابنة، امرؤ، امرأة، اثنان، اثنتان، اسم)، وهمزةُ القطعِ في الحروفِ وباقي الأسماءِ'],
+     correctFix:2, keyStatus:'proposed',
+     keyNote:'القاعدة مطبوعة ص19 (همزة القطع في أول الحروف والأسماء والأفعال...) وص31 (القاعدة: تقع همزة الوصل في... الأسماء: ابن، ابنة، امرؤ، امرأة، اثنان، اثنتان، اسم).',
+     rule:'همزة الوصل في الأسماء محصورة في الأسماء المخصوصة المطبوعة في القاعدة ص31',
+     explain:'أسماء مثل أحمدَ وإبراهيمَ وإسلامَ همزتها قطع؛ وهمزة الوصل في الأسماء محصورة في القائمة المطبوعة في القاعدة.',
+     whyWrong:'التصحيح الأول يعمم الوصل على كل الكلمات، والثاني ينفي الوصل في الأسماء المخصوصة الثابتة في القاعدة.'}
+  ]
+},
+/* ===================== السؤال 9: الإملاء — التاء المبسوطة والمربوطة ===================== */
+{
+  id:'q9', section:'spelling', title:'التاء المبسوطة والتاء المربوطة',
+  studentRef:'الوحدة الثانية – الدرس الثاني (ص 55–57) والدرس الثالث (ص 66)',
+  refText:'الوحدة الثانية – الدرس الثاني: التاء المبسوطة والمربوطة: فقرة الإملاء والأمثلة الملونة وصندوقا «أستنتج» والقاعدة الجامعة والتطبيق (ص55–57) · الدرس الثالث: إملاء التاء المربوطة والمبسوطة (ص66).',
+  refFiles:['docs/source-locks/unit2-lesson-02-aldhaka-al-istinaai.md','docs/source-locks/unit2-lesson-03-bil-ilmi-tarqa.md'],
+  stimulus:null,
+  branches:[
+    {id:'q9a', type:'mcq', marks:1, difficulty:'أساسي',
+     prompt:'اخترِ الرَّسمَ الصحيحَ للفراغ (تاءٌ مبسوطةٌ أم مربوطةٌ): «انْبَثَقَ... رِسالَةٌ في جانِبِ الشّاشَةِ» (من فقرة الإملاء ص 55)',
+     options:['انْبَثَقَتْ','انْبَثَقَة','انْبَثَقَه','انْبَثَقِه'],
+     correct:0, keyStatus:'official',
+     keyNote:'الرسم مطبوع في فقرة الإملاء ص55 وفي أمثلتها الملونة «انْبَثَقَتْ».',
+     rule:'تُكتب التاء مبسوطةً في الفعل المتصل بتاء التأنيث الساكنة',
+     explain:'التاء هنا تاء التأنيث الساكنة المتصلة بالفعل «انْبَثَقَ»، وتاء التأنيث تُكتب دائمًا مبسوطةً (ت).',
+     whyWrong:'(ب) يكتب تاء التأنيث مربوطةً وهو رسم خاص بالأسماء، و(ج) و(د) يستبدلان التاء هاءً وهو خطأ إملائي يغيّر الحرف.'},
+    {id:'q9b', type:'classify', marks:1, difficulty:'متوسط',
+     prompt:'صنِّفِ الكلماتِ الآتيةَ إلى تاءٍ مبسوطةٍ وتاءٍ مربوطةٍ:',
+     categories:['مبسوطة','مربوطة'],
+     items:[
+       {text:'رِسالَة', correct:1},
+       {text:'بَيْت', correct:0},
+       {text:'انْبَثَقَتْ', correct:0},
+       {text:'حَديقَة', correct:1}
+     ],
+     keyStatus:'proposed',
+     keyNote:'القاعدتان مطبوعتان ص55–56؛ «رسالة» و«انْبَثَقَتْ» من الأمثلة الملونة المطبوعة، و«حديقة» هي المفرد المطبوع في تطبيق ص56 («المفرد من حدائق...»)، و«بيت» اسم ثلاثي ساكن الوسط وهو من مواضع المبسوطة المطبوعة في القاعدة.',
+     rule:'المبسوطة في الأفعال المنتهية بتاء أصلية أو المتصلة بتاء التأنيث، وجمع المؤنث السالم، والاسم الثلاثي ساكن الوسط؛ والمربوطة في آخر الاسم المفرد المؤنث وتلفظ هاءً عند الوقف',
+     explain:'«رسالة» و«حديقة»: اسمان مفردان مؤنثان (مربوطة)؛ «انْبَثَقَتْ»: تاء تأنيث (مبسوطة)؛ «بيت»: اسم ثلاثي ساكن الوسط (مبسوطة).'},
+    {id:'q9c', type:'mcq', marks:1, difficulty:'متوسط',
+     prompt:'لماذا كُتبتِ التاءُ مربوطةً في كلمةِ «رِسالَة»؟',
+     options:['لأنَّها فعلٌ اتَّصلتْ بهِ تاءُ التَّأنيثِ','لأنَّها جمعُ مؤنَّثٍ سالمٌ','لأنَّها اسمٌ مفردٌ مؤنَّثٌ تُلفظُ هاءً عندَ الوقفِ عليهِ','لأنَّها اسمٌ ثلاثيٌّ ساكنُ الوسطِ'],
+     correct:2, keyStatus:'proposed',
+     keyNote:'القاعدة مطبوعة ص56: «التّاءُ المربوطةُ: هي التّاءُ التي تُلفَظُ هاءً عندَ الوقفِ عليها. تكونُ التّاءُ مربوطَةً في آخرِ الاسمِ المفردِ المؤنَّثِ.»',
+     rule:'تكون التاء مربوطةً في آخر الاسم المفرد المؤنث، وتُلفظ هاءً عند الوقف عليها',
+     explain:'«رسالة» اسم مفرد مؤنث؛ نقف عليها بالسكون فتنطق هاءً، لذلك تُكتب مربوطةً (ة).',
+     whyWrong:'بقية البدائل مواضعُ التاء المبسوطة المطبوعة في قاعدة ص55–56، ولا تنطبق على «رسالة».'}
+  ]
+},
+/* ===================== السؤال 10: الإملاء — الهمزة المتوسطة ===================== */
+{
+  id:'q10', section:'spelling', title:'الهمزة المتوسطة وترتيب الحركات وكرسيُّها',
+  studentRef:'الوحدة الثالثة – الدرس الأول «العلماء الصغار» (ص 78–79)',
+  refText:'الوحدة الثالثة – الدرس الأول: الهمزة المتوسطة: فقرة الإملاء والمثالان وصندوق «أتذكّر» لترتيب الحركات وصندوق «أستنتج» للقاعدة (ص78–79). تنبيه: لا مفتاح إجابة رسميًّا معتمدًا لهذا الدرس في المصدر (src/data/unit3Lesson1/solutions.ts — سجل غياب معلن).',
+  refFiles:['src/data/unit3Lesson1/content.ts (dictationPassage، dictationExamples، dictationRemember، hamzaRule)','src/data/unit3Lesson1/solutions.ts'],
+  stimulus:null,
+  branches:[
+    {id:'q10a', type:'mcq', marks:1, difficulty:'أساسي',
+     prompt:'ما ترتيبُ الحركاتِ منَ الأقوى إلى الأضعفِ بحسبِ ما وردَ في صندوقِ «أَتَذَكَّرُ» ص 78؟',
+     options:['الفتحةُ ثمَّ الضَّمَّةُ ثمَّ الكسرةُ ثمَّ السُّكونُ','الضَّمَّةُ ثمَّ الكسرةُ ثمَّ الفتحةُ ثمَّ السُّكونُ','الكسرةُ ثمَّ الضَّمَّةُ ثمَّ الفتحةُ، وأمَّا السُّكونُ فهو الأضعفُ','الكسرةُ ثمَّ الفتحةُ ثمَّ الضَّمَّةُ ثمَّ السُّكونُ'],
+     correct:2, keyStatus:'proposed',
+     keyNote:'النص مطبوع ص78 حرفيًّا: «ترتيب الحركات من الأقوى إلى الأضعف: الكسرة ثم الضمة ثم الفتحة أما السكون فلا تعد حركة لذلك فهي الأضعف». لا مفتاح رسميًّا لدرس «العلماء الصغار» في المصدر، فالمفتاح مقترح من المنصة اعتمادًا على النص المطبوع.',
+     rule:'ترتيب الحركات قوةً: الكسرة ثم الضمة ثم الفتحة، والسكون أضعفها لأنه لا يُعد حركة',
+     explain:'كما ورد في «أتذكر» المطبوع: الكسرة أقوى الحركات ثم الضمة ثم الفتحة، والسكون لا يُعد حركة فهو الأضعف.'},
+    {id:'q10b', type:'mcq', marks:1, difficulty:'متوسط',
+     prompt:'كُتبتِ الهمزةُ على نبرةٍ في كلمةِ «تَنْشِئَة» (من مثالَيِ الإملاء المطبوعين ص 78: «وَتَنْشِئَتُهُمْ تَنْشِئَةً سَليمَةً»). ما السَّببُ؟',
+     options:['لأنَّ حركتَها الفتحُ وما قبلَها مكسورٌ، والكسرةُ أقوى الحركتينِ ويناسبُها النبرةُ','لأنَّ حركتَها الضَّمُّ وما قبلَها مضمومٌ فيناسبُها الواوُ','لأنَّ ما قبلَها ساكنٌ وهي مفتوحةٌ فيناسبُها الألفُ','لأنَّ حركتَها الكسرُ وما قبلَها مفتوحٌ فيناسبُها الياءُ'],
+     correct:0, keyStatus:'proposed',
+     keyNote:'المثال مطبوع ص78؛ والقاعدة مطبوعة ص79: «لكتابة الهمزة المتوسطة ننظر إلى حركتها وحركة الحرف الذي قبلها، ونكتبها على الحرف الذي يناسب أقوى الحركتين. الكسرة تناسبها النبرة، والضمة تناسبها الواو، والفتحة تناسبها الألف». المفتاح مقترح من المنصة لغياب مفتاح رسمي للدرس.',
+     rule:'تُكتب الهمزة المتوسطة على الحرف الذي يناسب أقوى الحركتين: حركتها وحركة ما قبلها؛ والكسرة تناسبها النبرة',
+     explain:'في «تَنْشِئَة»: الهمزة مفتوحة وقبلها شين مكسورة؛ الكسرة أقوى من الفتحة، والكسرة تناسبها النبرة، فكتبت: تنشِئة.'},
+    {id:'q10c', type:'mcq', marks:1, difficulty:'تطبيقي',
+     prompt:'طبِّقْ قاعدةَ الهمزةِ المتوسطةِ ص 79 واخترِ الرَّسمَ الصحيحَ للفعلِ «يَسْأَلُ»:',
+     options:['يَسْؤَلُ','يَسْئَلُ','يَسَالُ','يَسْأَلُ'],
+     correct:3, keyStatus:'proposed',
+     keyNote:'تطبيق جديد من المنصة على القاعدة المطبوعة ص79 (النظر إلى حركة الهمزة وحركة ما قبلها وكتابتها على ما يناسب الأقوى)؛ لا مفتاح رسميًّا للدرس.',
+     rule:'إذا كانت الهمزة مفتوحةً وما قبلها ساكنًا فإن الفتحة أقوى من السكون، والفتحة يناسبها الألف',
+     explain:'الهمزة في «يسأل» مفتوحة وقبلها سين ساكنة؛ الفتحة أقوى من السكون (أضعف الدرجات) فكتبت الهمزة على ألف: سَأَ.',
+     whyWrong:'(أ) كتبت على واو تناسب الضمة، و(ب) على نبرة تناسب الكسرة، و(ج) رسم لا همزة فيه أصلًا.'}
+  ]
+}
+];
+/* ============================================================ */
+
+const SECTIONS = {
+  reading:{label:'الفهم القرائي', cls:'sec-reading', color:'#79AFA5'},
+  grammar:{label:'قواعد اللغة', cls:'sec-grammar', color:'#51447A'},
+  spelling:{label:'الإملاء', cls:'sec-spelling', color:'#D9A86C'}
+};
+const OPT_LETTERS = ['أ','ب','ج','د','هـ'];
+const BRANCH_LETTERS = ['أ','ب','ج','د'];
+const DURATION_SEC = 40*60;
+const STORE_KEY = 'ar5exam.attempt.v1';
+const ARCHIVE_KEY = 'ar5exam.attempts.v1';
+const SETTINGS_KEY = 'ar5exam.settings.v1';
+const TEACHER_PASS = 'somer173';
+
+const KEY_STATUS = {
+  official:{label:'معتمدة رسميًا', cls:'b-official', icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>'},
+  proposed:{label:'إجابة مقترحة من المنصة — غير معتمدة رسميًا', cls:'b-proposed', icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>'},
+  manual:{label:'تحتاج تصحيحًا يدويًا — لا مفتاح معتمد', cls:'b-manual', icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>'}
+};
+
+/* ---------------- utilities ---------------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const r2 = n => Math.round(n*100)/100;
+const fmt = n => { const v = r2(n); return Number.isInteger(v) ? String(v) : String(v); };
+const pad = n => String(n).padStart(2,'0');
+const mmss = sec => { sec = Math.max(0, Math.floor(sec)); return pad(Math.floor(sec/60)) + ':' + pad(sec%60); };
+function normAr(s){
+  return String(s||'').replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();
+}
+function loadJSON(key, fallback){ try{ const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }catch(e){ return fallback; } }
+function saveJSON(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){} }
+let toastTimer;
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),2600); }
+
+/* ---------------- state ---------------- */
+let attempt = loadJSON(STORE_KEY, null);
+let settings = loadJSON(SETTINGS_KEY, {muted:false});
+let timerInt = null;
+let teacherOpen = false;
+
+function persist(flash=true){
+  saveJSON(STORE_KEY, attempt);
+  if(flash){ const d=$('#saveDot'); if(d){ d.classList.remove('flash'); void d.offsetWidth; d.classList.add('flash'); } }
+}
+function archiveAttempt(){
+  if(!attempt) return;
+  const list = loadJSON(ARCHIVE_KEY, []);
+  const i = list.findIndex(a => a.id === attempt.id);
+  if(i >= 0) list[i] = attempt; else list.unshift(attempt);
+  saveJSON(ARCHIVE_KEY, list.slice(0, 40));
+}
+
+/* ---------------- sound (local WebAudio, no external service) ---------------- */
+let AC = null;
+function chime(seq){
+  if(settings.muted) return;
+  try{
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if(AC.state === 'suspended') AC.resume();
+    const t0 = AC.currentTime + 0.02;
+    seq.forEach(([f, dur, off]) => {
+      const o = AC.createOscillator(), g = AC.createGain();
+      o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t0+off);
+      g.gain.linearRampToValueAtTime(0.16, t0+off+0.025);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0+off+dur);
+      o.connect(g); g.connect(AC.destination);
+      o.start(t0+off); o.stop(t0+off+dur+0.06);
+    });
+  }catch(e){}
+}
+const soundStart = () => chime([[523.25,.4,0],[783.99,.5,.18]]);
+const soundSubmit = () => chime([[659.25,.3,0],[523.25,.3,.16],[880,.55,.32]]);
+function renderSoundBtn(){
+  $('#soundOnIcon').style.display = settings.muted ? 'none' : '';
+  $('#soundOffIcon').style.display = settings.muted ? '' : 'none';
+}
+$('#soundBtn').addEventListener('click', () => {
+  settings.muted = !settings.muted; saveJSON(SETTINGS_KEY, settings); renderSoundBtn();
+  toast(settings.muted ? 'تم كتم الصوت' : 'تم تشغيل الصوت');
+  if(!settings.muted) chime([[659.25,.25,0]]);
+});
+
+/* ---------------- views ---------------- */
+function showView(name){
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  $('#view-'+name).classList.add('active');
+  window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
+}
+
+/* ---------------- answer helpers ---------------- */
+function getAns(bid){ return attempt ? attempt.answers[bid] : undefined; }
+function setAns(bid, val){ attempt.answers[bid] = val; persist(); updateHUD(); }
+function branchAnswered(b){
+  const a = getAns(b.id);
+  if(a === undefined || a === null || a === '') return false;
+  switch(b.type){
+    case 'tf': return !!(a && a.judge);
+    case 'classify': return Object.keys(a).length > 0;
+    case 'slots': return Object.values(a).some(v => v !== '' && v !== undefined);
+    default: return true;
+  }
+}
+function branchComplete(b){
+  const a = getAns(b.id);
+  if(!branchAnswered(b)) return false;
+  switch(b.type){
+    case 'tf': return b.isTrue ? a.judge === 'صح' : (a.judge === 'خطأ' && a.fix !== undefined);
+    case 'classify': return b.items.every((_,i) => a[i] !== undefined);
+    case 'slots': return b.slots.every((_,i) => a[i] !== undefined && a[i] !== '');
+    case 'fill': case 'open': return String(a).trim().length > 0;
+    default: return true;
+  }
+}
+function questionState(q){
+  const ans = q.branches.filter(branchAnswered).length;
+  const comp = q.branches.filter(branchComplete).length;
+  if(comp === q.branches.length) return 'full';
+  if(ans > 0) return 'partial';
+  return 'none';
+}
+
+/* ---------------- grading ---------------- */
+function gradeBranch(b){
+  const a = getAns(b.id);
+  const answered = branchAnswered(b);
+  if(b.keyStatus === 'manual'){
+    const ms = attempt && attempt.manualScores ? attempt.manualScores[b.id] : undefined;
+    if(ms !== undefined && ms !== null && ms !== ''){
+      const earned = Math.min(b.marks, Math.max(0, Number(ms)));
+      return {earned:r2(earned), max:b.marks, status: earned===b.marks?'correct':(earned>0?'partial':'wrong'), manual:true, graded:true, answered};
+    }
+    return {earned:0, max:b.marks, status:'pending', manual:true, graded:false, answered};
+  }
+  if(!answered) return {earned:0, max:b.marks, status:'blank'};
+  let earned = 0;
+  switch(b.type){
+    case 'mcq': earned = (a === b.correct) ? b.marks : 0; break;
+    case 'wordpick': earned = (a === b.correct) ? b.marks : 0; break;
+    case 'fill': earned = b.accept.some(x => normAr(x) === normAr(a)) ? b.marks : 0; break;
+    case 'tf': {
+      const judgeOK = (a.judge === (b.isTrue ? 'صح' : 'خطأ'));
+      if(b.isTrue){ earned = judgeOK ? b.marks : 0; }
+      else {
+        if(judgeOK) earned += b.judgeMarks;
+        if(a.judge === 'خطأ' && a.fix === b.correctFix) earned += b.fixMarks;
+      }
+      break;
+    }
+    case 'classify': {
+      let ok = 0; b.items.forEach((it,i) => { if(a[i] === it.correct) ok++; });
+      earned = b.marks * ok / b.items.length; break;
+    }
+    case 'slots': {
+      let ok = 0; b.slots.forEach((sl,i) => { if(a[i] === sl.correct) ok++; });
+      earned = b.marks * ok / b.slots.length; break;
+    }
+  }
+  earned = r2(earned);
+  return {earned, max:b.marks, status: earned===b.marks?'correct':(earned>0?'partial':'wrong')};
+}
+function computeResults(att){
+  const prev = attempt; attempt = att;
+  const per = QUESTIONS.map(q => {
+    const branches = q.branches.map(b => ({b, g:gradeBranch(b)}));
+    const earned = r2(branches.reduce((s,x) => s + (x.b.keyStatus==='manual' && !x.g.graded ? 0 : x.g.earned), 0));
+    const max = r2(q.branches.reduce((s,b) => s + b.marks, 0));
+    return {q, branches, earned, max};
+  });
+  let autoEarned=0, autoMax=0, manualEarned=0, manualMax=0, pending=0;
+  const counts = {correct:0, wrong:0, partial:0, blank:0, pending:0};
+  per.forEach(p => p.branches.forEach(({b,g}) => {
+    if(b.keyStatus === 'manual'){
+      manualMax += b.marks;
+      if(g.graded){ manualEarned += g.earned; counts[g.status]++; }
+      else { pending++; counts.pending++; }
+    } else {
+      autoMax += b.marks; autoEarned += g.earned; counts[g.status]++;
+    }
+  }));
+  attempt = prev;
+  const finalized = pending === 0;
+  const totalEarned = r2(autoEarned + manualEarned);
+  const totalMax = r2(autoMax + manualMax);
+  const percent = finalized ? r2(totalEarned/totalMax*100) : r2(autoEarned/autoMax*100);
+  return {per, autoEarned:r2(autoEarned), autoMax:r2(autoMax), manualEarned:r2(manualEarned), manualMax:r2(manualMax), pending, finalized, totalEarned, totalMax, percent, counts};
+}
+
+/* ---------------- answer / key rendering (text) ---------------- */
+function answerText(b){
+  const a = getAns(b.id);
+  if(!branchAnswered(b)) return 'لم يُجب';
+  switch(b.type){
+    case 'mcq': return OPT_LETTERS[a] + ' — ' + b.options[a];
+    case 'wordpick': return b.words[a];
+    case 'fill': case 'open': return String(a);
+    case 'tf': {
+      let t = a.judge;
+      if(!b.isTrue && a.judge === 'خطأ' && a.fix !== undefined) t += '؛ التصحيح: ' + b.fixes[a.fix];
+      else if(!b.isTrue && a.judge === 'خطأ') t += ' (دون اختيار تصحيح)';
+      return t;
+    }
+    case 'classify': return b.items.map((it,i) => it.text + ' ← ' + (a[i]!==undefined ? b.categories[a[i]] : '—')).join(' | ');
+    case 'slots': return b.slots.map((sl,i) => sl.label + ': ' + (a[i]!==undefined && a[i]!=='' ? b.bank[a[i]] : '—')).join(' | ');
+  }
+  return '';
+}
+function keyText(b){
+  switch(b.type){
+    case 'mcq': return OPT_LETTERS[b.correct] + ' — ' + b.options[b.correct];
+    case 'wordpick': return b.words[b.correct];
+    case 'fill': return b.accept[0];
+    case 'tf': return b.isTrue ? 'صح' : 'خطأ؛ التصحيح: ' + b.fixes[b.correctFix];
+    case 'classify': return b.items.map(it => it.text + ' ← ' + b.categories[it.correct]).join(' | ');
+    case 'slots': return b.slots.map(sl => sl.label + ': ' + b.bank[sl.correct]).join(' | ');
+    case 'open': return b.guidance;
+  }
+  return '';
+}
+
+/* ---------------- stimulus rendering ---------------- */
+function renderStimulus(st){
+  if(!st) return '';
+  let inner = '';
+  st.blocks.forEach(bl => {
+    if(bl.kind === 'passage'){
+      inner += '<div class="poem-block">' + (bl.title ? '<div class="st-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>' + esc(bl.title) + '</div>' : '') + bl.paragraphs.map(p => '<p>' + esc(p) + '</p>').join('') + '</div>';
+    } else if(bl.kind === 'poem'){
+      inner += '<div class="poem-block poem">' + (bl.title ? '<div class="st-label" style="justify-content:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>' + esc(bl.title) + '</div>' : '') +
+        bl.verses.map(v => '<div class="verse"><span>' + esc(v[0]) + '</span><span class="sep">✦</span><span>' + esc(v[1]) + '</span></div>').join('') +
+        (bl.poet ? '<div class="poet">' + esc(bl.poet) + '</div>' : '') + '</div>';
+    }
+  });
+  return '<div class="stimulus"><div class="st-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>' + esc(st.label) + '</div>' + inner + '</div>';
+}
+
+/* ---------------- branch rendering ---------------- */
+function renderBranch(b, bi){
+  const a = getAns(b.id);
+  let body = '';
+  switch(b.type){
+    case 'mcq':
+      body = '<div class="opts">' + b.options.map((op,i) =>
+        '<button type="button" class="opt' + (a===i?' selected':'') + '" data-act="opt" data-b="' + b.id + '" data-i="' + i + '"><span class="opt-letter">' + OPT_LETTERS[i] + '</span><span>' + esc(op) + '</span></button>').join('') + '</div>';
+      break;
+    case 'wordpick':
+      body = '<div class="word-chips">' + b.words.map((w,i) =>
+        '<button type="button" class="word-chip' + (a===i?' selected':'') + '" data-act="word" data-b="' + b.id + '" data-i="' + i + '">' + esc(w) + '</button>').join('') + '</div>';
+      break;
+    case 'fill':
+      body = '<input type="text" class="fill-input" data-fill="' + b.id + '" value="' + esc(a||'') + '" placeholder="اكتب الإجابة هنا" autocomplete="off">';
+      break;
+    case 'open':
+      body = '<textarea class="fill-input" data-open="' + b.id + '" placeholder="اكتب إجابتك هنا...">' + esc(a||'') + '</textarea>';
+      break;
+    case 'tf': {
+      const j = a && a.judge;
+      body = '<div class="tf-row">' +
+        '<button type="button" class="tf-btn' + (j==='صح'?' selected':'') + '" data-act="judge" data-b="' + b.id + '" data-v="صح"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>صح</button>' +
+        '<button type="button" class="tf-btn' + (j==='خطأ'?' selected':'') + '" data-act="judge" data-b="' + b.id + '" data-v="خطأ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>خطأ</button></div>';
+      if(!b.isTrue && j === 'خطأ'){
+        body += '<div class="fix-area"><div class="fix-label">اختر التصحيح المناسب للعبارة:</div><div class="opts">' +
+          b.fixes.map((f,i) => '<button type="button" class="opt' + (a.fix===i?' selected':'') + '" data-act="fix" data-b="' + b.id + '" data-i="' + i + '"><span class="opt-letter">' + OPT_LETTERS[i] + '</span><span>' + esc(f) + '</span></button>').join('') + '</div></div>';
+      }
+      break;
+    }
+    case 'classify':
+      body = '<div class="classify-grid">' + b.items.map((it,i) =>
+        '<div class="classify-row"><span class="classify-item">' + esc(it.text) + '</span><span class="cat-btns">' +
+        b.categories.map((c,ci) => '<button type="button" class="cat-btn' + (a && a[i]===ci?' selected':'') + '" data-act="cat" data-b="' + b.id + '" data-i="' + i + '" data-c="' + ci + '">' + esc(c) + '</button>').join('') +
+        '</span></div>').join('') + '</div>';
+      break;
+    case 'slots':
+      body = '<div class="slots-grid">' + b.slots.map((sl,i) =>
+        '<div class="slot-row"><span class="slot-label">' + esc(sl.label) + '</span><select data-slot="' + b.id + '" data-i="' + i + '" aria-label="' + esc(sl.label) + '"><option value="">اختر من كلمات الجملة…</option>' +
+        b.bank.map((w,wi) => '<option value="' + wi + '"' + (a && a[i]===wi?' selected':'') + '>' + esc(w) + '</option>').join('') + '</select></div>').join('') + '</div>';
+      break;
+  }
+  return '<div class="branch"><div class="branch-head"><span class="branch-letter">' + BRANCH_LETTERS[bi] + '</span><span class="branch-marks"><span class="num">' + fmt(b.marks) + '</span> علامة</span></div><p class="branch-prompt">' + b.prompt + '</p>' + body + '</div>';
+}
+
+/* ---------------- exam rendering ---------------- */
+function renderQuestion(){
+  const q = QUESTIONS[attempt.idx];
+  const sec = SECTIONS[q.section];
+  $('#hudNum').textContent = attempt.idx + 1;
+  const hs = $('#hudSection'); hs.className = 'chip ' + sec.cls; hs.innerHTML = '<span class="dot" style="background:' + sec.color + '"></span>' + sec.label;
+  $('#qCard').innerHTML =
+    '<div class="q-head"><h3 class="q-title">' + esc(q.title) + '</h3></div>' +
+    '<div class="q-ref"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>' + esc(q.studentRef) + '</div>' +
+    renderStimulus(q.stimulus) +
+    q.branches.map((b,i) => renderBranch(b,i)).join('');
+  $('#prevBtn').disabled = attempt.idx === 0;
+  $('#nextBtn').disabled = attempt.idx === QUESTIONS.length - 1;
+  updateHUD();
+}
+function updateHUD(){
+  if(!attempt || attempt.submitted) return;
+  const states = QUESTIONS.map(questionState);
+  const full = states.filter(s => s==='full').length;
+  $('#answeredCount').textContent = full;
+  $('#progressFill').style.width = (full / QUESTIONS.length * 100) + '%';
+  $('#palette').innerHTML = states.map((s,i) =>
+    '<button type="button" class="pal-btn ' + s + (i===attempt.idx?' current':'') + '" data-nav="' + i + '" aria-label="السؤال ' + (i+1) + '">' + (i+1) + '</button>').join('');
+}
+function renderExam(){ renderQuestion(); tick(); }
+
+/* delegated interactions */
+$('#qCard').addEventListener('click', e => {
+  const el = e.target.closest('[data-act]');
+  if(!el || !attempt || attempt.submitted) return;
+  const bid = el.dataset.b, act = el.dataset.act;
+  const b = QUESTIONS.flatMap(q => q.branches).find(x => x.id === bid);
+  if(!b) return;
+  if(act === 'opt') setAns(bid, Number(el.dataset.i));
+  else if(act === 'word') setAns(bid, Number(el.dataset.i));
+  else if(act === 'judge'){
+    const cur = getAns(bid) || {};
+    setAns(bid, {judge: el.dataset.v, fix: cur.judge === el.dataset.v ? cur.fix : undefined});
+  }
+  else if(act === 'fix'){ const cur = getAns(bid) || {judge:'خطأ'}; setAns(bid, {judge:cur.judge, fix:Number(el.dataset.i)}); }
+  else if(act === 'cat'){
+    const cur = Object.assign({}, getAns(bid));
+    const i = Number(el.dataset.i), c = Number(el.dataset.c);
+    if(cur[i] === c) delete cur[i]; else cur[i] = c;
+    setAns(bid, cur);
+  }
+  renderQuestion();
+});
+$('#qCard').addEventListener('input', e => {
+  if(!attempt || attempt.submitted) return;
+  const f = e.target.dataset.fill, o = e.target.dataset.open;
+  if(f !== undefined) setAns(f, e.target.value);
+  else if(o !== undefined) setAns(o, e.target.value);
+});
+$('#qCard').addEventListener('change', e => {
+  if(!attempt || attempt.submitted) return;
+  const s = e.target.dataset.slot;
+  if(s !== undefined){
+    const cur = Object.assign({}, getAns(s));
+    const i = Number(e.target.dataset.i);
+    if(e.target.value === '') delete cur[i]; else cur[i] = Number(e.target.value);
+    setAns(s, cur);
+  }
+});
+$('#palette').addEventListener('click', e => {
+  const btn = e.target.closest('[data-nav]');
+  if(!btn) return;
+  attempt.idx = Number(btn.dataset.nav); persist(false); renderQuestion();
+});
+$('#prevBtn').addEventListener('click', () => { if(attempt.idx > 0){ attempt.idx--; persist(false); renderQuestion(); } });
+$('#nextBtn').addEventListener('click', () => { if(attempt.idx < QUESTIONS.length-1){ attempt.idx++; persist(false); renderQuestion(); } });
+
+/* ---------------- timer ---------------- */
+function tick(){
+  if(!attempt || attempt.submitted) return;
+  const remain = Math.max(0, Math.round((attempt.deadline - Date.now())/1000));
+  $('#timerText').textContent = mmss(remain);
+  $('#timerChip').classList.toggle('low', remain <= 300);
+  if(remain <= 0){ submitExam('time'); }
+}
+function startTimer(){ clearInterval(timerInt); timerInt = setInterval(tick, 500); tick(); }
+
+/* ---------------- start / submit ---------------- */
+function startExam(){
+  const name = $('#studentName').value.trim();
+  if(!name){ $('#nameField').classList.add('invalid'); $('#studentName').focus(); return; }
+  $('#nameField').classList.remove('invalid');
+  attempt = {
+    id: 'att-' + Date.now().toString(36),
+    name, startedAt: Date.now(), deadline: Date.now() + DURATION_SEC*1000,
+    answers: {}, idx: 0, submitted: false, submittedAt: null, submitReason: null,
+    manualScores: {}, finalized: false
+  };
+  persist(); soundStart(); showView('exam'); renderExam(); startTimer();
+}
+$('#startBtn').addEventListener('click', startExam);
+$('#studentName').addEventListener('keydown', e => { if(e.key === 'Enter') startExam(); });
+$('#studentName').addEventListener('input', () => $('#nameField').classList.remove('invalid'));
+
+function submitExam(reason){
+  if(!attempt || attempt.submitted) return;
+  clearInterval(timerInt);
+  attempt.submitted = true;
+  attempt.submittedAt = Date.now();
+  attempt.submitReason = reason;
+  attempt.timeUsed = Math.min(DURATION_SEC, Math.round((attempt.submittedAt - attempt.startedAt)/1000));
+  const res = computeResults(attempt);
+  attempt.finalized = res.finalized;
+  persist(); archiveAttempt(); soundSubmit();
+  renderResults(); showView('results');
+  if(reason === 'time') toast('انتهى الوقت — تم تسليم الاختبار تلقائيًا');
+}
+$('#submitBtn').addEventListener('click', () => submitExam('manual'));
+
+/* ---------------- results ---------------- */
+function statusBadge(g){
+  if(g.status === 'pending') return '<span class="badge b-manual">' + KEY_STATUS.manual.icon + 'بانتظار التصحيح اليدوي</span>';
+  const map = {correct:['b-correct','صحيحة'], partial:['b-partial','جزئية'], wrong:['b-wrong','خاطئة'], blank:['b-blank','غير مجابة']};
+  const [cls, lbl] = map[g.status];
+  return '<span class="badge ' + cls + '">' + lbl + (g.manual && g.graded ? ' (تصحيح يدوي)' : '') + '</span>';
+}
+function keyBadge(b){
+  const k = KEY_STATUS[b.keyStatus];
+  return '<span class="badge ' + k.cls + '">' + k.icon + k.label + '</span>';
+}
+function renderResults(){
+  const res = computeResults(attempt);
+  const C = 2 * Math.PI * 54;
+  const pct = res.percent;
+  const ringColor = res.finalized ? 'var(--primary)' : 'var(--warm)';
+  let html = '<div class="card res-hero">' +
+    '<div class="ring-wrap"><svg width="132" height="132" viewBox="0 0 132 132"><circle class="ring-bg" cx="66" cy="66" r="54" fill="none" stroke-width="10"/><circle class="ring-fg" id="ringFg" cx="66" cy="66" r="54" fill="none" stroke-width="10" style="stroke:' + ringColor + '" stroke-dasharray="' + C + '" stroke-dashoffset="' + C + '"/></svg>' +
+    '<div class="ring-center"><div><div class="pct num">' + fmt(pct) + '%</div><small>' + (res.finalized ? 'النتيجة النهائية' : 'نتيجة أولية') + '</small></div></div></div>' +
+    '<div class="res-info"><h2>' + (res.finalized ? 'نتيجة الاختبار' : 'نتيجة أولية – بانتظار التصحيح اليدوي') + '</h2>' +
+    '<div class="res-name">الطالب: ' + esc(attempt.name) + '</div>' +
+    '<div class="res-counts">' +
+      '<span class="count-chip c-correct">صحيحة <b class="num">' + res.counts.correct + '</b></span>' +
+      '<span class="count-chip c-wrong">خاطئة <b class="num">' + res.counts.wrong + '</b></span>' +
+      (res.counts.partial ? '<span class="count-chip c-partial">جزئية <b class="num">' + res.counts.partial + '</b></span>' : '') +
+      '<span class="count-chip c-blank">غير مجابة <b class="num">' + res.counts.blank + '</b></span>' +
+      (res.counts.pending ? '<span class="count-chip c-pending">بانتظار التصحيح <b class="num">' + res.counts.pending + '</b></span>' : '') +
+    '</div>' +
+    '<div class="res-score-line">العلامة: <span class="num">' + fmt(res.finalized ? res.totalEarned : res.autoEarned) + ' / ' + fmt(res.finalized ? res.totalMax : res.autoMax) + '</span>' +
+    (res.finalized ? '' : ' <span style="font-size:12.5px;color:var(--muted)">(تصحيح آلي) + <span class="num">' + fmt(res.manualMax) + '</span> علامة بانتظار التصحيح اليدوي</span>') + '</div>' +
+    '<div class="res-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>الوقت المستغرق: <span class="num">' + mmss(attempt.timeUsed || 0) + '</span> من <span class="num">40:00</span>' +
+    (attempt.submitReason === 'time' ? ' — سُلّم تلقائيًا لانتهاء الوقت' : '') + '</div>' +
+    (res.finalized ? '' :
+      '<div class="pending-banner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>يتضمن الاختبار فرعًا من درس «العلماء الصغار» (الوحدة الثالثة) لا يتوفر له مفتاح إجابة رسمي معتمد في المصدر؛ لذلك لن تُحتسب علامة نهائية آلية له، ويُصحّح يدويًا من المعلم. تظهر العلامة النهائية هنا بعد اعتماد تصحيح المعلم في منطقة المعلم.</span></div>') +
+    '</div></div>' +
+    '<div class="res-actions">' +
+      '<button type="button" class="btn btn-primary" id="downloadReport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>تنزيل التقرير (TXT)</button>' +
+      '<button type="button" class="btn btn-ghost" id="printResult"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>طباعة النتيجة</button>' +
+      '<button type="button" class="btn btn-soft" id="newAttempt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>محاولة جديدة</button>' +
+    '</div>';
+
+  html += res.per.map((p,qi) => {
+    const sec = SECTIONS[p.q.section];
+    const pendingHere = p.branches.some(x => x.b.keyStatus==='manual' && !x.g.graded);
+    return '<details class="card review-q"' + (qi===0?' open':'') + '><summary>' +
+      '<span class="rq-num num">' + (qi+1) + '</span>' +
+      '<span class="chip ' + sec.cls + '" style="font-size:11px;padding:2px 10px">' + sec.label + '</span>' +
+      '<span class="rq-title">' + esc(p.q.title) + '</span>' +
+      '<span class="rq-score num">' + fmt(p.earned) + ' / ' + fmt(p.max) + (pendingHere ? ' + يدوي' : '') + '</span>' +
+      '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>' +
+      '</summary><div class="review-body">' +
+      p.branches.map(({b,g},bi) => {
+        const k = KEY_STATUS[b.keyStatus];
+        const keyLbl = b.keyStatus==='official' ? 'الإجابة المعتمدة' : (b.keyStatus==='proposed' ? 'الإجابة المقترحة' : 'إجابة استرشادية مقترحة');
+        return '<div class="rb"><div class="rb-head"><span class="branch-letter">' + BRANCH_LETTERS[bi] + '</span>' + statusBadge(g) + keyBadge(b) +
+          '<span class="branch-marks">العلامة: <span class="num">' + (g.status==='pending' ? '—' : fmt(g.earned)) + ' / ' + fmt(b.marks) + '</span></span></div>' +
+          '<div class="rb-prompt">' + b.prompt + '</div>' +
+          '<div class="rb-lines">' +
+            '<div class="rb-line"><span class="lbl lbl-you">إجابتك</span><span>' + esc(answerText(b)) + '</span></div>' +
+            '<div class="rb-line"><span class="lbl lbl-key ' + b.keyStatus + '">' + keyLbl + '</span><span>' + esc(keyText(b)) + '</span></div>' +
+          '</div>' +
+          '<div class="rb-explain"><span class="rule-tag">القاعدة</span><b>' + esc(b.rule) + '</b><br>' + esc(b.explain) +
+          (b.keyNote ? '<br><span style="font-size:12px;color:var(--secondary)">' + esc(b.keyNote) + '</span>' : '') + '</div>' +
+          '</div>';
+      }).join('') +
+      '</div></details>';
+  }).join('');
+
+  $('#resultsRoot').innerHTML = html;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const fg = $('#ringFg'); if(fg) fg.style.strokeDashoffset = C * (1 - Math.min(100,pct)/100);
+  }));
+  $('#downloadReport').addEventListener('click', () => downloadReport(attempt));
+  $('#printResult').addEventListener('click', () => printAttempt(attempt));
+  $('#newAttempt').addEventListener('click', () => {
+    localStorage.removeItem(STORE_KEY); attempt = null;
+    $('#studentName').value = ''; $('#resumeBox').style.display = 'none';
+    showView('start'); toast('جاهز لمحاولة جديدة');
+  });
+}
+
+/* ---------------- TXT report ---------------- */
+function buildReport(att){
+  const res = computeResults(att);
+  const prev = attempt; attempt = att;
+  const L = [];
+  L.push('تقرير اختبار اللغة العربية – الصف الخامس الأساسي');
+  L.push('==================================================');
+  L.push('اسم الطالب: ' + att.name);
+  L.push('تاريخ البدء: ' + new Date(att.startedAt).toLocaleString('en-GB'));
+  L.push('تاريخ التسليم: ' + (att.submittedAt ? new Date(att.submittedAt).toLocaleString('en-GB') : '—'));
+  L.push('الوقت المستغرق: ' + mmss(att.timeUsed||0) + ' من 40:00');
+  L.push('سبب التسليم: ' + (att.submitReason==='time' ? 'انتهاء الوقت (تلقائي)' : 'تسليم الطالب'));
+  L.push('');
+  L.push('النتيجة: ' + (res.finalized ? 'نهائية' : 'أولية – بانتظار التصحيح اليدوي'));
+  L.push('العلامة المصححة آليًا: ' + fmt(res.autoEarned) + ' / ' + fmt(res.autoMax));
+  if(res.manualMax > 0){
+    L.push('علامات التصحيح اليدوي: ' + (res.pending ? 'بانتظار التصحيح (' + fmt(res.manualMax) + ' علامة)' : fmt(res.manualEarned) + ' / ' + fmt(res.manualMax)));
+  }
+  if(res.finalized) L.push('العلامة النهائية: ' + fmt(res.totalEarned) + ' / ' + fmt(res.totalMax) + ' (' + fmt(res.percent) + '%)');
+  else L.push('النسبة الأولية (القابل للتصحيح الآلي): ' + fmt(res.percent) + '%');
+  L.push('الفروع: صحيحة ' + res.counts.correct + ' | خاطئة ' + res.counts.wrong + ' | جزئية ' + res.counts.partial + ' | غير مجابة ' + res.counts.blank + ' | بانتظار التصحيح ' + res.counts.pending);
+  L.push('');
+  L.push('تفصيل الأسئلة والفروع');
+  L.push('----------------------');
+  res.per.forEach((p,qi) => {
+    L.push('');
+    L.push('السؤال ' + (qi+1) + ' [' + SECTIONS[p.q.section].label + ']: ' + p.q.title);
+    L.push('المرجع: ' + p.q.refText);
+    L.push('علامة السؤال: ' + fmt(p.earned) + ' / ' + fmt(p.max) + (p.branches.some(x=>x.b.keyStatus==='manual'&&!x.g.graded) ? ' (+ فرع بانتظار التصحيح اليدوي)' : ''));
+    p.branches.forEach(({b,g},bi) => {
+      L.push('  الفرع (' + BRANCH_LETTERS[bi] + ') [' + fmt(b.marks) + ' علامة]: ' + stripTags(b.prompt));
+      L.push('    إجابة الطالب: ' + answerText(b));
+      L.push('    ' + (b.keyStatus==='official'?'الإجابة المعتمدة رسميًا':'الإجابة المقترحة من المنصة (غير معتمدة رسميًا)') + ': ' + keyText(b));
+      L.push('    حالة المفتاح: ' + KEY_STATUS[b.keyStatus].label + (b.keyNote ? ' — ' + b.keyNote : ''));
+      L.push('    العلامة: ' + (g.status==='pending' ? 'بانتظار التصحيح اليدوي' : fmt(g.earned) + ' / ' + fmt(b.marks)) + ' — ' + ({correct:'صحيحة',partial:'جزئية',wrong:'خاطئة',blank:'غير مجابة',pending:'معلّقة'}[g.status]));
+      L.push('    القاعدة: ' + b.rule);
+      L.push('    التفسير: ' + b.explain);
+    });
+  });
+  L.push('');
+  L.push('ملاحظات النزاهة المصدرية');
+  L.push('------------------------');
+  L.push('المصدر: مستودع Interactive-arabic-grade5 (أقفال المصادر في docs/source-locks وبيانات src/data).');
+  L.push('درس «العلماء الصغار» (الوحدة الثالثة، الدرس الأول): لا يتوفر مفتاح إجابة رسمي معتمد في المصدر (src/data/unit3Lesson1/solutions.ts يصرّح بالغياب المعلن). مفاتيح فروعه مقترحة من إعداد المنصة، والفرع التفسيري يُصحّح يدويًا ولا تُحتسب له علامة آلية.');
+  L.push('درس «بالعلم ترقى» (الوحدة الثانية، الدرس الثالث): لا يتوفر مفتاح إجابة معتمد في المصدر؛ مفاتيح فروعه مقترحة من المنصة استنادًا إلى القواعد والمعجم المطبوع.');
+  L.push('بقية المفاتيح: معتمدة حيث وردت مطبوعة في المصدر أو في مفاتيح اختبارات المستودع، ومقترحة حيث هي تطبيق مباشر لقاعدة مطبوعة.');
+  L.push('');
+  L.push('إعداد: المهندس سومر شاهين — هاتف: 0930215022');
+  attempt = prev;
+  return L.join('\n');
+}
+function stripTags(s){ return String(s).replace(/<[^>]*>/g,''); }
+function downloadReport(att){
+  const content = '\uFEFF' + buildReport(att);
+  const blob = new Blob([content], {type:'text/plain;charset=utf-8'});
+  const safe = att.name.replace(/[\\/:*?"<>|]/g,'').trim().replace(/\s+/g,'-') || 'طالب';
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'تقرير-اختبار-العربية-الخامس-' + safe + '.txt';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  toast('تم تنزيل التقرير بترميز UTF-8');
+}
+
+/* ---------------- teacher area ---------------- */
+$('#teacherBtn').addEventListener('click', () => {
+  if(teacherOpen){ showView('teacher'); return; }
+  $('#teacherModal').classList.add('open'); $('#teacherPass').value=''; $('#teacherModalCard').classList.remove('invalid');
+  setTimeout(() => $('#teacherPass').focus(), 60);
+});
+$('#teacherCancel').addEventListener('click', () => $('#teacherModal').classList.remove('open'));
+$('#teacherModal').addEventListener('click', e => { if(e.target === e.currentTarget) e.currentTarget.classList.remove('open'); });
+function teacherLogin(){
+  if($('#teacherPass').value === TEACHER_PASS){
+    teacherOpen = true; $('#teacherModal').classList.remove('open');
+    renderTeacherKeys(); renderAttempts(); renderPrintPanel(); showView('teacher');
+  } else { $('#teacherModalCard').classList.add('invalid'); }
+}
+$('#teacherLogin').addEventListener('click', teacherLogin);
+$('#teacherPass').addEventListener('keydown', e => { if(e.key === 'Enter') teacherLogin(); });
+$('#teacherPass').addEventListener('input', () => $('#teacherModalCard').classList.remove('invalid'));
+$('#teacherExit').addEventListener('click', () => {
+  if(attempt && !attempt.submitted){ showView('exam'); renderExam(); }
+  else if(attempt && attempt.submitted){ renderResults(); showView('results'); }
+  else showView('start');
+});
+document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.t-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  $('#tPanel-' + btn.dataset.tab).classList.add('active');
+  if(btn.dataset.tab === 'attempts') renderAttempts();
+}));
+
+function renderTeacherKeys(){
+  const total = QUESTIONS.reduce((s,q) => s + q.branches.reduce((x,b) => x + b.marks, 0), 0);
+  let html = '<div class="alert-box"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>تنبيه إلزامي: دروس بلا مفتاح إجابة رسمي معتمد</h3>' +
+    '<b>الوحدة الثالثة – الدرس الأول «العلماء الصغار»:</b> يصرّح الملف <code>src/data/unit3Lesson1/solutions.ts</code> بأن المنهاج المتاح لا يتضمن مفتاح إجابة معتمدًا لهذا الدرس (سجل غياب معلن <code>declared_absence</code>، 57 نشاطًا). لذلك: مفاتيح فروعه في هذا الاختبار <b>مقترحة من إعداد المنصة وغير معتمدة رسميًا</b>، والفرع التفسيري (السؤال 4/ب) <b>يُحال إلى التصحيح اليدوي</b> ولا تُمنح له علامة آلية. لا يُنسب أي مفتاح هنا إلى الكتاب أو دليل المعلم.<br>' +
+    '<b>الوحدة الثانية – الدرس الثالث «بالعلم ترقى»:</b> لا مفتاح إجابة معتمد في المصدر أيضًا (تقرير التغطية <code>docs/coverage/unit2-lesson-03-coverage.md</code>)؛ فروع هذا الدرس موسومة «مقترحة» استنادًا إلى القاعدة والمعجم المطبوعين في قفل المصدر.<br>' +
+    '<b>بقية الدروس:</b> حيث وُسم المفتاح «معتمد رسميًا» فهو منقول من نص مطبوع في قفل المصدر (معجم، مثال معرب، زوج مصدر/فعل، رسم إملائي مطبوع) أو من مفتاح سؤال في اختبارات المستودع (<code>src/data/lesson1/lessonTest.ts</code>). وحيث وُسم «مقترحًا» فهو تطبيق مباشر لقاعدة مطبوعة على جملة جديدة، وهو قابل للتصحيح الآلي بثقة. اختبارات الدروس في المستودع نفسه مُعدّة من المنصة بإفصاح معلن كما يوثق README المستودع.</div>';
+
+  html += '<div class="card t-q"><div class="t-q-head"><h3>معايير توزيع العلامات</h3></div>' +
+    '<table class="dist-table"><thead><tr><th>السؤال</th><th>القسم</th><th>الفروع</th><th>العلامات</th><th>حالة المفاتيح</th></tr></thead><tbody>' +
+    QUESTIONS.map((q,i) => {
+      const m = q.branches.reduce((s,b) => s + b.marks, 0);
+      const statuses = [...new Set(q.branches.map(b => b.keyStatus))].map(s => KEY_STATUS[s].label.split(' — ')[0]).join(' + ');
+      return '<tr><td class="num">' + (i+1) + '</td><td>' + SECTIONS[q.section].label + '</td><td class="num">' + q.branches.length + '</td><td class="num">' + fmt(m) + '</td><td style="font-size:11.5px">' + statuses + '</td></tr>';
+    }).join('') +
+    '</tbody><tfoot><tr><td colspan="3">المجموع</td><td class="num">' + fmt(total) + '</td><td>38 آلية + 2 يدوي</td></tr></tfoot></table>' +
+    '<p style="font-size:12.5px;color:var(--muted);margin:10px 0 0">العلامات الجزئية: أسئلة التصنيف وأركان الجملة تُوزَّع علاماتها بالتساوي على العناصر (كل عنصر صحيح يمنح نصيبه). صح/خطأ مع التصحيح: نصف العلامة للحكم ونصفها للتصحيح. لا تُخصم علامات.</p></div>';
+
+  html += QUESTIONS.map((q,qi) => {
+    const sec = SECTIONS[q.section];
+    return '<div class="card t-q"><div class="t-q-head"><span class="rq-num num">' + (qi+1) + '</span><h3>' + esc(q.title) + '</h3><span class="chip ' + sec.cls + '">' + sec.label + '</span><span class="branch-marks"><span class="num">' + fmt(q.branches.reduce((s,b)=>s+b.marks,0)) + '</span> علامة</span></div>' +
+      '<div class="t-ref"><b>المرجع:</b> ' + esc(q.refText) + '<br><b>الملفات:</b> ' + q.refFiles.map(f => '<code>' + esc(f) + '</code>').join(' ') + '</div>' +
+      (q.stimulus ? renderStimulus(q.stimulus) : '') +
+      q.branches.map((b,bi) => {
+        return '<div class="t-branch"><div class="tb-head"><span class="branch-letter">' + BRANCH_LETTERS[bi] + '</span>' + keyBadge(b) +
+          '<span class="badge b-blank">' + esc(b.difficulty) + '</span>' +
+          '<span class="branch-marks"><span class="num">' + fmt(b.marks) + '</span> علامة' + (b.type==='tf' && !b.isTrue ? ' (حكم ' + fmt(b.judgeMarks) + ' + تصحيح ' + fmt(b.fixMarks) + ')' : '') + (b.type==='classify' ? ' (' + fmt(r2(b.marks/b.items.length)) + ' لكل عنصر)' : '') + (b.type==='slots' ? ' (' + fmt(r2(b.marks/b.slots.length)) + ' لكل ركن)' : '') + '</span></div>' +
+          '<div class="tb-prompt">' + b.prompt + '</div>' +
+          (b.type==='mcq' ? '<div class="kv" style="margin-bottom:8px">' + b.options.map((o,i) => '<div class="row"><span class="k">' + OPT_LETTERS[i] + '</span><span' + (i===b.correct?' style="font-weight:800;color:#3E7268"':'') + '>' + esc(o) + (i===b.correct?' ✓':'') + '</span></div>').join('') + '</div>' : '') +
+          '<div class="kv">' +
+            '<div class="row"><span class="k">الإجابة النموذجية</span><span style="font-weight:700">' + esc(keyText(b)) + '</span></div>' +
+            '<div class="row"><span class="k">القاعدة</span><span>' + esc(b.rule) + '</span></div>' +
+            '<div class="row"><span class="k">التفسير</span><span>' + esc(b.explain) + '</span></div>' +
+            (b.whyWrong ? '<div class="row"><span class="k">البدائل</span><span>' + esc(b.whyWrong) + '</span></div>' : '') +
+            (b.keyNote ? '<div class="row"><span class="k">توثيق المفتاح</span><span>' + esc(b.keyNote) + '</span></div>' : '') +
+          '</div></div>';
+      }).join('') + '</div>';
+  }).join('');
+  $('#tPanel-keys').innerHTML = html;
+}
+
+/* ---------------- attempts review + manual grading ---------------- */
+let openAttemptId = null;
+function renderAttempts(){
+  const list = loadJSON(ARCHIVE_KEY, []);
+  const panel = $('#tPanel-attempts');
+  if(!list.length){
+    panel.innerHTML = '<div class="card"><div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><br>لا توجد محاولات مسلّمة بعد على هذا الجهاز.<br>تظهر هنا محاولة الطالب فور تسليمه الاختبار.</div></div>';
+    return;
+  }
+  let html = '<div class="card" style="overflow:hidden;margin-bottom:14px">' + list.map(a => {
+    const res = computeResults(a);
+    return '<div class="attempt-row" data-att="' + a.id + '"><div><div class="a-name">' + esc(a.name) + '</div><div class="a-meta"><span class="num">' + new Date(a.startedAt).toLocaleString('en-GB') + '</span> · <span class="num">' + mmss(a.timeUsed||0) + '</span></div></div>' +
+      '<span class="badge ' + (res.finalized?'b-official':'b-manual') + '">' + (res.finalized?'نهائية':'أولية – يدوي معلّق') + '</span>' +
+      '<span class="a-score num">' + fmt(res.finalized?res.totalEarned:res.autoEarned) + ' / ' + fmt(res.finalized?res.totalMax:res.autoMax) + '</span></div>';
+  }).join('') + '</div><div id="attemptDetail"></div>';
+  panel.innerHTML = html;
+  panel.querySelectorAll('.attempt-row').forEach(row => row.addEventListener('click', () => {
+    openAttemptId = row.dataset.att; renderAttemptDetail();
+  }));
+  if(openAttemptId && list.some(a => a.id === openAttemptId)) renderAttemptDetail();
+}
+function renderAttemptDetail(){
+  const list = loadJSON(ARCHIVE_KEY, []);
+  const att = list.find(a => a.id === openAttemptId);
+  if(!att) return;
+  const prev = attempt; attempt = att;
+  const res = computeResults(att);
+  const manualBranches = [];
+  res.per.forEach((p,qi) => p.branches.forEach(({b,g},bi) => { if(b.keyStatus==='manual') manualBranches.push({b,g,qi,bi}); }));
+  let html = '<div class="card t-q"><div class="t-q-head"><h3>محاولة: ' + esc(att.name) + '</h3>' +
+    '<span class="badge ' + (res.finalized?'b-official':'b-manual') + '">' + (res.finalized?'مكتملة التصحيح':'بانتظار التصحيح اليدوي') + '</span>' +
+    '<button type="button" class="btn btn-ghost btn-sm" id="printThisAttempt">طباعة تقرير المحاولة</button>' +
+    '<button type="button" class="btn btn-ghost btn-sm" id="downloadThisAttempt">تنزيل TXT</button></div>' +
+    '<div class="res-score-line" style="margin-bottom:6px">الآلي: <span class="num">' + fmt(res.autoEarned) + ' / ' + fmt(res.autoMax) + '</span>' +
+    (res.manualMax ? ' · اليدوي: <span class="num">' + (res.pending ? 'معلّق' : fmt(res.manualEarned) + ' / ' + fmt(res.manualMax)) + '</span>' : '') +
+    (res.finalized ? ' · النهائية: <span class="num">' + fmt(res.totalEarned) + ' / ' + fmt(res.totalMax) + '</span> (<span class="num">' + fmt(res.percent) + '%</span>)' : '') + '</div>';
+
+  if(manualBranches.length){
+    html += '<div class="alert-box" style="margin:10px 0"><h3>التصحيح اليدوي (لا مفتاح رسمي معتمد)</h3>ضع علامة كل فرع يدوي وفق الإجابة الاسترشادية المقترحة وحكمك المهني. تُحفظ العلامة وتظهر للطالب في صفحة نتيجته، وتصبح النتيجة نهائية عند تصحيح جميع الفروع اليدوية.</div>';
+    html += manualBranches.map(({b,qi,bi}) => {
+      const val = att.manualScores && att.manualScores[b.id] !== undefined ? att.manualScores[b.id] : '';
+      return '<div class="grade-row"><span class="g-prompt">س' + (qi+1) + '/' + BRANCH_LETTERS[bi] + ': ' + stripTags(b.prompt) + '<br><span style="font-weight:500;color:var(--muted)">إجابة الطالب: «' + esc(answerText(b)) + '»</span><br><span style="font-weight:500;color:#9A6F33">الاسترشاد المقترح: ' + esc(b.guidance) + '</span></span>' +
+        '<input type="number" min="0" max="' + b.marks + '" step="0.5" value="' + val + '" data-grade="' + b.id + '" aria-label="علامة الفرع">' +
+        '<span class="g-max">من <span class="num">' + fmt(b.marks) + '</span></span></div>';
+    }).join('');
+    html += '<button type="button" class="btn btn-primary btn-sm" id="saveManual">حفظ التصحيح اليدوي واعتماده</button>';
+  }
+
+  html += '<div style="margin-top:14px">' + res.per.map((p,qi) =>
+    '<details class="review-q" style="border:1px solid var(--line);border-radius:12px;margin-bottom:8px"><summary><span class="rq-num num">' + (qi+1) + '</span><span class="rq-title">' + esc(p.q.title) + '</span><span class="rq-score num">' + fmt(p.earned) + ' / ' + fmt(p.max) + '</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="review-body">' +
+    p.branches.map(({b,g},bi) =>
+      '<div class="rb"><div class="rb-head"><span class="branch-letter">' + BRANCH_LETTERS[bi] + '</span>' + statusBadge(g) + keyBadge(b) + '<span class="branch-marks"><span class="num">' + (g.status==='pending'?'—':fmt(g.earned)) + ' / ' + fmt(b.marks) + '</span></span></div>' +
+      '<div class="rb-lines"><div class="rb-line"><span class="lbl lbl-you">إجابة الطالب</span><span>' + esc(answerText(b)) + '</span></div>' +
+      '<div class="rb-line"><span class="lbl lbl-key ' + b.keyStatus + '">' + (b.keyStatus==='official'?'المعتمدة':'المقترحة') + '</span><span>' + esc(keyText(b)) + '</span></div></div></div>'
+    ).join('') + '</div></details>'
+  ).join('') + '</div></div>';
+  attempt = prev;
+
+  const det = $('#attemptDetail');
+  det.innerHTML = html;
+  det.scrollIntoView({behavior:'smooth', block:'nearest'});
+  $('#printThisAttempt').addEventListener('click', () => printAttempt(att));
+  $('#downloadThisAttempt').addEventListener('click', () => downloadReport(att));
+  const saveBtn = $('#saveManual');
+  if(saveBtn) saveBtn.addEventListener('click', () => {
+    const list2 = loadJSON(ARCHIVE_KEY, []);
+    const target = list2.find(a => a.id === openAttemptId);
+    if(!target) return;
+    target.manualScores = target.manualScores || {};
+    let ok = true;
+    det.querySelectorAll('[data-grade]').forEach(inp => {
+      const bid = inp.dataset.grade;
+      if(inp.value === '') return;
+      const b = QUESTIONS.flatMap(q => q.branches).find(x => x.id === bid);
+      let v = Number(inp.value);
+      if(isNaN(v) || v < 0 || v > b.marks){ ok = false; inp.style.borderColor = 'var(--danger)'; return; }
+      target.manualScores[bid] = r2(v);
+    });
+    if(!ok){ toast('تحقق من قيم العلامات المدخلة'); return; }
+    const rr = computeResults(target);
+    target.finalized = rr.finalized;
+    saveJSON(ARCHIVE_KEY, list2);
+    if(attempt && attempt.id === target.id){ attempt = target; persist(false); }
+    toast(rr.finalized ? 'اكتمل التصحيح — النتيجة نهائية الآن' : 'حُفظت العلامات الجزئية');
+    renderAttempts();
+  });
+}
+
+/* ---------------- printing ---------------- */
+function printHTML(html){ $('#printRoot').innerHTML = html; window.print(); }
+function stimulusPrint(st){
+  if(!st) return '';
+  return '<div style="border:1px solid #ccc;border-radius:8px;padding:8px 12px;margin:6px 0">' +
+    '<div class="p-note">' + esc(st.label) + '</div>' +
+    st.blocks.map(bl => bl.kind==='passage'
+      ? (bl.title?'<h3>'+esc(bl.title)+'</h3>':'') + bl.paragraphs.map(p=>'<p style="margin:4px 0">'+esc(p)+'</p>').join('')
+      : '<div class="p-verse">' + (bl.title?'<div class="p-note">'+esc(bl.title)+'</div>':'') + bl.verses.map(v=>'<div>'+esc(v[0])+' ✦ '+esc(v[1])+'</div>').join('') + (bl.poet?'<div class="p-note">'+esc(bl.poet)+'</div>':'') + '</div>'
+    ).join('') + '</div>';
+}
+function printExam(){
+  let html = '<h1>اختبار اللغة العربية – الصف الخامس الأساسي</h1><div class="p-meta">الاسم: ______________________ · الزمن: 40 دقيقة · العلامة الكلية: 40 (38 آلية + 2 تصحيح يدوي) · عدد الأسئلة: 10</div>';
+  html += QUESTIONS.map((q,qi) =>
+    '<div class="p-q"><h2>السؤال ' + (qi+1) + ' [' + SECTIONS[q.section].label + '] — ' + esc(q.title) + ' (' + fmt(q.branches.reduce((s,b)=>s+b.marks,0)) + ' علامات)</h2>' +
+    stimulusPrint(q.stimulus) +
+    q.branches.map((b,bi) => {
+      let body = '';
+      if(b.type==='mcq') body = '<div>' + b.options.map((o,i)=>OPT_LETTERS[i] + ') ' + esc(o)).join(' &nbsp;·&nbsp; ') + '</div>';
+      else if(b.type==='wordpick') body = '<div>الكلمات: ' + b.words.map(esc).join(' · ') + '</div>';
+      else if(b.type==='tf') body = '<div>( &nbsp; ) صح &nbsp;&nbsp; ( &nbsp; ) خطأ' + (!b.isTrue ? ' — التصحيح: ' + b.fixes.map((f,i)=>OPT_LETTERS[i]+') '+esc(f)).join(' · ') : '') + '</div>';
+      else if(b.type==='classify') body = '<table><tr><th>العنصر</th>' + b.categories.map(c=>'<th>'+esc(c)+'</th>').join('') + '</tr>' + b.items.map(it=>'<tr><td>'+esc(it.text)+'</td>' + b.categories.map(()=>'<td>&nbsp;</td>').join('') + '</tr>').join('') + '</table>';
+      else if(b.type==='slots') body = '<div>' + b.slots.map(sl=>esc(sl.label)+': ____________').join(' · ') + ' — من كلمات: ' + b.bank.map(esc).join(' · ') + '</div>';
+      else body = '<div class="p-line"></div>' + (b.type==='open'?'<div class="p-line"></div>':'');
+      return '<div style="margin:7px 0"><b>(' + BRANCH_LETTERS[bi] + ') [' + fmt(b.marks) + ' علامة]</b> ' + b.prompt + body + '</div>';
+    }).join('') + '</div>'
+  ).join('');
+  html += '<div class="p-note">إعداد: المهندس سومر شاهين — 0930215022 · المصدر: مستودع Interactive-arabic-grade5</div>';
+  printHTML(html);
+}
+function printKeys(){
+  let html = '<h1>الإجابات النموذجية ومعايير التصحيح — اختبار اللغة العربية للصف الخامس</h1><div class="p-meta">نسخة المعلم · العلامة الكلية 40 (38 آلية + 2 يدوي) · تنبيه: دروس «العلماء الصغار» و«بالعلم ترقى» بلا مفتاح رسمي معتمد؛ مفاتيحها مقترحة من المنصة والفرع 4/ب يُصحح يدويًا.</div>';
+  html += QUESTIONS.map((q,qi) =>
+    '<div class="p-q"><h2>السؤال ' + (qi+1) + ' [' + SECTIONS[q.section].label + '] — ' + esc(q.title) + '</h2><div class="p-note">المرجع: ' + esc(q.refText) + '</div>' +
+    q.branches.map((b,bi) =>
+      '<div style="margin:6px 0"><b>(' + BRANCH_LETTERS[bi] + ') [' + fmt(b.marks) + ' علامة — ' + KEY_STATUS[b.keyStatus].label + ']</b> ' + b.prompt +
+      '<div><b>الإجابة:</b> ' + esc(keyText(b)) + '</div>' +
+      '<div><b>القاعدة:</b> ' + esc(b.rule) + ' — <b>التفسير:</b> ' + esc(b.explain) + '</div>' +
+      (b.keyNote ? '<div class="p-note">' + esc(b.keyNote) + '</div>' : '') + '</div>'
+    ).join('') + '</div>'
+  ).join('');
+  printHTML(html);
+}
+function printAttempt(att){
+  const prev = attempt; attempt = att;
+  const res = computeResults(att);
+  let html = '<h1>تقرير نتيجة — اختبار اللغة العربية للصف الخامس</h1>' +
+    '<div class="p-meta">الطالب: ' + esc(att.name) + ' · التاريخ: <span class="num">' + new Date(att.startedAt).toLocaleString('en-GB') + '</span> · الوقت: <span class="num">' + mmss(att.timeUsed||0) + '</span> · الحالة: ' + (res.finalized?'نهائية':'أولية – بانتظار التصحيح اليدوي') + '</div>' +
+    '<table><tr><th>العلامة الآلية</th><th>اليدوي</th><th>' + (res.finalized?'النهائية':'النسبة الأولية') + '</th></tr><tr><td class="num">' + fmt(res.autoEarned) + ' / ' + fmt(res.autoMax) + '</td><td class="num">' + (res.pending?'معلّق ('+fmt(res.manualMax)+')':fmt(res.manualEarned)+' / '+fmt(res.manualMax)) + '</td><td class="num">' + (res.finalized?fmt(res.totalEarned)+' / '+fmt(res.totalMax):fmt(res.percent)+'%') + '</td></tr></table>';
+  html += res.per.map((p,qi) =>
+    '<div class="p-q"><h3>السؤال ' + (qi+1) + ': ' + esc(p.q.title) + ' — <span class="num">' + fmt(p.earned) + ' / ' + fmt(p.max) + '</span></h3>' +
+    p.branches.map(({b,g},bi) =>
+      '<div style="margin:4px 0"><b>(' + BRANCH_LETTERS[bi] + ')</b> ' + stripTags(b.prompt) +
+      '<div>إجابة الطالب: ' + esc(answerText(b)) + '</div>' +
+      '<div>' + (b.keyStatus==='official'?'المعتمدة':'المقترحة') + ': ' + esc(keyText(b)) + ' — العلامة: <span class="num">' + (g.status==='pending'?'بانتظار التصحيح':fmt(g.earned)+' / '+fmt(b.marks)) + '</span></div></div>'
+    ).join('') + '</div>'
+  ).join('');
+  html += '<div class="p-note">إعداد: المهندس سومر شاهين — 0930215022</div>';
+  attempt = prev;
+  printHTML(html);
+}
+function renderPrintPanel(){
+  $('#tPanel-print').innerHTML = '<div class="card t-q"><div class="t-q-head"><h3>طباعة وثائق الاختبار</h3></div>' +
+    '<p style="font-size:13.5px;color:var(--muted);margin:4px 0 14px">تُفتح نافذة الطباعة الخاصة بالمتصفح مباشرة. تقارير المحاولات تُطبع من تبويب «المحاولات والنتائج» بعد اختيار المحاولة.</p>' +
+    '<div style="display:flex;gap:9px;flex-wrap:wrap">' +
+    '<button type="button" class="btn btn-primary" id="printExamBtn">طباعة نسخة الاختبار (فارغة)</button>' +
+    '<button type="button" class="btn btn-warm" id="printKeysBtn">طباعة الإجابات النموذجية</button>' +
+    '</div></div>';
+  $('#printExamBtn').addEventListener('click', printExam);
+  $('#printKeysBtn').addEventListener('click', printKeys);
+}
+
+/* ---------------- boot ---------------- */
+function boot(){
+  renderSoundBtn();
+  document.querySelectorAll('.m-fill').forEach(el => setTimeout(() => el.style.width = el.dataset.w, 350));
+  if(attempt && !attempt.submitted){
+    const remain = Math.round((attempt.deadline - Date.now())/1000);
+    if(remain <= 0){
+      showView('exam'); submitExam('time');
+    } else {
+      const box = $('#resumeBox');
+      box.style.display = 'block';
+      box.innerHTML = '<b>محاولة محفوظة:</b> ' + esc(attempt.name) + ' — الوقت المتبقي <span class="num">' + mmss(remain) + '</span>.<div class="row"><button type="button" class="btn btn-primary btn-sm" id="resumeBtn">متابعة المحاولة</button><button type="button" class="btn btn-ghost btn-sm" id="discardBtn">تجاهل وبدء محاولة جديدة</button></div>';
+      $('#resumeBtn').addEventListener('click', () => { showView('exam'); renderExam(); startTimer(); });
+      $('#discardBtn').addEventListener('click', () => { localStorage.removeItem(STORE_KEY); attempt = null; box.style.display = 'none'; toast('تم تجاهل المحاولة المحفوظة'); });
+    }
+  } else if(attempt && attempt.submitted){
+    renderResults(); showView('results');
+  }
+}
+boot();
+</script>
+</body>
+</html>
