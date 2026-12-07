@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #f7f7fb;
+  --color-card: #ffffff;
+  --color-primary: #51447a;
+  --color-primary-deep: #3d3260;
+  --color-secondary: #8c79b8;
+  --color-secondary-soft: #efecf6;
+  --color-accent: #d9a86c;
+  --color-accent-deep: #b8854a;
+  --color-accent-soft: #faf1e4;
+  --color-helper: #79afa5;
+  --color-helper-deep: #4f8a7e;
+  --color-helper-soft: #e9f3f0;
+  --color-ink: #252338;
+  --color-muted: #77758a;
+  --color-line: #e8e6ef;
+  --color-danger: #bf5b52;
+  --color-danger-soft: #f9edec;
+
+  --font-display: "Baloo Bhaijaan 2", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans Arabic", "Baloo Bhaijaan 2", system-ui, sans-serif;
+
+  --shadow-card: 0 1px 2px rgba(37, 35, 56, 0.04), 0 6px 20px -8px rgba(81, 68, 122, 0.14);
+  --shadow-pop: 0 10px 30px -10px rgba(81, 68, 122, 0.28);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ─── ambient layered background ─────────────────────────────── */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(52rem 30rem at 108% -8%, rgba(217, 168, 108, 0.14), transparent 62%),
+    radial-gradient(46rem 28rem at -10% 108%, rgba(121, 175, 165, 0.16), transparent 60%),
+    radial-gradient(38rem 26rem at 46% 118%, rgba(140, 121, 184, 0.12), transparent 64%),
+    var(--color-canvas);
+}
+.ambient-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%238C79B8' stroke-width='1.4' opacity='0.16'%3E%3Cpath d='M0 40c22-16 44-16 66 0s44 16 66 0 22-16 28-12'/%3E%3Cpath d='M0 120c22-16 44-16 66 0s44 16 66 0 22-16 28-12'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.25) 55%, rgba(0, 0, 0, 0.7));
+}
+
+::selection {
+  background: rgba(217, 168, 108, 0.45);
+}
+
+/* ─── keyframes ──────────────────────────────────────────────── */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.anim-rise {
+  animation: rise-in 0.45s cubic-bezier(0.22, 0.8, 0.36, 1) both;
+}
+.anim-rise-1 { animation-delay: 0.05s; }
+.anim-rise-2 { animation-delay: 0.12s; }
+.anim-rise-3 { animation-delay: 0.2s; }
+.anim-rise-4 { animation-delay: 0.28s; }
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+.anim-float {
+  animation: float-y 5s ease-in-out infinite;
+}
+
+@keyframes shake-x {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(3px); }
+}
+.anim-shake {
+  animation: shake-x 0.45s ease both;
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.anim-pulse-soft {
+  animation: pulse-soft 2.2s ease-in-out infinite;
+}
+
+@keyframes swim {
+  0% { transform: translateX(0) rotate(0deg); }
+  50% { transform: translateX(-14px) rotate(-2deg); }
+  100% { transform: translateX(0) rotate(0deg); }
+}
+.anim-swim {
+  animation: swim 6s ease-in-out infinite;
+}
+
+.score-ring circle.ring-fg {
+  transition: stroke-dashoffset 1.1s cubic-bezier(0.22, 0.8, 0.36, 1);
+}
+
+/* ─── focus & scrollbars ─────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: #d5d1e2;
+  border-radius: 999px;
+  border: 2px solid var(--color-canvas);
+}
+
+/* ─── print ──────────────────────────────────────────────────── */
+@media print {
+  body {
+    background: #fff !important;
+  }
+  .ambient-bg {
+    display: none !important;
+  }
+  @page {
+    margin: 13mm;
+  }
+}
