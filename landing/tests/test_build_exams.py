@@ -92,6 +92,9 @@ EXCLUDED_SOURCE_DIRS = (
     # Source upload of the Grade 8 Geometry U1 & U2(L1-3) exam; published as
     # grade-8-geometry-u1-l2 instead (never built on its own).
     "8th-Geo-U1-U2",
+    # Source upload of the Grade 8 Geometry U1 & U2 exam; published as
+    # grade-8-geometry-u1-u2 instead (never built on its own).
+    "8th-Geo-U1-U2 (2)",
     # Source upload of the Grade 8 English L1-L4 exam; published as
     # grade-8-english-l1-to-l4 instead (never built on its own).
     "8th-Eng-L1-2-3-4",
@@ -330,6 +333,7 @@ class BuildExclusionLogic(unittest.TestCase):
         self.assertIn("grade-3-english-l1-to-l7", actual_exams)
         self.assertIn("grade-4-english-l1-to-l6", actual_exams)
         self.assertIn("grade-8-chem-l1-to-3", actual_exams)
+        self.assertIn("grade-8-geometry-u1-u2", actual_exams)
         self.assertIn("grade-8-physics-u1", actual_exams)
         self.assertIn("grade-5-arabic-u1-u2-u3-l1", actual_exams)
         self.assertIn("grade-5-english-grammar-1-to-5-and-16-to-18", actual_exams)
@@ -420,6 +424,11 @@ class BuildExclusionLogic(unittest.TestCase):
         self.assertTrue(os.path.isdir(g8_chem_l1_3_src))
         self.assertTrue(os.path.isfile(os.path.join(g8_chem_l1_3_src, "package.json")))
         self.assertTrue(os.path.isfile(os.path.join(g8_chem_l1_3_src, "src", "data", "questions.ts")))
+        g8_geo_u1_u2_src = os.path.join(ROOT, "8th-Geo-U1-U2 (2)")
+        self.assertTrue(os.path.isdir(g8_geo_u1_u2_src))
+        self.assertTrue(os.path.isfile(os.path.join(g8_geo_u1_u2_src, "package.json")))
+        self.assertTrue(os.path.isfile(os.path.join(g8_geo_u1_u2_src, "src", "data", "questions.ts")))
+        self.assertTrue(os.path.isfile(os.path.join(g8_geo_u1_u2_src, "src", "figures", "part1.tsx")))
         g8_phy_u1_src = os.path.join(ROOT, "8th-Phy-U1")
         self.assertTrue(os.path.isdir(g8_phy_u1_src))
         self.assertTrue(os.path.isfile(os.path.join(g8_phy_u1_src, "index.html")))
@@ -467,6 +476,7 @@ class RealBuiltSiteExclusion(unittest.TestCase):
             "grade-3-english-l1-to-l7",
             "grade-4-english-l1-to-l6",
             "grade-8-chem-l1-to-3",
+            "grade-8-geometry-u1-u2",
             "grade-8-physics-u1",
             "grade-5-arabic-u1-u2-u3-l1",
         ):
@@ -532,6 +542,7 @@ class RealBuiltSiteExclusion(unittest.TestCase):
             "4th-Eng-L1-6",
             "5th-Math-U1-U2-L1-3",
             "8th-Chem-L1-3",
+            "8th-Geo-U1-U2 (2)",
             "8th-Phy-U1",
             "5th-Arabic-U1U2U3L1",
             "5th-Arabic-U1L1",
