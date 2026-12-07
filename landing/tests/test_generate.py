@@ -659,6 +659,50 @@ class Grade5EnglishL1ToL4Index(Landing):
         self.assertNotIn("5th-English-Curriculum-L1-4", overrides)
 
 
+class Grade5EnglishCurrAndGramIndex(Landing):
+    """اختبار Grade 5 English Curr&Gram — الصف الخامس ← الفصل الأول ← الإنجليزية."""
+
+    FOLDER = "grade-5-english-curriculum-foundation"
+    TITLE = "Grade 5 English Curr&Gram"
+
+    def test_card_placement_title_and_fixed_added_date(self):
+        page = self.build([(self.FOLDER, "placeholder")])
+        self.assertEqual(self.exam_cards(page, 5, "s1", "english"), [self.FOLDER])
+        card = re.search(
+            r'<a class="exam-card\b[^>]*href="\./' + re.escape(self.FOLDER) + r'/".*?</a>',
+            page,
+            re.S,
+        ).group(0)
+        self.assertIn("Grade 5 English Curr&amp;Gram", card)
+        self.assertIn('data-added-at="07-12-2026"', card)
+        self.assertIn('class="exam-card__date" dir="ltr">07-12-2026<', card)
+        self.assertNotIn(self.FOLDER, self.exam_cards(page, 5, "s2", "english"))
+        for grade in range(1, 10):
+            if grade != 5:
+                self.assertNotIn(self.FOLDER, self.exam_cards(page, grade, "s1", "english"))
+
+    def test_override_is_complete_and_date_is_stable(self):
+        with open(os.path.join(ROOT, "landing", "exams.json"), "r", encoding="utf-8") as fh:
+            overrides = json.load(fh)["overrides"]
+        self.assertEqual(
+            overrides[self.FOLDER],
+            {
+                "grade": 5,
+                "semester": 1,
+                "subject": "english",
+                "title": self.TITLE,
+                "addedAt": "07-12-2026",
+            },
+        )
+
+    def test_source_folder_is_not_registered_as_an_exam(self):
+        page = self.build([(self.FOLDER, self.TITLE)])
+        self.assertNotIn("5th-english-curriculum-foundation", page)
+        with open(os.path.join(ROOT, "landing", "exams.json"), "r", encoding="utf-8") as fh:
+            overrides = json.load(fh)["overrides"]
+        self.assertNotIn("5th-english-curriculum-foundation", overrides)
+
+
 class Grade5EnglishExamIndex(Landing):
     """اختبار اللغة الإنجليزية للصف الخامس — المسار: الصف الخامس ← الفصل الأول ← الإنجليزية."""
 
