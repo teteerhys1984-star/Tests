@@ -122,6 +122,9 @@ EXCLUDED_SOURCE_DIRS = (
     # Source upload of Grade 5 English Grammar 1~~5 & 16~~18; published as
     # grade-5-english-grammar-1-to-5-and-16-to-18 instead (never built on its own).
     "5th-English-Grammar-1-7-16-17-18",
+    # Source upload of Grade 5 English Curr&Gram; published as
+    # grade-5-english-curriculum-foundation instead (never built on its own).
+    "5th-english-curriculum-foundation",
 )
 
 
@@ -327,6 +330,7 @@ class BuildExclusionLogic(unittest.TestCase):
         self.assertIn("grade-8-physics-u1", actual_exams)
         self.assertIn("grade-5-arabic-u1-u2-u3-l1", actual_exams)
         self.assertIn("grade-5-english-grammar-1-to-5-and-16-to-18", actual_exams)
+        self.assertIn("grade-5-english-curriculum-foundation", actual_exams)
         self.assertGreaterEqual(len(actual_exams), 36)
 
         ws = os.path.join(self.tmp, "ws-real-mirror")
