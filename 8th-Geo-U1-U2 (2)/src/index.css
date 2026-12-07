@@ -1,0 +1,244 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@theme {
+  --color-canvas: #f7f8fc;
+  --color-surface: #ffffff;
+  --color-ink: #20283a;
+  --color-soft: #778196;
+  --color-line: #e6eaf1;
+  --color-primary: #355c9a;
+  --color-primary-deep: #294a7d;
+  --color-secondary: #6d83b8;
+  --color-accent: #e5a85b;
+  --color-accent-deep: #c8873a;
+  --color-teal: #70aaa3;
+  --color-teal-deep: #4e8b83;
+  --color-ok: #4e8b62;
+  --color-bad: #b95c5c;
+
+  --font-display: "Alexandria", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans Arabic", "Alexandria", system-ui, sans-serif;
+
+  --shadow-card: 0 1px 2px rgba(32, 40, 58, 0.05), 0 8px 24px -12px rgba(53, 92, 154, 0.18);
+  --shadow-lift: 0 2px 4px rgba(32, 40, 58, 0.07), 0 18px 40px -16px rgba(53, 92, 154, 0.28);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-canvas text-ink font-body antialiased;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ---------- layered ambient background (engineering-paper feel) ---------- */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 88% -6%, rgba(109, 131, 184, 0.13), transparent 42%),
+    radial-gradient(circle at -8% 108%, rgba(112, 170, 163, 0.12), transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(229, 168, 91, 0.05), transparent 55%);
+}
+.ambient-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(53, 92, 154, 0.16) 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.28;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.15) 55%, rgba(0, 0, 0, 0.5));
+}
+.ambient-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(115deg, transparent 47.6%, rgba(53, 92, 154, 0.06) 47.9%, rgba(53, 92, 154, 0.06) 48.3%, transparent 48.6%),
+    linear-gradient(115deg, transparent 72.6%, rgba(112, 170, 163, 0.07) 72.9%, rgba(112, 170, 163, 0.07) 73.3%, transparent 73.6%),
+    linear-gradient(24deg, transparent 30.6%, rgba(229, 168, 91, 0.06) 30.9%, rgba(229, 168, 91, 0.06) 31.3%, transparent 31.6%);
+}
+
+/* ---------- math: always LTR, structurally isolated ---------- */
+.math-iso {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  vertical-align: baseline;
+  line-height: 1.4;
+}
+.math-iso .katex {
+  font-size: 1.06em;
+  white-space: normal;
+}
+.math-block {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: center;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.15rem 0;
+}
+.math-block .katex {
+  font-size: 1.15em;
+}
+
+/* ---------- SVG figure labels (KaTeX inside foreignObject) ---------- */
+.fig-math {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  direction: ltr;
+  unicode-bidi: isolate;
+  pointer-events: none;
+  color: var(--color-ink);
+  font-size: 15px;
+}
+.fig-math .katex {
+  font-size: 1em;
+}
+.fig-math.small {
+  font-size: 12.5px;
+}
+.fig-math.muted {
+  color: var(--color-soft);
+}
+.fig-math.accent {
+  color: var(--color-accent-deep);
+}
+.fig-math.teal {
+  color: var(--color-teal-deep);
+}
+
+/* ---------- animations ---------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes pop {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.4;
+  }
+  60% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(26px, -18px) rotate(1.2deg);
+  }
+}
+@keyframes slide-vec {
+  0%,
+  12% {
+    transform: translate(0, 0);
+  }
+  46%,
+  62% {
+    transform: translate(74px, -52px);
+  }
+  96%,
+  100% {
+    transform: translate(0, 0);
+  }
+}
+@keyframes dashflow {
+  to {
+    stroke-dashoffset: -240;
+  }
+}
+.anim-rise {
+  animation: rise 0.55s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+}
+.anim-pop {
+  animation: pop 0.35s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+}
+.anim-drift {
+  animation: drift 9s ease-in-out infinite;
+}
+.anim-vec {
+  animation: slide-vec 7s ease-in-out infinite;
+}
+.anim-dash {
+  stroke-dasharray: 7 7;
+  animation: dashflow 9s linear infinite;
+}
+
+.stagger > * {
+  animation: rise 0.5s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+}
+.stagger > *:nth-child(1) { animation-delay: 0.02s; }
+.stagger > *:nth-child(2) { animation-delay: 0.08s; }
+.stagger > *:nth-child(3) { animation-delay: 0.14s; }
+.stagger > *:nth-child(4) { animation-delay: 0.2s; }
+.stagger > *:nth-child(5) { animation-delay: 0.26s; }
+.stagger > *:nth-child(6) { animation-delay: 0.32s; }
+
+/* scoring ring */
+.ring-anim {
+  transition: stroke-dashoffset 1.4s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+/* ---------- scrollbars ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #ccd4e2;
+  border-radius: 8px;
+  border: 2px solid var(--color-canvas);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-secondary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ---------- print (teacher area) ---------- */
+@media print {
+  body {
+    background: #fff;
+  }
+  .ambient-bg,
+  .no-print {
+    display: none !important;
+  }
+  .print-block {
+    box-shadow: none !important;
+    border: 1px solid #ddd !important;
+    break-inside: avoid;
+  }
+  main {
+    max-width: 100% !important;
+  }
+}
