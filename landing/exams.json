@@ -285,6 +285,13 @@
       "subject": "arabic",
       "title": "Grade 5 Arabic U1 L1",
       "addedAt": "07-12-2026"
+    },
+    "grade-8-geometry-u1-u2": {
+      "grade": 8,
+      "semester": 1,
+      "subject": "math",
+      "title": "Grade 8 Geometry U1 & U2",
+      "addedAt": "07-12-2026"
     }
   }
 }

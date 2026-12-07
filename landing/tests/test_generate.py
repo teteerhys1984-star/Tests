@@ -394,6 +394,49 @@ class Grade7PhysicsL1ToL3Index(Landing):
         self.assertEqual(entry["addedAt"], "03-12-2026")
 
 
+class Grade8GeometryU1U2Index(Landing):
+    """اختبار هندسة الصف الثامن U1 & U2 — الصف الثامن ← الفصل الأول ← الرياضيات."""
+
+    FOLDER = "grade-8-geometry-u1-u2"
+    TITLE = "Grade 8 Geometry U1 & U2"
+    ESCAPED_TITLE = "Grade 8 Geometry U1 &amp; U2"
+
+    def test_card_placement_title_and_fixed_added_date(self):
+        page = self.build([(self.FOLDER, "placeholder")])
+        self.assertEqual(self.exam_cards(page, 8, "s1", "math"), [self.FOLDER])
+        card = re.search(
+            r'<a class="exam-card\b[^>]*href="\./' + re.escape(self.FOLDER) + r'/".*?</a>',
+            page,
+            re.S,
+        ).group(0)
+        self.assertIn(self.ESCAPED_TITLE, card)
+        self.assertIn('data-added-at="07-12-2026"', card)
+        self.assertIn('class="exam-card__date" dir="ltr">07-12-2026<', card)
+        self.assertNotIn(self.FOLDER, self.exam_cards(page, 8, "s2", "math"))
+        for grade in range(1, 10):
+            if grade != 8:
+                self.assertNotIn(self.FOLDER, self.exam_cards(page, grade, "s1", "math"))
+
+    def test_card_is_placed_by_the_repository_override(self):
+        """التصنيف يأتي من landing/exams.json (الصف الثامن / رياضيات / الفصل الأول)."""
+        with open(os.path.join(ROOT, "landing", "exams.json"), "r", encoding="utf-8") as fh:
+            overrides = json.load(fh)["overrides"]
+        self.assertIn(self.FOLDER, overrides)
+        entry = overrides[self.FOLDER]
+        self.assertEqual(entry["grade"], 8)
+        self.assertEqual(entry["subject"], "math")
+        self.assertEqual(entry["semester"], 1)
+        self.assertEqual(entry["title"], self.TITLE)
+        self.assertEqual(entry["addedAt"], "07-12-2026")
+
+    def test_source_folder_is_not_registered_as_an_exam(self):
+        with open(os.path.join(ROOT, "landing", "exams.json"), "r", encoding="utf-8") as fh:
+            overrides = json.load(fh)["overrides"]
+        self.assertNotIn("8th-Geo-U1-U2 (2)", overrides)
+        page = self.build([(self.FOLDER, "placeholder")])
+        self.assertNotIn("8th-Geo-U1-U2 (2)", page)
+
+
 class Grade8GeometryU1L2Index(Landing):
     """اختبار هندسة الصف الثامن U1 & L2 — الصف الثامن ← الفصل الأول ← الرياضيات."""
 
