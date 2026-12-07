@@ -278,6 +278,13 @@
       "subject": "english",
       "title": "Grade 5 English Curr&Gram",
       "addedAt": "07-12-2026"
+    },
+    "grade-5-arabic-u1-l1": {
+      "grade": 5,
+      "semester": 1,
+      "subject": "arabic",
+      "title": "Grade 5 Arabic U1 L1",
+      "addedAt": "07-12-2026"
     }
   }
 }
