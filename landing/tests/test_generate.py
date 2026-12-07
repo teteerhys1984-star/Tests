@@ -437,6 +437,43 @@ class Grade8GeometryU1U2Index(Landing):
         self.assertNotIn("8th-Geo-U1-U2 (2)", page)
 
 
+class Grade8AlgebraInteractiveIndex(Landing):
+    """النسخة التفاعلية المستقلة للجبر — الصف الثامن ← الفصل الأول ← الرياضيات."""
+
+    FOLDER = "grade-8-algebra-u1-u2-interactive"
+    TITLE = "Grade 8 Algebra U1 & U2"
+    ESCAPED_TITLE = "Grade 8 Algebra U1 &amp; U2"
+
+    def test_card_placement_title_and_fixed_added_date(self):
+        page = self.build([(self.FOLDER, "placeholder")])
+        self.assertEqual(self.exam_cards(page, 8, "s1", "math"), [self.FOLDER])
+        card = re.search(
+            r'<a class="exam-card\b[^>]*href="\./' + re.escape(self.FOLDER) + r'/".*?</a>',
+            page,
+            re.S,
+        ).group(0)
+        self.assertIn(self.ESCAPED_TITLE, card)
+        self.assertIn('data-added-at="07-12-2026"', card)
+        self.assertIn('class="exam-card__date" dir="ltr">07-12-2026<', card)
+        self.assertNotIn(self.FOLDER, self.exam_cards(page, 8, "s2", "math"))
+        for grade in range(1, 10):
+            if grade != 8:
+                self.assertNotIn(self.FOLDER, self.exam_cards(page, grade, "s1", "math"))
+
+    def test_unique_registration_keeps_existing_algebra_test_unchanged(self):
+        with open(os.path.join(ROOT, "landing", "exams.json"), "r", encoding="utf-8") as fh:
+            overrides = json.load(fh)["overrides"]
+        self.assertIn("grade-8-algebra-u1-u2", overrides)
+        self.assertIn(self.FOLDER, overrides)
+        entry = overrides[self.FOLDER]
+        self.assertEqual(entry["grade"], 8)
+        self.assertEqual(entry["semester"], 1)
+        self.assertEqual(entry["subject"], "math")
+        self.assertEqual(entry["title"], self.TITLE)
+        self.assertEqual(entry["addedAt"], "07-12-2026")
+        self.assertNotEqual(overrides["grade-8-algebra-u1-u2"]["title"], entry["title"])
+
+
 class Grade8GeometryU1L2Index(Landing):
     """اختبار هندسة الصف الثامن U1 & L2 — الصف الثامن ← الفصل الأول ← الرياضيات."""
 
