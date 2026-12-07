@@ -86,6 +86,8 @@ EXCLUDED_SOURCE_DIRS = (
     # Source upload of the Grade 7 Physics U1 L1-3 exam; published as
     # grade-7-physics-l1-to-l3 instead (never built on its own).
     "7th-Physics-U1-L1-3",
+    # Source upload of the Grade 8 Algebra U1-U2 interactive app; published separately.
+    "8th-Alg-U1-U2",
     # Source upload of the Grade 8 Algebra U1-U2(-U3) exam; published as
     # grade-8-algebra-u1-u2 instead (never built on its own).
     "8th-Algebra-U1-U2-U3",
@@ -334,6 +336,7 @@ class BuildExclusionLogic(unittest.TestCase):
         self.assertIn("grade-4-english-l1-to-l6", actual_exams)
         self.assertIn("grade-8-chem-l1-to-3", actual_exams)
         self.assertIn("grade-8-geometry-u1-u2", actual_exams)
+        self.assertIn("grade-8-algebra-u1-u2-interactive", actual_exams)
         self.assertIn("grade-8-physics-u1", actual_exams)
         self.assertIn("grade-5-arabic-u1-u2-u3-l1", actual_exams)
         self.assertIn("grade-5-english-grammar-1-to-5-and-16-to-18", actual_exams)
@@ -370,6 +373,10 @@ class BuildExclusionLogic(unittest.TestCase):
 
     def test_source_folders_remain_intact_and_unmodified(self):
         """يتأكد من عدم حذف مجلدات المصدر أو تلفيق ملفات صوتية داخلها."""
+        algebra_src = os.path.join(ROOT, "8th-Alg-U1-U2")
+        self.assertTrue(os.path.isdir(algebra_src))
+        self.assertTrue(os.path.isfile(os.path.join(algebra_src, "package.json")))
+        self.assertTrue(os.path.isfile(os.path.join(algebra_src, "src", "data", "questions.ts")))
         l3l4_src = os.path.join(ROOT, "English Curriculum Lessons 3&4")
         l1l2_src = os.path.join(ROOT, "English_L1L2 Test")
         self.assertTrue(os.path.isdir(l3l4_src))
@@ -477,6 +484,7 @@ class RealBuiltSiteExclusion(unittest.TestCase):
             "grade-4-english-l1-to-l6",
             "grade-8-chem-l1-to-3",
             "grade-8-geometry-u1-u2",
+            "grade-8-algebra-u1-u2-interactive",
             "grade-8-physics-u1",
             "grade-5-arabic-u1-u2-u3-l1",
         ):
