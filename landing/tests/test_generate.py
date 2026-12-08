@@ -1361,5 +1361,46 @@ class Grade5EnglishGrammar1To5And16To18Index(Landing):
         self.assertEqual(entry["addedAt"], "05-12-2026")
 
 
+class Grade5EnglishL1NewIndex(Landing):
+    """اختبار Grade 5 English L1 — الصف الخامس ← الفصل الأول ← الإنجليزية."""
+
+    FOLDER = "grade-5-english-l1-new"
+    TITLE = "Grade 5 English L1"
+    SOURCE = "5th-English-L1-new"
+
+    def test_card_placement_title_and_fixed_added_date(self):
+        page = self.build([(self.FOLDER, "placeholder")])
+        self.assertEqual(self.exam_cards(page, 5, "s1", "english"), [self.FOLDER])
+        card = re.search(
+            r'<a class="exam-card\b[^>]*href="\./' + re.escape(self.FOLDER) + r'/".*?</a>',
+            page,
+            re.S,
+        ).group(0)
+        self.assertIn("Grade 5 English L1", card)
+        self.assertIn('data-added-at="08-12-2026"', card)
+        self.assertIn('class="exam-card__date" dir="ltr">08-12-2026<', card)
+        self.assertNotIn(self.FOLDER, self.exam_cards(page, 5, "s2", "english"))
+        for grade in range(1, 10):
+            if grade != 5:
+                self.assertNotIn(self.FOLDER, self.exam_cards(page, grade, "s1", "english"))
+
+    def test_override_is_complete_and_source_folder_is_not_registered(self):
+        with open(os.path.join(ROOT, "landing", "exams.json"), "r", encoding="utf-8") as fh:
+            overrides = json.load(fh)["overrides"]
+        self.assertEqual(
+            overrides[self.FOLDER],
+            {
+                "grade": 5,
+                "semester": 1,
+                "subject": "english",
+                "title": self.TITLE,
+                "addedAt": "08-12-2026",
+            },
+        )
+        self.assertNotIn(self.SOURCE, overrides)
+        page = self.build([(self.FOLDER, self.TITLE)])
+        self.assertNotIn(self.SOURCE, page)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
