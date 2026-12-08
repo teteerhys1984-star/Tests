@@ -130,3 +130,28 @@ d1f1e0d62cb8d8d1e04c26e14de842d8a151f75812d81b046c65b5d1fe8e4b27  5th-English-L1
 0b36aa57a0dc37cbfe0ca68cadabcd5af19afd69540e2c1885a8f0b08e5e90b7  5th-English-L1-new/verify2.mjs
 18dd184b9091357fe23797ee047138e6af7663b59697ac45d6c3c219522db9fa  5th-English-L1-new/vite.config.ts
 ```
+
+## 7. دمج `main` الأخير وحلّ التعارضات (تحديث)
+
+بعد فتح طلب الدمج ظهرت تعارضات مع `origin/main` عند `1924eef` (دمج `#77`: اختبار
+`grade-5-arabic-u1l1-l2`). حُلّت التعارضات الثلاثة بدمج الطرفين لا باستبدال أحدهما:
+
+| الملف | طريقة الحل |
+| --- | --- |
+| `.github/workflows/deploy.yml` | قائمة استثناء واحدة تجمع اسمَي مجلدَي المصدر: `"5th-English-L1-new"|"5th-Arabic-new-U1-L1L2"` |
+| `landing/scripts/build-exams.sh` | القائمة نفسها حرفياً كما في `deploy.yml` |
+| `README.md` | أُبقيت فقرة الاختبار العربي (`#77`) وفقرة هذا الاختبار معًا قبل «التشغيل المحلي» |
+
+`landing/exams.json` و`landing/tests/test_build_exams.py` اندمجا تلقائيًا دون تعارض
+وكلاهما يحمل الآن مدخلَي الاختبارين.
+
+فحوصات ما بعد الدمج (نتائج فعلية):
+
+| الفحص | النتيجة |
+| --- | --- |
+| `bash -n landing/scripts/build-exams.sh` | ناجح |
+| `python3 landing/tests/test_build_exams.py` | ناجح: 6 اختبارات (1 تخطّي)، والاستثناءان معًا |
+| `python3 landing/tests/test_generate.py` | ناجح: 82 اختبارًا (7 تخطّي) |
+| `node landing/tests/gate.test.mjs` | ناجح: 10/10 |
+| `npm run typecheck` + `npm test` + `npm run build` لهذا الاختبار | ناجح: 11/11 اختبارًا، `dist/index.html` = 479.24 kB |
+| بناء الاختبار العربي `grade-5-arabic-u1l1-l2` + توليد فهرس يجمع الاختبارين معًا + `verify-site.py` | ناجح: `2 exam(s) across 1 grade(s)` و**200/200 فحصًا** |
