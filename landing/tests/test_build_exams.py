@@ -138,6 +138,9 @@ EXCLUDED_SOURCE_DIRS = (
     # Source upload of Grade 5 English Curr&Gram; published as
     # grade-5-english-curriculum-foundation instead (never built on its own).
     "5th-english-curriculum-foundation",
+    # Source upload of the Grade 5 English L1 exam; published as
+    # grade-5-english-l1-new instead (never built on its own).
+    "5th-English-L1-new",
 )
 
 
