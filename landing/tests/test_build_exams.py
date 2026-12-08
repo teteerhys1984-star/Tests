@@ -141,6 +141,9 @@ EXCLUDED_SOURCE_DIRS = (
     # Source upload of the Grade 5 English L1 exam; published as
     # grade-5-english-l1-new instead (never built on its own).
     "5th-English-L1-new",
+    # Source upload of the Grade 8 Chemistry L1-3 app; published as
+    # grade-8-chemistry-l1-3 instead (never built on its own).
+    "8th-Chemistry-L1-3",
 )
 
 
@@ -343,6 +346,7 @@ class BuildExclusionLogic(unittest.TestCase):
         self.assertIn("grade-3-english-l1-to-l7", actual_exams)
         self.assertIn("grade-4-english-l1-to-l6", actual_exams)
         self.assertIn("grade-8-chem-l1-to-3", actual_exams)
+        self.assertIn("grade-8-chemistry-l1-3", actual_exams)
         self.assertIn("grade-8-geometry-u1-u2", actual_exams)
         self.assertIn("grade-8-algebra-u1-u2-interactive", actual_exams)
         self.assertIn("grade-8-physics-u1", actual_exams)
@@ -491,6 +495,7 @@ class RealBuiltSiteExclusion(unittest.TestCase):
             "grade-3-english-l1-to-l7",
             "grade-4-english-l1-to-l6",
             "grade-8-chem-l1-to-3",
+            "grade-8-chemistry-l1-3",
             "grade-8-geometry-u1-u2",
             "grade-8-algebra-u1-u2-interactive",
             "grade-8-physics-u1",
@@ -532,6 +537,7 @@ class RealBuiltSiteExclusion(unittest.TestCase):
         self.assertIn("Interactive Grade 8 English Exam L1-3 A", page)
         self.assertIn("Interactive Grade 8 English Exam L1-3 B", page)
         self.assertIn("Chemistry U1 L3 Test", page)
+        self.assertIn("Grade 8 ChemistryL1-3", page)
         self.assertIn("Grade 5 English Grammar Test Lesson 1-5 &amp; 18", page)
         for forbidden_href in (
             "English Curriculum Lessons 3&4",

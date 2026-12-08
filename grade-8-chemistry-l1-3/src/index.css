@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f5f7fb;
+  --color-paper2: #eaf0f7;
+  --color-surface: #ffffff;
+  --color-navy: #24476a;
+  --color-navy-deep: #18334c;
+  --color-blue: #3e83b8;
+  --color-teal: #43a6a0;
+  --color-gold: #e4a64a;
+  --color-ink: #202b3c;
+  --color-muted: #68778a;
+  --color-line: #dce4ed;
+
+  --font-display: "Readex Pro", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans Arabic", "Readex Pro", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-paper);
+    background-image:
+      linear-gradient(to right, rgba(36, 71, 106, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(36, 71, 106, 0.05) 1px, transparent 1px),
+      linear-gradient(to right, rgba(36, 71, 106, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(36, 71, 106, 0.035) 1px, transparent 1px);
+    background-size:
+      96px 96px,
+      96px 96px,
+      12px 12px,
+      12px 12px;
+    font-size: 15px;
+    line-height: 1.85;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    line-height: 1.35;
+    margin: 0;
+  }
+
+  ::selection {
+    background: rgba(67, 166, 160, 0.25);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+/* ── scientific typesetting ─────────────────────────────── */
+.tex-text {
+  unicode-bidi: isolate;
+}
+
+.chem-tex {
+  display: inline-block;
+  direction: ltr;
+  unicode-bidi: isolate;
+  line-height: 1.35;
+}
+
+.chem-tex .katex {
+  font-size: 1.06em;
+  white-space: nowrap;
+}
+
+.chem-tex-block .katex-display {
+  margin: 0;
+}
+
+.chem-tex-block {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.35rem 0;
+}
+
+/* ── shared surfaces ────────────────────────────────────── */
+.panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+}
+
+.hairline {
+  border-top: 1px solid var(--color-line);
+}
+
+.numeral {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  letter-spacing: -0.02em;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── motion ─────────────────────────────────────────────── */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rise {
+  animation: rise 0.32s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-rev {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.orbit-1 {
+  animation: spin-slow 26s linear infinite;
+  transform-origin: center;
+}
+.orbit-2 {
+  animation: spin-rev 38s linear infinite;
+  transform-origin: center;
+}
+.orbit-3 {
+  animation: spin-slow 54s linear infinite;
+  transform-origin: center;
+}
+.core-pulse {
+  animation: pulse-dot 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ── print ──────────────────────────────────────────────── */
+@media print {
+  body {
+    background: #fff;
+    font-size: 12px;
+  }
+  header {
+    background: #fff !important;
+    border-bottom: 2px solid #24476a;
+  }
+  header img {
+    display: none !important;
+  }
+  header *,
+  header {
+    color: #202b3c !important;
+  }
+  header * {
+    background-color: transparent !important;
+    border-color: #dce4ed !important;
+    box-shadow: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .panel {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+}
+
+.print-only {
+  display: none;
+}
