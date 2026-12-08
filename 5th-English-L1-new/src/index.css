@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #fff8fc;
+  --color-lilac: #f8f1ff;
+  --color-card: #ffffff;
+  --color-pink: #e9a8c7;
+  --color-pink-deep: #d47fa8;
+  --color-purple: #b9a6e8;
+  --color-purple-deep: #8f79d1;
+  --color-mint: #a8dccb;
+  --color-mint-deep: #6fbfa9;
+  --color-butter: #f6d98b;
+  --color-ink: #493d55;
+  --color-ink-soft: #887a91;
+  --color-line: #f0e5f0;
+
+  --font-display: "Fredoka", "Tajawal", ui-rounded, system-ui, sans-serif;
+  --font-body: "Nunito", "Tajawal", system-ui, sans-serif;
+  --font-arabic: "Tajawal", "Nunito", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: #fff8fc;
+    color: #493d55;
+    font-family: var(--font-body);
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* dotted sticker-sheet paper */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: radial-gradient(#f2e3f2 1px, transparent 1px);
+    background-size: 26px 26px;
+    opacity: 0.75;
+  }
+
+  :focus-visible {
+    outline: 3px solid #b9a6e8;
+    outline-offset: 3px;
+  }
+
+  input,
+  button,
+  textarea {
+    font-family: inherit;
+  }
+}
+
+@layer utilities {
+  .paper-card {
+    background: #ffffff;
+    border: 1px solid #f0e5f0;
+    box-shadow: 0 10px 24px -20px rgba(73, 61, 85, 0.45);
+  }
+
+  .tape {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    width: 132px;
+    height: 28px;
+    transform: translateX(-50%) rotate(-1.6deg);
+    background: repeating-linear-gradient(
+      90deg,
+      rgba(233, 168, 199, 0.55) 0 14px,
+      rgba(185, 166, 232, 0.5) 14px 28px
+    );
+    border-radius: 3px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+
+  .ltr {
+    direction: ltr;
+    text-align: left;
+    unicode-bidi: isolate;
+  }
+
+  .rise {
+    animation: rise 0.42s cubic-bezier(0.22, 0.9, 0.3, 1) both;
+  }
+
+  .pop {
+    animation: pop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.floaty {
+  animation: floaty 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@media print {
+  body::before {
+    display: none;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  body {
+    background: #fff;
+  }
+  .paper-card {
+    box-shadow: none;
+    border-color: #d9d9d9;
+    break-inside: avoid;
+  }
+}
