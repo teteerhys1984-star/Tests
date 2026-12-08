@@ -23,6 +23,7 @@ DEPLOY_YML = os.path.join(ROOT, ".github", "workflows", "deploy.yml")
 BUILD_EXAMS_SH = os.path.join(ROOT, "landing", "scripts", "build-exams.sh")
 
 EXCLUDED_SOURCE_DIRS = (
+    "8th-English-Curr&Gram",
     "7th-Math-U1-U2-U3",
     "grade-5-math-test-U1-U2L1&2",
     # Already excluded by both build scripts before this exam was added.

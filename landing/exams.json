@@ -299,6 +299,13 @@
       "subject": "math",
       "title": "Grade 8 Algebra U1 & U2",
       "addedAt": "07-12-2026"
+    },
+    "grade-8-english-curriculum-grammar": {
+      "grade": 8,
+      "semester": 1,
+      "subject": "english",
+      "title": "Grade 8 English Curriculum & Grammar",
+      "addedAt": "08-12-2026"
     }
   }
 }
