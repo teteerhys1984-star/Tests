@@ -133,6 +133,39 @@ class Grade8ChemL1To3Index(Landing):
         self.assertEqual(entry["addedAt"], "04-12-2026")
 
 
+class Grade8ChemistryL1To3NewIndex(Landing):
+    """اختبار كيمياء الصف الثامن L1-3 (النسخة المستقلة الجديدة)."""
+
+    FOLDER = "grade-8-chemistry-l1-3"
+    TITLE = "Grade 8 ChemistryL1-3"
+
+    def test_card_placement_title_and_fixed_added_date(self):
+        page = self.build([(self.FOLDER, "placeholder")])
+        self.assertIn(self.FOLDER, self.exam_cards(page, 8, "s1", "chemistry"))
+        card = re.search(
+            r'<a class="exam-card\b[^>]*href="\./' + re.escape(self.FOLDER) + r'/".*?</a>',
+            page,
+            re.S,
+        ).group(0)
+        self.assertIn(self.TITLE, card)
+        self.assertIn('data-added-at="08-12-2026"', card)
+
+    def test_card_is_placed_by_the_repository_override(self):
+        with open(os.path.join(ROOT, "landing", "exams.json"), "r", encoding="utf-8") as fh:
+            overrides = json.load(fh)["overrides"]
+        entry = overrides[self.FOLDER]
+        self.assertEqual(entry["grade"], 8)
+        self.assertEqual(entry["subject"], "chemistry")
+        self.assertEqual(entry["semester"], 1)
+        self.assertEqual(entry["title"], self.TITLE)
+        self.assertEqual(entry["addedAt"], "08-12-2026")
+
+    def test_source_folder_is_not_registered_as_an_exam(self):
+        with open(os.path.join(ROOT, "landing", "exams.json"), "r", encoding="utf-8") as fh:
+            overrides = json.load(fh)["overrides"]
+        self.assertNotIn("8th-Chemistry-L1-3", overrides)
+
+
 class Grade8PhysicsU1Index(Landing):
     """اختبار فيزياء الصف الثامن U1 — الصف الثامن ← الفصل الأول ← الفيزياء."""
 

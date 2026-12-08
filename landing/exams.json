@@ -320,6 +320,13 @@
       "subject": "english",
       "title": "Grade 5 English L1",
       "addedAt": "08-12-2026"
+    },
+    "grade-8-chemistry-l1-3": {
+      "grade": 8,
+      "semester": 1,
+      "subject": "chemistry",
+      "title": "Grade 8 ChemistryL1-3",
+      "addedAt": "08-12-2026"
     }
   }
 }
