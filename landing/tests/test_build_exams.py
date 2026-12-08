@@ -125,6 +125,10 @@ EXCLUDED_SOURCE_DIRS = (
     # Source upload of the Grade 5 Arabic U1 L1 exam («السمكة الذهبية»)؛
     # published as grade-5-arabic-u1-l1 instead (never built on its own).
     "5th-Arabic-U1L1",
+    # Source upload of the Grade 5 Arabic U1 L1&L2 exam («السمكة الذهبية» و
+    # «بالرأي والرأي الآخر»)؛ published as grade-5-arabic-u1l1-l2 instead
+    # (never built on its own).
+    "5th-Arabic-new-U1-L1L2",
     # Source upload of Grade 5 English L1-4; published as
     # grade-5-english-curriculum-l1-4 instead (never built on its own).
     "5th-English-Curriculum-L1-4",
@@ -555,6 +559,7 @@ class RealBuiltSiteExclusion(unittest.TestCase):
             "8th-Phy-U1",
             "5th-Arabic-U1U2U3L1",
             "5th-Arabic-U1L1",
+            "5th-Arabic-new-U1-L1L2",
         ):
             self.assertNotIn(forbidden_href, hrefs)
 

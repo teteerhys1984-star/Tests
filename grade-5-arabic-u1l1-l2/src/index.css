@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #fff8fc;
+  --color-lilac: #f8f1ff;
+  --color-card: #ffffff;
+  --color-rose: #e9a8c7;
+  --color-rosedeep: #cf7ba6;
+  --color-violet: #b9a6e8;
+  --color-violetdeep: #8a72d3;
+  --color-mint: #a8dccb;
+  --color-mintdeep: #4fae93;
+  --color-butter: #f6d98b;
+  --color-ink: #493d55;
+  --color-ink2: #887a91;
+  --color-edge: #f0e5f0;
+
+  --font-display: "Baloo Bhaijaan 2", "Tajawal", "Segoe UI", Tahoma, sans-serif;
+  --font-body: "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-arabic: "Amiri", "Tajawal", "Segoe UI", Tahoma, serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    background-color: #fff8fc;
+    color: #493d55;
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  button {
+    font-family: inherit;
+  }
+  input,
+  textarea {
+    font-family: inherit;
+    color: inherit;
+  }
+  input:focus-visible,
+  textarea:focus-visible,
+  button:focus-visible,
+  a:focus-visible {
+    outline: 3px solid #b9a6e8;
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: #f6d98b;
+    color: #493d55;
+  }
+}
+
+/* ---- paper surface: a faint dot grid, like squared exercise paper ---- */
+.paper-grid {
+  background-image: radial-gradient(#f0e5f0 1.1px, transparent 1.1px);
+  background-size: 24px 24px;
+  background-position: 12px 12px;
+}
+.paper-rule {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 33px,
+    #f6ecf4 33px,
+    #f6ecf4 34px
+  );
+}
+
+/* ---- printed offset instead of heavy blur shadows ---- */
+.sheet {
+  box-shadow: 0 3px 0 0 #f0e5f0, 0 4px 14px -8px rgba(73, 61, 85, 0.28);
+}
+.tab-cut {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+
+/* ---- motion ---- */
+@keyframes qIn {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.anim-q {
+  animation: qIn 0.34s cubic-bezier(0.22, 0.7, 0.3, 1) both;
+}
+@keyframes popIn {
+  0% {
+    transform: scale(0.55);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.anim-pop {
+  animation: popIn 0.4s ease-out both;
+}
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: translateY(16px) rotate(-0.35deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.anim-unfold {
+  animation: unfold 0.5s cubic-bezier(0.22, 0.7, 0.3, 1) both;
+}
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(1.5deg);
+  }
+}
+.anim-float {
+  animation: floaty 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---- isolated LTR runs (digits, phone, latin option letters) ---- */
+.ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- answer lines that look drawn on paper ---- */
+.write-line {
+  background-image: linear-gradient(to left, #efd9e7 0, #efd9e7 100%);
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 100% 2px;
+}
+.write-line:focus {
+  background-image: linear-gradient(to left, #b9a6e8 0, #b9a6e8 100%);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+  }
+  .sheet {
+    box-shadow: none !important;
+    border-color: #d8cfe0 !important;
+  }
+  .print-plain {
+    box-shadow: none !important;
+  }
+  @page {
+    margin: 14mm;
+  }
+}
