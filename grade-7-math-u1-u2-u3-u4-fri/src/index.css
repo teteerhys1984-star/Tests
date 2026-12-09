@@ -1,0 +1,77 @@
+@import "tailwindcss";
+@import "@fontsource/cairo/400.css";
+@import "@fontsource/cairo/600.css";
+@import "@fontsource/cairo/700.css";
+@import "@fontsource/cairo/800.css";
+@import "katex/dist/katex.min.css";
+
+@theme {
+  --font-sans: "Cairo", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  font-family: "Cairo", ui-sans-serif, system-ui, sans-serif;
+  color: #302d40;
+  background: #f8f7fc;
+  font-synthesis: none;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #f8f7fc;
+}
+
+button, input {
+  font: inherit;
+}
+
+.math-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  max-width: 100%;
+}
+
+.katex {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-size: 1.04em;
+}
+
+.katex-display {
+  direction: ltr;
+  unicode-bidi: isolate;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 0;
+}
+
+::selection {
+  background: #e5b4c9;
+  color: #302d40;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  body {
+    background: #fff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  section, article, tr {
+    break-inside: avoid;
+  }
+  .shadow-sm, .shadow-xl, .shadow-lg {
+    box-shadow: none !important;
+  }
+}

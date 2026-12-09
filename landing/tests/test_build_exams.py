@@ -150,6 +150,9 @@ EXCLUDED_SOURCE_DIRS = (
     # Source upload for Grade 7 Physics U1 L1-4-FRI; published separately as
     # grade-7-physics-u1-l1-4-fri (never built on its own).
     "7th-Physics-U1-L1-4",
+    # Source upload for Grade 7 Math U1U2U3U4-FRI; published separately as
+    # grade-7-math-u1-u2-u3-u4-fri (never built on its own).
+    "7th-Math-U1U2U3U4-FRI",
 )
 
 
@@ -467,6 +470,15 @@ class BuildExclusionLogic(unittest.TestCase):
         published_src = os.path.join(ROOT, "grade-5-arabic-u1-u2-u3-l1")
         self.assertTrue(os.path.isfile(os.path.join(published_src, "src", "exam", "questions.ts")))
         self.assertTrue(os.path.isfile(os.path.join(published_src, "src", "config.ts")))
+        g7_math_fri_src = os.path.join(ROOT, "7th-Math-U1U2U3U4-FRI")
+        self.assertTrue(os.path.isdir(g7_math_fri_src))
+        self.assertTrue(os.path.isfile(os.path.join(g7_math_fri_src, "package.json")))
+        self.assertTrue(os.path.isfile(os.path.join(g7_math_fri_src, "src", "data", "questions.ts")))
+        self.assertTrue(os.path.isfile(os.path.join(g7_math_fri_src, "src", "components", "figures", "index.tsx")))
+        self.assertTrue(os.path.isdir(os.path.join(g7_math_fri_src, "qa-screens")))
+        published_math_fri = os.path.join(ROOT, "grade-7-math-u1-u2-u3-u4-fri")
+        self.assertTrue(os.path.isfile(os.path.join(published_math_fri, "src", "data", "questions.ts")))
+        self.assertTrue(os.path.isfile(os.path.join(published_math_fri, "src", "config.ts")))
 
 
 class RealBuiltSiteExclusion(unittest.TestCase):
@@ -576,6 +588,8 @@ class RealBuiltSiteExclusion(unittest.TestCase):
             "5th-Arabic-U1U2U3L1",
             "5th-Arabic-U1L1",
             "5th-Arabic-new-U1-L1L2",
+            "7th-Physics-U1-L1-4",
+            "7th-Math-U1U2U3U4-FRI",
         ):
             self.assertNotIn(forbidden_href, hrefs)
 

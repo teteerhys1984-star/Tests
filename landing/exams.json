@@ -355,6 +355,13 @@
       "subject": "physics",
       "title": "Grade 7 Physics U1 L1-4-FRI",
       "addedAt": "09-12-2026"
+    },
+    "grade-7-math-u1-u2-u3-u4-fri": {
+      "grade": 7,
+      "semester": 1,
+      "subject": "math",
+      "title": "Grade 7 Math U1U2U3U4-FRI",
+      "addedAt": "09-12-2026"
     }
   }
 }
