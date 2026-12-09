@@ -147,6 +147,9 @@ EXCLUDED_SOURCE_DIRS = (
     "8th-Chemistry-L1-3",
     # Source upload for Grade 8 Chemistry L1-3-FRI; published separately.
     "8th-Chem-L1-3-FRI",
+    # Source upload for Grade 7 Physics U1 L1-4-FRI; published separately as
+    # grade-7-physics-u1-l1-4-fri (never built on its own).
+    "7th-Physics-U1-L1-4",
 )
 
 

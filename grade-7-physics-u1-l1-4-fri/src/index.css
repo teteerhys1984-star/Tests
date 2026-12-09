@@ -1,0 +1,181 @@
+@import "tailwindcss";
+@import "./assets/katex.css";
+
+/* ───────────────────────────────────────────────
+   اختبار الفيزياء — الصف السابع
+   لوحة الألوان: ورق دفتر مختبر + حبر بنفسجي
+   ─────────────────────────────────────────────── */
+@theme {
+  --color-paper: #f8f7fc;
+  --color-paper-2: #f0ecf8;
+  --color-surface: #ffffff;
+  --color-violet: #7664a8;
+  --color-violet-deep: #5b4b86;
+  --color-violet-soft: #b6a8d8;
+  --color-rose: #e5b4c9;
+  --color-mint: #8fc8c1;
+  --color-gold: #d8b66f;
+  --color-ink: #302d40;
+  --color-ink-soft: #777286;
+  --color-line: #e5e0ee;
+
+  --font-display: "Readex Pro", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans Arabic", "Readex Pro", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-feature-settings: "tnum" off;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  button {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-violet);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+@utility math {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+@utility math-block {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 0.25rem;
+}
+
+.math-block::-webkit-scrollbar {
+  display: none;
+}
+
+@utility ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+/* ورقة الدفتر: شبكة مليمترية دقيقة + شبكة كبيرة */
+@utility graph-paper {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to right, rgba(118, 100, 168, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(118, 100, 168, 0.055) 1px, transparent 1px),
+    linear-gradient(to right, rgba(118, 100, 168, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(118, 100, 168, 0.1) 1px, transparent 1px);
+  background-size:
+    9px 9px,
+    9px 9px,
+    45px 45px,
+    45px 45px;
+}
+
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+@utility rule-dots {
+  background-image: radial-gradient(circle, var(--color-violet-soft) 1px, transparent 1px);
+  background-size: 10px 10px;
+}
+
+@keyframes settle-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ink-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.settle {
+  animation: settle-in 260ms cubic-bezier(0.22, 0.68, 0.35, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settle {
+    animation: none !important;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── الطباعة: الاختبار والمفتاح والتقرير ── */
+@media print {
+  body {
+    background: #fff;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-sheet {
+    box-shadow: none !important;
+    border-color: #999 !important;
+    break-inside: avoid;
+  }
+}
+
+/* تمرير أنيق داخل لوحات المعلم */
+.thin-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-violet-soft);
+  border-radius: 99px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
