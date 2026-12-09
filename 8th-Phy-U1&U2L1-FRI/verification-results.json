@@ -1,0 +1,26 @@
+{
+  "generatedBy": "tests/report.mjs",
+  "suites": [
+    {
+      "file": "acceptance.test.mjs",
+      "code": 0,
+      "passed": 88,
+      "total": 88,
+      "failures": []
+    },
+    {
+      "file": "calc-verify.mjs",
+      "code": 0,
+      "passed": 59,
+      "total": 59,
+      "failures": []
+    },
+    {
+      "file": "browser-qa.mjs",
+      "code": 0,
+      "passed": 51,
+      "total": 51,
+      "failures": []
+    }
+  ]
+}

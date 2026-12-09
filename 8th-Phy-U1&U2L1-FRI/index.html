@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>اختبار الفيزياء التفاعلي — الصف الثامن</title>
+<meta name="description" content="اختبار فيزياء تفاعلي للصف الثامن: اختيار من متعدد، مع منطقة معلم مستقلة." />
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="./assets/katex/katex.min.css" />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">انتقل إلى المحتوى</a>
+
+  <div class="app-shell">
+    <!-- ============================ Student area ============================ -->
+    <main id="main" class="app-main">
+
+      <!-- Start screen -->
+      <section class="screen" id="screen-start" data-screen="start">
+        <header class="hero">
+          <div class="hero-topline">
+            <span class="hero-chip">الصف الثامن</span>
+            <span class="hero-chip hero-chip-quiet">اختيار من متعدد</span>
+          </div>
+          <h1>اختبار الفيزياء التفاعلي</h1>
+          <p class="hero-lead">عشرة أسئلة، لكل سؤال أربعة خيارات وإجابة صحيحة واحدة. لا يوجد مؤقت، وتُحفظ إجاباتك تلقائياً في هذا المتصفح.</p>
+          <ul class="hero-facts">
+            <li><strong>10</strong> أسئلة</li>
+            <li><strong>100</strong> علامة</li>
+            <li><strong>10</strong> علامات لكل سؤال</li>
+          </ul>
+        </header>
+
+        <form class="start-card" id="start-form" novalidate>
+          <label class="field-label" for="student-name">اسم الطالب</label>
+          <input class="field-input" id="student-name" name="studentName" type="text" autocomplete="name" required maxlength="60" placeholder="اكتب اسمك الكامل" />
+          <p class="field-error" id="name-error" role="alert" hidden>لا يبدأ الاختبار قبل إدخال الاسم.</p>
+          <button class="btn btn-primary btn-block" type="submit" id="start-btn">ابدأ الاختبار</button>
+          <p class="start-note" id="resume-note" hidden></p>
+        </form>
+
+        <footer class="contact-bar" data-contact-bar></footer>
+      </section>
+
+      <!-- Exam screen -->
+      <section class="screen" id="screen-exam" data-screen="exam" hidden>
+        <header class="exam-bar">
+          <div class="exam-bar-info">
+            <span class="exam-bar-name" id="exam-student-name"></span>
+            <span class="exam-bar-progress" id="exam-progress-text"></span>
+          </div>
+          <div class="exam-bar-actions">
+            <button class="icon-btn" type="button" id="sound-toggle" aria-pressed="true" title="كتم الأصوات">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-sound-on"><path d="M4 9h3l4-3.5v13L7 15H4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-sound-off" hidden><path d="M4 9h3l4-3.5v13L7 15H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <span class="sr-only">كتم الصوت</span>
+            </button>
+            <button class="btn btn-ghost btn-small" type="button" id="restart-btn">بدء محاولة جديدة</button>
+          </div>
+        </header>
+
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+
+        <div class="exam-layout">
+          <div class="question-panel">
+            <article class="question-card" id="question-card" aria-live="polite"></article>
+
+            <div class="exam-nav">
+              <button class="btn btn-ghost" type="button" id="prev-btn">السؤال السابق</button>
+              <button class="btn btn-primary" type="button" id="next-btn">السؤال التالي</button>
+              <button class="btn btn-accent" type="button" id="submit-btn">تسليم الاختبار</button>
+            </div>
+          </div>
+
+          <aside class="navigator" aria-label="حالة الأسئلة">
+            <h2 class="navigator-title">الأسئلة</h2>
+            <div class="navigator-grid" id="navigator-grid"></div>
+            <div class="navigator-legend">
+              <span><i class="dot dot-answered"></i>مجاب</span>
+              <span><i class="dot dot-unanswered"></i>غير مجاب</span>
+            </div>
+          </aside>
+        </div>
+
+        <footer class="contact-bar" data-contact-bar></footer>
+      </section>
+
+      <!-- Results screen -->
+      <section class="screen" id="screen-results" data-screen="results" hidden>
+        <header class="result-hero">
+          <p class="result-kicker">النتيجة النهائية</p>
+          <h1 class="result-name" id="result-name"></h1>
+          <div class="result-score">
+            <span class="result-mark" id="result-mark"></span>
+            <span class="result-out">/ 100</span>
+          </div>
+          <p class="result-percent" id="result-percent"></p>
+        </header>
+
+        <div class="result-stats" id="result-stats"></div>
+
+        <div class="result-actions">
+          <button class="btn btn-primary" type="button" id="download-txt">تنزيل التقرير <span dir="ltr" style="unicode-bidi:isolate">(TXT)</span></button>
+          <button class="btn btn-ghost" type="button" id="review-btn">مراجعة الأسئلة والحلول</button>
+          <button class="btn btn-ghost" type="button" id="new-attempt-btn">محاولة جديدة</button>
+        </div>
+
+        <section class="review" id="review" hidden></section>
+
+        <footer class="contact-bar" data-contact-bar></footer>
+      </section>
+    </main>
+
+    <!-- ============================ Teacher area ============================ -->
+    <button class="teacher-fab" type="button" id="teacher-fab" title="منطقة المعلم" aria-label="منطقة المعلم">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5 12 12l9-4.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M6 10v4.5c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V10" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+    </button>
+
+    <div class="modal" id="teacher-modal" hidden>
+      <div class="modal-backdrop" data-close-teacher></div>
+      <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="teacher-title">
+        <div class="modal-head">
+          <h2 id="teacher-title">منطقة المعلم</h2>
+          <button class="icon-btn" type="button" data-close-teacher aria-label="إغلاق">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+
+        <form class="teacher-login" id="teacher-login" novalidate>
+          <label class="field-label" for="teacher-password">كلمة المرور</label>
+          <input class="field-input" id="teacher-password" type="password" autocomplete="current-password" required />
+          <p class="field-error" id="teacher-error" role="alert" hidden></p>
+          <button class="btn btn-primary btn-block" type="submit">دخول</button>
+          <p class="teacher-hint">تنبيه: كلمة المرور حاجز واجهة في هذه الصفحة المحلية، وليست حماية خادمية مشفّرة.</p>
+        </form>
+
+        <div class="teacher-area" id="teacher-area" hidden>
+          <nav class="teacher-tabs" role="tablist">
+            <button class="teacher-tab is-active" type="button" role="tab" data-teacher-tab="questions" aria-selected="true">الأسئلة والحلول</button>
+            <button class="teacher-tab" type="button" role="tab" data-teacher-tab="attempts" aria-selected="false">محاولات الطلاب</button>
+          </nav>
+          <div class="teacher-toolbar">
+            <button class="btn btn-ghost btn-small" type="button" id="teacher-print">طباعة</button>
+            <button class="btn btn-ghost btn-small" type="button" id="teacher-clear">حذف محاولات هذه الصفحة</button>
+            <button class="btn btn-ghost btn-small" type="button" id="teacher-logout">خروج</button>
+          </div>
+          <div class="teacher-panel" id="teacher-questions" role="tabpanel"></div>
+          <div class="teacher-panel" id="teacher-attempts" role="tabpanel" hidden></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
