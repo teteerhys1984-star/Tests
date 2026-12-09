@@ -341,6 +341,13 @@
       "subject": "math",
       "title": "Grade 8 Algebra U1&U2-Norm",
       "addedAt": "09-12-2026"
+    },
+    "grade-8-chemistry-l1-3-fri": {
+      "grade": 8,
+      "semester": 1,
+      "subject": "chemistry",
+      "title": "Grade 8 Chemistry L1-3-FRI",
+      "addedAt": "09-12-2026"
     }
   }
 }
