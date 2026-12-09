@@ -334,6 +334,13 @@
       "subject": "physics",
       "title": "Grade 8 Physics U1&U2-L1-FRI",
       "addedAt": "09-12-2026"
+    },
+    "grade-8-algebra-u1-u2-norm": {
+      "grade": 8,
+      "semester": 1,
+      "subject": "math",
+      "title": "Grade 8 Algebra U1&U2-Norm",
+      "addedAt": "09-12-2026"
     }
   }
 }
