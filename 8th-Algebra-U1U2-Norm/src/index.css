@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #f7f8fc;
+  --color-canvas-2: #eef2f8;
+  --color-card: #ffffff;
+  --color-primary: #355c9a;
+  --color-primary-deep: #2a4a7d;
+  --color-primary-soft: #e8eef7;
+  --color-secondary: #6d83b8;
+  --color-accent: #e5a85b;
+  --color-accent-deep: #c98d3f;
+  --color-accent-soft: #faf1e3;
+  --color-teal: #70aaa3;
+  --color-teal-deep: #578d86;
+  --color-teal-soft: #eaf3f2;
+  --color-ink: #20283a;
+  --color-muted: #778196;
+  --color-line: #e6eaf1;
+  --color-wrong: #c0655f;
+  --color-wrong-soft: #f9eceb;
+
+  --font-display: "Changa", "IBM Plex Sans Arabic", sans-serif;
+  --font-body: "IBM Plex Sans Arabic", "Changa", sans-serif;
+
+  --shadow-card: 0 1px 2px rgba(32, 40, 58, 0.05), 0 6px 20px rgba(53, 92, 154, 0.07);
+  --shadow-pop: 0 2px 4px rgba(32, 40, 58, 0.07), 0 14px 34px rgba(53, 92, 154, 0.13);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ===== KaTeX tuning ===== */
+.katex {
+  font-size: 1.09em;
+  line-height: 1.2;
+}
+.katex-display {
+  margin: 0.55em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.15em 0;
+}
+.math-slot {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  vertical-align: middle;
+  padding-inline: 0.15em;
+}
+
+/* ===== Motion ===== */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.anim-rise {
+  animation: rise 0.45s cubic-bezier(0.22, 0.9, 0.35, 1) both;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.anim-pop {
+  animation: pop 0.32s ease-out both;
+}
+@keyframes shake {
+  10%, 90% { transform: translateX(-1px); }
+  20%, 80% { transform: translateX(2px); }
+  30%, 50%, 70% { transform: translateX(-3px); }
+  40%, 60% { transform: translateX(3px); }
+}
+.anim-shake {
+  animation: shake 0.45s both;
+}
+@keyframes floaty {
+  0%, 100% { transform: translateY(0) rotate(var(--rot, 0deg)); }
+  50% { transform: translateY(-12px) rotate(var(--rot, 0deg)); }
+}
+.anim-floaty {
+  animation: floaty 7s ease-in-out infinite;
+}
+
+/* ===== Form bits ===== */
+input::placeholder {
+  color: #a8b0c2;
+}
+.num-input {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* ===== Print ===== */
+@media print {
+  body {
+    background: #fff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-card {
+    box-shadow: none !important;
+    border: 1px solid #d4d9e3 !important;
+    break-inside: avoid;
+  }
+  main {
+    padding-bottom: 0 !important;
+  }
+  .printing-exam .key-only,
+  .printing-exam .attempts-only {
+    display: none !important;
+  }
+  .printing-key .exam-only,
+  .printing-key .attempts-only {
+    display: none !important;
+  }
+  .printing-attempts .exam-only,
+  .printing-attempts .key-only,
+  .printing-attempts .qa-section {
+    display: none !important;
+  }
+}
