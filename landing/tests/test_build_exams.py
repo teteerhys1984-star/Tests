@@ -145,6 +145,8 @@ EXCLUDED_SOURCE_DIRS = (
     # Source upload of the Grade 8 Chemistry L1-3 app; published as
     # grade-8-chemistry-l1-3 instead (never built on its own).
     "8th-Chemistry-L1-3",
+    # Source upload for Grade 8 Chemistry L1-3-FRI; published separately.
+    "8th-Chem-L1-3-FRI",
 )
 
 
@@ -565,6 +567,7 @@ class RealBuiltSiteExclusion(unittest.TestCase):
             "4th-Eng-L1-6",
             "5th-Math-U1-U2-L1-3",
             "8th-Chem-L1-3",
+            "8th-Chem-L1-3-FRI",
             "8th-Geo-U1-U2 (2)",
             "8th-Phy-U1",
             "5th-Arabic-U1U2U3L1",
