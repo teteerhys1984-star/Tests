@@ -348,6 +348,13 @@
       "subject": "chemistry",
       "title": "Grade 8 Chemistry L1-3-FRI",
       "addedAt": "09-12-2026"
+    },
+    "grade-7-physics-u1-l1-4-fri": {
+      "grade": 7,
+      "semester": 1,
+      "subject": "physics",
+      "title": "Grade 7 Physics U1 L1-4-FRI",
+      "addedAt": "09-12-2026"
     }
   }
 }

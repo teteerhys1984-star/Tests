@@ -205,6 +205,44 @@ class Grade8ChemistryL1To3FriIndex(Landing):
         self.assertNotEqual(self.FOLDER, self.SOURCE)
 
 
+class Grade7PhysicsU1L1To4FriIndex(Landing):
+    """الاختبار المستقل Grade 7 Physics U1 L1-4-FRI."""
+
+    FOLDER = "grade-7-physics-u1-l1-4-fri"
+    SOURCE = "7th-Physics-U1-L1-4"
+    TITLE = "Grade 7 Physics U1 L1-4-FRI"
+    ADDED_AT = "09-12-2026"
+
+    def test_card_placement_title_and_fixed_added_date(self):
+        page = self.build([(self.FOLDER, "placeholder")])
+        self.assertEqual(self.exam_cards(page, 7, "s1", "physics"), [self.FOLDER])
+        card = re.search(
+            r'<a class="exam-card\b[^>]*href="\./' + re.escape(self.FOLDER) + r'/".*?</a>',
+            page,
+            re.S,
+        ).group(0)
+        self.assertIn(self.TITLE, card)
+        self.assertIn(f'data-added-at="{self.ADDED_AT}"', card)
+        self.assertIn(f'class="exam-card__date" dir="ltr">{self.ADDED_AT}<', card)
+        self.assertNotIn(self.FOLDER, self.exam_cards(page, 7, "s2", "physics"))
+        for grade in range(1, 10):
+            if grade != 7:
+                self.assertNotIn(self.FOLDER, self.exam_cards(page, grade, "s1", "physics"))
+
+    def test_registration_is_explicit_stable_and_unique(self):
+        with open(os.path.join(ROOT, "landing", "exams.json"), "r", encoding="utf-8") as fh:
+            overrides = json.load(fh)["overrides"]
+        self.assertEqual(overrides[self.FOLDER], {
+            "grade": 7,
+            "semester": 1,
+            "subject": "physics",
+            "title": self.TITLE,
+            "addedAt": self.ADDED_AT,
+        })
+        self.assertNotIn(self.SOURCE, overrides)
+        self.assertNotEqual(self.FOLDER, self.SOURCE)
+
+
 class Grade8PhysicsU1Index(Landing):
     """اختبار فيزياء الصف الثامن U1 — الصف الثامن ← الفصل الأول ← الفيزياء."""
 
