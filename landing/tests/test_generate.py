@@ -1118,6 +1118,37 @@ class Grade5EnglishL1L2NormIndex(Landing):
         self.assertNotIn("5th-English-L1-2-Norm", overrides)
 
 
+class Grade5EnglishL1L2Norm2Index(Landing):
+    """Grade 5 English L1 L2-NORM2 — Grade 5 → Semester 1 → English."""
+
+    FOLDER = "grade-5-english-l1-l2-norm2"
+    TITLE = "Grade 5 English L1 L2-NORM2"
+    SOURCE = "5th-English-L1-2-Norm2"
+
+    def test_card_appears_once_with_exact_title_and_route(self):
+        page = self.build([(self.FOLDER, self.TITLE)])
+        self.assertIn('id="view-exams-5-s1-english"', page)
+        self.assertEqual(self.exam_cards(page, 5, "s1", "english"), [self.FOLDER])
+        self.assertIn(f'href="./{self.FOLDER}/"', page)
+        self.assertEqual(page.count(self.TITLE), 1)
+        self.assertIn('data-added-at="10-12-2026"', page)
+        self.assertNotIn(self.SOURCE, page)
+        self.assertNotIn(self.FOLDER, self.exam_cards(page, 5, "s2", "english"))
+
+    def test_registration_is_explicit_and_independent_from_norm(self):
+        with open(os.path.join(ROOT, "landing", "exams.json"), "r", encoding="utf-8") as fh:
+            overrides = json.load(fh)["overrides"]
+        self.assertEqual(overrides[self.FOLDER], {
+            "grade": 5,
+            "semester": 1,
+            "subject": "english",
+            "title": self.TITLE,
+            "addedAt": "10-12-2026",
+        })
+        self.assertIn("grade-5-english-l1-l2-norm", overrides)
+        self.assertNotIn(self.SOURCE, overrides)
+
+
 class RealSite(unittest.TestCase):
     """يتحقق من الموقع الحقيقي بعد بناء الاختبارات (إن وُجد مجلد _site)."""
 
@@ -1137,6 +1168,22 @@ class RealSite(unittest.TestCase):
         self.assertTrue(folders, "_site has no exam folders")
         for folder in folders:
             self.assertIn('href="./%s/"' % folder, page, "%s is not linked" % folder)
+
+    def test_norm2_app_is_published_and_raw_source_is_excluded(self):
+        site = os.path.join(ROOT, "_site")
+        app = os.path.join(site, "grade-5-english-l1-l2-norm2", "index.html")
+        source = os.path.join(site, "5th-English-L1-2-Norm2")
+        index = os.path.join(site, "index.html")
+        if not os.path.isfile(app) or not os.path.isfile(index):
+            self.skipTest("no full _site build — run landing/scripts/build-exams.sh first")
+        with open(index, "r", encoding="utf-8") as fh:
+            page = fh.read()
+        with open(app, "r", encoding="utf-8") as fh:
+            app_html = fh.read()
+        self.assertEqual(page.count('href="./grade-5-english-l1-l2-norm2/"'), 1)
+        self.assertIn("Grade 5 English L1 L2-NORM2", page)
+        self.assertIn("<title>Grade 5 English L1 L2-NORM2</title>", app_html)
+        self.assertFalse(os.path.exists(source))
 
     def test_source_upload_folder_is_not_published_as_an_exam(self):
         """مجلد المصدر لا يظهر كرابط اختبار — يُنشر المجلد النهائي فقط."""

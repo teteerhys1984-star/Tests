@@ -1,0 +1,21 @@
+# SHA-256 of every tracked source file, checked against GitHub main at a44cb6103089f414386e60f0ac208ab918739d52.
+# Original source folder remains unchanged; no generated dist/ or node_modules/ files are included.
+12e243ee17e31f31f21739a2f73c677dfcf61dc022e9babf3d20a69d10ce3450  5th-English-L1-2-Norm2/index.html
+506db9d51004d0c2fc9a12f6c211b890cdf42fe6a4c3f2efa120c6d99891b38a  5th-English-L1-2-Norm2/package-lock.json
+eb7d01fe9c23d08a40c108f66ecd08e56565b93f3fd3e00093aa6d62a19d6608  5th-English-L1-2-Norm2/package.json
+80d6d0ce41bcb41de3de2568ea01492a1cabe4f8e999f60163f4074270346e21  5th-English-L1-2-Norm2/src/App.tsx
+7cc9a7b47df37b348e32baf575cf70b817652df3d148046641df28a8bae2fa0a  5th-English-L1-2-Norm2/src/components/ContactBar.tsx
+16e76da5109ea2dc607554148b3e184283140a309c15a9fb793cc9232fd893b7  5th-English-L1-2-Norm2/src/components/QuestionView.tsx
+d05190a060797d660c0393c44a7a4c5bd2701ed2c18bb6c1e994c4746ac39dab  5th-English-L1-2-Norm2/src/components/ResultsView.tsx
+689e98256febe756d4ed67951435909b6e571bcd937f7676e11eb701a8777e76  5th-English-L1-2-Norm2/src/components/TeacherArea.tsx
+acce490563407ee10b6231123a82257371256394dd7480ea2d31a658abcb9aac  5th-English-L1-2-Norm2/src/components/icons.tsx
+301aef9013874da092e2c2c8893f776d4f285325ee9f5b37327fffc919775452  5th-English-L1-2-Norm2/src/data/exam.ts
+54c83574bb8943bed8438731e63a88baf6257afc2b4daa87cc479dcf7f418dda  5th-English-L1-2-Norm2/src/index.css
+50f0d3ce55f5e57ef2a6b496003c317f67fbf1429348569db014d098e4c38481  5th-English-L1-2-Norm2/src/lib/grading.ts
+81a3195be5ea70157939070149499f1c174cd3d05976841ac36b412f2888d4f0  5th-English-L1-2-Norm2/src/lib/report.ts
+1efc1e0189fc6232d0cc0fd90e29726d864c8a49edce1adad98af7fb8ab85faa  5th-English-L1-2-Norm2/src/lib/sound.ts
+7d97ee860dc0777b4e772342fc796f2228a695f2b1468a9f2f93a8b88c17b83b  5th-English-L1-2-Norm2/src/lib/store.ts
+f268dc44f71240012de0cfb1569d8ac906265cccd45eb3a99059c1a663d2f830  5th-English-L1-2-Norm2/src/main.tsx
+d1f1e0d62cb8d8d1e04c26e14de842d8a151f75812d81b046c65b5d1fe8e4b27  5th-English-L1-2-Norm2/src/utils/cn.ts
+2a760f56fa49b96935783a2c3b4ce63d67e4547fdace88c4f4361a0c4fc10848  5th-English-L1-2-Norm2/tsconfig.json
+18dd184b9091357fe23797ee047138e6af7663b59697ac45d6c3c219522db9fa  5th-English-L1-2-Norm2/vite.config.ts
