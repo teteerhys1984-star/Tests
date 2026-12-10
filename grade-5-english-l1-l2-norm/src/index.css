@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Palette (ثابتة حسب المواصفة) ─────────────────────────── */
+  --color-bg: #fbf8fd; /* الخلفية العامة */
+  --color-bg2: #f4ecf8; /* الخلفية الثانوية */
+  --color-card: #ffffff; /* البطاقات */
+  --color-primary: #9274b8; /* اللون الأساسي */
+  --color-deep: #5f4b80; /* بنفسجي داكن للنصوص على الفاتح */
+  --color-lilac: #c7b5df; /* البنفسجي الفاتح */
+  --color-blush: #e9b8cd; /* الوردي الهادئ */
+  --color-teal: #91cfc5; /* التركواز */
+  --color-sun: #f2d58a; /* الأصفر الهادئ */
+  --color-ink: #393248; /* النص الأساسي */
+  --color-soft: #81798e; /* النص الثانوي */
+  --color-line: #eae2ef; /* الحدود */
+
+  --font-display: "Baloo Bhaijaan 2", "Nunito", sans-serif;
+  --font-en: "Nunito", "Baloo Bhaijaan 2", sans-serif;
+
+  --shadow-soft: 0 1px 2px rgba(57, 50, 72, 0.05), 0 4px 14px rgba(146, 116, 184, 0.1);
+  --shadow-lift: 0 2px 6px rgba(57, 50, 72, 0.08), 0 12px 26px rgba(146, 116, 184, 0.16);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* المحتوى الإنجليزي دائماً LTR */
+.en {
+  font-family: var(--font-en);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+::selection {
+  background: var(--color-lilac);
+  color: var(--color-ink);
+}
+
+/* ── حركات خفيفة ─────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  70% {
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--rot, 0deg));
+  }
+  50% {
+    transform: translateY(-10px) rotate(var(--rot, 0deg));
+  }
+}
+@keyframes ringDraw {
+  from {
+    stroke-dashoffset: var(--ring-c, 264);
+  }
+}
+@keyframes barGrow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.anim-fade-up {
+  animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.anim-pop {
+  animation: popIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.anim-float {
+  animation: floaty 7s ease-in-out infinite;
+}
+.anim-ring {
+  animation: ringDraw 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.anim-bar {
+  transform-origin: right;
+  animation: barGrow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-fade-up,
+  .anim-pop,
+  .anim-float,
+  .anim-ring,
+  .anim-bar {
+    animation: none;
+  }
+}
+
+/* حقول الإدخال الإنجليزية */
+input.en-input {
+  font-family: var(--font-en);
+  direction: ltr;
+  text-align: left;
+}
+
+/* شريط تمرير لطيف لقائمة الأسئلة */
+.scroll-soft {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-lilac) transparent;
+}
+.scroll-soft::-webkit-scrollbar {
+  height: 6px;
+}
+.scroll-soft::-webkit-scrollbar-thumb {
+  background: var(--color-lilac);
+  border-radius: 999px;
+}
+
+/* ── الطباعة ─────────────────────────────────────────────────── */
+.print-doc {
+  display: none;
+}
+@media print {
+  body {
+    background: #fff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-doc {
+    display: block !important;
+    color: #000;
+    font-size: 12pt;
+  }
+  .print-doc .en {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  @page {
+    margin: 16mm;
+  }
+}

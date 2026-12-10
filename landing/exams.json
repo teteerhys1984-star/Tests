@@ -369,6 +369,13 @@
       "subject": "arabic",
       "title": "Grade 5 Arabic U1L1-3-FRI",
       "addedAt": "09-12-2026"
+    },
+    "grade-5-english-l1-l2-norm": {
+      "grade": 5,
+      "semester": 1,
+      "subject": "english",
+      "title": "Grade 5 English L1 L2-NORM",
+      "addedAt": "10-12-2026"
     }
   }
 }
