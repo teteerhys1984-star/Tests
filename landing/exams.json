@@ -390,6 +390,13 @@
       "subject": "english",
       "title": "Grade 5 English L1 L2-NORM3",
       "addedAt": "10-12-2026"
+    },
+    "grade-5-math-u1u2-fri": {
+      "grade": 5,
+      "semester": 1,
+      "subject": "math",
+      "title": "Grade 5 Math U1U2-FRI",
+      "addedAt": "10-12-2026"
     }
   }
 }
