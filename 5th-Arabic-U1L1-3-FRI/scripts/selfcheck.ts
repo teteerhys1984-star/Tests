@@ -66,6 +66,23 @@ for (const [id, text, exp] of cases) {
   console.log(ok ? "  ✓" : "  ✗", id, JSON.stringify(text), "→", r.earned, "(المتوقع", exp + ")");
 }
 const ids = ORDERED_QUESTIONS.flatMap((q) => q.parts.map((p) => p.id));
-if (sc.total !== 100 || sc.qCount !== 10 || sc.sec.comprehension !== 40 || sc.sec.grammar !== 30 || sc.sec.spelling !== 30 || ids.includes("q9d") || ids.includes("q10c") || !ids.includes("q2d")) { problems++; console.log("✗ توزيع العلامات أو الفروع المعدّلة غير صحيح"); }
+const q1 = QUESTIONS.find((q) => q.id === "q1")!;
+const q2 = QUESTIONS.find((q) => q.id === "q2")!;
+const q5 = QUESTIONS.find((q) => q.id === "q5")!;
+const q8 = QUESTIONS.find((q) => q.id === "q8")!;
+const q1cLabels = q1.parts.find((p) => p.id === "q1c")?.fields.map((f) => f.label);
+const q5cLabels = q5.parts.find((p) => p.id === "q5c")?.fields.map((f) => f.label);
+const q8cLabels = q8.parts.find((p) => p.id === "q8c")?.fields.map((f) => f.label);
+const requestedEditsPresent =
+  q1.parts.find((p) => p.id === "q1b")?.prompt.includes("نحظى") &&
+  JSON.stringify(q1cLabels) === JSON.stringify(["نتشاركُ:", "في:", "رسمِ:", "الفكرةِ:", "لم:", "تولدْ:", "ها:"]) &&
+  q2.parts.find((p) => p.id === "q2d")?.prompt.includes("يجلس الطفل على المقعد") &&
+  JSON.stringify(q5cLabels) === JSON.stringify(["ما جمع كلمة شاطئ؟", "ما جمع كلمة زورق؟", "استخرج من فقرة السؤال الثاني مصدرين."]) &&
+  JSON.stringify(q8cLabels) === JSON.stringify(["ما مفرد كلمة الأجساد؟", "ما ضد كلمة تباعد؟", "ما جمع كلمة رابطة؟"]) &&
+  EXAM_ORDER[2] === "q9" &&
+  !ids.includes("q9d") &&
+  !ids.includes("q10c") &&
+  ids.includes("q2d");
+if (sc.total !== 100 || sc.qCount !== 10 || sc.sec.comprehension !== 40 || sc.sec.grammar !== 30 || sc.sec.spelling !== 30 || !requestedEditsPresent) { problems++; console.log("✗ توزيع العلامات أو الفروع المعدّلة غير صحيح"); }
 console.log(problems === 0 ? "كل الفحوص نجحت" : `مشكلات: ${problems}`);
 process.exit(problems ? 1 : 0);
