@@ -51,8 +51,8 @@ const cases: [string, string, number][] = [
   ["q8b2", "زرعنا", 0],
   ["q8d1", "لأن الفعل جلس لازم", 1.5],
   ["q7b1", "سماعها يريح النفس ويبعث الطمأنينة", 3],
-  ["q9d3", "أكرم تبقى الهمزة واكتب تسقط الهمزة", 1],
-  ["q9d3", "أكرم لا تسقط", 0.5],
+  ["q9c2", "مصدر رباعي، همزته قطع وتبقى منطوقة عند الوصل", 1.5],
+  ["q9c4", "مصدر سداسي وهمزته وصل تسقط عند الوصل", 1.5],
 ];
 for (const [id, text, exp] of cases) {
   const r = t(id, text);
@@ -61,6 +61,6 @@ for (const [id, text, exp] of cases) {
   console.log(ok ? "  ✓" : "  ✗", id, JSON.stringify(text), "→", r.earned, "(المتوقع", exp + ")");
 }
 const ids = ORDERED_QUESTIONS.flatMap((q) => q.parts.map((p) => p.id));
-if (sc.total !== 98 || sc.qCount !== 10 || sc.sec.comprehension !== 38 || sc.sec.grammar !== 30 || sc.sec.spelling !== 30 || ids.includes("q3d") || ids.includes("q10c") || !ids.includes("q2d")) { problems++; console.log("✗ توزيع العلامات أو الفروع المعدّلة غير صحيح"); }
+if (sc.total !== 100 || sc.qCount !== 10 || sc.sec.comprehension !== 40 || sc.sec.grammar !== 30 || sc.sec.spelling !== 30 || ids.includes("q9d") || ids.includes("q10c") || !ids.includes("q2d")) { problems++; console.log("✗ توزيع العلامات أو الفروع المعدّلة غير صحيح"); }
 console.log(problems === 0 ? "كل الفحوص نجحت" : `مشكلات: ${problems}`);
 process.exit(problems ? 1 : 0);
