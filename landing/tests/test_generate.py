@@ -283,6 +283,46 @@ class Grade7MathU1U2U3U4FriIndex(Landing):
         self.assertNotEqual(self.FOLDER, self.SOURCE)
 
 
+class Grade5ArabicU1L1To3FriIndex(Landing):
+    """الاختبار المستقل Grade 5 Arabic U1L1-3-FRI — الخامس ← الأول ← العربية."""
+
+    FOLDER = "grade-5-arabic-u1l1-3-fri"
+    SOURCE = "5th-Arabic-U1L1-3-FRI"
+    TITLE = "Grade 5 Arabic U1L1-3-FRI"
+    ADDED_AT = "09-12-2026"
+
+    def test_card_placement_title_and_fixed_added_date(self):
+        page = self.build([(self.FOLDER, "placeholder")])
+        self.assertEqual(self.exam_cards(page, 5, "s1", "arabic"), [self.FOLDER])
+        card = re.search(
+            r'<a class="exam-card\b[^>]*href="\./' + re.escape(self.FOLDER) + r'/".*?</a>',
+            page,
+            re.S,
+        ).group(0)
+        self.assertIn(self.TITLE, card)
+        self.assertIn(f'data-added-at="{self.ADDED_AT}"', card)
+        self.assertIn(f'class="exam-card__date" dir="ltr">{self.ADDED_AT}<', card)
+        self.assertNotIn(self.SOURCE, page)
+        self.assertNotIn(self.FOLDER, self.exam_cards(page, 5, "s2", "arabic"))
+        self.assertNotIn(self.FOLDER, self.exam_cards(page, 5, "s1", "english"))
+        for grade in range(1, 10):
+            if grade != 5:
+                self.assertNotIn(self.FOLDER, self.exam_cards(page, grade, "s1", "arabic"))
+
+    def test_registration_is_explicit_stable_and_unique(self):
+        with open(os.path.join(ROOT, "landing", "exams.json"), "r", encoding="utf-8") as fh:
+            overrides = json.load(fh)["overrides"]
+        self.assertEqual(overrides[self.FOLDER], {
+            "grade": 5,
+            "semester": 1,
+            "subject": "arabic",
+            "title": self.TITLE,
+            "addedAt": self.ADDED_AT,
+        })
+        self.assertNotIn(self.SOURCE, overrides)
+        self.assertNotEqual(self.FOLDER, self.SOURCE)
+
+
 class Grade8PhysicsU1Index(Landing):
     """اختبار فيزياء الصف الثامن U1 — الصف الثامن ← الفصل الأول ← الفيزياء."""
 

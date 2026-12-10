@@ -1,0 +1,170 @@
+@import "tailwindcss";
+@import "@fontsource/ibm-plex-sans-arabic/latin-400.css";
+@import "@fontsource/ibm-plex-sans-arabic/latin-600.css";
+@import "@fontsource/ibm-plex-sans-arabic/latin-700.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-400.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-500.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-600.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-700.css";
+@import "@fontsource/amiri/arabic-400.css";
+@import "@fontsource/amiri/arabic-700.css";
+
+@theme inline {
+  --color-paper: #f8f7f2;
+  --color-paper2: #f0efe7;
+  --color-card: #ffffff;
+  --color-green: #315c50;
+  --color-sage: #759b82;
+  --color-gold: #c99a55;
+  --color-goldlight: #f1e5cb;
+  --color-ink: #28352f;
+  --color-muted: #778078;
+  --color-line: #e6e4d9;
+  --font-sans: "IBM Plex Sans Arabic", "Noto Sans Arabic", Tahoma, "Segoe UI", sans-serif;
+  --font-poem: "Amiri", "Noto Naskh Arabic", "IBM Plex Sans Arabic", serif;
+}
+
+:root {
+  --sec: #315c50;
+  --sec-bg: #e8efea;
+}
+
+html {
+  background: var(--color-paper);
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ألوان الأقسام الثلاثة: تمييز هادئ ضمن اللوحة نفسها */
+.sec-comprehension {
+  --sec: #315c50;
+  --sec-bg: #e8efea;
+}
+.sec-grammar {
+  --sec: #a8793a;
+  --sec-bg: #f1e5cb;
+}
+.sec-spelling {
+  --sec: #5d6a63;
+  --sec-bg: #f0efe7;
+}
+
+::selection {
+  background: #f1e5cb;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+.focus-ring:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--color-sage);
+  outline-offset: 2px;
+}
+
+.poem {
+  font-family: var(--font-poem);
+  font-size: 1.35rem;
+  line-height: 2.2;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  padding: 0.6rem 1.15rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.btn-primary {
+  background: var(--color-green);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: #264b41;
+}
+.btn-gold {
+  background: var(--color-gold);
+  color: #fff;
+}
+.btn-gold:hover {
+  background: #b88847;
+}
+.btn-ghost {
+  background: var(--color-card);
+  border-color: var(--color-line);
+  color: var(--color-ink);
+}
+.btn-ghost:hover {
+  background: var(--color-paper2);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.card {
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+}
+
+.field-input {
+  width: 100%;
+  border: 1px solid var(--color-line);
+  background: #fff;
+  border-radius: 0.75rem;
+  padding: 0.6rem 0.85rem;
+  color: var(--color-ink);
+  font-size: 1rem;
+}
+.field-input::placeholder {
+  color: #a3aaa4;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .card {
+    break-inside: avoid;
+  }
+  details > summary {
+    list-style: none;
+  }
+  details:not([open]) > *:not(summary) {
+    display: block;
+  }
+  .print-page-break {
+    break-before: page;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}

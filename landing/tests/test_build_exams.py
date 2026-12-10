@@ -153,6 +153,9 @@ EXCLUDED_SOURCE_DIRS = (
     # Source upload for Grade 7 Math U1U2U3U4-FRI; published separately as
     # grade-7-math-u1-u2-u3-u4-fri (never built on its own).
     "7th-Math-U1U2U3U4-FRI",
+    # Source upload for Grade 5 Arabic U1L1-3-FRI; published separately as
+    # grade-5-arabic-u1l1-3-fri (never built on its own).
+    "5th-Arabic-U1L1-3-FRI",
 )
 
 
