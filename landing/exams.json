@@ -404,6 +404,13 @@
       "subject": "arabic",
       "title": "Grade 5 Arabic U1L1-3-FRI2",
       "addedAt": "10-12-2026"
+    },
+    "grade-7-chemistry-l1-fri": {
+      "grade": 7,
+      "semester": 1,
+      "subject": "chemistry",
+      "title": "Grade 7 Chemistry L1-FRI",
+      "addedAt": "10-12-2026"
     }
   }
 }

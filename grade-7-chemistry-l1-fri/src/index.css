@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --bg: #f8f7fc;
+  --surface: #ffffff;
+  --surface-soft: #f0edf6;
+  --primary: #796a9e;
+  --primary-soft: #a99bc8;
+  --pink: #ddafc3;
+  --pink-soft: #f4e5ec;
+  --teal: #91beb5;
+  --gold: #d6b979;
+  --ink: #302d3a;
+  --muted: #817b8d;
+  --border: #e8e3ed;
+}
+
+html {
+  background-color: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: "Cairo", "Tajawal", "Segoe UI", Tahoma, sans-serif;
+  font-size: 14px;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+::selection {
+  background: #e7e0f0;
+  color: #302d3a;
+}
+
+*:focus-visible {
+  outline: 2px solid #796a9e;
+  outline-offset: 2px;
+}
+
+/* عزل الصيغ العلمية عن اتجاه النص العربي */
+.tex-isolate {
+  direction: ltr !important;
+  unicode-bidi: isolate;
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: -0.12em;
+  white-space: nowrap;
+}
+
+.tex-isolate .katex {
+  direction: ltr;
+  font-size: 1.03em;
+  line-height: 1.2;
+}
+
+.tex-display {
+  display: block;
+  margin-inline: auto;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 2px;
+}
+
+.tex-display .katex {
+  font-size: 1.25em;
+}
+
+.tex-display .katex-display {
+  margin: 0;
+  padding: 0;
+}
+
+.ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* أرقام واجهة فقط؛ لا تؤثر على اتجاه النص */
+.numeric {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+}
+
+/* قوائم منسدلة أنيقة على الجوال */
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23817B8D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left 0.65rem center;
+  padding-left: 1.8rem;
+}
+
+textarea {
+  min-height: 4.5rem;
+}
+
+/* الطباعة */
+.print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 13mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #111 !important;
+    font-size: 11px;
+  }
+
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+    color: #111;
+  }
+
+  .print-only .katex {
+    font-size: 1em;
+  }
+
+  .print-only section {
+    break-inside: avoid;
+  }
+
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+
+  header,
+  footer,
+  nav {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
