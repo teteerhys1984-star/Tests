@@ -365,10 +365,6 @@ export function Teacher({ attempts, onBack, onRefresh }: TeacherProps) {
                 <KeyIcon className="h-4 w-4" /> دخول منطقة المعلم
               </button>
             </form>
-            <div className="mt-4 rounded-xl border border-[#D6B979]/40 bg-[#D6B979]/10 p-3 text-[10px] leading-5 text-[#7C662F]">
-              <p className="font-semibold">تنبيه تقني</p>
-              <p>كلمة المرور ثابتة داخل الواجهة، وهي حاجز واجهة فقط وليست حماية خادمية أو تشفيراً حقيقياً. كلمة المرور الافتراضية: <code dir="ltr" className="rounded bg-white px-1 py-0.5 font-mono">somer173</code></p>
-            </div>
           </section>
         </main>
         <ContactBar compact />
