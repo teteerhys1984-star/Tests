@@ -166,7 +166,7 @@ export function gradeExam(name: string, answers: Answers): ExamResult {
   };
 }
 
-/** التحقق من أن مجموع العلامات 100 وتوزيع الأقسام صحيح (يُستعمل في الاختبار الذاتي). */
+/** التحقق من مجموع العلامات وتوزيع الأقسام الصحيحين (يُستعمل في الاختبار الذاتي). */
 export function selfCheck() {
   const sec: Record<SectionId, number> = { comprehension: 0, grammar: 0, spelling: 0 };
   let total = 0;

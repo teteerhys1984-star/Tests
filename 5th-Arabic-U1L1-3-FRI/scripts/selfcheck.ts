@@ -34,12 +34,18 @@ const t = (id: string, text: string) => {
   throw new Error(id);
 };
 const cases: [string, string, number][] = [
-  ["q1b1", "اجتهادٍ", 1.5],
-  ["q1b1", "نالَ الطالبُ الجائزةَ", 0],
-  ["q1c3", "الفعل يدل على زمن مضى والمصدر لا يدل على زمن", 3],
-  ["q1c3", "المصدر لا يدل على زمن", 1.5],
-  ["q5c2", "لأنها بدأت باسم", 1.5],
-  ["q5c2", "لأنها بدأت بفعل", 0],
+  ["q1b1", "نحصل على الشيء", 3],
+  ["q1b1", "المعنى الأجمل", 0],
+  ["q1c1", "نتشارك فعل مضارع مرفوع بالضمة وفاعله ضمير مستتر نحن، في رسم جار ومجرور", 2.5],
+  ["q1c2", "لم حرف نفي وجزم، تولدها فعل مضارع مجزوم بالسكون والهاء مفعول به", 2.5],
+  ["q2d1", "الطفل يجلس على المقعد", 2],
+  ["q2d1", "يجلس الطفل على المقعد", 1],
+  ["q5c1", "شواطئ", 1],
+  ["q5c2", "زوارق", 1],
+  ["q5c3", "الوقوف والتعاون", 1],
+  ["q8c1", "جسم", 0.5],
+  ["q8c2", "تقارب", 0.5],
+  ["q8c3", "روابط", 1],
   ["q5d2", "اسمية لأن أول كلمة فيها اسم وليست فعلية", 1.5],
   ["q8b2", "ضمير متصل نا", 1],
   ["q8b2", "زرعنا", 0],
@@ -54,6 +60,7 @@ for (const [id, text, exp] of cases) {
   if (!ok) problems++;
   console.log(ok ? "  ✓" : "  ✗", id, JSON.stringify(text), "→", r.earned, "(المتوقع", exp + ")");
 }
-if (sc.total !== 100 || sc.qCount !== 10 || sc.sec.comprehension !== 40 || sc.sec.grammar !== 30 || sc.sec.spelling !== 30) { problems++; console.log("✗ توزيع العلامات غير صحيح"); }
+const ids = ORDERED_QUESTIONS.flatMap((q) => q.parts.map((p) => p.id));
+if (sc.total !== 98 || sc.qCount !== 10 || sc.sec.comprehension !== 38 || sc.sec.grammar !== 30 || sc.sec.spelling !== 30 || ids.includes("q3d") || ids.includes("q10c") || !ids.includes("q2d")) { problems++; console.log("✗ توزيع العلامات أو الفروع المعدّلة غير صحيح"); }
 console.log(problems === 0 ? "كل الفحوص نجحت" : `مشكلات: ${problems}`);
 process.exit(problems ? 1 : 0);
