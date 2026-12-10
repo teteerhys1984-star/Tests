@@ -99,6 +99,28 @@ class Grade5MathU1U2(Landing):
             self.assertEqual(json.load(f)["overrides"][folder]["addedAt"], "04-12-2026")
 
 
+class Grade5MathU1U2FriIndex(Landing):
+    FOLDER = "grade-5-math-u1u2-fri"
+    TITLE = "Grade 5 Math U1U2-FRI"
+
+    def test_exact_title_grade_semester_and_route(self):
+        page = self.build([(self.FOLDER, "placeholder")])
+        self.assertEqual(self.exam_cards(page, 5, "s1", "math"), [self.FOLDER])
+        self.assertNotIn(self.FOLDER, self.exam_cards(page, 5, "s2", "math"))
+        card = next(block for block in re.findall(r'<a class="exam-card\b.*?</a>', page, re.S) if f'href="./{self.FOLDER}/"' in block)
+        self.assertIn(self.TITLE, card)
+        self.assertIn('href="./grade-5-math-u1u2-fri/"', card)
+
+    def test_source_folder_is_not_registered(self):
+        with open(os.path.join(ROOT, "landing", "exams.json"), encoding="utf-8") as f:
+            overrides = json.load(f)["overrides"]
+        self.assertEqual(overrides[self.FOLDER]["grade"], 5)
+        self.assertEqual(overrides[self.FOLDER]["semester"], 1)
+        self.assertEqual(overrides[self.FOLDER]["subject"], "math")
+        self.assertEqual(overrides[self.FOLDER]["title"], self.TITLE)
+        self.assertNotIn("5th-Math-U1U2-FRI", overrides)
+
+
 class Grade8ChemL1To3Index(Landing):
     """اختبار كيمياء الصف الثامن L1-3 — الصف الثامن ← الفصل الأول ← الكيمياء."""
 

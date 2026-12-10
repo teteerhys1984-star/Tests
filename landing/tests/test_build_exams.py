@@ -23,6 +23,8 @@ DEPLOY_YML = os.path.join(ROOT, ".github", "workflows", "deploy.yml")
 BUILD_EXAMS_SH = os.path.join(ROOT, "landing", "scripts", "build-exams.sh")
 
 EXCLUDED_SOURCE_DIRS = (
+    # The original interactive app lives here; the published, feature-complete copy is separate.
+    "5th-Math-U1U2-FRI",
     "8th-English-Curr&Gram",
     "7th-Math-U1-U2-U3",
     "grade-5-math-test-U1-U2L1&2",
