@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg-main: #F8F7F2;
+  --color-bg-soft: #F0EFE7;
+  --color-surface: #FFFFFF;
+  --color-brand-primary: #315C50;
+  --color-brand-secondary: #759B82;
+  --color-accent-gold: #C99A55;
+  --color-accent-gold-soft: #F1E5CB;
+  --color-ink-primary: #28352F;
+  --color-ink-secondary: #778078;
+  --color-line-subtle: #E6E4D9;
+
+  --font-sans: var(--font-ui-arabic), "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-serif: var(--font-literary-arabic), "Traditional Arabic", Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: #F8F7F2;
+  color: #28352F;
+  direction: rtl;
+  font-feature-settings: "kern" 1;
+}
+
+.num-en {
+  font-variant-numeric: tabular-nums;
+  unicode-bidi: isolate;
+}
+
+.card-calm {
+  background-color: #FFFFFF;
+  border: 1px solid #E6E4D9;
+  border-radius: 16px;
+}
+
+.literary-text {
+  font-family: var(--font-literary-arabic), "Traditional Arabic", serif;
+  line-height: 2.25;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #1F2924 !important;
+    font-size: 11pt;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .card-calm {
+    border: 1px solid #C9C7BC !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+  }
+}
