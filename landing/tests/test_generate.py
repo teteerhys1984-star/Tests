@@ -1149,6 +1149,38 @@ class Grade5EnglishL1L2Norm2Index(Landing):
         self.assertNotIn(self.SOURCE, overrides)
 
 
+class Grade5EnglishL1L2Norm3Index(Landing):
+    """Grade 5 English L1 L2-NORM3 — Grade 5 → Semester 1 → English."""
+
+    FOLDER = "grade-5-english-l1-l2-norm3"
+    TITLE = "Grade 5 English L1 L2-NORM3"
+    SOURCE = "5th-English-L1-2-Norm3"
+
+    def test_card_appears_once_with_exact_title_and_route(self):
+        page = self.build([(self.FOLDER, self.TITLE)])
+        self.assertIn('id="view-exams-5-s1-english"', page)
+        self.assertEqual(self.exam_cards(page, 5, "s1", "english"), [self.FOLDER])
+        self.assertIn(f'href="./{self.FOLDER}/"', page)
+        self.assertEqual(page.count(self.TITLE), 1)
+        self.assertIn('data-added-at="10-12-2026"', page)
+        self.assertNotIn(self.SOURCE, page)
+        self.assertNotIn(self.FOLDER, self.exam_cards(page, 5, "s2", "english"))
+
+    def test_registration_is_explicit_and_independent_from_norm_and_norm2(self):
+        with open(os.path.join(ROOT, "landing", "exams.json"), "r", encoding="utf-8") as fh:
+            overrides = json.load(fh)["overrides"]
+        self.assertEqual(overrides[self.FOLDER], {
+            "grade": 5,
+            "semester": 1,
+            "subject": "english",
+            "title": self.TITLE,
+            "addedAt": "10-12-2026",
+        })
+        self.assertIn("grade-5-english-l1-l2-norm", overrides)
+        self.assertIn("grade-5-english-l1-l2-norm2", overrides)
+        self.assertNotIn(self.SOURCE, overrides)
+
+
 class RealSite(unittest.TestCase):
     """يتحقق من الموقع الحقيقي بعد بناء الاختبارات (إن وُجد مجلد _site)."""
 
