@@ -114,6 +114,11 @@ EXCLUDED_SOURCE_DIRS = (
     "3rd-Eng-L1-7",
     # Source upload for the Grade 4 English L1-7 FRI standalone project.
     "4th-English-L1-7-FRI",
+    # Source upload of the Grade 5 English L1-4 FRI standalone project; published as
+    # grade-5-english-l1-4-fri instead (never built on its own).
+    "5th-English-1-4-FRI",
+    # Source upload of the Grade 8 English L1-4 FRI standalone project (added in latest main).
+    "8th-English-L1-4-FRI",
     # Source upload for the Grade 7 Chemistry L1 FRI standalone project.
     "7th-Chemistry-L1-FRI",
     # Source upload of the Grade 4 English L1-6 exam; published as
@@ -558,6 +563,7 @@ class RealBuiltSiteExclusion(unittest.TestCase):
             "grade-8-physics-u1",
             "grade-5-arabic-u1-u2-u3-l1",
             "grade-5-english-l1-l2-norm3",
+            "grade-5-english-l1-4-fri",
         )
         missing = [name for name in expected_full_site if not os.path.isfile(os.path.join(site_dir, name, "index.html"))]
         if missing:
@@ -586,6 +592,7 @@ class RealBuiltSiteExclusion(unittest.TestCase):
             "grade-8-physics-u1",
             "grade-5-arabic-u1-u2-u3-l1",
             "grade-5-english-l1-l2-norm3",
+            "grade-5-english-l1-4-fri",
         ):
             self.assertTrue(
                 os.path.isfile(os.path.join(site_dir, real_exam, "index.html")),
