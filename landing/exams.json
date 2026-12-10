@@ -426,6 +426,13 @@
       "title": "Grade 4 English L1-7-FRI",
       "addedAt": "10-12-2026"
     },
+    "grade-5-english-l1-4-fri": {
+      "grade": 5,
+      "semester": 1,
+      "subject": "english",
+      "title": "Grade 5 English L1-4-FRI",
+      "addedAt": "10-12-2026"
+    },
     "grade-8-english-l1-4-fri": {
       "grade": 8,
       "semester": 1,
