@@ -411,6 +411,13 @@
       "subject": "chemistry",
       "title": "Grade 7 Chemistry L1-FRI",
       "addedAt": "10-12-2026"
+    },
+    "grade-4-english-l1-7-fri": {
+      "grade": 4,
+      "semester": 1,
+      "subject": "english",
+      "title": "Grade 4 English L1-7-FRI",
+      "addedAt": "10-12-2026"
     }
   }
 }
