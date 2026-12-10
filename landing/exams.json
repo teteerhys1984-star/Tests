@@ -362,6 +362,13 @@
       "subject": "math",
       "title": "Grade 7 Math U1U2U3U4-FRI",
       "addedAt": "09-12-2026"
+    },
+    "grade-5-arabic-u1l1-3-fri": {
+      "grade": 5,
+      "semester": 1,
+      "subject": "arabic",
+      "title": "Grade 5 Arabic U1L1-3-FRI",
+      "addedAt": "09-12-2026"
     }
   }
 }
