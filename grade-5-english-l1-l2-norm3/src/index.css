@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Palette (fixed by the brief) ─────────────────────────────── */
+  --color-canvas: #fbf8fd;
+  --color-canvas2: #f4ecf8;
+  --color-surface: #ffffff;
+  --color-primary: #9274b8;
+  --color-primary-deep: #73569c;
+  --color-lilac: #c7b5df;
+  --color-lilac-soft: #efe8f7;
+  --color-blush: #e9b8cd;
+  --color-blush-soft: #faeef4;
+  --color-teal: #91cfc5;
+  --color-teal-deep: #47938a;
+  --color-teal-soft: #eaf6f3;
+  --color-sun: #f2d58a;
+  --color-sun-deep: #a97e22;
+  --color-sun-soft: #fbf3dd;
+  --color-ink: #393248;
+  --color-inksoft: #81798e;
+  --color-line: #eae2ef;
+  --color-ok: #47938a;
+  --color-warn: #c98a2d;
+  --color-bad: #c96a86;
+
+  /* ── Type pairing ─────────────────────────────────────────────── */
+  --font-display: "Baloo Bhaijaan 2", "Cairo", sans-serif;
+  --font-body: "Cairo", "Nunito", sans-serif;
+  --font-en: "Nunito", "Baloo 2", sans-serif;
+  --font-en-display: "Baloo 2", "Nunito", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background-color: var(--color-canvas);
+  background-image:
+    radial-gradient(1100px 420px at 85% -80px, rgba(199, 181, 223, 0.28), transparent 70%),
+    radial-gradient(900px 380px at -10% 12%, rgba(233, 184, 205, 0.22), transparent 70%),
+    radial-gradient(700px 500px at 108% 78%, rgba(145, 207, 197, 0.16), transparent 70%),
+    radial-gradient(rgba(146, 116, 184, 0.1) 1px, transparent 1px);
+  background-size: auto, auto, auto, 26px 26px;
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-lilac);
+  color: var(--color-ink);
+}
+
+/* ── Reusable pieces ────────────────────────────────────────────── */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 1.25rem;
+  box-shadow:
+    0 1px 0 var(--color-line),
+    0 18px 34px -26px rgba(57, 50, 72, 0.35);
+}
+
+.input-en {
+  direction: ltr;
+  text-align: left;
+  font-family: var(--font-en);
+  font-weight: 700;
+  color: var(--color-ink);
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-line);
+  border-radius: 0.8rem;
+  padding: 0.55rem 0.8rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.input-en::placeholder {
+  color: #b9aecb;
+  font-weight: 600;
+}
+.input-en:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(146, 116, 184, 0.18);
+  background: #fff;
+}
+
+/* ── Motion ─────────────────────────────────────────────────────── */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pop-in {
+  0% { transform: scale(0.96); }
+  60% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+@keyframes floaty {
+  0%, 100% { transform: translateY(0) rotate(var(--tilt, 0deg)); }
+  50% { transform: translateY(-9px) rotate(var(--tilt, 0deg)); }
+}
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+.anim-rise { animation: rise-in 0.4s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+.anim-pop { animation: pop-in 0.25s ease both; }
+.anim-floaty { animation: floaty 4.5s ease-in-out infinite; }
+.anim-wiggle { animation: wiggle 3.2s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-rise, .anim-pop, .anim-floaty, .anim-wiggle { animation: none; }
+}
+
+/* score ring */
+.ring-anim {
+  transition: stroke-dashoffset 1.2s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+/* ── Print ──────────────────────────────────────────────────────── */
+@media print {
+  body {
+    background: #fff !important;
+    background-image: none !important;
+  }
+  .no-print { display: none !important; }
+  .print-show { display: block !important; }
+  .card {
+    box-shadow: none !important;
+    border: 1px solid #d8cfe4 !important;
+    break-inside: avoid;
+  }
+  .print-expand { display: block !important; }
+}
+.print-show { display: none; }
