@@ -1,0 +1,787 @@
+﻿ENGLISH EXAM - GRADE 4
+STUDENT RESULT REPORT
+========================================================================
+Student Name: QA Student
+Final Score: 100 / 100
+Percentage: 100%
+Correct Sub-questions: 100
+Incorrect Sub-questions: 0
+Partially Correct Sub-questions: 0
+Unanswered Sub-questions: 0
+
+MARKING NOTES
+Each part is worth 1 mark. Fully correct answers receive full credit.
+Partial credit appears only in ordering tasks: 0.5 mark is awarded when
+at least half of the words are in their correct positions, but the exact
+complete sequence is required for the full mark.
+
+DETAILED RESULTS
+========================================================================
+
+QUESTION 1: Family Notes
+Question Score: 8 / 8
+------------------------------------------------------------------------
+Part 1: Who is Omar's mother?
+Status: Correct
+Score: 1 / 1
+Student Answer: B. Mona
+Correct Answer: B. Mona
+Explanation: The notes say that Mona is Omar's mother.
+
+Part 2: What is Omar's hair like?
+Status: Correct
+Score: 1 / 1
+Student Answer: B. Short and black
+Correct Answer: B. Short and black
+Explanation: Omar has short black hair.
+
+Part 3: Who is Lina?
+Status: Correct
+Score: 1 / 1
+Student Answer: A. Omar's sister
+Correct Answer: A. Omar's sister
+Explanation: The notes identify Lina as Omar's little sister.
+
+Part 4: Complete the family word: Mona is Omar's ___.
+Status: Correct
+Score: 1 / 1
+Student Answer: mother
+Correct Answer: mother / mum / mom
+Explanation: Mona is Omar's mother. “Mum” and “mom” are also natural family words.
+
+Part 5: What colour are Lina's eyes?
+Status: Correct
+Score: 1 / 1
+Student Answer: C. Blue
+Correct Answer: C. Blue
+Explanation: The notes say that Lina has blue eyes.
+
+Part 6: Who has white hair?
+Status: Correct
+Score: 1 / 1
+Student Answer: D. Omar's grandfather
+Correct Answer: D. Omar's grandfather
+Explanation: Omar's grandfather has white hair.
+
+Part 7: Make a sentence about Mona's hair.
+Status: Correct
+Score: 1 / 1
+Student Answer: She has long brown hair.
+Correct Answer: She has long brown hair.
+Explanation: The sentence is “She has long brown hair.”
+
+Part 8: Complete the description: Omar ___ short black hair.
+Status: Correct
+Score: 1 / 1
+Student Answer: has got
+Correct Answer: has got / has
+Explanation: Both “Omar has got short black hair” and “Omar has short black hair” describe his hair correctly.
+
+
+QUESTION 2: Choose the Right Word
+Question Score: 4 / 4
+------------------------------------------------------------------------
+Part 1: Khalil and Sara = ___
+Status: Correct
+Score: 1 / 1
+Student Answer: C. They
+Correct Answer: C. They
+Explanation: Khalil and Sara are two other people, so we use “They”.
+
+Part 2: Sara and I = ___
+Status: Correct
+Score: 1 / 1
+Student Answer: B. We
+Correct Answer: B. We
+Explanation: The group includes “I”, so the correct pronoun is “We”.
+
+Part 3: I ___ happy.
+Status: Correct
+Score: 1 / 1
+Student Answer: B. am
+Correct Answer: B. am
+Explanation: The verb to be with “I” is “am”.
+
+Part 4: The dog ___ small.
+Status: Correct
+Score: 1 / 1
+Student Answer: C. is
+Correct Answer: C. is
+Explanation: The dog is one animal, like “it”, so we use “is”.
+
+
+QUESTION 3: My School Day
+Question Score: 8 / 8
+------------------------------------------------------------------------
+Part 1: We learn about countries and maps in ___.
+Status: Correct
+Score: 1 / 1
+Student Answer: B. Geography
+Correct Answer: B. Geography
+Explanation: Countries and maps belong to geography.
+
+Part 2: We study plants and do experiments in ___.
+Status: Correct
+Score: 1 / 1
+Student Answer: A. Science
+Correct Answer: A. Science
+Explanation: Plants and experiments are part of science.
+
+Part 3: We sing and play instruments in ___.
+Status: Correct
+Score: 1 / 1
+Student Answer: C. Music
+Correct Answer: C. Music
+Explanation: Singing and playing instruments are music activities.
+
+Part 4: We add numbers in ___.
+Status: Correct
+Score: 1 / 1
+Student Answer: B. Maths
+Correct Answer: B. Maths
+Explanation: Adding numbers is a maths activity.
+
+Part 5: We draw and paint in ___.
+Status: Correct
+Score: 1 / 1
+Student Answer: D. Art
+Correct Answer: D. Art
+Explanation: Drawing and painting are art activities.
+
+Part 6: We read stories and learn new words in ___.
+Status: Correct
+Score: 1 / 1
+Student Answer: A. English
+Correct Answer: A. English
+Explanation: Stories and new words are part of English lessons.
+
+Part 7: Complete the sentence: I am good ___ art.
+Status: Correct
+Score: 1 / 1
+Student Answer: at
+Correct Answer: at
+Explanation: The expression is “good at”: “I am good at art.”
+
+Part 8: Which sentence gives a positive opinion about history?
+Status: Correct
+Score: 1 / 1
+Student Answer: C. History is interesting.
+Correct Answer: C. History is interesting.
+Explanation: “History is interesting” gives a positive opinion using an adjective from the lesson.
+
+
+QUESTION 4: Build a Sentence
+Question Score: 4 / 4
+------------------------------------------------------------------------
+Part 1: Make a complete sentence.
+Status: Correct
+Score: 1 / 1
+Student Answer: I eat apples.
+Correct Answer: I eat apples.
+Explanation: English uses Subject + Verb + Object: “I eat apples.”
+
+Part 2: Make a complete sentence.
+Status: Correct
+Score: 1 / 1
+Student Answer: She reads books.
+Correct Answer: She reads books.
+Explanation: “She” is the subject, “reads” is the verb, and “books” is the object.
+
+Part 3: What is the subject in “The cat drinks milk.”?
+Status: Correct
+Score: 1 / 1
+Student Answer: B. The cat
+Correct Answer: B. The cat
+Explanation: “The cat” tells us who does the action, so it is the subject.
+
+Part 4: What is the object in “They play football.”?
+Status: Correct
+Score: 1 / 1
+Student Answer: C. football
+Correct Answer: C. football
+Explanation: “Football” receives the action of the verb “play”, so it is the object.
+
+
+QUESTION 5: Word Power
+Question Score: 12 / 12
+------------------------------------------------------------------------
+Part 1: Vocabulary item 1
+Status: Correct
+Score: 1 / 1
+Student Answer: friend
+Correct Answer: friend
+Explanation: A friend is a person you know and like.
+
+Part 2: Vocabulary item 2
+Status: Correct
+Score: 1 / 1
+Student Answer: grandfather
+Correct Answer: grandfather
+Explanation: Your grandfather is the father of your mother or father.
+
+Part 3: Vocabulary item 3
+Status: Correct
+Score: 1 / 1
+Student Answer: brown hair
+Correct Answer: brown hair
+Explanation: “Brown hair” describes the colour of a person's hair.
+
+Part 4: Vocabulary item 4
+Status: Correct
+Score: 1 / 1
+Student Answer: wake up
+Correct Answer: wake up
+Explanation: “Wake up” means to stop sleeping.
+
+Part 5: Vocabulary item 5
+Status: Correct
+Score: 1 / 1
+Student Answer: wash face
+Correct Answer: wash face / wash my face / wash your face / wash his face / wash her face
+Explanation: The expression is “wash face”, also used with a possessive word such as “my”.
+
+Part 6: Vocabulary item 6
+Status: Correct
+Score: 1 / 1
+Student Answer: sofa
+Correct Answer: sofa
+Explanation: A sofa is a long, comfortable seat.
+
+Part 7: Vocabulary item 7
+Status: Correct
+Score: 1 / 1
+Student Answer: refrigerator
+Correct Answer: refrigerator / fridge
+Explanation: A refrigerator keeps food cold; “fridge” is the common short form.
+
+Part 8: Vocabulary item 8
+Status: Correct
+Score: 1 / 1
+Student Answer: geography
+Correct Answer: geography
+Explanation: Geography is the school subject in which we learn about countries and maps.
+
+Part 9: Vocabulary item 9
+Status: Correct
+Score: 1 / 1
+Student Answer: science
+Correct Answer: science
+Explanation: Science is the school subject with plants and experiments.
+
+Part 10: Vocabulary item 10
+Status: Correct
+Score: 1 / 1
+Student Answer: village
+Correct Answer: village
+Explanation: A village is a small place where people live.
+
+Part 11: Vocabulary item 11
+Status: Correct
+Score: 1 / 1
+Student Answer: river
+Correct Answer: river
+Explanation: A river is a large natural stream of water.
+
+Part 12: Vocabulary item 12
+Status: Correct
+Score: 1 / 1
+Student Answer: painting
+Correct Answer: painting
+Explanation: Painting is the hobby of making pictures with paint.
+
+
+QUESTION 6: Little Words, Big Meaning
+Question Score: 4 / 4
+------------------------------------------------------------------------
+Part 1: It is ___ apple.
+Status: Correct
+Score: 1 / 1
+Student Answer: B. an
+Correct Answer: B. an
+Explanation: “Apple” begins with a vowel sound, so we use “an”.
+
+Part 2: He is ___ teacher.
+Status: Correct
+Score: 1 / 1
+Student Answer: B. a
+Correct Answer: B. a
+Explanation: “Teacher” is a singular noun beginning with a consonant sound, so we use “a”.
+
+Part 3: I have a pen. ___ pen is black.
+Status: Correct
+Score: 1 / 1
+Student Answer: C. The
+Correct Answer: C. The
+Explanation: We use “The” when we talk about the same pen again.
+
+Part 4: Which word is a noun?
+Status: Correct
+Score: 1 / 1
+Student Answer: C. book
+Correct Answer: C. book
+Explanation: “Book” names a thing. “Happy” and “tall” are adjectives, and “run” is a verb.
+
+
+QUESTION 7: A New Friend
+Question Score: 8 / 8
+------------------------------------------------------------------------
+Part 1: What does Sami say after “Nice to meet you.”?
+Status: Correct
+Score: 1 / 1
+Student Answer: B. Nice to meet you, too.
+Correct Answer: B. Nice to meet you, too.
+Explanation: Sami returns the greeting with “Nice to meet you, too.”
+
+Part 2: Where is Sami from?
+Status: Correct
+Score: 1 / 1
+Student Answer: C. Syria
+Correct Answer: C. Syria
+Explanation: Sami says, “I'm from Syria.”
+
+Part 3: Complete Mira's first sentence: “Hello! ___ name's Mira.”
+Status: Correct
+Score: 1 / 1
+Student Answer: my
+Correct Answer: my
+Explanation: We say “My name's Mira” to give our name.
+
+Part 4: Make the question that asks for a name.
+Status: Correct
+Score: 1 / 1
+Student Answer: What's your name?
+Correct Answer: What's your name?
+Explanation: The question is “What's your name?”
+
+Part 5: Choose the best reply to “How are you?”
+Status: Correct
+Score: 1 / 1
+Student Answer: B. I'm fine, thank you.
+Correct Answer: B. I'm fine, thank you.
+Explanation: “I'm fine, thank you” answers a question about how someone is.
+
+Part 6: Complete the polite sentence: “Nice to meet ___, Sami.”
+Status: Correct
+Score: 1 / 1
+Student Answer: you
+Correct Answer: you
+Explanation: The complete expression is “Nice to meet you.”
+
+Part 7: Put the words in order to ask how someone is.
+Status: Correct
+Score: 1 / 1
+Student Answer: How are you?
+Correct Answer: How are you?
+Explanation: The correct question is “How are you?”
+
+Part 8: Which sentence introduces a friend?
+Status: Correct
+Score: 1 / 1
+Student Answer: A. This is my friend, Paul.
+Correct Answer: A. This is my friend, Paul.
+Explanation: “This is my friend, Paul” introduces Paul as a friend.
+
+
+QUESTION 8: Describe It
+Question Score: 4 / 4
+------------------------------------------------------------------------
+Part 1: Put the words in order.
+Status: Correct
+Score: 1 / 1
+Student Answer: He is a tall boy.
+Correct Answer: He is a tall boy.
+Explanation: The adjective comes before the noun: “a tall boy”.
+
+Part 2: Choose the correct sentence.
+Status: Correct
+Score: 1 / 1
+Student Answer: A. He is tall.
+Correct Answer: A. He is tall.
+Explanation: “Tall” is an adjective without a noun here, so we do not use “a” or add “s”.
+
+Part 3: What is the opposite of “big”?
+Status: Correct
+Score: 1 / 1
+Student Answer: C. small
+Correct Answer: C. small
+Explanation: “Big” and “small” are opposite adjectives.
+
+Part 4: Correct the sentence: “They are talls.”
+Status: Correct
+Score: 1 / 1
+Student Answer: They are tall
+Correct Answer: They are tall
+Explanation: English adjectives do not take a plural “s”: “They are tall.”
+
+
+QUESTION 9: A Morning Plan
+Question Score: 8 / 8
+------------------------------------------------------------------------
+Part 1: What time does Adam wake up?
+Status: Correct
+Score: 1 / 1
+Student Answer: A. Six o'clock
+Correct Answer: A. Six o'clock
+Explanation: The first sentence says that Adam wakes up at six o'clock.
+
+Part 2: Complete with the correct form: Adam ___ up at six o'clock. (wake)
+Status: Correct
+Score: 1 / 1
+Student Answer: wakes
+Correct Answer: wakes
+Explanation: Adam is one person, so the present-simple verb is “wakes”.
+
+Part 3: What does Adam do before breakfast?
+Status: Correct
+Score: 1 / 1
+Student Answer: B. He washes his face and brushes his teeth.
+Correct Answer: B. He washes his face and brushes his teeth.
+Explanation: Adam washes his face and brushes his teeth before he has breakfast.
+
+Part 4: What time does Adam have breakfast?
+Status: Correct
+Score: 1 / 1
+Student Answer: C. Half past six
+Correct Answer: C. Half past six
+Explanation: Breakfast is at half past six, or 6:30.
+
+Part 5: Put the words in order.
+Status: Correct
+Score: 1 / 1
+Student Answer: He washes his face.
+Correct Answer: He washes his face.
+Explanation: The correct sentence is “He washes his face.”
+
+Part 6: How do we say 7:15 in words?
+Status: Correct
+Score: 1 / 1
+Student Answer: C. Quarter past seven
+Correct Answer: C. Quarter past seven
+Explanation: 7:15 is quarter past seven.
+
+Part 7: Complete with the correct form: My mum ___ breakfast every morning. (make)
+Status: Correct
+Score: 1 / 1
+Student Answer: makes
+Correct Answer: makes
+Explanation: With “my mum”, we use “makes” in the present simple.
+
+Part 8: Put the frequency word in the correct place.
+Status: Correct
+Score: 1 / 1
+Student Answer: I usually brush my teeth.
+Correct Answer: I usually brush my teeth.
+Explanation: “Usually” comes before the main verb: “I usually brush my teeth.”
+
+
+QUESTION 10: Who Owns It?
+Question Score: 4 / 4
+------------------------------------------------------------------------
+Part 1: Omar has a bicycle. ___ bicycle is blue.
+Status: Correct
+Score: 1 / 1
+Student Answer: B. His
+Correct Answer: B. His
+Explanation: Omar is one male owner, so we use “his” before “bicycle”.
+
+Part 2: Sara has a bag. ___ bag is new.
+Status: Correct
+Score: 1 / 1
+Student Answer: B. Her
+Correct Answer: B. Her
+Explanation: Sara is one female owner, so we use “her” before “bag”.
+
+Part 3: We love ___ school.
+Status: Correct
+Score: 1 / 1
+Student Answer: C. our
+Correct Answer: C. our
+Explanation: The owner is “We”, so the matching possessive adjective is “our”.
+
+Part 4: The cat moved ___ tail.
+Status: Correct
+Score: 1 / 1
+Student Answer: B. its
+Correct Answer: B. its
+Explanation: “Its” shows possession. “It's” means “it is” and does not fit here.
+
+
+QUESTION 11: Different Places
+Question Score: 8 / 8
+------------------------------------------------------------------------
+Part 1: Where does Rana live?
+Status: Correct
+Score: 1 / 1
+Student Answer: B. In a village
+Correct Answer: B. In a village
+Explanation: Rana says that she lives in a village.
+
+Part 2: What is near Rana's house?
+Status: Correct
+Score: 1 / 1
+Student Answer: A. A river
+Correct Answer: A. A river
+Explanation: Rana's house is by a river.
+
+Part 3: Where does Tarek live?
+Status: Correct
+Score: 1 / 1
+Student Answer: C. On a farm
+Correct Answer: C. On a farm
+Explanation: The notes say that Tarek lives on a farm.
+
+Part 4: Where is Hala's house?
+Status: Correct
+Score: 1 / 1
+Student Answer: D. In Damascus
+Correct Answer: D. In Damascus
+Explanation: Hala lives in a small house in Damascus.
+
+Part 5: Complete with in, on or by: Rana's house is ___ a river.
+Status: Correct
+Score: 1 / 1
+Student Answer: by
+Correct Answer: by
+Explanation: We use “by” for a home beside a river.
+
+Part 6: Complete with in, on or by: Tarek lives ___ a farm.
+Status: Correct
+Score: 1 / 1
+Student Answer: on
+Correct Answer: on
+Explanation: The correct expression is “on a farm”.
+
+Part 7: Hala lives ___ Damascus.
+Status: Correct
+Score: 1 / 1
+Student Answer: C. in
+Correct Answer: C. in
+Explanation: We use “in” with a city: “in Damascus”.
+
+Part 8: Put the words in order.
+Status: Correct
+Score: 1 / 1
+Student Answer: Tarek lives in the country.
+Correct Answer: Tarek lives in the country.
+Explanation: The complete sentence is “Tarek lives in the country.”
+
+
+QUESTION 12: Change the Sentence
+Question Score: 4 / 4
+------------------------------------------------------------------------
+Part 1: Correct the sentence: “She not is happy.”
+Status: Correct
+Score: 1 / 1
+Student Answer: She is not happy
+Correct Answer: She is not happy / She isn't happy
+Explanation: “Not” comes after “is”: “She is not happy” or “She isn't happy”.
+
+Part 2: Put the words in order to make a question.
+Status: Correct
+Score: 1 / 1
+Student Answer: Is he ready?
+Correct Answer: Is he ready?
+Explanation: A verb-to-be question begins with the verb: “Is he ready?”
+
+Part 3: Choose the short answer to “Are you tired?”
+Status: Correct
+Score: 1 / 1
+Student Answer: A. Yes, I am.
+Correct Answer: A. Yes, I am.
+Explanation: When someone asks “Are you...?”, you answer about yourself: “Yes, I am.”
+
+Part 4: Complete the negative sentence: They ___ students.
+Status: Correct
+Score: 1 / 1
+Student Answer: C. are not
+Correct Answer: C. are not
+Explanation: With “They”, use “are”; “not” follows it: “They are not students.”
+
+
+QUESTION 13: Free-Time Fun
+Question Score: 8 / 8
+------------------------------------------------------------------------
+Part 1: What does Leen love?
+Status: Correct
+Score: 1 / 1
+Student Answer: A. Painting
+Correct Answer: A. Painting
+Explanation: The first sentence says that Leen loves painting.
+
+Part 2: When does Leen usually paint?
+Status: Correct
+Score: 1 / 1
+Student Answer: B. At the weekend
+Correct Answer: B. At the weekend
+Explanation: Leen usually paints at the weekend.
+
+Part 3: What does Omar like doing?
+Status: Correct
+Score: 1 / 1
+Student Answer: C. Playing chess
+Correct Answer: C. Playing chess
+Explanation: Omar likes playing chess.
+
+Part 4: How often does Omar play chess?
+Status: Correct
+Score: 1 / 1
+Student Answer: C. Twice a week
+Correct Answer: C. Twice a week
+Explanation: The text says that he plays twice a week.
+
+Part 5: Complete with the correct form: Leen loves ___. (paint)
+Status: Correct
+Score: 1 / 1
+Student Answer: painting
+Correct Answer: painting
+Explanation: After “loves”, the lesson uses the -ing form: “loves painting”.
+
+Part 6: Choose the correct activity sentence.
+Status: Correct
+Score: 1 / 1
+Student Answer: B. I like reading books.
+Correct Answer: B. I like reading books.
+Explanation: The pattern is “like + verb-ing”: “I like reading books.”
+
+Part 7: Put the frequency word in the correct place.
+Status: Correct
+Score: 1 / 1
+Student Answer: She usually paints.
+Correct Answer: She usually paints.
+Explanation: The sentence is “She usually paints.”
+
+Part 8: Put the words in order.
+Status: Correct
+Score: 1 / 1
+Student Answer: He sometimes listens to music.
+Correct Answer: He sometimes listens to music.
+Explanation: “Sometimes” comes before the main verb: “He sometimes listens to music.”
+
+
+QUESTION 14: One or More?
+Question Score: 4 / 4
+------------------------------------------------------------------------
+Part 1: Write the plural of “book”.
+Status: Correct
+Score: 1 / 1
+Student Answer: books
+Correct Answer: books
+Explanation: Most nouns add “s”: book → books.
+
+Part 2: Write the plural of “dish”.
+Status: Correct
+Score: 1 / 1
+Student Answer: dishes
+Correct Answer: dishes
+Explanation: Nouns ending in “sh” add “es”: dish → dishes.
+
+Part 3: What is the plural of “child”?
+Status: Correct
+Score: 1 / 1
+Student Answer: B. children
+Correct Answer: B. children
+Explanation: “Child” has the irregular plural “children”.
+
+Part 4: The children ___ happy.
+Status: Correct
+Score: 1 / 1
+Student Answer: C. are
+Correct Answer: C. are
+Explanation: “Children” is plural, so we use “are”.
+
+
+QUESTION 15: At Home
+Question Score: 8 / 8
+------------------------------------------------------------------------
+Part 1: Where does Nora live?
+Status: Correct
+Score: 1 / 1
+Student Answer: A. In a small apartment
+Correct Answer: A. In a small apartment
+Explanation: The first sentence says that Nora lives in a small apartment.
+
+Part 2: How many beds are in the bedroom?
+Status: Correct
+Score: 1 / 1
+Student Answer: B. Two
+Correct Answer: B. Two
+Explanation: The text says, “There are two beds in the bedroom.”
+
+Part 3: Where is the refrigerator?
+Status: Correct
+Score: 1 / 1
+Student Answer: C. In the kitchen
+Correct Answer: C. In the kitchen
+Explanation: The refrigerator and the sink are in the kitchen.
+
+Part 4: Complete: There ___ a sofa in the living room.
+Status: Correct
+Score: 1 / 1
+Student Answer: is
+Correct Answer: is
+Explanation: We use “there is” with one sofa.
+
+Part 5: Complete: There ___ two beds in the bedroom.
+Status: Correct
+Score: 1 / 1
+Student Answer: are
+Correct Answer: are
+Explanation: We use “there are” with the plural words “two beds”.
+
+Part 6: Which sentence matches the information about the garden?
+Status: Correct
+Score: 1 / 1
+Student Answer: C. There isn't a garden.
+Correct Answer: C. There isn't a garden.
+Explanation: The text clearly says, “There isn't a garden.”
+
+Part 7: Which thing belongs in a bedroom?
+Status: Correct
+Score: 1 / 1
+Student Answer: C. Bed
+Correct Answer: C. Bed
+Explanation: A bed is furniture that belongs in a bedroom.
+
+Part 8: Put the words in order to describe the sink.
+Status: Correct
+Score: 1 / 1
+Student Answer: The sink is in the kitchen.
+Correct Answer: The sink is in the kitchen.
+Explanation: The sentence is “The sink is in the kitchen.”
+
+
+QUESTION 16: Say It Another Way
+Question Score: 4 / 4
+------------------------------------------------------------------------
+Part 1: This is my book. This book is ___.
+Status: Correct
+Score: 1 / 1
+Student Answer: B. mine
+Correct Answer: B. mine
+Explanation: There is no noun after the space, so we use the possessive pronoun “mine”.
+
+Part 2: That is her camera. That camera is ___.
+Status: Correct
+Score: 1 / 1
+Student Answer: B. hers
+Correct Answer: B. hers
+Explanation: “Her” becomes “hers” when it stands without a following noun.
+
+Part 3: This is ___ notebook.
+Status: Correct
+Score: 1 / 1
+Student Answer: A. my
+Correct Answer: A. my
+Explanation: The noun “notebook” follows the space, so we need the possessive adjective “my”.
+
+Part 4: Whose bags are these? They are ___.
+Status: Correct
+Score: 1 / 1
+Student Answer: B. theirs
+Correct Answer: B. theirs
+Explanation: “Theirs” can stand alone to show that the bags belong to them.
+
+========================================================================
+End of Report
+Engineer Somer Shaheen
+Phone: 0930215022

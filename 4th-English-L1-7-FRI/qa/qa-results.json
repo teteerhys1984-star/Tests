@@ -1,0 +1,329 @@
+{
+  "passed": 54,
+  "checks": [
+    {
+      "name": "Public exam endpoint responds",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Public endpoint returns exactly 16 questions",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Public payload has 100 parts",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Public payload hides answer keys and explanations",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Teacher content rejects missing password",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Teacher content accepts default password",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Teacher bank has exact 8 + 8 distribution",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Teacher bank has one 12-item vocabulary task",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "All multiple choice tasks have four options",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "All parts have explanations and marks",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Start screen has exactly one student information input",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Start screen has no forbidden information labels",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Desktop start screen has no horizontal overflow",
+      "status": "passed",
+      "detail": "{\"viewport\":1440,\"content\":1440}"
+    },
+    {
+      "name": "Mobile start screen has no horizontal overflow",
+      "status": "passed",
+      "detail": "{\"viewport\":390,\"content\":390}"
+    },
+    {
+      "name": "Phone contact uses the required tel link",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "WhatsApp contact uses the required URL and a real SVG",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Exam does not start without a valid student name",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Exam opens with 16 navigation buttons",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Answers autosave to localStorage",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Refresh restores current exam and selected answer",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Desktop examination has no horizontal overflow",
+      "status": "passed",
+      "detail": "{\"viewport\":1440,\"content\":1440}"
+    },
+    {
+      "name": "Vocabulary task shows exactly 12 Arabic prompts",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Mobile examination has no horizontal overflow",
+      "status": "passed",
+      "detail": "{\"viewport\":390,\"content\":390}"
+    },
+    {
+      "name": "All main questions show answered without correctness feedback",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "No answers or explanations are visible before submission",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Student exam hides lesson and repository names",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Mute control persists its state",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Submission opens results without confirmation",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Every correct answer produces 100 / 100",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Fully correct submission counts 100 correct parts",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Results show all 16 main-question score blocks",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Results show all 100 explanations",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Results open at the final score instead of retaining exam scroll",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Desktop results has no horizontal overflow",
+      "status": "passed",
+      "detail": "{\"viewport\":1440,\"content\":1440}"
+    },
+    {
+      "name": "Mobile results has no horizontal overflow",
+      "status": "passed",
+      "detail": "{\"viewport\":390,\"content\":390}"
+    },
+    {
+      "name": "TXT filename uses student name",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "TXT report starts with UTF-8 BOM",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "TXT report contains score and all main questions",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "TXT report contains no Arabic text",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Submitted results restore after refresh",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Wrong teacher password shows English error",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Teacher Area lists 16 main questions",
+      "status": "passed",
+      "detail": "count=16"
+    },
+    {
+      "name": "Desktop Teacher Area has no horizontal overflow",
+      "status": "passed",
+      "detail": "{\"viewport\":1440,\"content\":1440}"
+    },
+    {
+      "name": "Mobile Teacher Area has no horizontal overflow",
+      "status": "passed",
+      "detail": "{\"viewport\":390,\"content\":390}"
+    },
+    {
+      "name": "Mark distribution contains 16 rows and 100 marks",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Printable exam contains all 16 questions",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Blank printable exam hides correct answers",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Printable answer key contains 100 correct answers",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Print controls invoke browser printing",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Teacher attempt review finds submitted student",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Teacher attempt detail includes full marked result",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "Partial ordering and unanswered counts mark correctly",
+      "status": "passed",
+      "detail": "{\"score\":0.5,\"partial\":1,\"blank\":99}"
+    },
+    {
+      "name": "No browser runtime errors occurred",
+      "status": "passed",
+      "detail": ""
+    },
+    {
+      "name": "QA submissions removed after verification",
+      "status": "passed",
+      "detail": ""
+    }
+  ],
+  "metrics": [
+    {
+      "label": "Desktop start screen",
+      "viewport": 1440,
+      "content": 1440
+    },
+    {
+      "label": "Mobile start screen",
+      "viewport": 390,
+      "content": 390
+    },
+    {
+      "label": "Desktop examination",
+      "viewport": 1440,
+      "content": 1440
+    },
+    {
+      "label": "Mobile examination",
+      "viewport": 390,
+      "content": 390
+    },
+    {
+      "label": "Desktop results",
+      "viewport": 1440,
+      "content": 1440
+    },
+    {
+      "label": "Mobile results",
+      "viewport": 390,
+      "content": 390
+    },
+    {
+      "label": "Desktop Teacher Area",
+      "viewport": 1440,
+      "content": 1440
+    },
+    {
+      "label": "Mobile Teacher Area",
+      "viewport": 390,
+      "content": 390
+    }
+  ],
+  "screenshots": [
+    "start-desktop.png",
+    "start-mobile.png",
+    "exam-desktop.png",
+    "exam-mobile.png",
+    "vocabulary-desktop.png",
+    "results-desktop.png",
+    "results-mobile.png",
+    "teacher-login-desktop.png",
+    "teacher-desktop.png",
+    "teacher-mobile.png"
+  ]
+}
