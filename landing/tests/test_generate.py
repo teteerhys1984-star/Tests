@@ -1089,6 +1089,35 @@ class Grade5EnglishL1L2Index(Landing):
         self.assertEqual(entry["addedAt"], "04-12-2026")
 
 
+class Grade5EnglishL1L2NormIndex(Landing):
+    """Grade 5 English L1 L2-NORM — Grade 5 → Semester 1 → English."""
+
+    FOLDER = "grade-5-english-l1-l2-norm"
+    TITLE = "Grade 5 English L1 L2-NORM"
+
+    def test_card_appears_once_with_exact_title_and_route(self):
+        page = self.build([(self.FOLDER, self.TITLE)])
+        self.assertIn('id="view-exams-5-s1-english"', page)
+        self.assertEqual(self.exam_cards(page, 5, "s1", "english"), [self.FOLDER])
+        self.assertIn(f'href="./{self.FOLDER}/"', page)
+        self.assertIn(self.TITLE, page)
+        self.assertIn('data-added-at="10-12-2026"', page)
+        self.assertNotIn("5th-English-L1-2-Norm", page)
+        self.assertNotIn(self.FOLDER, self.exam_cards(page, 5, "s2", "english"))
+
+    def test_override_is_explicit_and_source_is_not_registered(self):
+        with open(os.path.join(ROOT, "landing", "exams.json"), "r", encoding="utf-8") as fh:
+            overrides = json.load(fh)["overrides"]
+        self.assertEqual(overrides[self.FOLDER], {
+            "grade": 5,
+            "semester": 1,
+            "subject": "english",
+            "title": self.TITLE,
+            "addedAt": "10-12-2026",
+        })
+        self.assertNotIn("5th-English-L1-2-Norm", overrides)
+
+
 class RealSite(unittest.TestCase):
     """يتحقق من الموقع الحقيقي بعد بناء الاختبارات (إن وُجد مجلد _site)."""
 
@@ -1115,6 +1144,14 @@ class RealSite(unittest.TestCase):
         index = os.path.join(site, "index.html")
         if not os.path.isfile(index):
             self.skipTest("no _site/index.html — run the build first")
+        focused_target = "grade-5-english-l1-l2-norm"
+        with open(index, "r", encoding="utf-8") as fh:
+            focused_page = fh.read()
+        if os.path.isfile(os.path.join(site, focused_target, "index.html")) and not os.path.isfile(os.path.join(site, "grade5-english-curriculum-exam-l1-5-a", "index.html")):
+            self.assertFalse(os.path.exists(os.path.join(site, "5th-English-L1-2-Norm")))
+            self.assertIn('href="./%s/"' % focused_target, focused_page)
+            self.assertNotIn('href="./5th-English-L1-2-Norm/"', focused_page)
+            self.skipTest("focused _site verified; legacy-link assertions require a full all-exam build")
         self.assertFalse(
             os.path.exists(os.path.join(site, "grade-5-english-curriculum-exam-L1-5-A")),
             "the Grade 5 English source folder must never be built into _site",

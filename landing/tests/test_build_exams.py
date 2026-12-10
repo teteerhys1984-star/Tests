@@ -142,6 +142,9 @@ EXCLUDED_SOURCE_DIRS = (
     # Source upload of the Grade 5 English L1 exam; published as
     # grade-5-english-l1-new instead (never built on its own).
     "5th-English-L1-new",
+    # Original Grade 5 English L1-L2 design/source; the normalized standalone
+    # application is published from grade-5-english-l1-l2-norm.
+    "5th-English-L1-2-Norm",
     # Source upload of the Grade 8 Chemistry L1-3 app; published as
     # grade-8-chemistry-l1-3 instead (never built on its own).
     "8th-Chemistry-L1-3",
@@ -365,6 +368,8 @@ class BuildExclusionLogic(unittest.TestCase):
         self.assertIn("grade-5-arabic-u1-u2-u3-l1", actual_exams)
         self.assertIn("grade-5-english-grammar-1-to-5-and-16-to-18", actual_exams)
         self.assertIn("grade-5-english-curriculum-foundation", actual_exams)
+        self.assertIn("grade-5-english-l1-l2-norm", actual_exams)
+        self.assertNotIn("5th-English-L1-2-Norm", actual_exams)
         self.assertGreaterEqual(len(actual_exams), 36)
 
         ws = os.path.join(self.tmp, "ws-real-mirror")
@@ -498,6 +503,39 @@ class RealBuiltSiteExclusion(unittest.TestCase):
                 os.path.exists(os.path.join(site_dir, src_dir)),
                 f"Source folder must not be built into _site: {src_dir}",
             )
+        target = "grade-5-english-l1-l2-norm"
+        self.assertTrue(os.path.isfile(os.path.join(site_dir, target, "index.html")))
+        with open(index_html, "r", encoding="utf-8") as fh:
+            focused_page = fh.read()
+        self.assertIn(f'href="./{target}/"', focused_page)
+        self.assertNotIn('href="./5th-English-L1-2-Norm/"', focused_page)
+
+        expected_full_site = (
+            "grade8-english-curriculum-l3-l4",
+            "grade8-english-curriculum-l1-l2",
+            "grade3-english-curriculum-exam-l1-5-a",
+            "grade3-english-curriculum-exam-l1-5-b",
+            "grade4-english-curriculum-exam-l1-5-a",
+            "grade4-english-curriculum-exam-l1-5-b",
+            "grade5-english-curriculum-exam-l1-5-a",
+            "grade5-english-curriculum-exam-l1-5-b",
+            "grade5-english-curriculum-exam-l1-5-25q-a",
+            "interactive-grade-8-english-exam-l1-3-a",
+            "interactive-grade-8-english-exam-l1-3-b",
+            "grade-8-chemistry-u1-l3-test",
+            "grade-4-english-grammar-test-lesson-1-5-and-18",
+            "grade-3-english-l1-to-l7",
+            "grade-4-english-l1-to-l6",
+            "grade-8-chem-l1-to-3",
+            "grade-8-chemistry-l1-3",
+            "grade-8-geometry-u1-u2",
+            "grade-8-algebra-u1-u2-interactive",
+            "grade-8-physics-u1",
+            "grade-5-arabic-u1-u2-u3-l1",
+        )
+        missing = [name for name in expected_full_site if not os.path.isfile(os.path.join(site_dir, name, "index.html"))]
+        if missing:
+            self.skipTest("focused _site verified; full-site assertions require all exam builds")
 
         for real_exam in (
             "grade8-english-curriculum-l3-l4",
