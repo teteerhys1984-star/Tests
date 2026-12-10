@@ -107,9 +107,15 @@ EXCLUDED_SOURCE_DIRS = (
     # Source upload of the Grade 5 English L1 & L2 exam; published as
     # grade-5-english-l1-l2 instead (never built on its own).
     "5th-Eng-L1-2",
+    # Source upload for Grade 3 English L1-7-FRI; its standalone app is built separately.
+    "3rd-English-L1-7-FRI",
     # Source upload of the Grade 3 English L1-7 exam; published as
     # grade-3-english-l1-to-l7 instead (never built on its own).
     "3rd-Eng-L1-7",
+    # Source upload for the Grade 4 English L1-7 FRI standalone project.
+    "4th-English-L1-7-FRI",
+    # Source upload for the Grade 7 Chemistry L1 FRI standalone project.
+    "7th-Chemistry-L1-FRI",
     # Source upload of the Grade 4 English L1-6 exam; published as
     # grade-4-english-l1-to-l6 instead (never built on its own).
     "4th-Eng-L1-6",
@@ -369,6 +375,8 @@ class BuildExclusionLogic(unittest.TestCase):
         self.assertIn("grade-8-chemistry-u1-l3-test", actual_exams)
         self.assertIn("grade-4-english-grammar-test-lesson-1-5-and-18", actual_exams)
         self.assertIn("grade-3-english-l1-to-l7", actual_exams)
+        self.assertIn("grade-3-english-l1-7-fri", actual_exams)
+        self.assertNotIn("3rd-English-L1-7-FRI", actual_exams)
         self.assertIn("grade-4-english-l1-to-l6", actual_exams)
         self.assertIn("grade-8-chem-l1-to-3", actual_exams)
         self.assertIn("grade-8-chemistry-l1-3", actual_exams)
