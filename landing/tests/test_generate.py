@@ -1770,5 +1770,33 @@ class Grade5EnglishL1NewIndex(Landing):
         self.assertNotIn(self.SOURCE, page)
 
 
+class Grade8AlgebraUnit3RevIndex(Landing):
+    """Grade 8 Algebra Unit 3-REV — الصف الثامن ← الفصل الأول ← الرياضيات."""
+
+    FOLDER = "grade-8-algebra-unit-3-rev"
+    SOURCE = "8th-Algebra-Unit2-Review"
+    TITLE = "Grade 8 Algebra Unit 3-REV"
+
+    def test_card_placement_title_date_and_source_separation(self):
+        page = self.build([(self.FOLDER, self.TITLE)])
+        self.assertEqual(self.exam_cards(page, 8, "s1", "math"), [self.FOLDER])
+        self.assertIn(self.TITLE, page)
+        self.assertIn('data-added-at="15-12-2026"', page)
+        self.assertNotIn(self.SOURCE, page)
+        self.assertNotIn(self.FOLDER, self.exam_cards(page, 8, "s2", "math"))
+
+    def test_override_is_exact_and_only_the_exam_folder_is_registered(self):
+        with open(os.path.join(ROOT, "landing", "exams.json"), "r", encoding="utf-8") as fh:
+            overrides = json.load(fh)["overrides"]
+        self.assertEqual(overrides[self.FOLDER], {
+            "grade": 8,
+            "semester": 1,
+            "subject": "math",
+            "title": self.TITLE,
+            "addedAt": "15-12-2026",
+        })
+        self.assertNotIn(self.SOURCE, overrides)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
