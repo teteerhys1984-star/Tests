@@ -439,6 +439,13 @@
       "subject": "english",
       "title": "Grade 8 English L1-4-FRI",
       "addedAt": "10-12-2026"
+    },
+    "grade-8-algebra-unit-3-rev": {
+      "grade": 8,
+      "semester": 1,
+      "subject": "math",
+      "title": "Grade 8 Algebra Unit 3-REV",
+      "addedAt": "15-12-2026"
     }
   }
 }

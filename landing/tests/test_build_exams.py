@@ -95,6 +95,8 @@ EXCLUDED_SOURCE_DIRS = (
     # grade-8-algebra-u1-u2 instead (never built on its own).
     "8th-Algebra-U1-U2-U3",
     "8th-Algebra-U1U2-Norm",
+    # Source folder for Grade 8 Algebra Unit 3-REV; published copy is separate.
+    "8th-Algebra-Unit2-Review",
     # Source upload of the Grade 8 Geometry U1 & U2(L1-3) exam; published as
     # grade-8-geometry-u1-l2 instead (never built on its own).
     "8th-Geo-U1-U2",

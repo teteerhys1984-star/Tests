@@ -1,0 +1,327 @@
+@import "katex/dist/katex.min.css";
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f7f4ec;
+  --color-paper-deep: #efeadd;
+  --color-card: #fffdf8;
+  --color-ink: #16232b;
+  --color-ink-soft: #55666f;
+  --color-hair: #ded7c8;
+  --color-blue: #12456b;
+  --color-blue-dark: #0c2e47;
+  --color-blue-light: #2c6e97;
+  --color-blue-wash: #e7eef4;
+  --color-red: #b23a2e;
+  --color-red-wash: #f6e7e4;
+  --color-green: #2e6b4f;
+  --color-green-wash: #e6efe9;
+
+  --font-display: "Aref Ruqaa", "Amiri", serif;
+  --font-sans: "Tajawal", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-hand: "Aref Ruqaa", serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-paper);
+    background-image:
+      repeating-linear-gradient(
+        to right,
+        rgba(56, 110, 150, 0.09) 0 1px,
+        transparent 1px 26px
+      ),
+      repeating-linear-gradient(
+        to bottom,
+        rgba(56, 110, 150, 0.09) 0 1px,
+        transparent 1px 26px
+      );
+    background-attachment: fixed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-blue-light);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* ---------- KaTeX داخل النص العربي (باتجاه LTR) ---------- */
+  .math-inline {
+    display: inline-block;
+    direction: ltr;
+    unicode-bidi: isolate;
+    vertical-align: -0.08em;
+    line-height: 1.4;
+  }
+
+  .math-block {
+    display: block;
+    direction: ltr;
+    unicode-bidi: isolate;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.35rem 0;
+    line-height: 1.9;
+  }
+
+  .katex {
+    font-size: 1.06em;
+  }
+
+  .katex-display {
+    margin: 0.35em 0;
+  }
+
+  .math-block .katex-display > .katex {
+    white-space: nowrap;
+  }
+
+  /* ---------- ورقة الكراسة ---------- */
+  .sheet {
+    position: relative;
+    background: var(--color-card);
+    border: 1px solid var(--color-hair);
+    border-radius: 14px;
+    box-shadow:
+      0 1px 0 rgba(22, 35, 43, 0.04),
+      0 10px 26px -22px rgba(22, 35, 43, 0.5);
+  }
+
+  .sheet {
+    position: relative;
+    background: var(--color-card);
+    border: 1px solid var(--color-hair);
+    /* حواف عضوية غير منتظمة قليلاً لتبدو كالورق الطبيعي */
+    border-radius: 4px 12px 6px 14px / 12px 4px 14px 6px;
+    box-shadow:
+      0 1px 2px rgba(22, 35, 43, 0.05),
+      0 8px 20px -18px rgba(22, 35, 43, 0.3);
+  }
+
+  .sheet-margin::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 1.4rem; /* إزاحة الخط لليمين أكثر */
+    width: 1.5px;
+    background: linear-gradient(to bottom, 
+      rgba(178, 58, 46, 0) 0%, 
+      rgba(178, 58, 46, 0.4) 10%, 
+      rgba(178, 58, 46, 0.4) 90%, 
+      rgba(178, 58, 46, 0) 100%
+    );
+  }
+
+  .sheet-body {
+    padding-right: 2.2rem; /* تقليل الحشو ليتناسب مع موقع الخط الجديد */
+  }
+
+  .q-number {
+    position: absolute;
+    top: 0.7rem;
+    right: 0.1rem; /* وضع الرقم أقصى اليمين خلف الخط */
+    width: 1.3rem;
+    text-align: center;
+    font-family: var(--font-hand);
+    font-weight: 700;
+    font-size: 1.4rem;
+    color: var(--color-red);
+    opacity: 0.8;
+  }
+
+  @media (min-width: 640px) {
+    .sheet-margin::before {
+      right: 1.8rem;
+    }
+    .sheet-body {
+      padding-right: 2.8rem;
+    }
+    .q-number {
+      right: 0.2rem;
+      width: 1.5rem;
+      font-size: 1.8rem;
+    }
+  }
+
+  /* ---------- عناصر التحكم ---------- */
+  .field {
+    background: #fff;
+    border: 1px solid var(--color-hair);
+    border-radius: 10px;
+    padding: 0.6rem 0.8rem;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    color: var(--color-ink);
+    outline: none;
+    transition:
+      border-color 0.16s ease,
+      box-shadow 0.16s ease;
+  }
+
+  .field:focus {
+    border-color: var(--color-blue-light);
+    box-shadow: 0 0 0 3px rgba(44, 110, 151, 0.18);
+  }
+
+  .field::placeholder {
+    color: #9aa6ad;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 0.6rem 1.1rem;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition:
+      background-color 0.16s ease,
+      color 0.16s ease,
+      border-color 0.16s ease,
+      transform 0.12s ease;
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn-primary {
+    background: var(--color-blue);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background: var(--color-blue-dark);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--color-blue);
+    border-color: rgba(18, 69, 107, 0.35);
+  }
+
+  .btn-ghost:hover {
+    background: var(--color-blue-wash);
+  }
+
+  .btn-red {
+    background: var(--color-red);
+    color: #fff;
+  }
+
+  .btn-red:hover {
+    background: #992f25;
+  }
+
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  /* ---------- ورقة الإجابة (OMR) ---------- */
+  .omr-cell {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.4rem;
+    border: 1px solid var(--color-hair);
+    border-radius: 6px;
+    background: #fff;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    color: var(--color-ink-soft);
+    cursor: pointer;
+    transition:
+      background-color 0.18s ease,
+      border-color 0.18s ease,
+      color 0.18s ease;
+  }
+
+  .omr-cell:hover {
+    border-color: var(--color-blue-light);
+  }
+
+  .omr-cell[data-answered="true"] {
+    background: var(--color-blue);
+    border-color: var(--color-blue);
+    color: #fff;
+  }
+
+  .omr-cell[data-current="true"] {
+    box-shadow: 0 0 0 2px rgba(178, 58, 46, 0.75);
+  }
+}
+
+/* ---------- الحركة ---------- */
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-rise {
+  animation: riseIn 0.22s ease-out both;
+}
+
+@keyframes stampIn {
+  from {
+    opacity: 0;
+    transform: rotate(-16deg) scale(0.72);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-8deg) scale(1);
+  }
+}
+
+.animate-stamp {
+  animation: stampIn 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------- الطباعة (منطقة المعلم) ---------- */
+@media print {
+  body {
+    background: #fff;
+    background-image: none;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .sheet {
+    box-shadow: none;
+    border-color: #999;
+  }
+  .sheet-margin::before {
+    background: #999;
+  }
+}
