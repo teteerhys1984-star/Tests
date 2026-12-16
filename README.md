@@ -364,3 +364,5 @@ python3 -m http.server 8080 --directory _site
 المنصة وثّقت في `VERIFICATION.md`، واختبارات Sheets استخدمت Mock Fetch فقط ولم تثبت إرسالاً حقيقياً.
 تُستثنى ملفات المصدر من النشر. تفاصيل التحقق وبصمات SHA-256 في
 [`grade-3-english-l1-7-fri/VERIFICATION.md`](grade-3-english-l1-7-fri/VERIFICATION.md).
+
+[**Grade 8 Physics-U1U2L1-Model-B-FRI1812**](grade-8-physics-u1u2l1-model-b-fri1812/README.md) — الصف الثامن، الفصل الأول، الفيزياء. تفاصيل المحتوى والاختبارات والقيود في [تقرير التحقق](grade-8-physics-u1u2l1-model-b-fri1812/VERIFICATION.md).

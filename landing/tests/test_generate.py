@@ -1860,6 +1860,12 @@ class Grade8PhysicsU1U2L1ModelAFri1812Index(Landing):
         self.assertNotIn(self.SOURCE, overrides)
 
 
+class Grade8PhysicsU1U2L1ModelBFri1812Index(Grade8PhysicsU1U2L1ModelAFri1812Index):
+    FOLDER = "grade-8-physics-u1u2l1-model-b-fri1812"
+    SOURCE = "8th-Physics-U1U2L1-Model-B-FRI1812"
+    TITLE = "Grade 8 Physics-U1U2L1-Model-B-FRI1812"
+
+
 class Grade8ChemistryL13ModelAFri1812Index(Landing):
     """Grade 8 Chemistry L1-3-Model-A-FRI1812 — الصف الثامن ← الفصل الأول ← الكيمياء."""
 
