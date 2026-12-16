@@ -75,6 +75,7 @@ SEMESTER_PATTERNS = [
 SUBJECTS = [
     ("arabic",    "اللغة العربية",    "#s-arabic",    158, (1, 2, 3, 4, 5, 6, 7, 8, 9)),
     ("math",      "الرياضيات",        "#s-math",      258, (1, 2, 3, 4, 5, 6, 7, 8, 9)),
+    ("geometry",  "الهندسة",           "#s-math",      238, (8,)),
     ("english",   "اللغة الإنجليزية", "#s-english",   32,  (1, 2, 3, 4, 5, 6, 7, 8, 9)),
     ("physics",   "الفيزياء",         "#s-physics",   199, (7, 8, 9)),
     ("chemistry", "الكيمياء",         "#s-chemistry", 330, (7, 8, 9)),
@@ -90,6 +91,7 @@ GRADE_RE = re.compile(
 )
 SUBJECT_PATTERNS = [
     ("arabic", re.compile(r"العربية|اللغه العربيه|arabic")),
+    ("geometry", re.compile(r"الهندسة|geometry")),
     ("math", re.compile(r"الرياضيات|رياضيات|ماث|math")),
     ("physics", re.compile(r"الفيزياء|فيزياء|physics")),
     ("chemistry", re.compile(r"الكيمياء|كيمياء|chemistry")),
