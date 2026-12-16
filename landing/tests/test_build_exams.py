@@ -185,6 +185,9 @@ EXCLUDED_SOURCE_DIRS = (
     # Source upload for Grade 8 Algebra U1U2U3L1-FRI1812; published separately as
     # grade-8-algebra-u1u2u3l1-fri1812 (never built on its own).
     "8th-Algebra-U1U2U3L1-FRI1812",
+    # Source upload for Grade 8 Physics U1U2L1-Model-A-FRI1812; published separately as
+    # grade-8-physics-u1u2l1-model-a-fri1812 (never built on its own).
+    "8th-Physics-U1U2L1-Model-A-FRI1812",
 )
 
 
