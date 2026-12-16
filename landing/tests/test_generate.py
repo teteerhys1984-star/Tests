@@ -1860,5 +1860,36 @@ class Grade8PhysicsU1U2L1ModelAFri1812Index(Landing):
         self.assertNotIn(self.SOURCE, overrides)
 
 
+class Grade8ChemistryL13ModelAFri1812Index(Landing):
+    """Grade 8 Chemistry L1-3-Model-A-FRI1812 — الصف الثامن ← الفصل الأول ← الكيمياء."""
+
+    FOLDER = "grade-8-chemistry-l1-3-model-a-fri1812"
+    SOURCE = "8th-Chemistry-L1-3-Model-A-FRI1812"
+    TITLE = "Grade 8 Chemistry L1-3-Model-A-FRI1812"
+
+    def test_card_placement_title_date_and_source_separation(self):
+        page = self.build([(self.FOLDER, self.TITLE)])
+        self.assertEqual(self.exam_cards(page, 8, "s1", "chemistry"), [self.FOLDER])
+        self.assertIn(self.TITLE, page)
+        self.assertIn('data-added-at="16-12-2026"', page)
+        self.assertNotIn(self.SOURCE, page)
+        self.assertNotIn(self.FOLDER, self.exam_cards(page, 8, "s2", "chemistry"))
+        for grade in range(1, 10):
+            if grade != 8:
+                self.assertNotIn(self.FOLDER, self.exam_cards(page, grade, "s1", "chemistry"))
+
+    def test_override_is_exact_and_only_the_exam_folder_is_registered(self):
+        with open(os.path.join(ROOT, "landing", "exams.json"), "r", encoding="utf-8") as fh:
+            overrides = json.load(fh)["overrides"]
+        self.assertEqual(overrides[self.FOLDER], {
+            "grade": 8,
+            "semester": 1,
+            "subject": "chemistry",
+            "title": self.TITLE,
+            "addedAt": "16-12-2026",
+        })
+        self.assertNotIn(self.SOURCE, overrides)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
