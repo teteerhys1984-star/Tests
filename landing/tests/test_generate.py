@@ -7,6 +7,7 @@
 
 تتحقق الاختبارات من:
   · الفيزياء والكيمياء لا تظهران إلا في الصفوف 7 و 8 و 9؛
+  · الهندسة تظهر كتصنيف مستقل للصف الثامن عند وجود اختبار هندسة؛
   · العربية والرياضيات والإنجليزية تظهر من الصف 1 إلى 9؛
   · كل اختبار منشور يظهر تحت صفّه ومادته ورابطه كما هو;
   · الواجهة لا تستخدم قوائم منسدلة ولا أكورديون تقليدي.
@@ -436,7 +437,10 @@ class SubjectVisibility(Landing):
             for subject in ("arabic", "math", "english"):
                 self.assertIn(subject, cards,
                               "%s missing for grade %d" % (subject, grade))
-            expected = ["arabic", "math", "english"]
+            expected = ["arabic", "math"]
+            if grade == 8:
+                expected += ["geometry"]
+            expected += ["english"]
             if grade >= 7:
                 expected += ["physics", "chemistry"]
             self.assertEqual(cards, expected,
@@ -453,8 +457,9 @@ class SubjectVisibility(Landing):
                     self.assertNotIn(subject, cards,
                                      "%s must not appear in grade %d" % (subject, grade))
             if grade >= 7:
-                self.assertEqual(cards, ["arabic", "math", "english", "physics", "chemistry"],
-                                 "grade %d should show all five subjects" % grade)
+                expected = ["arabic", "math"] + (["geometry"] if grade == 8 else []) + ["english", "physics", "chemistry"]
+                self.assertEqual(cards, expected,
+                                 "grade %d should show all available subjects" % grade)
 
     def test_no_physics_or_chemistry_links_before_grade_seven(self):
         page = self.build([("grade1-anything", "اختبار — الصف الأول")])
@@ -1896,6 +1901,24 @@ class Grade8ChemistryL13ModelAFri1812Index(Landing):
         })
         self.assertNotIn(self.SOURCE, overrides)
 
+
+class Grade8GeometryFri1812Index(Landing):
+    """الصف الثامن ← الفصل الأول ← الهندسة، بتصنيف مستقل للاختبار الجديد."""
+
+    FOLDER = "grade-8-geometry-u1-u2-fri1812"
+    TITLE = "Grade 8 Geometry-U1-U2-FRI1812"
+
+    def test_exact_title_grade_first_semester_geometry_and_stable_date(self):
+        page = self.build([(self.FOLDER, self.TITLE)])
+        self.assertIn(self.FOLDER, self.exam_cards(page, 8, "s1", "geometry"))
+        self.assertNotIn(self.FOLDER, self.exam_cards(page, 8, "s1", "math"))
+        self.assertIn('id="view-exams-8-s1-geometry"', page)
+        self.assertIn('href="./%s/"' % self.FOLDER, page)
+        self.assertIn(self.TITLE, page)
+        self.assertIn("16-12-2026", page)
+        self.assertEqual(page.count('href="./%s/"' % self.FOLDER), 1)
+        self.assertEqual(generate.detect_subject(self.TITLE.lower()), "geometry")
+        self.assertIn("geometry", self.subject_cards(page, 8))
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

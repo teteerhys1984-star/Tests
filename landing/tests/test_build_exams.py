@@ -194,6 +194,8 @@ EXCLUDED_SOURCE_DIRS = (
     "8th-Chemistry-L1-3-Model-A-FRI1812",
     # Existing deploy exclusion omitted from this parity test.
     "8th-Chemistry-L1-3-Model-B-FRI1812",
+    # Source upload of the Grade 8 Geometry U1-U2 exam; published standalone copy is separate.
+    "8th-Geometry-U1-U2-FRI1812",
 )
 
 
