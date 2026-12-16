@@ -460,6 +460,13 @@
       "subject": "physics",
       "title": "Grade 8 Physics U1U2L1-Model-A-FRI1812",
       "addedAt": "16-12-2026"
+    },
+    "grade-8-chemistry-l1-3-model-a-fri1812": {
+      "grade": 8,
+      "semester": 1,
+      "subject": "chemistry",
+      "title": "Grade 8 Chemistry L1-3-Model-A-FRI1812",
+      "addedAt": "16-12-2026"
     }
   }
 }
