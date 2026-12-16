@@ -182,6 +182,9 @@ EXCLUDED_SOURCE_DIRS = (
     "5th-Arabic-U1L1L3-FRI2",
     # Original Grade 8 English L1-4-FRI Next.js source; published from its independent static exam app.
     "8th-English-L1-4-FRI",
+    # Source upload for Grade 8 Algebra U1U2U3L1-FRI1812; published separately as
+    # grade-8-algebra-u1u2u3l1-fri1812 (never built on its own).
+    "8th-Algebra-U1U2U3L1-FRI1812",
 )
 
 
