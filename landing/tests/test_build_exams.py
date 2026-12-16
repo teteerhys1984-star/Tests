@@ -188,9 +188,12 @@ EXCLUDED_SOURCE_DIRS = (
     # Source upload for Grade 8 Physics U1U2L1-Model-A-FRI1812; published separately as
     # grade-8-physics-u1u2l1-model-a-fri1812 (never built on its own).
     "8th-Physics-U1U2L1-Model-A-FRI1812",
+    "8th-Physics-U1U2L1-Model-B-FRI1812",
     # Source upload for Grade 8 Chemistry L1-3-Model-A-FRI1812; published separately as
     # grade-8-chemistry-l1-3-model-a-fri1812 (never built on its own).
     "8th-Chemistry-L1-3-Model-A-FRI1812",
+    # Existing deploy exclusion omitted from this parity test.
+    "8th-Chemistry-L1-3-Model-B-FRI1812",
 )
 
 
