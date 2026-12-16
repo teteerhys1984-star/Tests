@@ -26,9 +26,6 @@ const TRACK: Record<string, string> = {
   static: 'الوحدة الثانية — الدرس الأول: الكهرباء الساكنة',
 };
 
-const NOTICE =
-  'تنبيه: هذا مشروع ثابت يعمل في المتصفح بلا خادم. كلمة المرور حاجز واجهة فقط وليست حماية حقيقية ولا تشفيراً؛ فمفتاح الإجابة مضمّن في ملفات الصفحة ويمكن لمن يفحص الشيفرة الاطلاع عليه، والمحاولات تُحفظ في متصفح هذا الجهاز فقط.';
-
 function Gate({ onOk }: { onOk: () => void }) {
   const [pw, setPw] = useState('');
   const [err, setErr] = useState(false);
@@ -72,7 +69,6 @@ function Gate({ onOk }: { onOk: () => void }) {
           <button type="submit" className="btn btn-primary btn-lg">
             دخول
           </button>
-          <p className="warn-note">{NOTICE}</p>
         </form>
       </main>
     </div>
@@ -279,7 +275,6 @@ function SettingsTab() {
         </table>
       </div>
       <h3 className="sec-title">كلمة مرور المعلم</h3>
-      <p className="warn-note">{NOTICE}</p>
       <form
         className="pw-form"
         onSubmit={(e) => {
@@ -364,7 +359,6 @@ export function Teacher() {
       </header>
       <main className="wrap wide">
         <p className="print-only print-title">{EXAM_TITLE} — منطقة المعلم</p>
-        <p className="warn-note no-print">{NOTICE}</p>
         {tab === 'key' && <KeyTab forceOpen={forceOpen} />}
         {tab === 'attempts' && <AttemptsTab forceOpen={forceOpen} setForceOpen={setForceOpen} />}
         {tab === 'settings' && <SettingsTab />}
