@@ -221,6 +221,10 @@ EXCLUDED_SOURCE_DIRS = (
     # published as grade-5-arabic-grammar-all-model-b-fri1812 instead
     # (never built on its own).
     "5th-Arabic-grammar-All-Model-B-FRI1812",
+    # Source upload of the Grade 5 Arabic spelling Model A exam;
+    # published as grade-5-arabic-spelling-all-model-a-fri1812 instead
+    # (never built on its own).
+    "5th-Arabic-spelling-All-Model-A-FRI1812",
 )
 
 
