@@ -208,6 +208,10 @@ EXCLUDED_SOURCE_DIRS = (
     # grade-7-math-u1-5-model-a-fri1812 instead (never built on its own).
     "7th-Math-U1-5-Model-A-FRI1812",
     "7th-Math-U1-5-Model-B-FRI1812",
+    # Source upload of the Grade 5 Arabic reading-comprehension Model A exam;
+    # published as grade-5-arabic-reading-comprehension-all-model-a-fri1812 instead
+    # (never built on its own).
+    "5th-Arabic-reading-comprehension-All-Model-A-FRI1812",
 )
 
 
