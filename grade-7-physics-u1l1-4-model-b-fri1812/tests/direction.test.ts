@@ -1,0 +1,2 @@
+import {readFileSync} from "node:fs";import{describe,it,expect}from"vitest";
+describe("RTL Arabic and isolated physics notation",()=>{it("sets Arabic RTL document and LTR isolated math/figures",()=>{const html=readFileSync(new URL("../index.html",import.meta.url),"utf8"),css=readFileSync(new URL("../src/index.css",import.meta.url),"utf8");expect(html).toMatch(/lang="ar"\s+dir="rtl"/);expect(css).toMatch(/\.math-render\s*\{[^}]*direction:\s*ltr;[^}]*unicode-bidi:\s*isolate;/s);expect(css).toContain(".physics-figure { direction: ltr;")})});
