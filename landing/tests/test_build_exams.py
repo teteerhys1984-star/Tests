@@ -198,6 +198,11 @@ EXCLUDED_SOURCE_DIRS = (
     "8th-Geometry-U1-U2-FRI1812",
     # Original source upload of the Grade 7 Physics Model A exam; built from its isolated app copy.
     "7th-Physics-U1L1-4-Model-A-FRI1812",
+    # Source upload of the Grade 7 Physics Model B exam; built from its isolated app copy (pre-existing omission; already excluded in deploy.yml/build-exams.sh).
+    "7th-Physics-U1L1-4-Model-B-FRI1812",
+    # Source upload of the Grade 7 Chemistry L1 Model A exam; published as
+    # grade-7-chemistry-l1-model-a-fri1812 instead (never built on its own).
+    "7th-Chemistry-L1-Model-A-FRI1812",
 )
 
 
