@@ -212,6 +212,7 @@ EXCLUDED_SOURCE_DIRS = (
     # published as grade-5-arabic-reading-comprehension-all-model-a-fri1812 instead
     # (never built on its own).
     "5th-Arabic-reading-comprehension-All-Model-A-FRI1812",
+    "5th-Arabic-reading-comprehension-All-Model-B-FRI1812",
 )
 
 
