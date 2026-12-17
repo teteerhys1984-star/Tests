@@ -59,6 +59,10 @@ button:disabled {
 .mathspan .katex {
   font-size: 1.1em;
 }
+/* و المفردة بخط Cairo تُرسم كحرف g لاتيني — نعرضها بخط عربي من الجهاز */
+.waw {
+  font-family: "Segoe UI", Tahoma, Arial, "Noto Sans Arabic", "Geeza Pro", "Droid Arabic Naskh", sans-serif;
+}
 .katex-display,
 .mathspan.block {
   overflow-x: auto;
