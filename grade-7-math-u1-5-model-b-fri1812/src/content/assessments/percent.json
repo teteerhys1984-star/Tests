@@ -1,0 +1,86 @@
+{
+  "lessonId": 18,
+  "revision": "u5-pct-v1",
+  "source": "تقييم أصلي مستقل عن أسئلة الكتاب",
+  "skills": {
+    "convert": "تحويل النسبة إلى نسبة مئوية",
+    "of": "حساب كمية من نسبتها المئوية",
+    "discount": "مسائل الحسم والضريبة"
+  },
+  "questions": [
+    {
+      "origin": "original",
+      "skill": "convert",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "النسبة (\\frac{7}{25}) تساوي:",
+      "options": [
+        "28%",
+        "7%",
+        "25%"
+      ],
+      "answer": "0",
+      "explanation": "(\\frac{7}{25}) يساوي (\\frac{28}{100}) يساوي 28%."
+    },
+    {
+      "origin": "original",
+      "skill": "convert",
+      "type": "fill",
+      "difficulty": "easy",
+      "question": "اكتب 0.45 بصورة نسبة مئوية (بدون علامة %).",
+      "answer": "45",
+      "explanation": "0.45 يساوي (\\frac{45}{100})."
+    },
+    {
+      "origin": "original",
+      "skill": "of",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "ما مقدار 15% من 80؟",
+      "options": [
+        "12",
+        "15",
+        "8"
+      ],
+      "answer": "0",
+      "explanation": "80 في 0.15 يساوي 12."
+    },
+    {
+      "origin": "original",
+      "skill": "of",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "إذا كانت 18 تمثل 20% من عدد فما العدد؟",
+      "options": [
+        "90",
+        "36",
+        "18"
+      ],
+      "answer": "0",
+      "explanation": "18 يساوي 0.2N فيعطي N يساوي 90."
+    },
+    {
+      "origin": "original",
+      "skill": "discount",
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "سلعة ثمنها 200 ل.س وحسمها 10%. كم يدفع المشتري؟",
+      "options": [
+        "180",
+        "190",
+        "210"
+      ],
+      "answer": "0",
+      "explanation": "الحسم 20 فيبقى 180."
+    },
+    {
+      "origin": "original",
+      "skill": "discount",
+      "type": "truefalse",
+      "difficulty": "medium",
+      "question": "إضافة ضريبة 5% على 100 تعني دفع 105.",
+      "answer": "true",
+      "explanation": "100 زائد 5 يساوي 105."
+    }
+  ]
+}

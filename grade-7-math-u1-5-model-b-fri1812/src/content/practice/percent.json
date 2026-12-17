@@ -1,0 +1,288 @@
+{
+  "lessonId": 18,
+  "revision": "u5-pct-v1",
+  "exercises": [
+    {
+      "key": "pct-convert",
+      "sourceOrder": 1,
+      "view": {
+        "kind": "quad-fields",
+        "title": "1 · تحويل النسب",
+        "instruction": "(\\frac{32}{100}) و (\\frac{8}{10}) و (\\frac{19}{50}) كنسب مئوية.",
+        "fields": [
+          {
+            "key": "answer",
+            "label": "النسب",
+            "type": "choice",
+            "choices": [
+              "32% و 80% و 38%",
+              "32% و 8% و 19%",
+              "3.2% و 80% و 50%"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "answer": "32% و 80% و 38%"
+      },
+      "hints": [
+        "اجعل المقام 100."
+      ],
+      "mistakes": {
+        "answer": "(\\frac{8}{10}) يساوي (\\frac{80}{100}) و (\\frac{19}{50}) يساوي (\\frac{38}{100})."
+      },
+      "solution": {
+        "steps": [
+          {
+            "title": "الأولى",
+            "text": "32%."
+          },
+          {
+            "title": "الثانية",
+            "text": "80%."
+          },
+          {
+            "title": "الثالثة",
+            "text": "38%."
+          }
+        ],
+        "final": "32% و 80% و 38%"
+      }
+    },
+    {
+      "key": "pct-grades",
+      "sourceOrder": 2,
+      "view": {
+        "kind": "quad-fields",
+        "title": "2 · المتفوق",
+        "instruction": "زينة (\\frac{15}{20}) ولجين (\\frac{45}{50}) ورامي (\\frac{8}{10}). من الأعلى نسبة؟",
+        "fields": [
+          {
+            "key": "answer",
+            "label": "المتفوق",
+            "type": "choice",
+            "choices": [
+              "لجين 90%",
+              "زينة 75%",
+              "رامي 80%"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "answer": "لجين 90%"
+      },
+      "hints": [
+        "حوّل كل علامة إلى نسبة مئوية."
+      ],
+      "mistakes": {
+        "answer": "لجين 90% وهي الأكبر."
+      },
+      "solution": {
+        "steps": [
+          {
+            "title": "زينة",
+            "text": "75%."
+          },
+          {
+            "title": "لجين",
+            "text": "90%."
+          },
+          {
+            "title": "رامي",
+            "text": "80%."
+          }
+        ],
+        "final": "لجين 90%"
+      }
+    },
+    {
+      "key": "pct-white-a",
+      "sourceOrder": 3,
+      "view": {
+        "kind": "quad-fields",
+        "title": "3 · الشكل a",
+        "instruction": "النسبة المئوية للمربعات البيضاء في a.",
+        "fields": [
+          {
+            "key": "answer",
+            "label": "النسبة",
+            "type": "choice",
+            "choices": [
+              "40%",
+              "50%",
+              "25%"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "answer": "40%"
+      },
+      "hints": [
+        "صفّان في عشرة مربعات، وعدّ البيضاء في الأطراف."
+      ],
+      "mistakes": {
+        "answer": "8 بيضاء من 20 تعطي 40%."
+      },
+      "solution": {
+        "steps": [
+          {
+            "title": "الكلي",
+            "text": "20 مربعًا."
+          },
+          {
+            "title": "البيضاء",
+            "text": "8."
+          },
+          {
+            "title": "النسبة",
+            "text": "40%."
+          }
+        ],
+        "final": "40%"
+      }
+    },
+    {
+      "key": "pct-white-b",
+      "sourceOrder": 4,
+      "view": {
+        "kind": "quad-fields",
+        "title": "4 · الشكل b",
+        "instruction": "النسبة المئوية للمربعات البيضاء في b.",
+        "fields": [
+          {
+            "key": "answer",
+            "label": "النسبة",
+            "type": "choice",
+            "choices": [
+              "40%",
+              "50%",
+              "25%"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "answer": "40%"
+      },
+      "hints": [
+        "6 صفوف في 10 مربعات، البيضاء في العمودين الطرفيين يمينًا ويسارًا."
+      ],
+      "mistakes": {
+        "answer": "24 بيضاء من 60 تعطي 40%."
+      },
+      "solution": {
+        "steps": [
+          {
+            "title": "الكلي",
+            "text": "60 مربعًا."
+          },
+          {
+            "title": "البيضاء",
+            "text": "24."
+          },
+          {
+            "title": "النسبة",
+            "text": "40%."
+          }
+        ],
+        "final": "40%"
+      }
+    },
+    {
+      "key": "pct-trees",
+      "sourceOrder": 5,
+      "view": {
+        "kind": "quad-fields",
+        "title": "5 · الأشجار",
+        "instruction": "5% تساوي 14 شجرة. العدد الكلي؟",
+        "fields": [
+          {
+            "key": "answer",
+            "label": "العدد",
+            "type": "choice",
+            "choices": [
+              "280 شجرة",
+              "70 شجرة",
+              "14 شجرة"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "answer": "280 شجرة"
+      },
+      "hints": [
+        "N  يساوي  14  قسمة  0.05."
+      ],
+      "mistakes": {
+        "answer": "14 قسمة 0.05 يساوي 280."
+      },
+      "solution": {
+        "steps": [
+          {
+            "title": "القانون",
+            "text": "a يساوي kb."
+          },
+          {
+            "title": "التعويض",
+            "text": "14 يساوي 0.05 N."
+          },
+          {
+            "title": "الحل",
+            "text": "280."
+          }
+        ],
+        "final": "280 شجرة"
+      }
+    },
+    {
+      "key": "pct-fail",
+      "sourceOrder": 6,
+      "view": {
+        "kind": "quad-fields",
+        "title": "6 · الراسبون",
+        "instruction": "نجاح 88%. نسبة الرسوب؟",
+        "fields": [
+          {
+            "key": "answer",
+            "label": "النسبة",
+            "type": "choice",
+            "choices": [
+              "12%",
+              "88%",
+              "22%"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "answer": "12%"
+      },
+      "hints": [
+        "المجموع 100%."
+      ],
+      "mistakes": {
+        "answer": "\\(100-88=12.\\)"
+      },
+      "solution": {
+        "steps": [
+          {
+            "title": "الكل",
+            "text": "100%."
+          },
+          {
+            "title": "النجاح",
+            "text": "88%."
+          },
+          {
+            "title": "الرسوب",
+            "text": "12%."
+          }
+        ],
+        "final": "12%"
+      }
+    }
+  ]
+}

@@ -1,0 +1,335 @@
+{
+  "lessonId": 17,
+  "revision": "u5-prop-v1",
+  "exercises": [
+    {
+      "key": "prop-pens",
+      "sourceOrder": 1,
+      "view": {
+        "kind": "quad-fields",
+        "title": "1 · ثمن عشرة أقلام",
+        "instruction": "ثمن قلمين 15 ل.س. ثمن 10 أقلام؟",
+        "fields": [
+          {
+            "key": "answer",
+            "label": "الثمن",
+            "type": "choice",
+            "choices": [
+              "75 ليرة سورية",
+              "150 ليرة سورية",
+              "25 ليرة سورية"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "answer": "75 ليرة سورية"
+      },
+      "hints": [
+        "النسبة ثابتة: 15 لكل قلمين."
+      ],
+      "mistakes": {
+        "answer": "اضرب 15 في 5 لأن 10  يساوي  5 في 2."
+      },
+      "solution": {
+        "steps": [
+          {
+            "title": "النسبة",
+            "text": "ثمن قلمين 15."
+          },
+          {
+            "title": "الضرب",
+            "text": "10 أقلام خمسة أمثال القلمين."
+          },
+          {
+            "title": "الناتج",
+            "text": "75 ليرة سورية."
+          }
+        ],
+        "final": "75 ليرة سورية"
+      }
+    },
+    {
+      "key": "prop-banana4",
+      "sourceOrder": 2,
+      "view": {
+        "kind": "quad-fields",
+        "title": "2 · ثمن 4 kg",
+        "instruction": "معامل التناسب 75. ثمن 4 kg؟",
+        "fields": [
+          {
+            "key": "answer",
+            "label": "الثمن",
+            "type": "choice",
+            "choices": [
+              "300 ليرة سورية",
+              "225 ليرة سورية",
+              "150 ليرة سورية"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "answer": "300 ليرة سورية"
+      },
+      "hints": [
+        "اضرب الوزن في 75."
+      ],
+      "mistakes": {
+        "answer": "4 في 75 يساوي 300."
+      },
+      "solution": {
+        "steps": [
+          {
+            "title": "المعامل",
+            "text": "75 ل.س لكل kg."
+          },
+          {
+            "title": "الضرب",
+            "text": "4 في 75."
+          },
+          {
+            "title": "الناتج",
+            "text": "300."
+          }
+        ],
+        "final": "300 ليرة سورية"
+      }
+    },
+    {
+      "key": "prop-banana900",
+      "sourceOrder": 3,
+      "view": {
+        "kind": "quad-fields",
+        "title": "3 · شراء بـ 900",
+        "instruction": "بمبلغ 900 ل.س كم kg من الموز؟",
+        "fields": [
+          {
+            "key": "answer",
+            "label": "الكتلة",
+            "type": "choice",
+            "choices": [
+              "12 kg",
+              "9 kg",
+              "75 kg"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "answer": "12 kg"
+      },
+      "hints": [
+        "اقسم المبلغ على 75."
+      ],
+      "mistakes": {
+        "answer": "900 قسمة 75 يساوي 12."
+      },
+      "solution": {
+        "steps": [
+          {
+            "title": "المعامل",
+            "text": "75 ل.س/kg."
+          },
+          {
+            "title": "القسمة",
+            "text": "900 قسمة 75."
+          },
+          {
+            "title": "الناتج",
+            "text": "12 kg."
+          }
+        ],
+        "final": "12 kg"
+      }
+    },
+    {
+      "key": "prop-which-tables",
+      "sourceOrder": 4,
+      "view": {
+        "kind": "quad-fields",
+        "title": "4 · أي الجداول",
+        "instruction": "أي الجداول جداول تناسب؟",
+        "fields": [
+          {
+            "key": "answer",
+            "label": "الاختيار",
+            "type": "choice",
+            "choices": [
+              "الأول والثاني فقط",
+              "الثلاثة كلها",
+              "الثالث فقط"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "answer": "الأول والثاني فقط"
+      },
+      "hints": [
+        "قارن النسب في كل جدول."
+      ],
+      "mistakes": {
+        "answer": "الثالث نسبه غير متساوية."
+      },
+      "solution": {
+        "steps": [
+          {
+            "title": "الأول",
+            "text": "كلها (\\frac{1}{7})."
+          },
+          {
+            "title": "الثاني",
+            "text": "كلها 40."
+          },
+          {
+            "title": "الثالث",
+            "text": "النسب تختلف."
+          }
+        ],
+        "final": "الأول والثاني فقط"
+      }
+    },
+    {
+      "key": "prop-k",
+      "sourceOrder": 5,
+      "view": {
+        "kind": "quad-fields",
+        "title": "5 · معامل التناسب",
+        "instruction": "معاملات الجداول الثلاثة الصغيرة بالترتيب.",
+        "fields": [
+          {
+            "key": "answer",
+            "label": "المعاملات",
+            "type": "choice",
+            "choices": [
+              "4.5 و 3 و 0.25",
+              "3 و 4.5 و 2",
+              "9 و 5 و 30"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "answer": "4.5 و 3 و 0.25"
+      },
+      "hints": [
+        "اقسم الصف السفلي على العلوي أو العكس حسب اتجاه الجدول."
+      ],
+      "mistakes": {
+        "answer": "13.5 قسمة 3 يساوي 4.5 و 24 قسمة 8 يساوي 3 و 4.5 قسمة 18 يساوي 0.25."
+      },
+      "solution": {
+        "steps": [
+          {
+            "title": "الأول",
+            "text": "13.5 قسمة 3 يساوي 4.5."
+          },
+          {
+            "title": "الثاني",
+            "text": "24 قسمة 8 يساوي 3."
+          },
+          {
+            "title": "الثالث",
+            "text": "4.5 قسمة 18 يساوي 0.25."
+          }
+        ],
+        "final": "4.5 و 3 و 0.25"
+      }
+    },
+    {
+      "key": "prop-xy",
+      "sourceOrder": 6,
+      "view": {
+        "kind": "quad-fields",
+        "title": "6 · x و y",
+        "instruction": "أوجد x و y.",
+        "fields": [
+          {
+            "key": "answer",
+            "label": "القيم",
+            "type": "choice",
+            "choices": [
+              "x يساوي 8 ، y يساوي 15",
+              "x يساوي 16 ، y يساوي 9",
+              "x يساوي 4.5 ، y يساوي 7.5"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "answer": "x يساوي 8 ، y يساوي 15"
+      },
+      "hints": [
+        "استخدم الضرب التقاطعي مع العمود 4.5 و 9."
+      ],
+      "mistakes": {
+        "answer": "\\(\\frac{4.5}{9}=\\frac{7.5}{y}\\) يعطي \\(y=15\\) و \\(\\frac{x}{16}\\) يعطي \\(x=8\\)."
+      },
+      "solution": {
+        "steps": [
+          {
+            "title": "النسبة",
+            "text": "(\\frac{4.5}{9}) يساوي 0.5."
+          },
+          {
+            "title": "y",
+            "text": "\\(\\frac{7.5}{y}=0.5\\) فـ \\(y=15\\)."
+          },
+          {
+            "title": "x",
+            "text": "\\(\\frac{x}{16}=0.5\\) فـ \\(x=8\\)."
+          }
+        ],
+        "final": "x يساوي 8 ، y يساوي 15"
+      }
+    },
+    {
+      "key": "prop-graph",
+      "sourceOrder": 7,
+      "view": {
+        "kind": "quad-fields",
+        "title": "7 · التمثيل",
+        "instruction": "أي تمثيل يمثل تناسبًا؟",
+        "fields": [
+          {
+            "key": "answer",
+            "label": "الرسم",
+            "type": "choice",
+            "choices": [
+              "المستقيم المار بالمبدأ (الرسم الأيسر)",
+              "الخط المنكسر الأوسط",
+              "المستقيم الذي لا يمر بالمبدأ"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "answer": "المستقيم المار بالمبدأ (الرسم الأيسر)"
+      },
+      "hints": [
+        "النقاط مع المبدأ على استقامة واحدة."
+      ],
+      "mistakes": {
+        "answer": "أي مستقيم لا يمر بالمبدأ ليس تناسبًا."
+      },
+      "solution": {
+        "steps": [
+          {
+            "title": "الشرط",
+            "text": "مرور بالمبدأ."
+          },
+          {
+            "title": "الأيسر",
+            "text": "يحقق الشرط."
+          },
+          {
+            "title": "الآخران",
+            "text": "لا يحققان."
+          }
+        ],
+        "final": "المستقيم المار بالمبدأ (الرسم الأيسر)"
+      }
+    }
+  ]
+}
