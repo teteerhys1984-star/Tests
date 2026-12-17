@@ -1,0 +1,7 @@
+import {describe,it,expect,vi} from "vitest";
+import {buildSubmissionPayload,sendWithRetry} from "../src/lib/submit";
+import {buildReferenceAnswers,gradeExam} from "../src/exam/grading";
+import type {Attempt} from "../src/exam/types";
+describe("Sheets payload and mocked transport",()=>{const attempt:Attempt={id:"attempt-test",studentName:"اختبار تجريبي",answers:buildReferenceAnswers(),grade:gradeExam(buildReferenceAnswers())};
+it("matches the grade5 contract shape and source totals",()=>{const p=buildSubmissionPayload(attempt,"2026-12-17T10:00:00Z","2026-12-17T10:01:00Z");expect(Object.keys(p)).toEqual(["token","attemptId","examId","examTitle","studentName","startAt","submitAt","elapsedSec","summary","lessons","details","reportText"]);expect(p.summary).toMatchObject({total:100,max:100,percentage:100,gradeLabel:"Excellent"});expect(p.details).toHaveLength(30);expect(p.details[0]).toHaveProperty("qTitle");expect(p.lessons.every(l=>Object.keys(l).join(",")==="title,awarded,max")).toBe(true)});
+it("uses only an injected mock for transport in tests",async()=>{const fetchMock=vi.fn().mockResolvedValue({ok:true,text:async()=>JSON.stringify({ok:true})});const p=buildSubmissionPayload(attempt,"2026-12-17T10:00:00Z");expect(await sendWithRetry(p,fetchMock as unknown as typeof fetch)).toBe(true);expect(fetchMock).toHaveBeenCalledOnce();expect(fetchMock.mock.calls[0][1]?.headers).toEqual({"Content-Type":"text/plain;charset=utf-8"})});});
