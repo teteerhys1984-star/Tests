@@ -54,3 +54,42 @@ describe("RTL: و المفردة (تشبه حرف g بخط Cairo)", () => {
     expect(rich(line)).toContain('<span class="waw">و</span>');
   });
 });
+
+describe("RTL: المعادلة والفراغ في جزء LTR واحد (يصبح OA= قبل الفراغ لا على يمينه)", () => {
+  function lineHtml(line: string): string {
+    return renderToStaticMarkup(
+      createElement(BlanksForm, {
+        lines: [line],
+        blanks: { b1: TB(geo("OA′", "OA'", "A′O", "A'O"), "$OA'$", { type: "math" as const, w: 5 }) },
+        value: {},
+        onChange: () => {},
+      })
+    );
+  }
+
+  it("يجمع المعادلة والفراغ داخل span واحد dir=ltr بالترتيب المعادلة ثم الفراغ", () => {
+    const html = lineHtml("إذن $OA=$ {{b1}}");
+    const blankIdx = html.indexOf("blank-wrap");
+    expect(blankIdx).toBeGreaterThan(0);
+    // آخر غلاف dir=ltr قبل الفراغ = الغلاف الجديد الموحّد
+    const wrapIdx = html.lastIndexOf('<span dir="ltr">', blankIdx);
+    expect(wrapIdx).toBeGreaterThan(0);
+    // بين فتح الغلاف وبداية الفراغ: فتحات أكثر من إغلاقات بواحدة واحدة
+    // (الواحدة هي وسم <span الموحد الخاص بالفراغ نفسه) → أي أن الفراغ ما زال
+    // داخل الغلاف ولم يُغلق الغلاف قبله. لو خرج الفراغ للخارج لظهر إغلاق الغلاف فورًا.
+    const between = html.slice(wrapIdx + '<span dir="ltr">'.length, blankIdx);
+    const opens = (between.match(/<span/g) || []).length;
+    const closes = (before => (before.match(/<\/span>/g) || []).length)(between);
+    expect(opens - closes).toBe(1);
+    // والرياضيات (mathspan) داخل الغلاف قبل الفراغ
+    expect(between.indexOf("mathspan")).toBeGreaterThanOrEqual(0);
+    // الغلاف يظهر بعد النص العربي "إذن"
+    expect(wrapIdx).toBeGreaterThan(html.indexOf("إذن"));
+  });
+
+  it("لا يغيّر الأسطر التي لا يسبق الفراغ فيها معادلة", () => {
+    const html = lineHtml("النقاط تقع على {{b1}}");
+    expect(html).not.toContain('<span dir="ltr"><span dir="ltr" class="mathspan');
+    expect(html).toContain("blank-wrap");
+  });
+});

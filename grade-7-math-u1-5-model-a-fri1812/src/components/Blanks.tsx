@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import type { ReactNode } from "react";
 import type { BlankSpec, ChoiceOpt } from "../lib/types";
 import { toTex } from "../lib/mathEval";
 import { FigureSvg } from "./Figure";
@@ -45,18 +45,42 @@ export function BlanksForm({ lines, blanks, value, onChange }: { lines: string[]
     <div className="blanks">
       {lines.map((ln, i) => (
         <div key={i} className="blank-line" dir={/[\u0600-\u06FF]/.test(ln.replace(/\$[^$]*\$/g, "")) ? "rtl" : "ltr"}>
-          {ln.split(/(\{\{[a-z0-9_]+\}\})/gi).map((seg, j) => {
-            const m = seg.match(/^\{\{([a-z0-9_]+)\}\}$/i);
-            if (m) {
-              const id = m[1];
-              return (
-                <Fragment key={j}>
-                  <Blank id={id} spec={blanks[id]} value={value[id] ?? ""} onChange={(v) => onChange({ ...value, [id]: v })} />
-                </Fragment>
-              );
+          {(() => {
+            const segs = ln.split(/(\{\{[a-z0-9_]+\}\})/gi);
+            const nodes: ReactNode[] = [];
+            for (let j = 0; j < segs.length; j++) {
+              const seg = segs[j];
+              const m = seg.match(/^\{\{([a-z0-9_]+)\}\}$/i);
+              if (m) {
+                const id = m[1];
+                nodes.push(
+                  <Blank key={j} id={id} spec={blanks[id]} value={value[id] ?? ""} onChange={(v) => onChange({ ...value, [id]: v })} />,
+                );
+                continue;
+              }
+              // إذا كان الفراغ التالي مباشرة بعد معادلة (نهاية النص $...$) نجمعهما في جزء LTR واحد:
+              // حتى تُقرأ المعادلة "OA=" ثم الفراغ من اليسار لليمين،
+              // لا أن تبقى المعادلة على يمين الفراغ بترتيب RTL.
+              const nextSeg = segs[j + 1] ?? "";
+              const nextIsBlank = /^\{\{[a-z0-9_]+\}\}$/i.test(nextSeg);
+              const tail = nextIsBlank ? seg.match(/^(.*?)(\$[^$]+\$\s*)$/s) : null;
+              if (tail) {
+                const [, head, mathPart] = tail;
+                if (head) nodes.push(<Rich key={`h${j}`} text={head} />);
+                const id = (nextSeg.match(/^\{\{([a-z0-9_]+)\}\}$/i) as RegExpMatchArray)[1];
+                nodes.push(
+                  <span key={`g${j}`} dir="ltr">
+                    <Rich text={mathPart} />
+                    <Blank id={id} spec={blanks[id]} value={value[id] ?? ""} onChange={(v) => onChange({ ...value, [id]: v })} />
+                  </span>,
+                );
+                j++; // استهلاك مقطع الفراغ
+                continue;
+              }
+              nodes.push(<Rich key={j} text={seg} />);
             }
-            return <Rich key={j} text={seg} />;
-          })}
+            return nodes;
+          })()}
         </div>
       ))}
     </div>
