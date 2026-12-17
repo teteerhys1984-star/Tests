@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+:root {
+  font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", "Noto Sans Arabic", "Geeza Pro", "Arabic Typesetting", Arial, sans-serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #1e293b;
+  background-color: #fff9ec;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(125, 211, 252, 0.25) 0, transparent 22%),
+    radial-gradient(circle at 90% 4%, rgba(253, 164, 175, 0.22) 0, transparent 20%),
+    radial-gradient(circle at 85% 92%, rgba(167, 243, 208, 0.25) 0, transparent 22%);
+  background-attachment: fixed;
+  line-height: 1.8;
+}
+
+select,
+button,
+input {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+@media print {
+  body {
+    background: #fff !important;
+  }
+  .fixed {
+    position: static !important;
+  }
+  article,
+  section {
+    break-inside: avoid;
+  }
+}
