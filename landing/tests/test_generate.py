@@ -1920,5 +1920,36 @@ class Grade8GeometryFri1812Index(Landing):
         self.assertEqual(generate.detect_subject(self.TITLE.lower()), "geometry")
         self.assertIn("geometry", self.subject_cards(page, 8))
 
+
+class Grade7PhysicsModelAFri1812Index(Landing):
+    """الصف السابع ← الفصل الأول ← الفيزياء — Grade 7 Physics Model A FRI1812."""
+
+    FOLDER = "grade-7-physics-u1l1-4-model-a-fri1812"
+    SOURCE = "7th-Physics-U1L1-4-Model-A-FRI1812"
+    TITLE = "Grade 7 Physics-U1L1-4-Model-A-FRI1812"
+    ADDED_AT = "17-12-2026"
+
+    def test_exact_category_title_and_fixed_date(self):
+        page = self.build([(self.FOLDER, "placeholder")])
+        self.assertEqual(self.exam_cards(page, 7, "s1", "physics"), [self.FOLDER])
+        self.assertIn(self.TITLE, page)
+        self.assertIn(f'data-added-at="{self.ADDED_AT}"', page)
+        self.assertNotIn(self.FOLDER, self.exam_cards(page, 7, "s2", "physics"))
+        for grade in range(1, 10):
+            if grade != 7:
+                self.assertNotIn(self.FOLDER, self.exam_cards(page, grade, "s1", "physics"))
+
+    def test_registry_is_exact_and_source_folder_is_not_a_listing(self):
+        with open(os.path.join(ROOT, "landing", "exams.json"), "r", encoding="utf-8") as fh:
+            overrides = json.load(fh)["overrides"]
+        self.assertEqual(overrides[self.FOLDER], {
+            "grade": 7,
+            "semester": 1,
+            "subject": "physics",
+            "title": self.TITLE,
+            "addedAt": self.ADDED_AT,
+        })
+        self.assertNotIn(self.SOURCE, overrides)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

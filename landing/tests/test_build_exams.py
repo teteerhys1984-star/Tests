@@ -196,6 +196,8 @@ EXCLUDED_SOURCE_DIRS = (
     "8th-Chemistry-L1-3-Model-B-FRI1812",
     # Source upload of the Grade 8 Geometry U1-U2 exam; published standalone copy is separate.
     "8th-Geometry-U1-U2-FRI1812",
+    # Original source upload of the Grade 7 Physics Model A exam; built from its isolated app copy.
+    "7th-Physics-U1L1-4-Model-A-FRI1812",
 )
 
 

@@ -488,6 +488,13 @@
       "subject": "geometry",
       "title": "Grade 8 Geometry-U1-U2-FRI1812",
       "addedAt": "16-12-2026"
+    },
+    "grade-7-physics-u1l1-4-model-a-fri1812": {
+      "grade": 7,
+      "semester": 1,
+      "subject": "physics",
+      "title": "Grade 7 Physics-U1L1-4-Model-A-FRI1812",
+      "addedAt": "17-12-2026"
     }
   }
 }
