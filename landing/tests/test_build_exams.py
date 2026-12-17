@@ -204,6 +204,9 @@ EXCLUDED_SOURCE_DIRS = (
     # grade-7-chemistry-l1-model-a-fri1812 instead (never built on its own).
     "7th-Chemistry-L1-Model-A-FRI1812",
     "7th-Chemistry-L1-Model-B-FRI1812",
+    # Source upload of the Grade 7 Math U1-5 Model A exam; published as
+    # grade-7-math-u1-5-model-a-fri1812 instead (never built on its own).
+    "7th-Math-U1-5-Model-A-FRI1812",
 )
 
 
