@@ -23,7 +23,9 @@ Recorded 2026-12-16. Results below are from commands actually run in this worksp
 
 ## Direction, design, and visual verification
 
+- **RTL correction follow-up (user screenshot):** the issue was that an equation, editable blank, and unit were separate bidi runs inside one RTL paragraph. The parser now recognizes bare Latin/math chunks as well as `$...$` math, and the renderer keeps adjacent equation + blank + unit together in one `dir="ltr"; unicode-bidi:isolate` run. This fixes the shown `OA = [blank] cm` / `OB = [blank] cm` layout and also plain `MN = [blank] cm` patterns. Regression tests render the actual question and assert that equation, input, and unit remain in the same ordered LTR wrapper. A corpus audit found zero Latin/number-bearing plain text tokens left unisolated across all 15 questions and 45 branches.
 - The source's Arabic RTL / mathematical LTR treatment was preserved: math is rendered in `Tex` with `dir="ltr"`, and `.tex` retains `direction:ltr; unicode-bidi:isolate`; source Arabic paragraphs and line-direction classes remain unchanged. The review-before-submit view displays saved answers in the full source prompt without exposing model answers.
+- Correction follow-up checks: **7/7 Vitest tests passed** (including 2 rendered RTL regression tests), TypeScript check passed, and standalone build passed.
 - Original design preserved: the source CSS, colors, Cairo typography, figures, layout, drawing board, and visual components were not replaced or redesigned; only flow, storage isolation, submission, review, and result integrations were added.
 - **Rendered phone/desktop inspection was not possible in this environment.** Playwright is present, but its Chromium executable is absent (`chromium.launch` reported “Executable doesn't exist”); no browser screenshots or claims of visual inspection are made. The source direction implementation and copied visual source files were checked statically.
 

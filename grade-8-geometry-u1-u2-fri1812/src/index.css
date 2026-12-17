@@ -13,6 +13,7 @@ body {
 }
 button, input, select, textarea { font-family: inherit; }
 .tex { unicode-bidi: isolate; direction: ltr; display: inline-block; }
+.math-run { direction: ltr; unicode-bidi: isolate; display: inline-flex; align-items: baseline; white-space: nowrap; }
 .tex .katex { font-size: 1.08em; }
 .rich { unicode-bidi: isolate-override; unicode-bidi: normal; }
 .no-print {}
