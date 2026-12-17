@@ -1,0 +1,427 @@
+{
+  "version": 1,
+  "units": [
+    {
+      "id": 1,
+      "key": "numbers-and-operations",
+      "order": 1,
+      "title": "الأعداد والعمليات",
+      "description": "الأعداد الطبيعية والصحيحة والعادية والعمليات عليها.",
+      "icon": "divide",
+      "color": "brand"
+    },
+    {
+      "id": 2,
+      "key": "algebraic-expressions",
+      "order": 2,
+      "title": "العبارات الجبرية والمعادلات",
+      "description": "العبارات الجبرية وحل المعادلات.",
+      "icon": "variable",
+      "color": "violet"
+    },
+    {
+      "id": 3,
+      "key": "parallelograms",
+      "order": 3,
+      "title": "متوازيات الأضلاع",
+      "description": "متوازي الأضلاع، المساحة، والتوازي في الأشكال الرباعية.",
+      "icon": "shapes",
+      "color": "sky"
+    },
+    {
+      "id": 4,
+      "key": "symmetry",
+      "order": 4,
+      "title": "التناظر",
+      "description": "التناظر المركزي، نظيم النقطة، ومراكز ومحاور التناظر.",
+      "icon": "triangle",
+      "color": "emerald"
+    },
+    {
+      "id": 5,
+      "key": "ratio-proportion",
+      "order": 5,
+      "title": "النسبة والتناسب",
+      "description": "التناسب والنسبة المئوية والقياس ومقياس الرسم والحركة المنتظمة.",
+      "icon": "scale",
+      "color": "amber"
+    },
+    {
+      "id": 6,
+      "key": "triangle-circle",
+      "order": 6,
+      "title": "المثلث والدائرة",
+      "description": "تصنيف المثلث وزواياه ورسمه، ومساحة المثلث والدائرة.",
+      "icon": "triangle",
+      "color": "rose"
+    },
+    {
+      "id": 7,
+      "key": "solids",
+      "order": 7,
+      "title": "المجسمات",
+      "description": "المنشور القائم والأسطوانة الدورانية.",
+      "icon": "box",
+      "color": "cyan"
+    },
+    {
+      "id": 8,
+      "key": "statistics-probability",
+      "order": 8,
+      "title": "الإحصاء والاحتمالات",
+      "description": "التمثيلات البيانية والانتشار والارتباط والأحداث واحتمالاتها.",
+      "icon": "chart",
+      "color": "fuchsia"
+    }
+  ],
+  "lessons": [
+    {
+      "id": 1,
+      "unitId": 1,
+      "order": 1,
+      "title": "الأعداد الطبيعية",
+      "sourcePage": 3,
+      "status": "published",
+      "key": "natural-numbers",
+      "contentRef": "lesson-1.json",
+      "assessmentRef": "assessments/natural-numbers.json",
+      "practiceRef": "practice/natural-numbers.json"
+    },
+    {
+      "id": 2,
+      "unitId": 1,
+      "order": 2,
+      "title": "الأعداد الصحيحة (الجمع والطرح)",
+      "sourcePage": 5,
+      "status": "published",
+      "key": "integers-add-sub",
+      "contentRef": "lesson-2.json",
+      "assessmentRef": "assessments/integers-add-sub.json",
+      "practiceRef": "practice/integers-add-sub.json"
+    },
+    {
+      "id": 3,
+      "unitId": 1,
+      "order": 3,
+      "title": "الأعداد الصحيحة (الضرب والقسمة)",
+      "sourcePage": 10,
+      "status": "published",
+      "key": "integers-mul-div",
+      "contentRef": "lesson-3.json",
+      "assessmentRef": "assessments/integers-mul-div.json",
+      "practiceRef": "practice/integers-mul-div.json"
+    },
+    {
+      "id": 4,
+      "unitId": 1,
+      "order": 4,
+      "title": "الأعداد العادية",
+      "sourcePage": 13,
+      "status": "published",
+      "key": "rational-numbers",
+      "contentRef": "lesson-4.json",
+      "assessmentRef": "assessments/rational-numbers.json",
+      "practiceRef": "practice/rational-numbers.json"
+    },
+    {
+      "id": 5,
+      "unitId": 1,
+      "order": 5,
+      "title": "العمليات على الأعداد العادية",
+      "sourcePage": 15,
+      "status": "published",
+      "key": "operations-rational",
+      "contentRef": "lesson-5.json",
+      "assessmentRef": "assessments/operations-rational.json",
+      "practiceRef": "practice/operations-rational.json"
+    },
+    {
+      "id": 6,
+      "unitId": 1,
+      "order": 6,
+      "title": "الأعداد العادية ومعلّم المستوي",
+      "sourcePage": 20,
+      "status": "published",
+      "key": "coordinate-plane",
+      "contentRef": "lesson-6.json",
+      "assessmentRef": "assessments/coordinate-plane.json",
+      "practiceRef": "practice/coordinate-plane.json"
+    },
+    {
+      "id": 7,
+      "unitId": 2,
+      "order": 1,
+      "title": "العبارات الجبرية",
+      "sourcePage": 28,
+      "status": "published",
+      "key": "algebraic-expressions",
+      "contentRef": "lesson-7.json",
+      "assessmentRef": "assessments/algebraic-expressions.json",
+      "practiceRef": "practice/algebraic-expressions.json"
+    },
+    {
+      "id": 8,
+      "unitId": 2,
+      "order": 2,
+      "title": "حل المعادلات",
+      "sourcePage": 36,
+      "status": "published",
+      "key": "solving-equations",
+      "contentRef": "lesson-8.json",
+      "assessmentRef": "assessments/solving-equations.json",
+      "practiceRef": "practice/solving-equations.json"
+    },
+    {
+      "id": 9,
+      "unitId": 3,
+      "order": 1,
+      "title": "متوازي الأضلاع ومركز التناظر",
+      "sourcePage": 41,
+      "status": "published",
+      "key": "parallelogram-symmetry",
+      "contentRef": "lesson-9.json",
+      "assessmentRef": "assessments/parallelogram-symmetry.json",
+      "practiceRef": "practice/parallelogram-symmetry.json"
+    },
+    {
+      "id": 10,
+      "unitId": 3,
+      "order": 2,
+      "title": "مساحة متوازي الأضلاع",
+      "sourcePage": 46,
+      "status": "published",
+      "key": "parallelogram-area",
+      "contentRef": "lesson-10.json",
+      "assessmentRef": "assessments/parallelogram-area.json",
+      "practiceRef": "practice/parallelogram-area.json"
+    },
+    {
+      "id": 11,
+      "unitId": 3,
+      "order": 3,
+      "title": "مستقيمان متوازيان وثالث قاطع",
+      "sourcePage": 49,
+      "status": "published",
+      "key": "parallel-lines-transversal",
+      "contentRef": "lesson-11.json",
+      "assessmentRef": "assessments/parallel-lines-transversal.json",
+      "practiceRef": "practice/parallel-lines-transversal.json"
+    },
+    {
+      "id": 12,
+      "unitId": 3,
+      "order": 4,
+      "title": "الانتقال من الشكل الرباعي إلى متوازي الأضلاع",
+      "sourcePage": 55,
+      "status": "published",
+      "key": "parallelogram-tests",
+      "contentRef": "lesson-12.json",
+      "assessmentRef": "assessments/parallelogram-tests.json",
+      "practiceRef": "practice/parallelogram-tests.json"
+    },
+    {
+      "id": 13,
+      "unitId": 3,
+      "order": 5,
+      "title": "حالات خاصة: مستطيل، معين، مربع",
+      "sourcePage": 59,
+      "status": "published",
+      "key": "special-parallelograms",
+      "contentRef": "lesson-13.json",
+      "assessmentRef": "assessments/special-parallelograms.json",
+      "practiceRef": "practice/special-parallelograms.json"
+    },
+    {
+      "id": 14,
+      "unitId": 4,
+      "order": 1,
+      "title": "التناظر المركزي",
+      "sourcePage": 68,
+      "status": "published",
+      "key": "central-symmetry",
+      "contentRef": "lesson-14.json",
+      "assessmentRef": "assessments/central-symmetry.json",
+      "practiceRef": "practice/central-symmetry.json"
+    },
+    {
+      "id": 15,
+      "unitId": 4,
+      "order": 2,
+      "title": "إيجاد النظير بالنسبة إلى نقطة",
+      "sourcePage": 71,
+      "status": "published",
+      "key": "point-image",
+      "contentRef": "lesson-15.json",
+      "assessmentRef": "assessments/point-image.json",
+      "practiceRef": "practice/point-image.json"
+    },
+    {
+      "id": 16,
+      "unitId": 4,
+      "order": 3,
+      "title": "مركز ومحور التناظر",
+      "sourcePage": 75,
+      "status": "published",
+      "key": "center-axis",
+      "contentRef": "lesson-16.json",
+      "assessmentRef": "assessments/center-axis.json",
+      "practiceRef": "practice/center-axis.json"
+    },
+    {
+      "id": 17,
+      "unitId": 5,
+      "order": 1,
+      "title": "التناسب",
+      "sourcePage": 84,
+      "status": "published",
+      "key": "proportion",
+      "contentRef": "lesson-17.json",
+      "assessmentRef": "assessments/proportion.json",
+      "practiceRef": "practice/proportion.json"
+    },
+    {
+      "id": 18,
+      "unitId": 5,
+      "order": 2,
+      "title": "النسبة المئوية",
+      "sourcePage": 90,
+      "status": "published",
+      "key": "percent",
+      "contentRef": "lesson-18.json",
+      "assessmentRef": "assessments/percent.json",
+      "practiceRef": "practice/percent.json"
+    },
+    {
+      "id": 19,
+      "unitId": 5,
+      "order": 3,
+      "title": "وحدات القياس",
+      "sourcePage": 94,
+      "status": "published",
+      "key": "measurement-units",
+      "contentRef": "lesson-19.json",
+      "assessmentRef": "assessments/measurement-units.json",
+      "practiceRef": "practice/measurement-units.json"
+    },
+    {
+      "id": 20,
+      "unitId": 5,
+      "order": 4,
+      "title": "مقياس الرسم",
+      "sourcePage": 98,
+      "status": "published",
+      "key": "map-scale",
+      "contentRef": "lesson-20.json",
+      "assessmentRef": "assessments/map-scale.json",
+      "practiceRef": "practice/map-scale.json"
+    },
+    {
+      "id": 21,
+      "unitId": 5,
+      "order": 5,
+      "title": "المعدّل والحركة المنتظمة",
+      "sourcePage": 101,
+      "status": "published",
+      "key": "rate-motion",
+      "contentRef": "lesson-21.json",
+      "assessmentRef": "assessments/rate-motion.json",
+      "practiceRef": "practice/rate-motion.json"
+    },
+    {
+      "id": 22,
+      "unitId": 5,
+      "order": 6,
+      "title": "بانتظار مصدر إضافي",
+      "sourcePage": 97,
+      "status": "pending"
+    },
+    {
+      "id": 23,
+      "unitId": 6,
+      "order": 1,
+      "title": "تصنيف المثلث",
+      "sourcePage": 109,
+      "status": "pending"
+    },
+    {
+      "id": 24,
+      "unitId": 6,
+      "order": 2,
+      "title": "مجموع قياسات زوايا المثلث",
+      "sourcePage": 113,
+      "status": "pending"
+    },
+    {
+      "id": 25,
+      "unitId": 6,
+      "order": 3,
+      "title": "رسم المثلث",
+      "sourcePage": 118,
+      "status": "pending"
+    },
+    {
+      "id": 26,
+      "unitId": 6,
+      "order": 4,
+      "title": "رسم الدائرة المارة برؤوس المثلث",
+      "sourcePage": 124,
+      "status": "pending"
+    },
+    {
+      "id": 27,
+      "unitId": 6,
+      "order": 5,
+      "title": "مساحة المثلث",
+      "sourcePage": 127,
+      "status": "pending"
+    },
+    {
+      "id": 28,
+      "unitId": 6,
+      "order": 6,
+      "title": "مساحة الدائرة",
+      "sourcePage": 130,
+      "status": "pending"
+    },
+    {
+      "id": 29,
+      "unitId": 7,
+      "order": 1,
+      "title": "المنشور القائم",
+      "sourcePage": 137,
+      "status": "pending"
+    },
+    {
+      "id": 30,
+      "unitId": 7,
+      "order": 2,
+      "title": "الأسطوانة الدورانية",
+      "sourcePage": 143,
+      "status": "pending"
+    },
+    {
+      "id": 31,
+      "unitId": 8,
+      "order": 1,
+      "title": "التمثيلات البيانية",
+      "sourcePage": 149,
+      "status": "pending"
+    },
+    {
+      "id": 32,
+      "unitId": 8,
+      "order": 2,
+      "title": "الانتشار والارتباط",
+      "sourcePage": 155,
+      "status": "pending"
+    },
+    {
+      "id": 33,
+      "unitId": 8,
+      "order": 3,
+      "title": "الأحداث واحتمالاتها",
+      "sourcePage": 157,
+      "status": "pending"
+    }
+  ]
+}
