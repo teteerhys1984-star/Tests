@@ -551,6 +551,13 @@
       "subject": "arabic",
       "title": "Grade 5 Arabic-grammar-All-Model-A-FRI1812",
       "addedAt": "17-12-2026"
+    },
+    "grade-5-arabic-grammar-all-model-b-fri1812": {
+      "grade": 5,
+      "semester": 1,
+      "subject": "arabic",
+      "title": "Grade 5 Arabic-grammar-All-Model-B-FRI1812",
+      "addedAt": "17-12-2026"
     }
   }
 }
