@@ -1951,5 +1951,17 @@ class Grade7PhysicsModelAFri1812Index(Landing):
         })
         self.assertNotIn(self.SOURCE, overrides)
 
+class Grade7ChemistryModelBFri1812Index(Landing):
+    def test_category_title_date_and_source_exclusion(self):
+        folder = "grade-7-chemistry-l1-model-b-fri1812"
+        page = self.build([(folder, "placeholder")])
+        self.assertEqual(self.exam_cards(page, 7, "s1", "chemistry"), [folder])
+        self.assertNotIn(folder, self.exam_cards(page, 7, "s2", "chemistry"))
+        self.assertIn("Grade 7 Chemistry-L1-Model-B-FRI1812", page)
+        self.assertIn('data-added-at="17-12-2026"', page)
+        with open(os.path.join(ROOT, "landing", "exams.json"), encoding="utf-8") as fh:
+            self.assertNotIn("7th-Chemistry-L1-Model-B-FRI1812", json.load(fh)["overrides"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
