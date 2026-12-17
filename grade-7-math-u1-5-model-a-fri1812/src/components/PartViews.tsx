@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Fragment } from "react";
 import type { Part } from "../lib/types";
 import type { MathAns } from "../lib/match";
@@ -101,35 +102,59 @@ function BlanksReview({ part, value, res }: { part: Extract<Part, { kind: "blank
     <div className="blanks">
       {part.lines.map((ln, i) => (
         <div key={i} className="blank-line" dir={/[\u0600-\u06FF]/.test(ln.replace(/\$[^$]*\$/g, "")) ? "rtl" : "ltr"}>
-          {ln.split(/(\{\{[a-z0-9_]+\}\})/gi).map((seg, j) => {
-            const m = seg.match(/^\{\{([a-z0-9_]+)\}\}$/i);
-            if (!m) return <Rich key={j} text={seg} />;
-            const id = m[1];
-            const b = part.blanks[id];
-            const idx = ids.indexOf(id);
-            const c = res?.crit[idx];
-            const v = value?.[id] ?? "";
-            const shown = b.type === "select" ? (b.options!.find((o) => o.id === v)?.label ?? "") : v;
-            const isMath = b.type === "math" && shown;
-            return (
-              <Fragment key={j}>
-                {res ? (
-                  <span className="inline-flex items-center gap-1 flex-wrap">
-                    <span className={c?.ok ? "ans-ok" : "ans-no"}>{shown ? isMath ? <Tex tex={toTex(shown)} /> : shown : "—"}</span>
-                    {!c?.ok && (
-                      <span className="text-xs text-ink-soft">
-                        (الصحيح: <Rich text={b.show} />)
-                      </span>
-                    )}
-                  </span>
-                ) : (
-                  <span className="ans-ok">
-                    <Rich text={b.show} />
-                  </span>
-                )}
-              </Fragment>
-            );
-          })}
+          {(() => {
+            const segs = ln.split(/(\{\{[a-z0-9_]+\}\})/gi);
+            const nodes: ReactNode[] = [];
+            const renderBlank = (id: string, key: string) => {
+              const b = part.blanks[id];
+              const idx = ids.indexOf(id);
+              const c = res?.crit[idx];
+              const v = value?.[id] ?? "";
+              const shown = b.type === "select" ? (b.options!.find((o) => o.id === v)?.label ?? "") : v;
+              const isMath = b.type === "math" && shown;
+              return res ? (
+                <span key={key} className="inline-flex items-center gap-1 flex-wrap">
+                  <span className={c?.ok ? "ans-ok" : "ans-no"}>{shown ? isMath ? <Tex tex={toTex(shown)} /> : shown : "—"}</span>
+                  {!c?.ok && (
+                    <span className="text-xs text-ink-soft">
+                      (الصحيح: <Rich text={b.show} />)
+                    </span>
+                  )}
+                </span>
+              ) : (
+                <span key={key} className="ans-ok">
+                  <Rich text={b.show} />
+                </span>
+              );
+            };
+            for (let j = 0; j < segs.length; j++) {
+              const seg = segs[j];
+              const m = seg.match(/^\{\{([a-z0-9_]+)\}\}$/i);
+              if (m) {
+                nodes.push(<Fragment key={j}>{renderBlank(m[1], "b")}</Fragment>);
+                continue;
+              }
+              // نفس غلق نموذج الإجابة: معادلة تنتهي بفراغ → جزء LTR واحد حتى تبقى المعادلة قبل الفراغ
+              const nextSeg = segs[j + 1] ?? "";
+              const nextIsBlank = /^\{\{[a-z0-9_]+\}\}$/i.test(nextSeg);
+              const tail = nextIsBlank ? seg.match(/^(.*?)(\$[^$]+\$\s*)$/s) : null;
+              if (tail) {
+                const [, head, mathPart] = tail;
+                if (head) nodes.push(<Rich key={`h${j}`} text={head} />);
+                const id = (nextSeg.match(/^\{\{([a-z0-9_]+)\}\}$/i) as RegExpMatchArray)[1];
+                nodes.push(
+                  <span key={`g${j}`} dir="ltr">
+                    <Rich text={mathPart} />
+                    {renderBlank(id, "b")}
+                  </span>,
+                );
+                j++;
+                continue;
+              }
+              nodes.push(<Rich key={j} text={seg} />);
+            }
+            return nodes;
+          })()}
         </div>
       ))}
     </div>
