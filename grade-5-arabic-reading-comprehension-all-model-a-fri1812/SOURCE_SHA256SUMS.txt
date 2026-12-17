@@ -1,0 +1,28 @@
+# SHA-256 of every tracked source file, checked against GitHub main at a56027d077bbaf602915cba736485b5eaccff77b.
+# Original source folder remains unchanged; no generated dist/ or node_modules/ files are included.
+f3bae3cf2c1921add36991ab0373f1e3dff83fcb00ed432ebb6875293f8d18ee  5th-Arabic-reading-comprehension-All-Model-A-FRI1812/index.html
+04aa3b1e3038cd66113a28c2fff64d467c38d9e37cd7e2e3a03d892236687a66  5th-Arabic-reading-comprehension-All-Model-A-FRI1812/package-lock.json
+b0f49f655da6cf2d1ab6a55b970bf4c02556cccdc6eb5ed7ba6157d2949f1af6  5th-Arabic-reading-comprehension-All-Model-A-FRI1812/package.json
+3c8ba28a43da377ca3dc57b12624c525b25a714021b7d78afa7c66f1836a3daa  5th-Arabic-reading-comprehension-All-Model-A-FRI1812/scripts/verify.ts
+e59f490714309dc2a50f053176d9a3ba2ca7e0429488622e35f089b3ed38aa9c  5th-Arabic-reading-comprehension-All-Model-A-FRI1812/src/App.tsx
+a69a95b270706a85e50f69338c440f8e57fb38d1a264bda1492d1b70451cbb72  5th-Arabic-reading-comprehension-All-Model-A-FRI1812/src/components/BranchBody.tsx
+8943f798bbbedb9d6fe4f26b9e1df5ff7cd33873835129d7dbd2017ebd75ec70  5th-Arabic-reading-comprehension-All-Model-A-FRI1812/src/components/Exam.tsx
+5d34827ef736e71b4aad77028fc0f03d48b71cb7b265cb4552ea181f055b0fc4  5th-Arabic-reading-comprehension-All-Model-A-FRI1812/src/components/Results.tsx
+df2d1d10a3742786eaaaa9b3d0a2c6826cf05e22917dd4068a05e47ebe1e5af9  5th-Arabic-reading-comprehension-All-Model-A-FRI1812/src/components/Review.tsx
+147b640ec6679cb7435947f20730f775bdd9e98c56d2536736bef5fc6f8e7a62  5th-Arabic-reading-comprehension-All-Model-A-FRI1812/src/components/Start.tsx
+94a0723d8a6214d4d88c0dcd60ac9c6f8dc632db93b2833f6cd9e202ca9a4265  5th-Arabic-reading-comprehension-All-Model-A-FRI1812/src/components/Teacher.tsx
+b91b87f38120bb756f9be9bc435330386b97be50841705c5d75755f41a6bf0e6  5th-Arabic-reading-comprehension-All-Model-A-FRI1812/src/components/ui.tsx
+8a259e7db16dd50cd7e7d73c8b33972eeae7c884a099a92c9aefb74b1a025452  5th-Arabic-reading-comprehension-All-Model-A-FRI1812/src/content/curriculum.json
+aad45c4ee3c4f8e7fd546239252f82716b56303864fac231cdd047886e69b584  5th-Arabic-reading-comprehension-All-Model-A-FRI1812/src/data/questions.ts
+113e3573ce08b7a6c3540af1a3a79c688c7df4b35ec096a0527a7bc68f7edc8a  5th-Arabic-reading-comprehension-All-Model-A-FRI1812/src/index.css
+968055d3404df68c26b79fd2d28607d9093c8a8fb46eb034c69d33eee66078c7  5th-Arabic-reading-comprehension-All-Model-A-FRI1812/src/lib/author.ts
+0b2abcb980c224cbb173b78c63e1766d1737e3b22e5f73b6399e48f288b3e58b  5th-Arabic-reading-comprehension-All-Model-A-FRI1812/src/lib/grade.ts
+8b05388de3101f7da2ff6226bff0211bea78a1478721fb0981f1a18f3661af6f  5th-Arabic-reading-comprehension-All-Model-A-FRI1812/src/lib/meta.ts
+acd8d6e51eb6c7ebdf56c616190c2a2b0efad1faf7e377098d338c39e82e7435  5th-Arabic-reading-comprehension-All-Model-A-FRI1812/src/lib/render.ts
+5c51cb85226d128cc4069a018ca14de813402cfd305a88fe935c5c5e90baf9b9  5th-Arabic-reading-comprehension-All-Model-A-FRI1812/src/lib/sound.ts
+c425ac67f49fb6cc86ed55bbd4f75a4de7dde93872c9407fae649a3f0250dad2  5th-Arabic-reading-comprehension-All-Model-A-FRI1812/src/lib/store.ts
+582a54584ae7d8059ca456417224029356bf5718df6a935751f251fce5789998  5th-Arabic-reading-comprehension-All-Model-A-FRI1812/src/lib/types.ts
+f268dc44f71240012de0cfb1569d8ac906265cccd45eb3a99059c1a663d2f830  5th-Arabic-reading-comprehension-All-Model-A-FRI1812/src/main.tsx
+d1f1e0d62cb8d8d1e04c26e14de842d8a151f75812d81b046c65b5d1fe8e4b27  5th-Arabic-reading-comprehension-All-Model-A-FRI1812/src/utils/cn.ts
+2a760f56fa49b96935783a2c3b4ce63d67e4547fdace88c4f4361a0c4fc10848  5th-Arabic-reading-comprehension-All-Model-A-FRI1812/tsconfig.json
+18dd184b9091357fe23797ee047138e6af7663b59697ac45d6c3c219522db9fa  5th-Arabic-reading-comprehension-All-Model-A-FRI1812/vite.config.ts

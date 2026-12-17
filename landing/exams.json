@@ -530,6 +530,13 @@
       "subject": "math",
       "title": "Grade 7 Math-U1-5-Model-A-FRI1812",
       "addedAt": "17-12-2026"
+    },
+    "grade-5-arabic-reading-comprehension-all-model-a-fri1812": {
+      "grade": 5,
+      "semester": 1,
+      "subject": "arabic",
+      "title": "Grade 5 Arabic-reading-comprehension-All-Model-A-FRI1812",
+      "addedAt": "17-12-2026"
     }
   }
 }
