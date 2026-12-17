@@ -1,0 +1,81 @@
+{
+  "lessonId": 17,
+  "revision": "u5-prop-v1",
+  "source": "تقييم أصلي مستقل عن أسئلة الكتاب",
+  "skills": {
+    "table": "التعرف إلى جدول التناسب",
+    "cross": "قاعدة الضرب التقاطعي",
+    "graph": "التمثيل البياني للنقاط المتناسبة"
+  },
+  "questions": [
+    {
+      "origin": "original",
+      "skill": "table",
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "جدول فيه الصف الأعلى 2 و 4 و 6 والأسفل 10 و 20 و 30. هل هو جدول تناسب؟",
+      "options": [
+        "نعم ومعامله 5",
+        "نعم ومعامله 2",
+        "لا"
+      ],
+      "answer": "0",
+      "explanation": "كل نسبة تساوي 5."
+    },
+    {
+      "origin": "original",
+      "skill": "table",
+      "type": "truefalse",
+      "difficulty": "easy",
+      "question": "إذا تساوت نسب الصف الثاني إلى الصف الأول فالجدول جدول تناسب.",
+      "answer": "true",
+      "explanation": "هذا تعريف جدول التناسب."
+    },
+    {
+      "origin": "original",
+      "skill": "cross",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "في التناسب \\(\\frac{3}{5}=\\frac{x}{20}\\) فإن x يساوي:",
+      "options": [
+        "12",
+        "15",
+        "8"
+      ],
+      "answer": "0",
+      "explanation": "3 في 20 يساوي 5x فيعطي x يساوي 12."
+    },
+    {
+      "origin": "original",
+      "skill": "cross",
+      "type": "fill",
+      "difficulty": "medium",
+      "question": "أكمل: جداء الطرفين في التناسب يساوي جداء ……",
+      "answer": "الوسطين",
+      "explanation": "قاعدة الضرب التقاطعي."
+    },
+    {
+      "origin": "original",
+      "skill": "graph",
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "أي تمثيل يمثل نقاطًا متناسبة؟",
+      "options": [
+        "مستقيم مار بالمبدأ",
+        "مستقيم يقطع محور الترتيب في 2",
+        "منحنى متزايد"
+      ],
+      "answer": "0",
+      "explanation": "الشرط المرور بالمبدأ."
+    },
+    {
+      "origin": "original",
+      "skill": "graph",
+      "type": "truefalse",
+      "difficulty": "hard",
+      "question": "كل مستقيم في المستوي يمثل تناسبًا بين الفاصلة والترتيب.",
+      "answer": "false",
+      "explanation": "يجب أن يمر بالمبدأ."
+    }
+  ]
+}
