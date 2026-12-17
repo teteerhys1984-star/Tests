@@ -29,21 +29,51 @@ export function SymbolBar() {
 }
 
 function Toks({ toks, rb }: { toks: Tok[]; rb: (id: string) => ReactNode }) {
-  return (
-    <>
-      {toks.map((t, i) =>
-        t.t === 'x' ? <span key={i}>{t.s}</span>
-          : t.t === 'm' ? <Tex key={i} m={t.s} />
-          : t.t === 'b' ? <Fragment key={i}>{rb(t.id)}</Fragment>
-          : (
-            <span key={i} className="frac" dir="ltr">
-              <span className="fn"><Toks toks={t.n} rb={rb} /></span>
-              <span className="fd"><Toks toks={t.d} rb={rb} /></span>
-            </span>
-          )
-      )}
-    </>
-  );
+  const render = (t: Tok, i: number): ReactNode =>
+    t.t === 'x' ? <span key={i}>{t.s}</span>
+      : t.t === 'm' ? <Tex key={i} m={t.s} />
+      : t.t === 'b' ? <Fragment key={i}>{rb(t.id)}</Fragment>
+      : (
+        <span key={i} className="frac" dir="ltr">
+          <span className="fn"><Toks toks={t.n} rb={rb} /></span>
+          <span className="fd"><Toks toks={t.d} rb={rb} /></span>
+        </span>
+      );
+
+  const isLatinText = (t: Tok | undefined) => t?.t === 'x' && /[A-Za-z0-9]/.test(t.s) && !/[\u0600-\u06FF]/.test(t.s);
+  const startsLtrRun = (t: Tok) => t.t === 'm' || isLatinText(t);
+  const out: ReactNode[] = [];
+  for (let i = 0; i < toks.length;) {
+    const first = toks[i];
+    if (!startsLtrRun(first)) {
+      out.push(render(first, i));
+      i++;
+      continue;
+    }
+
+    // Keep an equation segment, its answer blank, and its unit in ONE bidi-isolated
+    // LTR run. Plain Latin expressions are handled too (e.g. "MN = [blank] cm").
+    // Separate inline nodes inside an RTL paragraph can otherwise reorder ("cm" before "OA = 7").
+    const run: Tok[] = [first];
+    let j = i + 1;
+    while (j < toks.length) {
+      const current = toks[j];
+      if (current.t === 'b' || current.t === 'm' || isLatinText(current)) {
+        run.push(current);
+        j++;
+        continue;
+      }
+      if (current.t === 'x' && /^\s+$/.test(current.s) && j + 1 < toks.length && (toks[j + 1].t === 'b' || startsLtrRun(toks[j + 1]))) {
+        run.push(current, toks[j + 1]);
+        j += 2;
+        continue;
+      }
+      break;
+    }
+    out.push(<span className="math-run" dir="ltr" key={`math-${i}`}>{run.map((t, k) => render(t, i + k))}</span>);
+    i = j;
+  }
+  return <>{out}</>;
 }
 
 interface Props {

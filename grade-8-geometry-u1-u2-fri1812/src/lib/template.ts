@@ -53,13 +53,16 @@ export interface Shape { t: 'seg' | 'tri' | 'sq' | 'par' | 'pt'; p: Pt[]; name?:
 /* ================= التحليل ================= */
 function tokenizeStr(s: string): Tok[] {
   const out: Tok[] = [];
-  const re = /@f\(([^|()]*)\|([^()]*)\)|\$([^$]+)\$|\uE000([^\uE001]+)\uE001/g;
+  // Also mark bare Latin/math runs in Arabic sentences (for example "MN = {{n|6.5}} cm")
+  // so the renderer can isolate the complete expression instead of bidi-reordering pieces.
+  const re = /@f\(([^|()]*)\|([^()]*)\)|\$([^$]+)\$|\uE000([^\uE001]+)\uE001|((?:∠)?[A-Za-z0-9][A-Za-z0-9'′]*(?:\s*(?:=|∥|⊥|⟂|≅|∠|[+−×÷])\s*(?:(?:∠)?[A-Za-z0-9'′°]+)?)?)/g;
   let m: RegExpExecArray | null, last = 0;
   while ((m = re.exec(s))) {
     if (m.index > last) out.push({ t: 'x', s: s.slice(last, m.index) });
     if (m[1] !== undefined) out.push({ t: 'f', n: tokenizeStr(m[1]), d: tokenizeStr(m[2]) });
     else if (m[3] !== undefined) out.push({ t: 'm', s: m[3] });
-    else out.push({ t: 'b', id: m[4] });
+    else if (m[4] !== undefined) out.push({ t: 'b', id: m[4] });
+    else out.push({ t: 'm', s: m[5] });
     last = re.lastIndex;
   }
   if (last < s.length) out.push({ t: 'x', s: s.slice(last) });
