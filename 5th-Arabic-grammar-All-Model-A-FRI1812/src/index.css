@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Cairo", "Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif;
+  --font-naskh: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif;
+  --color-ink: #2b2a4c;
+}
+
+html {
+  direction: rtl;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background-color: #f6f4ff;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(253, 230, 138, 0.35) 0, transparent 22%),
+    radial-gradient(circle at 92% 14%, rgba(165, 243, 252, 0.35) 0, transparent 24%),
+    radial-gradient(circle at 80% 92%, rgba(251, 207, 232, 0.35) 0, transparent 26%),
+    radial-gradient(#d9d4f5 1.2px, transparent 1.2px);
+  background-size: auto, auto, auto, 26px 26px;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+.font-naskh {
+  font-family: var(--font-naskh);
+  line-height: 2.1;
+}
+
+select {
+  font-family: inherit;
+}
+
+button,
+select,
+input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid #a78bfa;
+  outline-offset: 2px;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.pop {
+  animation: pop 0.35s ease both;
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.floaty {
+  animation: floaty 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pop, .floaty { animation: none; }
+}
+
+/* ───────── الطباعة ───────── */
+.print-only { display: none; }
+
+@media print {
+  @page { margin: 12mm; }
+  body {
+    background: #fff !important;
+    color: #000;
+    font-size: 12px;
+  }
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+  .print-card {
+    box-shadow: none !important;
+    border: 1px solid #bbb !important;
+    break-inside: avoid;
+    background: #fff !important;
+  }
+  details > summary { list-style: none; }
+  .print-break { break-before: page; }
+}
