@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: ui-rounded, "Nunito", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-arabic: "Noto Naskh Arabic", "Segoe UI", "Geeza Pro", Tahoma, "Arial", sans-serif;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out infinite;
+  --animate-pop: pop 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  --animate-rise: rise 0.5s ease-out both;
+  --animate-wiggle: wiggle 2.4s ease-in-out infinite;
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-14px) rotate(3deg); }
+  }
+  @keyframes pop {
+    0% { transform: scale(0.85); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes rise {
+    0% { transform: translateY(14px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-4deg); }
+    50% { transform: rotate(4deg); }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: #f3f2ff;
+  color: #1e1b4b;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bg-grid {
+  background-color: #f3f2ff;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(99, 102, 241, 0.16) 1.2px, transparent 0);
+  background-size: 22px 22px;
+}
+
+.ar {
+  font-family: var(--font-arabic);
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+.chunky {
+  box-shadow: 0 5px 0 0 rgba(49, 46, 129, 0.14);
+}
+
+.btn-press {
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+}
+.btn-press:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 0 rgba(49, 46, 129, 0.35) !important;
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* --------------------------- print (Teacher Area) --------------------------- */
+@media print {
+  body { background: #fff !important; }
+  .bg-grid { background: #fff !important; }
+  .no-print { display: none !important; }
+  .print-break { break-inside: avoid; page-break-inside: avoid; }
+  .chunky { box-shadow: none !important; }
+  details > summary { list-style: none; }
+}

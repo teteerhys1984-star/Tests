@@ -77,6 +77,8 @@ Google Sheets، وتعذّر الفحص البصري الآلي لعدم توف�
 
 ## Grade 5 English — Lessons 1–6 Model A
 
+[**Grade 8 English-L1L6-Model-A-FRI1812**](grade-8-english-l1l6-model-a-fri1812/README.md) is registered under Grade 8 → Semester 1 → English (`grade-8-english-l1l6-model-a-fri1812`; fixed `addedAt` `18-12-2026`). The deployable standalone app is isolated from its excluded source directory.
+
 [**Grade 5 English-L1L6-Model-A-FRI1812**](grade-5-english-l1l6-model-a-fri1812/README.md) is registered under Grade 5 → Semester 1 → English, with fixed `addedAt` date `18-12-2026`.
 
 Independent app (`grade-5-english-l1l6-model-a-fri1812`), extracted from `5th-English-L1L6-Model-A-FRI1812`; 15 questions, 45 subparts, 45 marks. Lessons 1–6 are attributed per item; no overlapping marks. Original source design retained, no pre-answer hints found, and the app includes a review-before-submit step, autosave, detailed results, TXT report, teacher gate, and the standard Sheets submission contract. TypeScript/build and 3 exam tests passed; full platform build/index and 126 platform tests passed. The site verifier found 3 pre-existing EXAM_ID problems in unrelated older exam pages. Real Sheets delivery and browser screenshot tests were not performed. See [`VERIFICATION.md`](grade-5-english-l1l6-model-a-fri1812/VERIFICATION.md) for integrity and test details.
