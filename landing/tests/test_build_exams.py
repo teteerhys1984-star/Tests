@@ -233,6 +233,10 @@ EXCLUDED_SOURCE_DIRS = (
     # published as grade-5-arabic-spelling-all-model-a-fri1812 instead
     # (never built on its own).
     "5th-Arabic-spelling-All-Model-A-FRI1812",
+    # Source upload of the Grade 5 English L1L6 Model B exam;
+    # published as grade-5-english-l1l6-model-b-fri1812 instead
+    # (never built on its own).
+    "5th-English-L1L6-Model-B-FRI1812",
 )
 
 

@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: "Nunito", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: #fffbf7;
+    color: #2d2438;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: "Fredoka", "Nunito", ui-sans-serif, system-ui, sans-serif;
+  }
+}
+
+.soft-pattern-bg {
+  background-color: #fffbf7;
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(251, 113, 133, 0.12) 0, rgba(251, 113, 133, 0) 28%),
+    radial-gradient(circle at 88% 12%, rgba(167, 139, 250, 0.13) 0, rgba(167, 139, 250, 0) 30%),
+    radial-gradient(circle at 85% 85%, rgba(251, 191, 36, 0.11) 0, rgba(251, 191, 36, 0) 32%),
+    radial-gradient(circle at 14% 82%, rgba(45, 212, 191, 0.1) 0, rgba(45, 212, 191, 0) 28%);
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-clean {
+    box-shadow: none !important;
+    border: 1px solid #d1d5db !important;
+  }
+}
