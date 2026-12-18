@@ -1,0 +1,13 @@
+# SHA-256 for every file in source folder 8th-English-L1L6-Model-B-FRI1812 (12 files).
+913feb6f3d55eeec614839c1756602ead0621d8ca89fa74910d0513748434ebf  8th-English-L1L6-Model-B-FRI1812/index.html
+d2a88bef925d070f1c42614beaeab6f412b3ad58c490703bbe398eb5d574a193  8th-English-L1L6-Model-B-FRI1812/package-lock.json
+b0f49f655da6cf2d1ab6a55b970bf4c02556cccdc6eb5ed7ba6157d2949f1af6  8th-English-L1L6-Model-B-FRI1812/package.json
+f28bb747499f185b198d1ad1660ce97554e8b6e0447f27690776d0b191568a7d  8th-English-L1L6-Model-B-FRI1812/src/App.tsx
+15395e75873e5b6088965b92e2cdf697f75adf7dadc7dc146573210971f0df71  8th-English-L1L6-Model-B-FRI1812/src/data/exam.ts
+09ee4c81074665c864cb6a6419d49da26a5d9dc21212f69dd820fefebf731620  8th-English-L1L6-Model-B-FRI1812/src/index.css
+f268dc44f71240012de0cfb1569d8ac906265cccd45eb3a99059c1a663d2f830  8th-English-L1L6-Model-B-FRI1812/src/main.tsx
+d1f1e0d62cb8d8d1e04c26e14de842d8a151f75812d81b046c65b5d1fe8e4b27  8th-English-L1L6-Model-B-FRI1812/src/utils/cn.ts
+b8290cb52005936337400854accc1e53eb61215e6b475682a18ca5da5a677c8e  8th-English-L1L6-Model-B-FRI1812/src/utils/examLogic.ts
+a173d8ad5d8e84a751951991a9eac62a52c35f31550892fd82773a3a39674344  8th-English-L1L6-Model-B-FRI1812/src/utils/sound.ts
+2a760f56fa49b96935783a2c3b4ce63d67e4547fdace88c4f4361a0c4fc10848  8th-English-L1L6-Model-B-FRI1812/tsconfig.json
+18dd184b9091357fe23797ee047138e6af7663b59697ac45d6c3c219522db9fa  8th-English-L1L6-Model-B-FRI1812/vite.config.ts

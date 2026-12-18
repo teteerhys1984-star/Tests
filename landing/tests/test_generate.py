@@ -1993,5 +1993,44 @@ class Grade7ChemistryModelBFri1812Index(Landing):
             self.assertNotIn("7th-Chemistry-L1-Model-B-FRI1812", json.load(fh)["overrides"])
 
 
+class Grade8EnglishModelBFri1812Index(Landing):
+    """Grade 8 English Model B is indexed while its source project remains excluded."""
+
+    FOLDER = "grade-8-english-l1l6-model-b-fri1812"
+    SOURCE = "8th-English-L1L6-Model-B-FRI1812"
+    TITLE = "Grade 8 English-L1L6-Model-B-FRI1812"
+    ADDED_AT = "18-12-2026"
+
+    def test_grade_semester_subject_title_and_fixed_date(self):
+        page = self.build([(self.FOLDER, self.TITLE)])
+        self.assertEqual(self.exam_cards(page, 8, "s1", "english"), [self.FOLDER])
+        self.assertNotIn(self.FOLDER, self.exam_cards(page, 8, "s2", "english"))
+        for grade in range(1, 10):
+            if grade != 8:
+                self.assertNotIn(self.FOLDER, self.exam_cards(page, grade, "s1", "english"))
+        self.assertIn(self.TITLE, page)
+        self.assertIn(f'data-added-at="{self.ADDED_AT}"', page)
+
+    def test_registry_and_build_exclude_source_directory(self):
+        with open(os.path.join(ROOT, "landing", "exams.json"), "r", encoding="utf-8") as fh:
+            overrides = json.load(fh)["overrides"]
+        self.assertEqual(overrides[self.FOLDER], {
+            "grade": 8,
+            "semester": 1,
+            "subject": "english",
+            "title": self.TITLE,
+            "addedAt": self.ADDED_AT,
+        })
+        self.assertNotIn(self.SOURCE, overrides)
+        with open(os.path.join(ROOT, "landing", "scripts", "build-exams.sh"), "r", encoding="utf-8") as fh:
+            build_script = fh.read()
+        self.assertIn(f'"{self.SOURCE}"', build_script)
+        with open(os.path.join(ROOT, ".github", "workflows", "deploy.yml"), "r", encoding="utf-8") as fh:
+            deploy_workflow = fh.read()
+        self.assertIn(f'"{self.SOURCE}"', deploy_workflow)
+        page = self.build([(self.FOLDER, self.TITLE)])
+        self.assertNotIn(self.SOURCE, page)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

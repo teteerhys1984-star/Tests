@@ -75,6 +75,10 @@ Google Sheets، وتعذّر الفحص البصري الآلي لعدم توف�
 [`VERIFICATION.md`](grade-5-english-l1-l2-norm2/VERIFICATION.md). أُرسلت الطلبات في الاختبارات
 عبر Mock Fetch فقط؛ لم يُثبت وصول حقيقي إلى Google Sheets، ولم يتوفر متصفح لإجراء فحص بصري.
 
+## Grade 8 English — Lessons 1–6 Model B
+
+[**Grade 8 English-L1L6-Model-B-FRI1812**](grade-8-english-l1l6-model-b-fri1812/README.md) is registered under Grade 8 → Semester 1 → English (`grade-8-english-l1l6-model-b-fri1812`; fixed `addedAt` `18-12-2026`). The standalone app has 15 questions, 45 two-mark parts (90 marks), original styling, autosave, review-before-submit, detailed results/TXT report, teacher gate, and exam-isolated storage. First-listed lesson maxima are 22, 18, 12, 18, 14, and 6 (90 total); the shared Q14c citation also attributes 2 marks to Lesson 4, making its citation-inclusive maximum 20 without adding marks to the exam total. TypeScript, 17 app tests, the full 113-exam build, 128 landing tests, and 10 gate tests passed. The site verifier reported 4 unrelated pre-existing EXAM_ID issues. No live Sheets submission or browser visual test was performed. See [`VERIFICATION.md`](grade-8-english-l1l6-model-b-fri1812/VERIFICATION.md) and [`SOURCE_SHA256SUMS.txt`](grade-8-english-l1l6-model-b-fri1812/SOURCE_SHA256SUMS.txt).
+
 ## Grade 5 English — Lessons 1–6 Model A
 
 [**Grade 8 English-L1L6-Model-A-FRI1812**](grade-8-english-l1l6-model-a-fri1812/README.md) is registered under Grade 8 → Semester 1 → English (`grade-8-english-l1l6-model-a-fri1812`; fixed `addedAt` `18-12-2026`). The deployable standalone app is isolated from its excluded source directory.
