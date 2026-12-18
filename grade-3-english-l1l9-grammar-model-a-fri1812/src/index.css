@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Nunito", "Quicksand", ui-rounded, "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --font-arabic: "Noto Naskh Arabic", "Amiri", "Traditional Arabic", "Segoe UI", Tahoma, serif;
+
+  --color-ink: #2f2557;
+  --color-ink-soft: #5a4f85;
+  --color-cream: #fffaf0;
+  --color-blush: #ffe3ee;
+  --color-rose: #e0508f;
+  --color-rose-deep: #b8286a;
+  --color-lilac: #e9defc;
+  --color-violet: #6d4fd0;
+  --color-violet-deep: #55389f;
+  --color-aqua: #c9f1ec;
+  --color-teal: #12857f;
+  --color-peach: #ffdcc6;
+  --color-tangerine: #d9622d;
+  --color-butter: #fff3b8;
+  --color-gold: #f2b705;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(circle at 8% 6%, #ffe3ee 0, transparent 32%),
+    radial-gradient(circle at 92% 12%, #e9defc 0, transparent 34%),
+    radial-gradient(circle at 85% 88%, #c9f1ec 0, transparent 30%),
+    radial-gradient(circle at 10% 92%, #fff3b8 0, transparent 28%),
+    #fffaf5;
+  background-attachment: fixed;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.arabic {
+  font-family: var(--font-arabic);
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-violet);
+  outline-offset: 2px;
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(4deg);
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.86);
+  }
+}
+@keyframes pop {
+  0% {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes flutter {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.72);
+  }
+}
+
+.floaty {
+  animation: floaty 5s ease-in-out infinite;
+}
+.twinkle {
+  animation: twinkle 2.6s ease-in-out infinite;
+}
+.pop {
+  animation: pop 0.35s ease-out both;
+}
+.flutter {
+  animation: flutter 0.9s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floaty,
+  .twinkle,
+  .pop,
+  .flutter {
+    animation: none;
+  }
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.94);
+  border: 2px solid #eadff9;
+  border-radius: 1.75rem;
+  box-shadow: 0 8px 24px -12px rgba(109, 79, 208, 0.35);
+}
+
+@media print {
+  body {
+    background: #fff !important;
+    color: #000;
+  }
+  .card {
+    box-shadow: none;
+    border: 1px solid #999;
+    background: #fff;
+    break-inside: avoid;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-break {
+    break-before: page;
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
