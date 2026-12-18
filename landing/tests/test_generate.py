@@ -122,6 +122,36 @@ class Grade5MathU1U2FriIndex(Landing):
         self.assertNotIn("5th-Math-U1U2-FRI", overrides)
 
 
+class Grade5MathU1U2ModelAFri1812Index(Landing):
+    """الصف الخامس ← الفصل الأول ← الرياضيات — Model A FRI1812."""
+
+    FOLDER = "grade-5-math-u1u2-model-a-fri1812"
+    SOURCE = "5th-Math-U1U2-Model-A-FRI1812"
+    TITLE = "Grade 5 Math-U1U2-Model-A-FRI1812"
+    ADDED_AT = "18-12-2026"
+
+    def test_exact_category_title_route_and_fixed_date(self):
+        page = self.build([(self.FOLDER, "placeholder")])
+        self.assertEqual(self.exam_cards(page, 5, "s1", "math"), [self.FOLDER])
+        self.assertNotIn(self.FOLDER, self.exam_cards(page, 5, "s2", "math"))
+        card = next(block for block in re.findall(r'<a class="exam-card\b.*?</a>', page, re.S) if f'href="./{self.FOLDER}/"' in block)
+        self.assertIn(self.TITLE, card)
+        self.assertIn(f'data-added-at="{self.ADDED_AT}"', card)
+        self.assertIn(f'>{self.ADDED_AT}<', card)
+
+    def test_registry_is_exact_and_source_folder_is_not_a_listing(self):
+        with open(os.path.join(ROOT, "landing", "exams.json"), encoding="utf-8") as fh:
+            overrides = json.load(fh)["overrides"]
+        self.assertEqual(overrides[self.FOLDER], {
+            "grade": 5,
+            "semester": 1,
+            "subject": "math",
+            "title": self.TITLE,
+            "addedAt": self.ADDED_AT,
+        })
+        self.assertNotIn(self.SOURCE, overrides)
+
+
 class Grade8ChemL1To3Index(Landing):
     """اختبار كيمياء الصف الثامن L1-3 — الصف الثامن ← الفصل الأول ← الكيمياء."""
 
