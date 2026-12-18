@@ -23,6 +23,10 @@ DEPLOY_YML = os.path.join(ROOT, ".github", "workflows", "deploy.yml")
 BUILD_EXAMS_SH = os.path.join(ROOT, "landing", "scripts", "build-exams.sh")
 
 EXCLUDED_SOURCE_DIRS = (
+    # Source upload for Grade 4 English Model A; the standalone published app is separate.
+    "4th-English-L1L7&Grammar-Model-A-FRI1812",
+    # Standalone Grade 8 English Model A app is registered under a lowercase slug.
+    "8th-English-L1L6-Model-A-FRI1812",
     # The original interactive app lives here; the published, feature-complete copy is separate.
     "5th-Math-U1U2-FRI",
     "5th-Math-U1U2-Model-A-FRI1812",
@@ -425,6 +429,7 @@ class BuildExclusionLogic(unittest.TestCase):
         self.assertIn("interactive-grade-8-english-exam-l1-3-b", actual_exams)
         self.assertIn("grade-8-chemistry-u1-l3-test", actual_exams)
         self.assertIn("grade-4-english-grammar-test-lesson-1-5-and-18", actual_exams)
+        self.assertIn("grade-4-english-l1l7-grammar-model-a-fri1812", actual_exams)
         self.assertIn("grade-3-english-l1-to-l7", actual_exams)
         self.assertIn("grade-3-english-l1-7-fri", actual_exams)
         self.assertNotIn("3rd-English-L1-7-FRI", actual_exams)

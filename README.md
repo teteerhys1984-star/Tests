@@ -413,3 +413,10 @@ Mock Fetch فقط، ولم يُجرَ فحص بصري بمتصفح حقيقي ف
 ## Grade 5 Arabic Spelling Model B (FRI1812)
 
 [**Grade 5 Arabic-spelling-All-Model-B-FRI1812**](grade-5-arabic-spelling-all-model-b-fri1812/README.md) — الصف الخامس ← الفصل الأول ← اللغة العربية، أضيف في `18-12-2026`. تطبيق مستقل يحافظ على واجهة المصدر، ويضم 15 سؤالاً و45 فرعاً / 45 علامة. نتائج الفحوص والقيود موثقة في [VERIFICATION.md](grade-5-arabic-spelling-all-model-b-fri1812/VERIFICATION.md).
+
+
+## Grade 4 English — Lessons 1–7 & Grammar Model A
+
+[**Grade 4 English-L1L7&Grammar-Model-A-FRI1812**](grade-4-english-l1l7-grammar-model-a-fri1812/README.md) is registered under Grade 4 → Semester 1 → English, with a fixed `addedAt` date of `18-12-2026`.
+
+The standalone app is based on `4th-English-L1L7&Grammar-Model-A-FRI1812` and preserves its original visual design. It contains 20 questions, 60 scored parts and 60 marks (1 mark per part), with progress recovery, answer review, automatic marking, TXT reports, a teacher gate and Google Sheets submission. Per-part attribution totals 60 with no overlapping marks. Details, actual checks and source SHA-256 hashes are recorded in [`VERIFICATION.md`](grade-4-english-l1l7-grammar-model-a-fri1812/VERIFICATION.md). The source application folder is excluded from deployment. Real Google Sheets delivery has not been confirmed.
