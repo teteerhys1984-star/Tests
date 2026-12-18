@@ -387,3 +387,7 @@ python3 -m http.server 8080 --directory _site
 [`grade-3-english-l1-7-fri/VERIFICATION.md`](grade-3-english-l1-7-fri/VERIFICATION.md).
 
 [**Grade 8 Physics-U1U2L1-Model-B-FRI1812**](grade-8-physics-u1u2l1-model-b-fri1812/README.md) — الصف الثامن، الفصل الأول، الفيزياء. تفاصيل المحتوى والاختبارات والقيود في [تقرير التحقق](grade-8-physics-u1u2l1-model-b-fri1812/VERIFICATION.md).
+
+## Grade 5 Arabic Spelling Model B (FRI1812)
+
+[**Grade 5 Arabic-spelling-All-Model-B-FRI1812**](grade-5-arabic-spelling-all-model-b-fri1812/README.md) — الصف الخامس ← الفصل الأول ← اللغة العربية، أضيف في `18-12-2026`. تطبيق مستقل يحافظ على واجهة المصدر، ويضم 15 سؤالاً و45 فرعاً / 45 علامة. نتائج الفحوص والقيود موثقة في [VERIFICATION.md](grade-5-arabic-spelling-all-model-b-fri1812/VERIFICATION.md).
