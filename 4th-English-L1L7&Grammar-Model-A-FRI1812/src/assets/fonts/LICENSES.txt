@@ -1,0 +1,4 @@
+Bundled font files (SIL Open Font License 1.1):
+Nunito Variable — © The Nunito Project Authors
+Baloo 2 Variable — © The Baloo 2 Project Authors
+Noto Kufi Arabic — © Google LLC
