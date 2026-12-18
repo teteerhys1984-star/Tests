@@ -75,6 +75,12 @@ Google Sheets، وتعذّر الفحص البصري الآلي لعدم توف�
 [`VERIFICATION.md`](grade-5-english-l1-l2-norm2/VERIFICATION.md). أُرسلت الطلبات في الاختبارات
 عبر Mock Fetch فقط؛ لم يُثبت وصول حقيقي إلى Google Sheets، ولم يتوفر متصفح لإجراء فحص بصري.
 
+## Grade 5 English — Lessons 1–6 Model A
+
+[**Grade 5 English-L1L6-Model-A-FRI1812**](grade-5-english-l1l6-model-a-fri1812/README.md) is registered under Grade 5 → Semester 1 → English, with fixed `addedAt` date `18-12-2026`.
+
+Independent app (`grade-5-english-l1l6-model-a-fri1812`), extracted from `5th-English-L1L6-Model-A-FRI1812`; 15 questions, 45 subparts, 45 marks. Lessons 1–6 are attributed per item; no overlapping marks. Original source design retained, no pre-answer hints found, and the app includes a review-before-submit step, autosave, detailed results, TXT report, teacher gate, and the standard Sheets submission contract. TypeScript/build and 3 exam tests passed; full platform build/index and 126 platform tests passed. The site verifier found 3 pre-existing EXAM_ID problems in unrelated older exam pages. Real Sheets delivery and browser screenshot tests were not performed. See [`VERIFICATION.md`](grade-5-english-l1l6-model-a-fri1812/VERIFICATION.md) for integrity and test details.
+
 ## اختبار اللغة الإنجليزية للصف الخامس (L1 L2-NORM3)
 
 [**Grade 5 English L1 L2-NORM3**](grade-5-english-l1-l2-norm3/README.md) متاح تحت:
