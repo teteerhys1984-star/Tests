@@ -30,6 +30,8 @@ EXCLUDED_SOURCE_DIRS = (
     "3th-English-L1L9&Grammar-Model-A-FRI1812",
     # Standalone Grade 8 English Model A app is registered under a lowercase slug.
     "8th-English-L1L6-Model-A-FRI1812",
+    # Source upload for Grade 8 English Model B; the standalone copy is published separately.
+    "8th-English-L1L6-Model-B-FRI1812",
     # The original interactive app lives here; the published, feature-complete copy is separate.
     "5th-Math-U1U2-FRI",
     "5th-Math-U1U2-Model-A-FRI1812",
@@ -453,6 +455,8 @@ class BuildExclusionLogic(unittest.TestCase):
         self.assertIn("grade-5-english-l1-l2-norm3", actual_exams)
         self.assertNotIn("5th-English-L1-2-Norm", actual_exams)
         self.assertNotIn("5th-English-L1-2-Norm3", actual_exams)
+        self.assertIn("grade-8-english-l1l6-model-b-fri1812", actual_exams)
+        self.assertNotIn("8th-English-L1L6-Model-B-FRI1812", actual_exams)
         self.assertGreaterEqual(len(actual_exams), 36)
 
         ws = os.path.join(self.tmp, "ws-real-mirror")
@@ -570,6 +574,13 @@ class BuildExclusionLogic(unittest.TestCase):
         published_math_fri = os.path.join(ROOT, "grade-7-math-u1-u2-u3-u4-fri")
         self.assertTrue(os.path.isfile(os.path.join(published_math_fri, "src", "data", "questions.ts")))
         self.assertTrue(os.path.isfile(os.path.join(published_math_fri, "src", "config.ts")))
+        g8_eng_model_b_src = os.path.join(ROOT, "8th-English-L1L6-Model-B-FRI1812")
+        self.assertTrue(os.path.isdir(g8_eng_model_b_src))
+        self.assertTrue(os.path.isfile(os.path.join(g8_eng_model_b_src, "package.json")))
+        self.assertTrue(os.path.isfile(os.path.join(g8_eng_model_b_src, "src", "data", "exam.ts")))
+        self.assertTrue(os.path.isfile(os.path.join(g8_eng_model_b_src, "src", "index.css")))
+        published_g8_eng_model_b = os.path.join(ROOT, "grade-8-english-l1l6-model-b-fri1812")
+        self.assertTrue(os.path.isfile(os.path.join(published_g8_eng_model_b, "src", "config.ts")))
 
 
 class RealBuiltSiteExclusion(unittest.TestCase):
@@ -595,6 +606,9 @@ class RealBuiltSiteExclusion(unittest.TestCase):
         self.assertIn(f'href="./{target}/"', focused_page)
         self.assertIn(f'href="./{norm3}/"', focused_page)
         self.assertIn("Grade 5 English L1 L2-NORM3", focused_page)
+        self.assertIn('href="./grade-8-english-l1l6-model-b-fri1812/"', focused_page)
+        self.assertIn("Grade 8 English-L1L6-Model-B-FRI1812", focused_page)
+        self.assertNotIn('href="./8th-English-L1L6-Model-B-FRI1812/"', focused_page)
         self.assertNotIn('href="./5th-English-L1-2-Norm/"', focused_page)
         self.assertNotIn('href="./5th-English-L1-2-Norm3/"', focused_page)
 
@@ -622,6 +636,7 @@ class RealBuiltSiteExclusion(unittest.TestCase):
             "grade-5-arabic-u1-u2-u3-l1",
             "grade-5-english-l1-l2-norm3",
             "grade-5-english-l1-4-fri",
+            "grade-8-english-l1l6-model-b-fri1812",
         )
         missing = [name for name in expected_full_site if not os.path.isfile(os.path.join(site_dir, name, "index.html"))]
         if missing:
@@ -651,6 +666,7 @@ class RealBuiltSiteExclusion(unittest.TestCase):
             "grade-5-arabic-u1-u2-u3-l1",
             "grade-5-english-l1-l2-norm3",
             "grade-5-english-l1-4-fri",
+            "grade-8-english-l1l6-model-b-fri1812",
         ):
             self.assertTrue(
                 os.path.isfile(os.path.join(site_dir, real_exam, "index.html")),
@@ -726,6 +742,7 @@ class RealBuiltSiteExclusion(unittest.TestCase):
             "7th-Physics-U1-L1-4",
             "7th-Math-U1U2U3U4-FRI",
             "5th-English-L1-2-Norm3",
+            "8th-English-L1L6-Model-B-FRI1812",
         ):
             self.assertNotIn(forbidden_href, hrefs)
 

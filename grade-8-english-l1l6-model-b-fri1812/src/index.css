@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* grid helper for 15 columns on desktop navigator */
+@media (min-width: 640px) {
+  .sm\:grid-cols-15 {
+    grid-template-columns: repeat(15, minmax(0, 1fr));
+  }
+}
+
+@media print {
+  header, footer {
+    display: none !important;
+  }
+  main {
+    max-width: 100% !important;
+  }
+}
