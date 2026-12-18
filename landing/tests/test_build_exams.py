@@ -25,6 +25,9 @@ BUILD_EXAMS_SH = os.path.join(ROOT, "landing", "scripts", "build-exams.sh")
 EXCLUDED_SOURCE_DIRS = (
     # Source upload for Grade 4 English Model A; the standalone published app is separate.
     "4th-English-L1L7&Grammar-Model-A-FRI1812",
+    # Source upload for Grade 3 English L1L9 & Grammar Model A; the standalone
+    # published app is grade-3-english-l1l9-grammar-model-a-fri1812 instead.
+    "3th-English-L1L9&Grammar-Model-A-FRI1812",
     # Standalone Grade 8 English Model A app is registered under a lowercase slug.
     "8th-English-L1L6-Model-A-FRI1812",
     # The original interactive app lives here; the published, feature-complete copy is separate.
