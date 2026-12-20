@@ -628,6 +628,13 @@
       "subject": "english",
       "title": "Grade 4 English-L1L7&Grammar-Model-B-FRI1812",
       "addedAt": "18-12-2026"
+    },
+    "grade-8-math-mix-model-a-fri2512": {
+      "grade": 8,
+      "semester": 1,
+      "subject": "math",
+      "title": "Grade 8 Math-Mix-Model-A-FRI2512",
+      "addedAt": "20-12-2026"
     }
   }
 }

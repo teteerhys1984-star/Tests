@@ -38,6 +38,9 @@ EXCLUDED_SOURCE_DIRS = (
     # The original interactive app lives here; the published, feature-complete copy is separate.
     "5th-Math-U1U2-FRI",
     "5th-Math-U1U2-Model-A-FRI1812",
+    # Source upload of Grade 8 Math-Mix Model A; the standalone published app is
+    # grade-8-math-mix-model-a-fri2512 instead.
+    "8th-Math-Mix-Model-A-FRI2512",
     "8th-English-Curr&Gram",
     "7th-Math-U1-U2-U3",
     "grade-5-math-test-U1-U2L1&2",
