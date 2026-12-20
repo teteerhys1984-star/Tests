@@ -23,6 +23,7 @@ DEPLOY_YML = os.path.join(ROOT, ".github", "workflows", "deploy.yml")
 BUILD_EXAMS_SH = os.path.join(ROOT, "landing", "scripts", "build-exams.sh")
 
 EXCLUDED_SOURCE_DIRS = (
+    "4th-English-L1L7&Grammar-Model-B-FRI1812",
     # Source upload for Grade 4 English Model A; the standalone published app is separate.
     "4th-English-L1L7&Grammar-Model-A-FRI1812",
     # Source upload for Grade 3 English L1L9 & Grammar Model A; the standalone

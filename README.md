@@ -436,3 +436,7 @@ The standalone app is based on `4th-English-L1L7&Grammar-Model-A-FRI1812` and pr
 [**Grade 3 English-L1L9&Grammar-Model-A-FRI1812**](grade-3-english-l1l9-grammar-model-a-fri1812/README.md) is registered under Grade 3 → Semester 1 → English, with a fixed `addedAt` date of `18-12-2026`.
 
 The standalone app is based on `3th-English-L1L9&Grammar-Model-A-FRI1812` and preserves its original visual design (colours, cards, clocks, word tiles and sounds). It contains 20 questions, 60 scored parts and 66 marks (54 single-mark parts + 6 word-ordering parts worth 2 marks each), with progress recovery, answer review before submit, automatic marking with partial credit, TXT reports, a teacher gate (`somer173`), EXAM_ID-isolated storage and Google Sheets submission with pending retry. Per-part attribution totals 66 once: Lessons 1–9 = 33 marks and Grammar = 33 marks. Details, actual checks and source SHA-256 hashes are recorded in [`VERIFICATION.md`](grade-3-english-l1l9-grammar-model-a-fri1812/VERIFICATION.md). The source application folder is excluded from deployment. Real Google Sheets delivery has not been confirmed.
+
+### Grade 4 English L1–L7 & Grammar — Model B
+
+The standalone exam is in [`grade-4-english-l1l7-grammar-model-b-fri1812`](grade-4-english-l1l7-grammar-model-b-fri1812/README.md); it retains the source design and contains 20 questions / 60 parts / 60 marks. See its [verification record](grade-4-english-l1l7-grammar-model-b-fri1812/VERIFICATION.md) for the actual tests, source hashes, and outstanding visual/live Sheets verification.
