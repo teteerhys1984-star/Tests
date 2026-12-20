@@ -1,0 +1,36 @@
+{
+  "name": "grade-8-math-mix-model-a-fri2512",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Grade 8 Math-Mix-Model-A-FRI2512 — 31 فرعاً و100 علامة",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource-variable/cairo": "^5.3.1",
+    "katex": "^0.19.1",
+    "lucide-react": "^1.94.0",
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/jsdom": "^30.0.0",
+    "@types/katex": "^0.16.8",
+    "@types/node": "^22.19.17",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "5.1.1",
+    "jsdom": "^31.3.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.7",
+    "vite-plugin-singlefile": "2.3.0",
+    "vitest": "^5.1.2"
+  }
+}
