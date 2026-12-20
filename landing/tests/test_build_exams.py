@@ -29,6 +29,8 @@ EXCLUDED_SOURCE_DIRS = (
     # Source upload for Grade 3 English L1L9 & Grammar Model A; the standalone
     # published app is grade-3-english-l1l9-grammar-model-a-fri1812 instead.
     "3th-English-L1L9&Grammar-Model-A-FRI1812",
+    # Source upload for Grade 3 English Model B; the standalone published app is separate.
+    "3th-English-L1L9&Grammar-Model-B-FRI1812",
     # Standalone Grade 8 English Model A app is registered under a lowercase slug.
     "8th-English-L1L6-Model-A-FRI1812",
     # Source upload for Grade 8 English Model B; the standalone copy is published separately.

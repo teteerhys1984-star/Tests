@@ -845,6 +845,28 @@ class Grade3EnglishL1ToL7Index(Landing):
         self.assertNotIn("01-01-2030", rebuilt)
 
 
+class Grade3EnglishModelBFri1812Index(Landing):
+    FOLDER = "grade-3-english-l1l9-grammar-model-b-fri1812"
+    TITLE = "Grade 3 English-L1L9&Grammar-Model-B-FRI1812"
+    DATE = "20-12-2026"
+
+    def test_card_is_registered_once_under_grade3_first_semester_english(self):
+        page = self.build([(self.FOLDER, "placeholder")])
+        self.assertEqual(self.exam_cards(page, 3, "s1", "english"), [self.FOLDER])
+        self.assertNotIn(self.FOLDER, self.exam_cards(page, 3, "s2", "english"))
+        for grade in range(1, 10):
+            if grade != 3:
+                self.assertNotIn(self.FOLDER, self.exam_cards(page, grade, "s1", "english"))
+        card = re.search(r'<a class="exam-card\b[^>]*href="\./' + re.escape(self.FOLDER) + r'/".*?</a>', page, re.S).group(0)
+        self.assertIn(self.TITLE.replace("&", "&amp;"), card)
+        self.assertIn(f'data-added-at="{self.DATE}"', card)
+
+    def test_registry_is_explicit_and_date_is_fixed(self):
+        with open(os.path.join(ROOT, "landing", "exams.json"), encoding="utf-8") as fh:
+            entry = json.load(fh)["overrides"][self.FOLDER]
+        self.assertEqual(entry, {"grade": 3, "semester": 1, "subject": "english", "title": self.TITLE, "addedAt": self.DATE})
+
+
 class Grade4EnglishL1ToL6Index(Landing):
     """اختبار اللغة الإنجليزية للصف الرابع L1-6 — الصف الرابع ← الفصل الأول ← الإنجليزية."""
 
