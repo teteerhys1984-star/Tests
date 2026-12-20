@@ -1,7 +1,7 @@
 // صفحة النتيجة التفصيلية — تخطيط بطاقات المصدر مع الحل والإجابة النموذجية والعلامات الجزئية.
 import { CheckCircle2, Download, House, Printer, Save, Send } from "lucide-react";
 import { Diagram, Preview, Text } from "../components/Math";
-import { LESSONS, groups, items, titles } from "../data/exam";
+import { LESSONS, groups, items, showsContext, titles } from "../data/exam";
 import { KEYS } from "../data/keys";
 import type { Answers, ExamResult } from "../lib/grade";
 import { gradeLabel, fieldStatusAr } from "../lib/report";
@@ -178,7 +178,7 @@ export function Results({
                 <StatusBadge status={r.status} /> {r.earned} من {r.max}
               </span>
             </div>
-            {(groupText.length > 0 || item.g >= 6) && firstOfGroup && (
+            {showsContext(item.g, firstOfGroup) && (
               <div className="intro">
                 <div>{groupText ? <Text s={groupText} /> : null}</div>
                 <Diagram g={item.g} compact={teacherMode} />
