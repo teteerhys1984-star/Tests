@@ -258,6 +258,9 @@ EXCLUDED_SOURCE_DIRS = (
     # published as grade-5-english-l1l6-model-b-fri1812 instead
     # (never built on its own).
     "5th-English-L1L6-Model-B-FRI1812",
+    # Source upload of the Grade 8 Physics Model A exam; published as
+    # grade-8-physics-model-a-fri2512 instead (never built on its own).
+    "8th-Physics-Model-A-FRI2512",
 )
 
 
