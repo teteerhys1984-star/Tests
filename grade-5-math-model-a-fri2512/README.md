@@ -64,7 +64,7 @@
 ```bash
 npm ci
 npm run typecheck   # TypeScript strict
-npm test            # Vitest: 27 اختباراً (بنية/تصحيح/إرسال/مسار طالب)
+npm test            # Vitest: 28 اختباراً (بنية/تصحيح/إرسال/مسار طالب)
 npm run build       # بناء مستقل single-file
 npm run dev
 ```

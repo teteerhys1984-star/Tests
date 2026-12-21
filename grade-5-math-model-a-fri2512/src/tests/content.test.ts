@@ -93,4 +93,12 @@ describe("بنية الاختبار كما في المصدر", () => {
     for (const v of Object.values(STORAGE_KEYS))
       expect(v.startsWith(`${EXAM_ID}:`)).toBe(true);
   });
+
+  it("عزل اتجاه المعادلات: bdi dir=ltr مع unicode-bidi isolate", () => {
+    const css = read("index.css");
+    expect(css).toMatch(/bdi\[dir="ltr"\]\s*\{\s*unicode-bidi:\s*isolate/);
+    const tools = read("Tools.tsx");
+    expect(tools).toContain('dir="ltr"');
+    expect(tools).toContain("<bdi>");
+  });
 });

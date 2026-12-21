@@ -28,6 +28,7 @@ describe("مسار الطالب الكامل", () => {
     fireEvent.click(screen.getByRole("button", { name: /ابدأ الاختبار/ }));
 
     expect(await screen.findByText(/أُجيب عن 0 من 29 فرعًا/)).toBeTruthy();
+    expect(container.querySelector('bdi[dir="ltr"]')).toBeTruthy();
     const choices = container.querySelectorAll(".choices button");
     expect(choices).toHaveLength(4);
     fireEvent.click(choices[1]); // 5 200 003 لفرع الصيغة العددية
