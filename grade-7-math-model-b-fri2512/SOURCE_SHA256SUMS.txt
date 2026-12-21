@@ -1,0 +1,15 @@
+4c4fbcff7bc0cef37a5d4f5faee836bee2236d67eb1dfeb586a7a75c952f7fe9  ../7th-Math-Model-B-FRI2512/check.mjs
+0e1f62bdf5b5a4f1dd2d6207ae7aa871a4bb346fcb3420e95c31a764731a9f38  ../7th-Math-Model-B-FRI2512/grading.test.ts
+9c41cf0afae5be8c325165d151cc7300ec2ad739b986b2ce75a95ef58226085e  ../7th-Math-Model-B-FRI2512/index.html
+f1eb17855ea7342957d664b36061c3cac28fe7d616d7b030d09303394cd280c8  ../7th-Math-Model-B-FRI2512/package-lock.json
+7daacb765ae8ed8897cf8b995b77aae03c04ecb78fd07fa0701553fd4d0709b9  ../7th-Math-Model-B-FRI2512/package.json
+241dcd9a8b0594ce9ebce95d8851bca42be3d8689a1f58b7a03c1b6e11eead43  ../7th-Math-Model-B-FRI2512/public/math.jpg
+e64bd1a8e74f2dcd247856d0df4d3fc3b32b8be1c677223b6ccc11de6e2a941f  ../7th-Math-Model-B-FRI2512/src/App.tsx
+2b261afc5df7d287591fa0128f089986d05afe6fbd1a96cd99ec7b1a2a46b01f  ../7th-Math-Model-B-FRI2512/src/Tools.tsx
+dcfecd9081b70ca132fb8a0186d0ef5472f84b72aa2cdfc653bf5e815f675fc4  ../7th-Math-Model-B-FRI2512/src/exam.ts
+e82c9f04a83c51237376809332f077b7d03f70820f34e4d5e5c9d54075a08140  ../7th-Math-Model-B-FRI2512/src/grade.ts
+6f873b75b93a82aeab8e8d3f40072b68d432839d44670b31a911b2702e8e789c  ../7th-Math-Model-B-FRI2512/src/index.css
+f268dc44f71240012de0cfb1569d8ac906265cccd45eb3a99059c1a663d2f830  ../7th-Math-Model-B-FRI2512/src/main.tsx
+d1f1e0d62cb8d8d1e04c26e14de842d8a151f75812d81b046c65b5d1fe8e4b27  ../7th-Math-Model-B-FRI2512/src/utils/cn.ts
+2a760f56fa49b96935783a2c3b4ce63d67e4547fdace88c4f4361a0c4fc10848  ../7th-Math-Model-B-FRI2512/tsconfig.json
+18dd184b9091357fe23797ee047138e6af7663b59697ac45d6c3c219522db9fa  ../7th-Math-Model-B-FRI2512/vite.config.ts

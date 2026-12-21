@@ -47,6 +47,7 @@ EXCLUDED_SOURCE_DIRS = (
     # Source upload of Grade 7 Math Model A; the standalone published app is
     # grade-7-math-model-a-fri2512 instead.
     "7th-Math-Model-A-FRI2512",
+    "7th-Math-Model-B-FRI2512",
     "8th-English-Curr&Gram",
     "7th-Math-U1-U2-U3",
     "grade-5-math-test-U1-U2L1&2",
