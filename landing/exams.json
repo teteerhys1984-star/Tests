@@ -635,6 +635,13 @@
       "subject": "math",
       "title": "Grade 8 Math-Mix-Model-A-FRI2512",
       "addedAt": "20-12-2026"
+    },
+    "grade-8-math-mix-model-b-fri2512": {
+      "grade": 8,
+      "semester": 1,
+      "subject": "math",
+      "title": "Grade 8 Math-Mix-Model-B-FRI2512",
+      "addedAt": "21-12-2026"
     }
   }
 }
