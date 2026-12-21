@@ -48,6 +48,9 @@ EXCLUDED_SOURCE_DIRS = (
     # grade-7-math-model-a-fri2512 instead.
     "7th-Math-Model-A-FRI2512",
     "7th-Math-Model-B-FRI2512",
+    # Source upload of Grade 5 Math Model A; the standalone published app is
+    # grade-5-math-model-a-fri2512 instead.
+    "5th-Math-Model-A-FRI2512",
     "8th-English-Curr&Gram",
     "7th-Math-U1-U2-U3",
     "grade-5-math-test-U1-U2L1&2",
@@ -594,6 +597,14 @@ class BuildExclusionLogic(unittest.TestCase):
         self.assertTrue(os.path.isfile(os.path.join(g8_eng_model_b_src, "src", "index.css")))
         published_g8_eng_model_b = os.path.join(ROOT, "grade-8-english-l1l6-model-b-fri1812")
         self.assertTrue(os.path.isfile(os.path.join(published_g8_eng_model_b, "src", "config.ts")))
+        g5_math_model_a_src = os.path.join(ROOT, "5th-Math-Model-A-FRI2512")
+        self.assertTrue(os.path.isdir(g5_math_model_a_src))
+        self.assertTrue(os.path.isfile(os.path.join(g5_math_model_a_src, "package.json")))
+        self.assertTrue(os.path.isfile(os.path.join(g5_math_model_a_src, "src", "exam.ts")))
+        self.assertTrue(os.path.isfile(os.path.join(g5_math_model_a_src, "src", "App.tsx")))
+        published_g5_math_model_a = os.path.join(ROOT, "grade-5-math-model-a-fri2512")
+        self.assertTrue(os.path.isfile(os.path.join(published_g5_math_model_a, "src", "config.ts")))
+        self.assertTrue(os.path.isfile(os.path.join(published_g5_math_model_a, "src", "lib", "submit.ts")))
 
 
 class RealBuiltSiteExclusion(unittest.TestCase):
