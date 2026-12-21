@@ -649,6 +649,13 @@
       "subject": "math",
       "title": "Grade 7 Math-Model-A-FRI2512",
       "addedAt": "21-12-2026"
+    },
+    "grade-7-math-model-b-fri2512": {
+      "grade": 7,
+      "semester": 1,
+      "subject": "math",
+      "title": "Grade 7 Math-Model-B-FRI2512",
+      "addedAt": "21-12-2026"
     }
   }
 }
