@@ -31,6 +31,24 @@ describe("واجهات التطبيق تُرسم دون أخطاء", () => {
     expect(html).toContain("أثبت أن");
   });
 
+  it("كل فرع هندسي يعرض نص المسألة والرسم فوق الطلب (لا عند أول فرع فقط)", () => {
+    // n=22 فرع ثانٍ من السؤال الهندسي g=7، و n=31 الفرع الأخير من g=9
+    for (const idx of [20, 21, 22, 27, 28, 29, 30]) {
+      const html = renderToStaticMarkup(
+        <Exam name="طالب" answers={{}} idx={idx} onAnswer={noop} onGo={noop} onReview={noop} />,
+      );
+      expect(html).toContain("في الشكل المجاور");
+      expect(html).toContain('class="figure"');
+      expect(html).toContain("<svg");
+      expect(html.indexOf("class=\"figure\"")).toBeLessThan(html.indexOf("<h3>"));
+    }
+    // أسئلة بلا رسمة لا تعرض شكلاً
+    const noFigure = renderToStaticMarkup(
+      <Exam name="طالب" answers={{}} idx={6} onAnswer={noop} onGo={noop} onReview={noop} />,
+    );
+    expect(noFigure).not.toContain('class="figure"');
+  });
+
   it("شاشة المراجعة تعرض 31 سؤالاً وحالة الإكمال", () => {
     const html = renderToStaticMarkup(
       <Review name="طالب" answers={fullAnswers()} busy={false} onGo={noop} onBack={noop} onSubmit={noop} />,
@@ -52,6 +70,8 @@ describe("واجهات التطبيق تُرسم دون أخطاء", () => {
     expect(html).toContain("ممتاز");
     expect(html).toContain("توزيع العلامات على الدروس");
     expect(html).toContain("تم تأكيد استلام النتيجة");
+    // 13 فرعاً هندسياً (g ≥ 6) كل واحد يعرض رسمته ونص مسألته
+    expect((html.match(/class="figure/g) ?? []).length).toBe(13);
     expect(buildReport("طالب", answers, result)).toContain("100 من 100");
   });
 

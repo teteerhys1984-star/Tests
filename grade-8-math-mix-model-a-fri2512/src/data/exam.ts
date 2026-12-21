@@ -117,5 +117,14 @@ export const TOTAL_MARKS = 100;
 
 if (items.length !== 31) throw new Error("items count");
 
+/**
+ * هل يُعرض نص المسألة والرسم فوق الطلب؟
+ * كل فروع السؤال الهندسي المرتبط برسمة تعرض النص والرسم معاً (g ≥ 6)،
+ * وتعليمات المجموعات النصية تُعرض مرة واحدة عند أول فرع منها.
+ */
+export const showsFigure = (g: number) => g >= 6;
+export const showsContext = (g: number, firstOfGroup: boolean) =>
+  showsFigure(g) || (groups[g] ? groups[g].length > 0 && firstOfGroup : false);
+
 /** معرّف جزء الإجابة في التخزين: q<رقم السؤال>f<رقم الحقل> */
 export const partId = (n: number, f: number) => `q${n}f${f}`;

@@ -2,7 +2,7 @@
 import { ArrowLeft, ArrowRight, Check, Flag } from "lucide-react";
 import { Diagram, Text } from "../components/Math";
 import { Editor } from "../components/Editor";
-import { LESSONS, groups, items, partId, titles, type Item } from "../data/exam";
+import { LESSONS, groups, items, partId, showsContext, titles, type Item } from "../data/exam";
 import { itemMarks } from "../data/keys";
 import { answeredCount, fmtMarks, type Answers } from "../lib/grade";
 
@@ -35,10 +35,10 @@ export function Exam({
   const item = items[idx];
   const done = items.map((it) => it.fields.every((_, j) => (answers[partId(it.n, j)] ?? "").trim()));
   const answered = answeredCount(answers);
-  const firstOfGroup = idx === 0 || items[idx - 1].g !== item.g;
   const values = item.fields.map((_, j) => answers[partId(item.n, j)] ?? "");
   const groupText = groups[item.g] ?? "";
-  const showIntro = (groupText.length > 0 || item.g >= 6) && firstOfGroup;
+  // في شاشة الاختبار يُعرض نص المسألة والرسم فوق الطلب في كل فرع (كما في المصدر)
+  const showIntro = showsContext(item.g, true);
 
   return (
     <main className="workspace">

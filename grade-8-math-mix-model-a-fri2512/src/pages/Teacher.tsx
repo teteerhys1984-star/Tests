@@ -3,7 +3,7 @@ import { ArrowLeft, LockKeyhole, Printer, UnlockKeyhole } from "lucide-react";
 import { useState } from "react";
 import { Diagram, Text } from "../components/Math";
 import { TEACHER_PASSWORD } from "../config";
-import { LESSONS, groups, items, titles } from "../data/exam";
+import { LESSONS, groups, items, showsContext, titles } from "../data/exam";
 import { KEYS, itemMarks } from "../data/keys";
 import type { Attempt } from "../lib/storage";
 import { makeResult } from "../lib/grade";
@@ -170,7 +170,7 @@ export function Teacher({
                 </b>
                 <span>{itemMarks(item)} درجة</span>
               </div>
-              {(groupText.length > 0 || item.g >= 6) && firstOfGroup && (
+              {showsContext(item.g, firstOfGroup) && (
                 <div className="intro">
                   <div>{groupText ? <Text s={groupText} /> : null}</div>
                   <Diagram g={item.g} compact />
