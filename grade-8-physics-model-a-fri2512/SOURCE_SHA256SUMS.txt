@@ -1,0 +1,14 @@
+46aeb2b0483a6300efba087de651fdf56a72df1941d1df9d3e084ef2838c9267  ../8th-Physics-Model-A-FRI2512/index.html
+3d0c3c1d83a8e9fb00d5d1bea57ac19dfc7ebf1ed64fbc0b1a97de82805cf9dd  ../8th-Physics-Model-A-FRI2512/package-lock.json
+ba3abd7c72e9da4e79cdf339e8f8411faf418e2e05e2084c269dd73b478c86e0  ../8th-Physics-Model-A-FRI2512/package.json
+dff316ac7eec231664f79b7d434f253277c317d444abdfed7eef58cb341dea26  ../8th-Physics-Model-A-FRI2512/public/atom.jpg
+a01ceef1e2fd800ff7b3043c68f040faacfacc3cef90e8519c6e25137653c29d  ../8th-Physics-Model-A-FRI2512/src/App.tsx
+ef8511326e2203ce20e13bb4c13c24ffec44a006a71107e88a39a4d3013ee1ae  ../8th-Physics-Model-A-FRI2512/src/Report.tsx
+6dd7b7d56482466e922b8405b8389534a4b8de97b812d02f8a872ddc6457ed78  ../8th-Physics-Model-A-FRI2512/src/Workspace.tsx
+11c067173b8bcdf45375d0294ff10bee673a6f7f323d68c0cfba0fd8a70573d6  ../8th-Physics-Model-A-FRI2512/src/exam.ts
+4331083f7ceb75514b0c0726261c3a36c097575c1a451b6306584144644496db  ../8th-Physics-Model-A-FRI2512/src/index.css
+f268dc44f71240012de0cfb1569d8ac906265cccd45eb3a99059c1a663d2f830  ../8th-Physics-Model-A-FRI2512/src/main.tsx
+152f8c867227b5715a5c0fbd622b4e804b02a80085f614ee463c224c4890d342  ../8th-Physics-Model-A-FRI2512/src/math.tsx
+d1f1e0d62cb8d8d1e04c26e14de842d8a151f75812d81b046c65b5d1fe8e4b27  ../8th-Physics-Model-A-FRI2512/src/utils/cn.ts
+2a760f56fa49b96935783a2c3b4ce63d67e4547fdace88c4f4361a0c4fc10848  ../8th-Physics-Model-A-FRI2512/tsconfig.json
+18dd184b9091357fe23797ee047138e6af7663b59697ac45d6c3c219522db9fa  ../8th-Physics-Model-A-FRI2512/vite.config.ts
