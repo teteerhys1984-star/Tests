@@ -477,3 +477,20 @@ The standalone app is based on `3th-English-L1L9&Grammar-Model-A-FRI1812` and pr
 ### Grade 4 English L1–L7 & Grammar — Model B
 
 The standalone exam is in [`grade-4-english-l1l7-grammar-model-b-fri1812`](grade-4-english-l1l7-grammar-model-b-fri1812/README.md); it retains the source design and contains 20 questions / 60 parts / 60 marks. See its [verification record](grade-4-english-l1l7-grammar-model-b-fri1812/VERIFICATION.md) for the actual tests, source hashes, and outstanding visual/live Sheets verification.
+
+## اختبار الرياضيات للصف السابع (Grade 7 Math-Model-A-FRI2512)
+
+[**Grade 7 Math-Model-A-FRI2512**](grade-7-math-model-a-fri2512/README.md) مضاف تحت:
+الصف السابع ← الفصل الأول ← الرياضيات، بتاريخ إضافة ثابت `21-12-2026`.
+
+بُني التطبيق المستقل من ملفات المصدر `7th-Math-Model-A-FRI2512` (13 ملفاً) مع الحفاظ
+على تصميمه الأصلي بالكامل: ألوانه وخط Cairo وبطاقاته ولوحة الكتابة الرياضية
+ورسما الشبكة والزوايا وصورة الغلاف نفسها. يحتوي على 10 أسئلة رئيسية و32 فرعاً
+و100 علامة (12 + 8 + 6 + 8 + 8 + 9 + 8 + 16 + 12 + 13)، وتوزيع الدروس هو
+الأسئلة الرئيسية العشرة نفسها بلا تداخل. لم يُعثر على خطأ رياضي مؤكد
+(رُوجع كل فرع وحُسِب مستقلاً) ولا على أي تلميح يكشف الحل (0)، وبقي كل المحتوى
+كما في المصدر. يتضمن حفظ التقدم ومراجعة الإجابات قبل التسليم وتصحيحاً آلياً
+بعلامات جزئية للخطوات يقبل الصيغ المكافئة وتقرير TXT وبوابة معلم بكلمة المرور
+`somer173` وإرسال Google Sheets بالعقد المعتمد. اقتصرت اختبارات الإرسال على
+Mock Fetch، ولم يُجرَ فحص بصري بمتصفح حقيقي لعدم توفره. نتائج الفحص والبصمات
+في [`VERIFICATION.md`](grade-7-math-model-a-fri2512/VERIFICATION.md).
