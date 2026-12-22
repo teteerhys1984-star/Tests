@@ -454,7 +454,7 @@ input::placeholder, textarea::placeholder { font-family: var(--font); }
   transition: transform .25s var(--ease), background .25s;
 }
 .go svg { width: 1.05rem; height: 1.05rem; }
-.grade-card:hover .go, .subject-card:not(.is-empty):hover .go {
+.grade-card:hover .go, .subject-card:hover .go {
   transform: translateX(calc(var(--fwd, -1) * 4px));
   background: hsl(var(--h) 90% 89%);
 }
@@ -473,14 +473,14 @@ input::placeholder, textarea::placeholder { font-family: var(--font); }
   content: ""; position: absolute; inset: 0; z-index: -1; opacity: .9;
   background: radial-gradient(120% 120% at 0% 0%, hsl(var(--h) 92% 95%), transparent 58%);
 }
-.subject-card:not(.is-empty):hover, .subject-card:not(.is-empty):focus-visible {
+.subject-card:hover, .subject-card:focus-visible {
   transform: translateY(-4px);
   border-color: hsl(var(--h) 72% 72%);
   box-shadow: 0 18px 38px -26px hsl(var(--h) 65% 45% / .5);
 }
-.subject-card:not(.is-empty) { padding-inline-end: 3.1rem; }
-.subject-card:not(.is-empty) .go { inset-block-start: 50%; transform: translateY(-50%); }
-.subject-card:not(.is-empty):hover .go { transform: translateY(-50%) translateX(calc(var(--fwd, -1) * 4px)); }
+.subject-card { padding-inline-end: 3.1rem; }
+.subject-card .go { inset-block-start: 50%; transform: translateY(-50%); }
+.subject-card:hover .go { transform: translateY(-50%) translateX(calc(var(--fwd, -1) * 4px)); }
 .subject-card__icon {
   grid-row: span 2;
   width: 3rem; height: 3rem; border-radius: 16px; display: grid; place-items: center;
@@ -494,6 +494,7 @@ input::placeholder, textarea::placeholder { font-family: var(--font); }
 .subject-card.is-empty { background: #fbfcfe; border-style: dashed; box-shadow: none; }
 .subject-card.is-empty .subject-card__icon { background: #f1f4f9; color: #9aa7b8; box-shadow: inset 0 0 0 1px #e5eaf2; }
 .subject-card.is-empty .subject-card__name { color: var(--ink-3); }
+.subject-card.is-empty .go { color: #8b97a8; background: #f1f4f9; }
 
 /* ---------- بطاقة الفصل الدراسي (بين الصف والمادة) ---------- */
 .sem-card {
@@ -544,6 +545,8 @@ input::placeholder, textarea::placeholder { font-family: var(--font); }
 .sem-card.is-empty .sem-card__badge { background: #aab6c6; }
 .sem-card.is-empty .sem-card__name { color: var(--ink-2); }
 .sem-card.is-empty .go { color: #8b97a8; background: #f1f4f9; }
+/* بطاقة Pro Zone: سطر مستقل فوق الاختبارات */
+.grid--exams .sem-card { grid-column: 1 / -1; }
 
 /* ---------- بطاقة الاختبار ---------- */
 .exam-card {
@@ -813,6 +816,11 @@ input::placeholder, textarea::placeholder { font-family: var(--font); }
       <path d="M20 4.4c-8.4-.9-14 3.4-13.6 9.1.2 2.9 2.2 5.1 5.1 5.3 5.7.4 9.9-5.2 8.5-14.4z" />
       <path d="M4.2 20.4c1.5-5 4.6-8 9.2-9.6" />
     </g>
+    <!-- Pro Zone: مصباح -->
+    <g id="s-pro" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9.4 16.4c0-1.5-.7-2.3-1.6-3.3a5.9 5.9 0 1 1 8.4 0c-.9 1-1.6 1.8-1.6 3.3z" />
+      <path d="M10 19h4M10.9 21.4h2.2" />
+    </g>
     <!-- قفل بوابة الدخول -->
     <g id="s-lock" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <rect x="4.6" y="10.4" width="14.8" height="9.6" rx="3" />
@@ -945,6 +953,8 @@ input::placeholder, textarea::placeholder { font-family: var(--font); }
   <button type="button" class="crumb" id="crumb-semester" hidden></button>
   <span class="crumb__sep" id="crumb-sep-3" hidden aria-hidden="true">‹</span>
   <button type="button" class="crumb" id="crumb-subject" hidden></button>
+  <span class="crumb__sep" id="crumb-sep-4" hidden aria-hidden="true">‹</span>
+  <button type="button" class="crumb" id="crumb-pro" hidden>Pro Zone</button>
 </nav>
 
 <main class="shell stage" id="stage" tabindex="-1">
@@ -1110,9 +1120,11 @@ __CONTENT__
   var cGrade = doc.getElementById("crumb-grade");
   var cSemester = doc.getElementById("crumb-semester");
   var cSubject = doc.getElementById("crumb-subject");
+  var cPro = doc.getElementById("crumb-pro");
   var cSep1 = doc.getElementById("crumb-sep-1");
   var cSep2 = doc.getElementById("crumb-sep-2");
   var cSep3 = doc.getElementById("crumb-sep-3");
+  var cSep4 = doc.getElementById("crumb-sep-4");
   var SEMESTER_KEYS = ["s1", "s2"];
   var input = doc.getElementById("q");
   var hint = doc.getElementById("q-hint");
@@ -1166,7 +1178,7 @@ __CONTENT__
     else el.removeAttribute("aria-current");
   }
 
-  function setCrumbs(gradeLabel, gradeHash, semesterLabel, semesterHash, subjectLabel) {
+  function setCrumbs(gradeLabel, gradeHash, semesterLabel, semesterHash, subjectLabel, subjectHash, inPro) {
     var has = !!(gradeLabel || semesterLabel || subjectLabel);
     crumbs.hidden = !has;
     mark(cHome, !has);
@@ -1188,8 +1200,14 @@ __CONTENT__
     cSubject.hidden = !subjectLabel;
     if (subjectLabel) {
       cSubject.textContent = subjectLabel;
-      cSubject.setAttribute("data-go", location.hash || "");
-      mark(cSubject, true);
+      cSubject.setAttribute("data-go", subjectHash);
+      mark(cSubject, !inPro);
+    }
+    cSep4.hidden = !inPro;
+    cPro.hidden = !inPro;
+    if (inPro) {
+      cPro.setAttribute("data-go", subjectHash + "/pro");
+      mark(cPro, true);
     }
   }
 
@@ -1210,20 +1228,23 @@ __CONTENT__
     render();
   }
 
-  /* تفكيك المسار: #g7 ← صف، #g7/s1 ← فصل، #g7/s1/arabic ← اختبارات مادة.
+  /* تفكيك المسار: #g7 ← صف، #g7/s1 ← فصل، #g7/s1/arabic ← اختبارات مادة،
+     #g7/s1/arabic/pro ← شروح Pro Zone في المادة.
      توافق خلفي: الروابط القديمة #g7/arabic (بلا فصل) تُفسَّر على الفصل الأول. */
   function parseRoute(h) {
     var parts = h.split("/").filter(function (part) { return part !== ""; });
-    var route = { grade: "", semester: "", subject: "" };
+    var route = { grade: "", semester: "", subject: "", pro: false };
     if (!parts[0]) return route;
     route.grade = parts[0];
     if (parts[1]) {
       if (SEMESTER_KEYS.indexOf(parts[1]) >= 0) {
         route.semester = parts[1];
         route.subject = parts[2] || "";
+        route.pro = parts[3] === "pro";
       } else {
         route.semester = SEMESTER_KEYS[0];
         route.subject = parts[1];
+        route.pro = parts[2] === "pro";
       }
     }
     return route;
@@ -1238,13 +1259,14 @@ __CONTENT__
     var semesterHash = gradeHash + "/" + route.semester;
 
     if (route.subject) {
-      var v = findView("view-exams-" + gnum + "-" + route.semester + "-" + route.subject);
+      var v = findView((route.pro ? "view-pro-" : "view-exams-") + gnum + "-" + route.semester + "-" + route.subject);
       if (v) {
         activate(v, v.getAttribute("data-label"));
         setCrumbs(
           v.getAttribute("data-grade-label"), gradeHash,
           v.getAttribute("data-semester-label"), semesterHash,
-          v.getAttribute("data-subject-label")
+          v.getAttribute("data-subject-label"), semesterHash + "/" + route.subject,
+          route.pro
         );
         return;
       }
@@ -1341,7 +1363,8 @@ __CONTENT__
     if (e.key === "Escape") {
       if (input.value) { resetSearch(false); go(input.getAttribute("data-back") || "", { push: false }); return; }
       var cur = (location.hash || "").replace(/^#/, "");
-      if (cur.indexOf("/") > 0) go("#" + cur.split("/")[0]);
+      if (cur.slice(-4) === "/pro") go("#" + cur.slice(0, -4));
+      else if (cur.indexOf("/") > 0) go("#" + cur.split("/")[0]);
       else if (cur) go("");
     }
   });

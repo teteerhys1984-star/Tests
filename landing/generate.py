@@ -25,6 +25,9 @@
 يقرأ <title> من كل صفحة منشورة ليصنّفها، تمامًا كما كان يفعل سكربت النشر
 القديم، ويبني الروابط نفسها (./<اسم المجلد>/) من دون أي تغيير.
 
+وفي كل مادة منطقة Pro Zone للشروح الإضافية: كل شرح مسجّل في landing/pro-zone.json
+يُنشر كما رُفع تحت _site/pro-zone/ وتظهر بطاقته في مادته.
+
 الاستخدام:
     python3 landing/generate.py _site
 """
@@ -99,6 +102,7 @@ SUBJECT_PATTERNS = [
 ]
 
 OVERRIDES_FILE = os.path.join("landing", "exams.json")
+PRO_ZONE_FILE = os.path.join("landing", "pro-zone.json")
 TEMPLATE_FILE = os.path.join("landing", "template.html")
 FONTS_DIR = os.path.join("landing", "fonts")
 
@@ -114,6 +118,8 @@ META_ADDED_AT_RE = re.compile(
     re.IGNORECASE,
 )
 EMPTY_EXAM_TEXT = "لا توجد اختبارات بعد"
+PRO_ZONE_NAME = "Pro Zone"
+PRO_ZONE_DIR = "pro-zone"
 EMPTY_GRADE_TEXT = "لم يُنشر أي اختبار لهذا الصف بعد"
 
 
@@ -135,6 +141,28 @@ def count_exams(n):
     if n <= 10:
         return "%s اختبارات" % num(n)
     return "%s اختبارًا" % num(n)
+
+
+def count_explanations(n):
+    if n == 0:
+        return "لا توجد شروح بعد"
+    if n == 1:
+        return "شرح واحد"
+    if n == 2:
+        return "شرحان"
+    if n <= 10:
+        return "%s شروح" % num(n)
+    return "%s شرحًا" % num(n)
+
+
+def count_content(exams, explanations):
+    """محتوى المادة على بطاقتها: «8 اختبارات · 3 شروح»، أو عبارة الفراغ."""
+    counts = []
+    if exams:
+        counts.append(count_exams(exams))
+    if explanations:
+        counts.append(count_explanations(explanations))
+    return " · ".join(counts) or EMPTY_EXAM_TEXT
 
 
 def count_subjects(n):
@@ -174,17 +202,28 @@ def e(text):
 # ---------------------------------------------------------------------------
 # 3. قراءة الاختبارات المنشورة وتصنيفها
 # ---------------------------------------------------------------------------
-def load_overrides():
-    """تصنيف يدوي اختياري من landing/exams.json — يُستخدم عند الحاجة فقط."""
-    if not os.path.isfile(OVERRIDES_FILE):
+def load_section(path, section):
+    """يقرأ قسمًا من ملف JSON اختياري داخل landing/ (فارغ إن لم يوجد الملف)."""
+    if not os.path.isfile(path):
         return {}
     try:
-        with open(OVERRIDES_FILE, "r", encoding="utf-8") as fh:
+        with open(path, "r", encoding="utf-8") as fh:
             data = json.load(fh)
     except (ValueError, OSError) as error:
-        sys.stderr.write("::warning:: Could not read %s (%s)\n" % (OVERRIDES_FILE, error))
+        sys.stderr.write("::warning:: Could not read %s (%s)\n" % (path, error))
         return {}
-    return data.get("overrides") or {}
+    values = data.get(section) if isinstance(data, dict) else None
+    if values is None:
+        return {}
+    if not isinstance(values, dict):
+        sys.stderr.write("::warning:: %s: القسم %s يجب أن يكون كائن JSON\n" % (path, section))
+        return {}
+    return values
+
+
+def load_overrides():
+    """تصنيف يدوي اختياري من landing/exams.json — يُستخدم عند الحاجة فقط."""
+    return load_section(OVERRIDES_FILE, "overrides")
 
 
 def detect_grade(evidence):
@@ -397,6 +436,95 @@ def semester_hue(number):
 
 
 # ---------------------------------------------------------------------------
+# 3-ب. شروح Pro Zone: تُسجَّل في landing/pro-zone.json وتُنشر ملفاتها كما رُفعت
+# ---------------------------------------------------------------------------
+PRO_ZONE_KEY_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+
+
+def explanation_grade(item):
+    """يعيد رقم الصف من تسجيل الشرح، أو None إن لم يكن رقمًا صالحًا."""
+    grade = item.get("grade") if isinstance(item, dict) else None
+    if isinstance(grade, str) and grade.isdigit():
+        grade = int(grade)
+    if isinstance(grade, bool) or not isinstance(grade, int):
+        return None
+    return grade if GRADE_MIN <= grade <= GRADE_MAX else None
+
+
+def explanation_problem(item):
+    """يصف الخلل في تسجيل شرح، أو يعيد "" إن كان صالحًا."""
+    if not isinstance(item, dict):
+        return "التسجيل يجب أن يكون كائن JSON"
+    missing = [name for name in ("title", "source") if not item.get(name)]
+    if missing:
+        return "حقل ناقص: %s" % "، ".join(missing)
+    if not as_semester(item.get("semester", SEMESTER_DEFAULT)):
+        return "الحقل semester يقبل 1 أو 2 فقط"
+    grade = explanation_grade(item)
+    if grade is None:
+        return "الحقل grade يجب أن يكون رقمًا بين 1 و9"
+    if item.get("subject") not in [row[0] for row in subjects_for_grade(grade)]:
+        return "المادة «%s» لا تُعرض في الصف «%s»" % (item.get("subject"), item.get("grade"))
+    return ""
+
+
+def publish_explanation(site_dir, key, source):
+    """ينشر الشرح دون أي تعديل عليه، ويعيد رابطه أو "" إن لم يوجد ما يُنشر.
+
+    source ملف مفرد (HTML أو PDF…)، أو مجلد فيه index.html، أو مشروع فيه
+    package.json تبنيه خطوة النشر مع الاختبارات فيُنشر ناتجه (dist) كاملًا.
+    """
+    target = os.path.join(site_dir, PRO_ZONE_DIR, key)
+    url = "./%s/%s" % (PRO_ZONE_DIR, key)
+    if os.path.isfile(source):
+        extension = os.path.splitext(source)[1].lower()
+        os.makedirs(os.path.dirname(target), exist_ok=True)
+        shutil.copyfile(source, target + extension)
+        return url + extension
+    if os.path.isfile(os.path.join(source, "package.json")):
+        # خطوة النشر وضعت صفحته بين الاختبارات: مكانها هنا لا هناك.
+        shutil.rmtree(os.path.join(site_dir, source), ignore_errors=True)
+        source = os.path.join(source, "dist")
+    if not os.path.isfile(os.path.join(source, "index.html")):
+        return ""
+    shutil.copytree(source, target, dirs_exist_ok=True)
+    return url + "/"
+
+
+def collect_explanations(site_dir):
+    """ينشر الشروح المسجّلة ويعيدها بترتيب تسجيلها.
+
+    الخلل في شرح يُخفيه وحده مع تنبيه في سجل النشر، ولا يوقف نشر المنصة.
+    """
+    explanations = []
+    for key, item in load_section(PRO_ZONE_FILE, "explanations").items():
+        problem = (
+            "مفتاح الشرح يجب أن يبدأ بحرف أو رقم ويتكوّن من أحرف صغيرة وأرقام وشرطات فقط"
+            if not PRO_ZONE_KEY_RE.fullmatch(str(key))
+            else explanation_problem(item)
+        )
+        url = "" if problem else publish_explanation(site_dir, key, item["source"])
+        if not url:
+            sys.stderr.write(
+                "::warning:: Pro Zone: %s — %s. لن يظهر هذا الشرح.\n"
+                % (key, problem or "لا يوجد ما يُنشر في «%s»" % item["source"])
+            )
+            continue
+        explanations.append(
+            {
+                "folder": key,
+                "title": item["title"],
+                "grade": explanation_grade(item),
+                "subject": item["subject"],
+                "semester_key": semester_key(as_semester(item.get("semester", SEMESTER_DEFAULT))),
+                "added_at": valid_date(item.get("addedAt")),
+                "url": url,
+            }
+        )
+    return explanations
+
+
+# ---------------------------------------------------------------------------
 # 4. بناء الواجهة
 # ---------------------------------------------------------------------------
 def grade_name(grade):
@@ -409,18 +537,18 @@ def build_home(exams_by_cell):
     for grade in range(GRADE_MIN, GRADE_MAX + 1):
         rows = subjects_for_grade(grade)
         total = sum(
-            len(exams_by_cell.get((grade, row[1], subject[0]), []))
+            len(exams_by_cell.get((grade, row[0], subject[0]), []))
             for row in SEMESTERS
             for subject in rows
         )
         active = [
             subject for subject in rows
-            if any(exams_by_cell.get((grade, row[1], subject[0])) for row in SEMESTERS)
+            if any(exams_by_cell.get((grade, row[0], subject[0])) for row in SEMESTERS)
         ]
         dots = []
         for subject in rows:
             on = any(
-                exams_by_cell.get((grade, row[1], subject[0])) for row in SEMESTERS
+                exams_by_cell.get((grade, row[0], subject[0])) for row in SEMESTERS
             )
             dots.append(
                 '<i style="--h2:%d" class="%s"></i>'
@@ -463,7 +591,7 @@ def build_home(exams_by_cell):
     )
 
 
-def build_grade_view(grade, exams_by_cell):
+def build_grade_view(grade, exams_by_cell, pro_by_cell):
     """مشهد الصف: بطاقتان واضحتان فقط — الفصل الأول والفصل الثاني."""
     cards = []
     total_all = 0
@@ -475,10 +603,13 @@ def build_grade_view(grade, exams_by_cell):
         total = sum(len(items) for _, items in pairs)
         total_all += total
         active = [subject for subject, items in pairs if items]
+        explanations = sum(
+            len(pro_by_cell.get((grade, sem_key, subject[0]), [])) for subject, _ in pairs
+        )
         meta = (
             "%s · %s" % (count_subjects(len(active)), count_exams(total))
             if total
-            else EMPTY_EXAM_TEXT
+            else count_content(0, explanations)
         )
         cards.append(
 """      <a class="sem-card%s stagger" style="--h:%d;--i:%d" data-semester="%s" href="#g%d/%s">
@@ -489,7 +620,7 @@ def build_grade_view(grade, exams_by_cell):
       </a>
 """
             % (
-                " is-empty" if not total else "",
+                " is-empty" if not total and not explanations else "",
                 sem_hue,
                 index,
                 sem_key,
@@ -528,47 +659,38 @@ def build_grade_view(grade, exams_by_cell):
     )
 
 
-def build_semester_view(grade, sem_row, exams_by_cell):
-    """مشهد الفصل: المواد الموجودة ضمن هذا الفصل في هذا الصف."""
+def build_semester_view(grade, sem_row, exams_by_cell, pro_by_cell):
+    """مشهد الفصل: مواد الصف، وكلها قابلة للفتح لأن في كل مادة Pro Zone."""
     sem_key, sem_number, sem_label, sem_icon, sem_hue = sem_row
     cards = []
     total = 0
     for index, (key, label, subject_icon_name, hue, _) in enumerate(subjects_for_grade(grade)):
         items = exams_by_cell.get((grade, sem_key, key), [])
+        explanations = pro_by_cell.get((grade, sem_key, key), [])
         total += len(items)
-        if items:
-            cards.append(
-                """      <a class="subject-card stagger" style="--h:%d;--i:%d" data-subject="%s" data-semester="%s" href="#g%d/%s/%s">
+        cards.append(
+            """      <a class="subject-card%s stagger" style="--h:%d;--i:%d" data-subject="%s" data-semester="%s" href="#g%d/%s/%s">
         <span class="subject-card__icon">%s</span>
         <span class="subject-card__name">%s</span>
         <span class="subject-card__meta">%s</span>
         <span class="go" aria-hidden="true">%s</span>
       </a>
 """
-                % (
-                    hue,
-                    index,
-                    key,
-                    sem_key,
-                    grade,
-                    sem_key,
-                    key,
-                    icon(subject_icon_name),
-                    label,
-                    count_exams(len(items)),
-                    icon("#s-chev", "ic-fwd"),
-                )
+            % (
+                " is-empty" if not items and not explanations else "",
+                hue,
+                index,
+                key,
+                sem_key,
+                grade,
+                sem_key,
+                key,
+                icon(subject_icon_name),
+                label,
+                count_content(len(items), len(explanations)),
+                icon("#s-chev", "ic-fwd"),
             )
-        else:
-            cards.append(
-                """      <div class="subject-card is-empty stagger" style="--h:%d;--i:%d" data-subject="%s" data-semester="%s" aria-disabled="true">
-        <span class="subject-card__icon">%s</span>
-        <span class="subject-card__name">%s</span>
-        <span class="subject-card__meta">%s</span>
-      </div>
-"""
-                % (hue, index, key, sem_key, icon(subject_icon_name), label, EMPTY_EXAM_TEXT)
-            )
+        )
     return """  <section class="view" id="view-sem-%d-%s" data-label="%s · %s"
            data-grade-label="%s" data-semester-label="%s" data-semester="%s"
            style="--h:%d" hidden>
@@ -602,59 +724,79 @@ def build_semester_view(grade, sem_row, exams_by_cell):
     )
 
 
-def build_exams_view(grade, sem_row, key, items):
-    sem_key, sem_number, sem_label, sem_icon, _ = sem_row
-    hue = subject_hue(key)
-    cards = []
-    for index, exam in enumerate(items):
-        added_at = exam.get("added_at", "")
-        searchable = "%s %s %s %s %s %d %s %s" % (
-            exam["title"],
-            subject_label(key),
-            sem_label,
-            grade_name(grade),
-            GRADES[grade - 1],
-            grade,
-            exam["folder"],
-            added_at,
-        )
-        added_attr = ' data-added-at="%s"' % e(added_at) if added_at else ""
-        date_badge = (
-            '\n            <span class="exam-card__date" dir="ltr">%s</span>' % e(added_at)
-            if added_at
-            else ""
-        )
-        cards.append(
-            """      <a class="exam-card stagger" style="--i:%d" href="%s"
+def build_card(index, item, grade, sem_row, key, cta="ابدأ", zone=""):
+    """بطاقة اختبار أو شرح: التصميم نفسه، وللشرح نص زر مختلف واسم منطقته في المسار."""
+    sem_key, _, sem_label, _, _ = sem_row
+    added_at = item.get("added_at", "")
+    searchable = "%s %s %s %s %s %d %s %s %s" % (
+        item["title"],
+        subject_label(key),
+        sem_label,
+        grade_name(grade),
+        GRADES[grade - 1],
+        grade,
+        item["folder"],
+        added_at,
+        zone,
+    )
+    path = [grade_name(grade), sem_label, subject_label(key)]
+    if zone:
+        path.insert(0, zone)
+    added_attr = ' data-added-at="%s"' % e(added_at) if added_at else ""
+    date_badge = (
+        '\n            <span class="exam-card__date" dir="ltr">%s</span>' % e(added_at)
+        if added_at
+        else ""
+    )
+    return """      <a class="exam-card stagger" style="--i:%d" href="%s"
          data-grade="%d" data-semester="%s" data-subject="%s" data-hue="%d" data-search="%s"%s>
         <span class="exam-card__idx" aria-hidden="true">%s</span>
         <span>
           <span class="exam-card__title">%s</span>
           <span class="exam-card__meta">
-            <span class="exam-card__path">%s · %s · %s</span>%s
+            <span class="exam-card__path">%s</span>%s
           </span>
         </span>
-        <span class="exam-card__cta">ابدأ %s</span>
+        <span class="exam-card__cta">%s %s</span>
       </a>
-"""
-            % (
-                index,
-                e(exam["url"]),
-                grade,
-                sem_key,
-                key,
-                hue,
-                e(normalize(searchable)),
-                added_attr,
-                num(index + 1),
-                e(num(exam["title"])),
-                grade_name(grade),
-                sem_label,
-                subject_label(key),
-                date_badge,
-                icon("#s-arrow", "ic-fwd"),
-            )
-        )
+""" % (
+        index,
+        e(item["url"]),
+        grade,
+        sem_key,
+        key,
+        subject_hue(key),
+        e(normalize(searchable)),
+        added_attr,
+        num(index + 1),
+        e(num(item["title"])),
+        " · ".join(path),
+        date_badge,
+        cta,
+        icon("#s-arrow", "ic-fwd"),
+    )
+
+
+def build_exams_view(grade, sem_row, key, items, explanations):
+    """مشهد المادة: بطاقة Pro Zone أولًا، ثم الاختبارات إن وُجدت."""
+    sem_key, _, sem_label, _, _ = sem_row
+    pro_card = """      <a class="sem-card%s stagger" style="--i:0" href="#g%d/%s/%s/pro">
+        <span class="go" aria-hidden="true">%s</span>
+        <span class="sem-card__icon" aria-hidden="true">%s</span>
+        <span class="sem-card__name">%s</span>
+        <span class="sem-card__meta">شروح إضافية لدروس محددة · %s</span>
+      </a>
+""" % (
+        " is-empty" if not explanations else "",
+        grade,
+        sem_key,
+        key,
+        icon("#s-chev", "ic-fwd"),
+        icon("#s-pro"),
+        PRO_ZONE_NAME,
+        count_explanations(len(explanations)),
+    )
+    cards = [build_card(index, exam, grade, sem_row, key) for index, exam in enumerate(items)]
     return """  <section class="view" id="view-exams-%d-%s-%s" data-label="%s · %s · %s"
            data-grade-label="%s" data-semester-label="%s" data-subject-label="%s"
            data-semester="%s" style="--h:%d" hidden>
@@ -680,7 +822,7 @@ def build_exams_view(grade, sem_row, key, items):
         e(sem_label),
         e(subject_label(key)),
         sem_key,
-        hue,
+        subject_hue(key),
         grade,
         sem_key,
         icon("#s-chev", "ic-back"),
@@ -689,7 +831,61 @@ def build_exams_view(grade, sem_row, key, items):
         grade_name(grade),
         sem_label,
         count_exams(len(items)),
-        "".join(cards),
+        pro_card + "".join(cards),
+    )
+
+
+def build_pro_view(grade, sem_row, key, explanations):
+    """مشهد Pro Zone: الشروح الإضافية لدروس محددة من مادة واحدة."""
+    sem_key, _, sem_label, _, _ = sem_row
+    if explanations:
+        body = '    <div class="grid grid--exams">\n%s    </div>\n' % "".join(
+            build_card(index, item, grade, sem_row, key, "افتح", PRO_ZONE_NAME)
+            for index, item in enumerate(explanations)
+        )
+    else:
+        body = """    <div class="note">
+      %s
+      <b>شروح إضافية لدروس محددة من المادة</b>
+      <span>تظهر هنا فور إضافتها.</span>
+    </div>
+""" % icon("#s-pro")
+    return """  <section class="view" id="view-pro-%d-%s-%s" data-label="%s · %s · %s · %s"
+           data-grade-label="%s" data-semester-label="%s" data-subject-label="%s"
+           data-semester="%s" style="--h:%d" hidden>
+    <div class="view-head">
+      <button type="button" class="back" data-go="#g%d/%s/%s">%s صفحة المادة</button>
+      <span class="view-head__icon" aria-hidden="true">%s</span>
+      <div class="view-head__text">
+        <h2>%s — %s</h2>
+        <p>%s · %s · %s</p>
+      </div>
+    </div>
+%s  </section>
+""" % (
+        grade,
+        sem_key,
+        key,
+        e(grade_name(grade)),
+        e(sem_label),
+        e(subject_label(key)),
+        PRO_ZONE_NAME,
+        e(grade_name(grade)),
+        e(sem_label),
+        e(subject_label(key)),
+        sem_key,
+        subject_hue(key),
+        grade,
+        sem_key,
+        key,
+        icon("#s-chev", "ic-back"),
+        icon("#s-pro"),
+        PRO_ZONE_NAME,
+        subject_label(key),
+        grade_name(grade),
+        sem_label,
+        count_explanations(len(explanations)),
+        body,
     )
 
 
@@ -712,22 +908,28 @@ def build_stats(exams):
     )
 
 
-def build_content(exams):
-    exams_by_cell = {}
-    for exam in exams:
-        exams_by_cell.setdefault(
-            (exam["grade"], exam["semester_key"], exam["subject"]), []
-        ).append(exam)
+def group_by_cell(items):
+    """يوزّع الاختبارات أو الشروح على خلايا (الصف، الفصل، المادة)."""
+    cells = {}
+    for item in items:
+        cells.setdefault((item["grade"], item["semester_key"], item["subject"]), []).append(item)
+    return cells
+
+
+def build_content(exams, explanations):
+    exams_by_cell = group_by_cell(exams)
+    pro_by_cell = group_by_cell(explanations)
 
     parts = [build_home(exams_by_cell)]
     for grade in range(GRADE_MIN, GRADE_MAX + 1):
-        parts.append(build_grade_view(grade, exams_by_cell))
+        parts.append(build_grade_view(grade, exams_by_cell, pro_by_cell))
         for sem_row in SEMESTERS:
-            parts.append(build_semester_view(grade, sem_row, exams_by_cell))
+            parts.append(build_semester_view(grade, sem_row, exams_by_cell, pro_by_cell))
             for key, _, _, _, _ in subjects_for_grade(grade):
                 items = exams_by_cell.get((grade, sem_row[0], key), [])
-                if items:
-                    parts.append(build_exams_view(grade, sem_row, key, items))
+                lessons = pro_by_cell.get((grade, sem_row[0], key), [])
+                parts.append(build_exams_view(grade, sem_row, key, items, lessons))
+                parts.append(build_pro_view(grade, sem_row, key, lessons))
     return "".join(parts)
 
 
@@ -775,12 +977,14 @@ def main(argv):
     with open(template_path, "r", encoding="utf-8") as fh:
         template = fh.read()
 
+    # الشروح أولًا: صفحات مشاريعها تغادر جذر _site قبل حصر الاختبارات فيه.
+    explanations = collect_explanations(site_dir)
     exams = collect_exams(site_dir)
     warn_hidden_exams(exams)
     copy_fonts(site_dir)
 
     page = template.replace("__STATS__", build_stats(exams)).replace(
-        "__CONTENT__", build_content(exams)
+        "__CONTENT__", build_content(exams, explanations)
     )
     for token in ("__STATS__", "__CONTENT__"):
         if token in page:
@@ -812,6 +1016,7 @@ def main(argv):
                 "Semester default — %d exam(s) had no explicit semester, "
                 "assigned to %s (SEMESTER_DEFAULT)." % (defaulted, semester_name(SEMESTER_DEFAULT))
             )
+    print("Pro Zone — %d explanation(s)" % len(explanations))
     return 0
 
 
