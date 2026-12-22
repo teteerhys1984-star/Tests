@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """التحقق من نتيجة النشر قبل رفعها: كل اختبار منشور، وكل رابط يعمل،
 وقاعدة ظهور المواد مطبّقة، والبنية الجديدة (الصف ← الفصل ← المادة ← الاختبار)
-سليمة، وبوابة الدخول لا تحجب صفحات الاختبارات المباشرة.
+سليمة مع منطقة Pro Zone في كل مادة، وبوابة الدخول لا تحجب الصفحات المباشرة.
 
     python3 landing/scripts/verify-site.py _site
 
@@ -18,11 +18,13 @@ GRADE_WORDS = {
     6: "السادس", 7: "السابع", 8: "الثامن", 9: "التاسع",
 }
 SUBJECT_GRADES = {
-    "arabic": range(1, 10), "math": range(1, 10), "english": range(1, 10),
+    "arabic": range(1, 10), "math": range(1, 10), "geometry": [8],
+    "english": range(1, 10),
     "physics": [7, 8, 9], "chemistry": [7, 8, 9],
 }
 SUBJECT_NAMES = {
-    "arabic": "اللغة العربية", "math": "الرياضيات", "english": "اللغة الإنجليزية",
+    "arabic": "اللغة العربية", "math": "الرياضيات", "geometry": "الهندسة",
+    "english": "اللغة الإنجليزية",
     "physics": "الفيزياء", "chemistry": "الكيمياء",
 }
 
@@ -100,6 +102,12 @@ def main(argv):
                       "الصف %s · الفصل %s: %s %s" % (
                           GRADE_WORDS[grade], "الأول" if semester == "s1" else "الثاني",
                           SUBJECT_NAMES[subject], "تظهر" if should else "لا تظهر"))
+                if should:
+                    # كل مادة قابلة للفتح الآن لأن داخلها منطقة Pro Zone
+                    check(view is not None and 'href="#g%d/%s/%s"' % (grade, semester, subject) in view.group(0),
+                          "الصف %s · الفصل %s: %s لها رابط مشهد" % (
+                              GRADE_WORDS[grade], "الأول" if semester == "s1" else "الثاني",
+                              SUBJECT_NAMES[subject]))
 
     print("6) كل اختبار يظهر مرة واحدة فقط، وفي فصله الصحيح")
     links = re.findall(r'href="\./([^"/]+)/"', page)
@@ -146,6 +154,49 @@ def main(argv):
             'data-added-at="23-11-2026"' in g7_card and ">23-11-2026<" in g7_card,
             "grade-7-physics-l1-l2-problems ← يعرض تاريخ 23-11-2026 على البطاقة",
         )
+
+    print("6-ج) Pro Zone في كل مادة معروضة")
+    check('id="s-pro"' in page and 'href="#s-pro"' in page,
+          "أيقونة Pro Zone مضمّنة محليًا ومستخدَمة")
+    explanation_links = []
+    for grade in range(1, 10):
+        for semester in ("s1", "s2"):
+            sem_label = "الأول" if semester == "s1" else "الثاني"
+            for subject, allowed in SUBJECT_GRADES.items():
+                if grade not in allowed:
+                    continue
+                exams_view = re.search(
+                    r'id="view-exams-%d-%s-%s".*?</section>' % (grade, semester, subject),
+                    page, re.S)
+                pro_view = re.search(
+                    r'id="view-pro-%d-%s-%s".*?</section>' % (grade, semester, subject),
+                    page, re.S)
+                check(exams_view is not None,
+                      "الصف %s · الفصل %s · %s: مشهد المادة موجود" % (
+                          GRADE_WORDS[grade], sem_label, SUBJECT_NAMES[subject]))
+                check(pro_view is not None,
+                      "الصف %s · الفصل %s · %s: مشهد Pro Zone موجود" % (
+                          GRADE_WORDS[grade], sem_label, SUBJECT_NAMES[subject]))
+                if exams_view:
+                    check('href="#g%d/%s/%s/pro"' % (grade, semester, subject) in exams_view.group(0),
+                          "الصف %s · الفصل %s · %s: بطاقة Pro Zone تفتح منطقتها" % (
+                              GRADE_WORDS[grade], sem_label, SUBJECT_NAMES[subject]))
+                if pro_view:
+                    check('Pro Zone' in pro_view.group(0),
+                          "الصف %s · الفصل %s · %s: عنوان Pro Zone ظاهر" % (
+                              GRADE_WORDS[grade], sem_label, SUBJECT_NAMES[subject]))
+                    check('data-go="#g%d/%s/%s"' % (grade, semester, subject) in pro_view.group(0),
+                          "الصف %s · الفصل %s · %s: زر رجوع Pro Zone إلى المادة" % (
+                              GRADE_WORDS[grade], sem_label, SUBJECT_NAMES[subject]))
+                    explanation_links.extend(
+                        re.findall(r'href="(\./pro-zone/[^"]+)"', pro_view.group(0)))
+    for href in sorted(set(explanation_links)):
+        target = os.path.join(site, href[2:])
+        exists = (os.path.isfile(os.path.join(target, "index.html"))
+                  if href.endswith("/") else os.path.isfile(target))
+        check(exists, "%s ← ملف الشرح منشور" % href)
+    check('id="crumb-pro"' in page and 'id="crumb-sep-4"' in page,
+          "فتات الخبز فيه مستوى Pro Zone رابع")
 
     print("7) بوابة الدخول: الفهرس محجوب والاختبارات المباشرة غير محجوبة")
     app_start = page.index('<div id="app" hidden>') if '<div id="app" hidden>' in page else -1

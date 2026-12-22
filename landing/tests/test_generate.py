@@ -13,6 +13,8 @@
   · الواجهة لا تستخدم قوائم منسدلة ولا أكورديون تقليدي.
 """
 
+import contextlib
+import io
 import json
 import os
 import re
@@ -89,6 +91,17 @@ class Landing(unittest.TestCase):
         if not view:
             return []
         return re.findall(r'href="\./([^"/]+)/"', view.group(0))
+
+    def view_block(self, page, view_id):
+        view = re.search(
+            r'<section class="view" id="%s".*?</section>' % re.escape(view_id),
+            page, re.S,
+        )
+        return view.group(0) if view else ""
+
+    def pro_cards(self, page, grade, semester="s1", subject="arabic"):
+        view = self.view_block(page, "view-pro-%d-%s-%s" % (grade, semester, subject))
+        return re.findall(r'href="(\./pro-zone/[^"]+)"', view)
 
 
 class Grade5MathU1U2(Landing):
@@ -498,10 +511,13 @@ class SubjectVisibility(Landing):
                 self.assertNotIn('id="view-exams-%d-%s-physics"' % (grade, semester), page)
                 self.assertNotIn('id="view-exams-%d-%s-chemistry"' % (grade, semester), page)
 
-    def test_missing_semester_views_for_surrounding_grades(self):
+    def test_empty_subject_views_exist_for_pro_zone(self):
         page = self.build([("grade4-adam-test", "اختبار الرياضيات — الصف الرابع")])
         self.assertIn('id="view-sem-9-s2"', page)      # مشهد فصل بلا اختبارات
-        self.assertNotIn('id="view-exams-9-s2-math"', page)
+        # لكل مادة معروضة مشهد اختبارات ومشهد Pro Zone، حتى بلا أي اختبار فيها
+        self.assertIn('id="view-exams-9-s2-math"', page)
+        self.assertIn('id="view-pro-9-s2-math"', page)
+        self.assertEqual(self.exam_cards(page, 9, "s2", "math"), [])
 
     def test_exam_keeps_its_grade_subject_and_link(self):
         page = self.build([
@@ -569,6 +585,23 @@ class Presentation(Landing):
                        'id="view-grade-4"', 'id="view-sem-4-s1"',
                        'id="view-exams-4-s1-math"', 'id="view-exams-7-s1-physics"'):
             self.assertIn(anchor, page)
+
+    def test_home_grade_cards_show_real_counts_and_dots(self):
+        page = self.build(self.EXAMS)
+        home = re.search(r'id="view-home".*?</section>', page, re.S).group(0)
+
+        def grade_card(grade):
+            return re.search(
+                r'<a class="grade-card[^>]*href="#g%d">.*?</a>' % grade, home, re.S
+            ).group(0)
+
+        self.assertIn("3 اختبارات", grade_card(4))
+        self.assertIn("اختبار واحد", grade_card(7))
+        self.assertIn("اختبار واحد", grade_card(8))
+        self.assertIn("لا توجد اختبارات بعد", grade_card(1))
+        self.assertEqual(len(re.findall(r'class="is-on"', grade_card(4))), 1)
+        self.assertEqual(len(re.findall(r'class="is-on"', grade_card(7))), 1)
+        self.assertEqual(len(re.findall(r'class="is-on"', grade_card(1))), 0)
 
     def test_engineer_credit_top_and_bottom(self):
         page = self.build(self.EXAMS)
@@ -1431,11 +1464,15 @@ class SemesterStructure(Landing):
                 folder, self.exam_cards(page, grade, "s1", subject),
                 "%s must be listed under الفصل الأول" % folder,
             )
-        # لا مشهد اختبارات للفصل الثاني ما دام لا اختبارات فيه
-        self.assertEqual(
-            [m for m in re.findall(r'id="view-exams-[^"]+"', page) if "-s2-" in m],
-            [], "no second-semester exam view should exist yet",
-        )
+        # مشاهد الفصل الثاني موجودة لاستضافة Pro Zone، لكنها بلا بطاقات اختبارات بعد
+        for folder, title in self.EXAMS:
+            grade = generate.detect_grade(title.lower())
+            subject = generate.detect_subject(title.lower())
+            self.assertNotIn(
+                folder, self.exam_cards(page, grade, "s2", subject),
+                "%s must not move to الفصل الثاني" % folder,
+            )
+        self.assertEqual(self.exam_cards(page, 9, "s2", "math"), [])
 
     def test_every_exam_appears_exactly_once(self):
         page = self.build(self.EXAMS)
@@ -1668,11 +1705,19 @@ class RealSiteSemesters(unittest.TestCase):
             self.assertEqual(exam["semester"], 1, exam["folder"])
             self.assertEqual(exam["semester_key"], "s1", exam["folder"])
 
-    def test_real_page_has_no_second_semester_exams_yet(self):
-        """لا اختبار حقيقي في الفصل الثاني بعد — الفصل الثاني بنية جاهزة فقط."""
+    def test_real_page_has_no_second_semester_exam_cards_yet(self):
+        """مشاهد الفصل الثاني موجودة، ولا تحمل أي بطاقة اختبار حقيقية بعد."""
         _, page = self.site()
-        self.assertEqual(
-            [m for m in re.findall(r'id="view-exams-[^"]+"', page) if "-s2-" in m], [])
+        for match in re.finditer(
+                r'<section class="view" id="view-exams-(\d+)-s2-([a-z]+)".*?</section>',
+                page, re.S):
+            view = match.group(0)
+            self.assertEqual(
+                re.findall(r'href="\./[^"/]+/"', view), [],
+                "%s must not contain an exam card yet" % match.group(0)[:80],
+            )
+            self.assertIn(
+                'href="#g%s/s2/%s/pro"' % (match.group(1), match.group(2)), view)
 
 
 class AddedAtDateFeature(Landing):
@@ -2052,6 +2097,220 @@ class Grade8EnglishModelBFri1812Index(Landing):
         self.assertIn(f'"{self.SOURCE}"', deploy_workflow)
         page = self.build([(self.FOLDER, self.TITLE)])
         self.assertNotIn(self.SOURCE, page)
+
+
+class ProZone(Landing):
+    """منطقة Pro Zone: شرح إضافي داخل كل مادة، يُنشر ملفه كما رُفع."""
+
+    EXAM = ("grade7-physics-exam", "اختبار الفيزياء — الصف السابع")
+
+    def build_with_explanations(self, exams, explanations):
+        """يولّد الصفحة مع سجل شروح مؤقّت، ويعيد (مسار _site، الصفحة)."""
+        site = make_site(self.tmp, exams)
+        registry = os.path.join(self.tmp, "pro-zone.json")
+        with open(registry, "w", encoding="utf-8") as fh:
+            json.dump({"explanations": explanations}, fh, ensure_ascii=False)
+        original = generate.PRO_ZONE_FILE
+        generate.PRO_ZONE_FILE = registry
+        try:
+            with contextlib.redirect_stderr(io.StringIO()):
+                generate.main(["generate.py", site])
+        finally:
+            generate.PRO_ZONE_FILE = original
+        with open(os.path.join(site, "index.html"), encoding="utf-8") as fh:
+            return site, fh.read()
+
+    def test_every_displayed_subject_has_an_empty_pro_zone(self):
+        page = self.build([self.EXAM])
+        for grade in range(1, 10):
+            for semester in ("s1", "s2"):
+                for subject, *_ in generate.subjects_for_grade(grade):
+                    exams_view_id = "view-exams-%d-%s-%s" % (grade, semester, subject)
+                    pro_view_id = "view-pro-%d-%s-%s" % (grade, semester, subject)
+                    self.assertIn('id="%s"' % exams_view_id, page)
+                    self.assertIn('id="%s"' % pro_view_id, page)
+                    self.assertIn(
+                        'href="#g%d/%s/%s/pro"' % (grade, semester, subject),
+                        self.view_block(page, exams_view_id),
+                    )
+        empty_pro = self.view_block(page, "view-pro-9-s2-math")
+        self.assertIn("تظهر هنا فور إضافتها.", empty_pro)
+        self.assertEqual(self.pro_cards(page, 9, "s2", "math"), [])
+        semester_view = self.view_block(page, "view-sem-9-s2")
+        self.assertIn('<a class="subject-card is-empty', semester_view)
+        self.assertIn('href="#g9/s2/math"', semester_view)
+
+    def test_single_file_explanation_is_published_unchanged(self):
+        source = os.path.join(self.tmp, "lesson.html")
+        content = "<!doctype html><html><body>شرح الدرس كما رُفع</body></html>\n"
+        with open(source, "w", encoding="utf-8") as fh:
+            fh.write(content)
+        site, page = self.build_with_explanations(
+            [self.EXAM],
+            {
+                "physics-l1-explanation": {
+                    "grade": 7,
+                    "semester": 1,
+                    "subject": "physics",
+                    "title": "شرح الدرس الأول: الحركة",
+                    "source": source,
+                    "addedAt": "01-01-2027",
+                }
+            },
+        )
+        published = os.path.join(site, "pro-zone", "physics-l1-explanation.html")
+        with open(published, encoding="utf-8") as fh:
+            self.assertEqual(fh.read(), content)
+        self.assertEqual(
+            self.pro_cards(page, 7, "s1", "physics"),
+            ["./pro-zone/physics-l1-explanation.html"],
+        )
+        pro_view = self.view_block(page, "view-pro-7-s1-physics")
+        self.assertIn("شرح الدرس الأول: الحركة", pro_view)
+        self.assertIn("افتح", pro_view)
+        self.assertIn("Pro Zone", pro_view)
+        self.assertIn('data-added-at="01-01-2027"', pro_view)
+        exams_view = self.view_block(page, "view-exams-7-s1-physics")
+        self.assertIn('href="#g7/s1/physics/pro"', exams_view)
+        self.assertIn("شرح واحد", exams_view)
+        self.assertEqual(self.exam_cards(page, 7, "s1", "physics"), [self.EXAM[0]])
+        self.assertEqual(page.count('href="./%s/"' % self.EXAM[0]), 1)
+
+    def test_folder_explanation_is_copied_whole_to_its_semester(self):
+        source = os.path.join(self.tmp, "lesson-folder")
+        os.makedirs(source)
+        with open(os.path.join(source, "index.html"), "w", encoding="utf-8") as fh:
+            fh.write("<!doctype html><html><body>مجلد الشرح</body></html>\n")
+        with open(os.path.join(source, "note.txt"), "w", encoding="utf-8") as fh:
+            fh.write("ملف مرافق\n")
+        site, page = self.build_with_explanations(
+            [("grade5-math-exam", "اختبار الرياضيات — الصف الخامس")],
+            {
+                "math-u1-explanation": {
+                    "grade": 5,
+                    "semester": 2,
+                    "subject": "math",
+                    "title": "شرح الوحدة الأولى",
+                    "source": source,
+                }
+            },
+        )
+        published = os.path.join(site, "pro-zone", "math-u1-explanation")
+        self.assertTrue(os.path.isfile(os.path.join(published, "index.html")))
+        with open(os.path.join(published, "note.txt"), encoding="utf-8") as fh:
+            self.assertEqual(fh.read(), "ملف مرافق\n")
+        self.assertEqual(
+            self.pro_cards(page, 5, "s2", "math"),
+            ["./pro-zone/math-u1-explanation/"],
+        )
+        self.assertEqual(self.pro_cards(page, 5, "s1", "math"), [])
+        self.assertIn("شرح الوحدة الأولى", self.view_block(page, "view-pro-5-s2-math"))
+
+    def test_built_project_explanation_moves_out_of_the_exam_list(self):
+        source_name = os.path.basename(
+            tempfile.mkdtemp(prefix=".pro-zone-test-", dir=ROOT))
+        source = os.path.join(ROOT, source_name)
+        try:
+            os.makedirs(os.path.join(source, "dist"), exist_ok=True)
+            with open(os.path.join(source, "package.json"), "w", encoding="utf-8") as fh:
+                json.dump({"name": "lesson-project"}, fh)
+            with open(os.path.join(source, "dist", "index.html"), "w", encoding="utf-8") as fh:
+                fh.write("<!doctype html><html><body>ناتج المشروع كما هو</body></html>\n")
+            site = make_site(self.tmp, [self.EXAM])
+            built_page = os.path.join(site, source_name, "index.html")
+            os.makedirs(os.path.dirname(built_page))
+            with open(built_page, "w", encoding="utf-8") as fh:
+                fh.write("<!doctype html><html><head><title>Lesson project</title></head></html>")
+            registry = os.path.join(self.tmp, "pro-zone.json")
+            with open(registry, "w", encoding="utf-8") as fh:
+                json.dump({"explanations": {
+                    "physics-project-explanation": {
+                        "grade": 7,
+                        "subject": "physics",
+                        "title": "شرح من مشروع مبني",
+                        "source": source_name,
+                    }
+                }}, fh, ensure_ascii=False)
+            original = generate.PRO_ZONE_FILE
+            generate.PRO_ZONE_FILE = registry
+            try:
+                with contextlib.redirect_stderr(io.StringIO()):
+                    generate.main(["generate.py", site])
+            finally:
+                generate.PRO_ZONE_FILE = original
+            with open(os.path.join(site, "index.html"), encoding="utf-8") as fh:
+                page = fh.read()
+            published = os.path.join(
+                site, "pro-zone", "physics-project-explanation", "index.html")
+            with open(published, encoding="utf-8") as fh:
+                self.assertIn("ناتج المشروع كما هو", fh.read())
+            self.assertFalse(os.path.exists(os.path.join(site, source_name)))
+            self.assertNotIn('href="./%s/"' % source_name, page)
+            self.assertEqual(
+                self.pro_cards(page, 7, "s1", "physics"),
+                ["./pro-zone/physics-project-explanation/"],
+            )
+        finally:
+            shutil.rmtree(source, ignore_errors=True)
+
+    def test_invalid_explanations_are_skipped_without_stopping_the_build(self):
+        site, page = self.build_with_explanations(
+            [self.EXAM],
+            {
+                "Bad_Key!": {
+                    "grade": 7, "subject": "physics",
+                    "title": "شرح بمفتاح خاطئ", "source": "missing.html",
+                },
+                "physics-in-grade-5": {
+                    "grade": 5, "subject": "physics",
+                    "title": "فيزياء في صف لا يعرضها", "source": "missing.html",
+                },
+                "bad-semester": {
+                    "grade": 7, "semester": 3, "subject": "physics",
+                    "title": "شرح بفصل خاطئ", "source": "missing.html",
+                },
+                "missing-source": {
+                    "grade": 7, "subject": "physics",
+                    "title": "شرح بلا ملف", "source": os.path.join(self.tmp, "absent.html"),
+                },
+            },
+        )
+        self.assertEqual(self.pro_cards(page, 7, "s1", "physics"), [])
+        self.assertNotIn("شرح بمفتاح خاطئ", page)
+        self.assertNotIn("فيزياء في صف لا يعرضها", page)
+        self.assertNotIn("شرح بفصل خاطئ", page)
+        self.assertNotIn("شرح بلا ملف", page)
+        self.assertIn('href="./%s/"' % self.EXAM[0], page)
+        self.assertFalse(os.path.exists(os.path.join(site, "pro-zone")))
+
+    def test_missing_or_malformed_registry_is_an_empty_pro_zone(self):
+        for contents in (None, "[]", "{\"explanations\": []}"):
+            registry = os.path.join(self.tmp, "pro-zone.json")
+            if contents is None:
+                if os.path.exists(registry):
+                    os.remove(registry)
+            else:
+                with open(registry, "w", encoding="utf-8") as fh:
+                    fh.write(contents)
+            original = generate.PRO_ZONE_FILE
+            generate.PRO_ZONE_FILE = registry
+            try:
+                with contextlib.redirect_stderr(io.StringIO()):
+                    page = self.build([self.EXAM])
+            finally:
+                generate.PRO_ZONE_FILE = original
+            self.assertIn('id="view-pro-7-s1-physics"', page)
+            self.assertEqual(self.pro_cards(page, 7, "s1", "physics"), [])
+
+    def test_router_opens_pro_zone_breadcrumbs_and_escape_parent(self):
+        page = self.build([self.EXAM])
+        self.assertIn('id="s-pro"', page)
+        self.assertIn('id="crumb-pro"', page)
+        self.assertIn('route.pro = parts[3] === "pro"', page)
+        self.assertIn('route.pro = parts[2] === "pro"', page)
+        self.assertIn('"view-pro-"', page)
+        self.assertIn('cPro.setAttribute("data-go", subjectHash + "/pro")', page)
+        self.assertIn('cur.slice(-4) === "/pro"', page)
 
 
 if __name__ == "__main__":
