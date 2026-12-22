@@ -1,0 +1,170 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-400.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-500.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-600.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-700.css";
+@import "@fontsource/ibm-plex-sans-arabic/latin-400.css";
+@import "@fontsource/ibm-plex-sans-arabic/latin-500.css";
+@import "@fontsource/ibm-plex-sans-arabic/latin-600.css";
+@import "@fontsource/ibm-plex-sans-arabic/latin-700.css";
+
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --color-ink: #243049;
+  --color-paper: #f7f5f0;
+  --color-perp: #1f9d8b;
+  --color-alt: #e0664a;
+  --color-med: #d89212;
+  --color-bis: #7b6bd6;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  background: #f7f5f0;
+  color: #243049;
+  direction: rtl;
+  line-height: 1.85;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(31, 157, 139, 0.07), transparent 38%),
+    radial-gradient(circle at 90% 14%, rgba(123, 107, 214, 0.07), transparent 40%),
+    radial-gradient(circle at 70% 92%, rgba(224, 102, 74, 0.06), transparent 40%);
+  background-attachment: fixed;
+}
+
+/* ---------- LTR islands for mathematics ---------- */
+.ltr-iso {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  text-align: left;
+}
+.math-block {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: block;
+  text-align: center;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.35rem 0;
+  max-width: 100%;
+}
+.ltr-iso .katex,
+.math-block .katex {
+  font-size: 1.1em;
+}
+.math-block .katex-display {
+  margin: 0;
+}
+.katex {
+  direction: ltr;
+  text-align: left;
+}
+.num-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+/* ---------- misc ---------- */
+.svg-label {
+  font-family: "KaTeX_Math", "Times New Roman", serif;
+  font-style: italic;
+  font-size: 17px;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  user-select: none;
+  pointer-events: none;
+}
+.svg-num {
+  font-family: "IBM Plex Sans Arabic", sans-serif;
+  font-size: 13px;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 4px;
+  user-select: none;
+  pointer-events: none;
+}
+
+input[type="range"] {
+  direction: ltr;
+  accent-color: #1f9d8b;
+  width: 100%;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-up {
+  animation: fadeUp 0.45s ease both;
+}
+@keyframes draw {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.layer-in {
+  animation: draw 0.6s ease both;
+}
+@keyframes ping-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+.wa-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: #25d366;
+  animation: ping-ring 2s ease-out infinite;
+  z-index: 0;
+}
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.floaty {
+  animation: floaty 5s ease-in-out infinite;
+}
+
+.scroll-x {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.scroll-x::-webkit-scrollbar {
+  height: 6px;
+}
+.scroll-x::-webkit-scrollbar-thumb {
+  background: #cfd5e2;
+  border-radius: 999px;
+}
+button {
+  font-family: inherit;
+}
