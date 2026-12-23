@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f7f4ee;
+  --color-paper-2: #efeae1;
+  --color-paper-3: #e5dfd3;
+  --color-ink: #12304a;
+  --color-ink-2: #1e4e74;
+  --color-ink-3: #0a1e30;
+  --color-mute: #6b6357;
+  --color-mute-2: #8b8375;
+  --color-copper: #d4622a;
+  --color-copper-2: #b8501f;
+  --color-sky: #3e8fb8;
+  --color-ok: #2f6b4f;
+  --color-bad: #a33a2a;
+
+  --font-sans: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --font-display: "Amiri", "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", "Courier New", monospace;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: #f7f4ee;
+    background-image:
+      radial-gradient(circle at 18% 12%, rgba(212, 98, 42, 0.05), transparent 42%),
+      radial-gradient(circle at 84% 4%, rgba(18, 48, 74, 0.06), transparent 46%),
+      linear-gradient(180deg, #f9f7f2 0%, #f4f1ea 60%, #efeae1 100%);
+    background-attachment: fixed;
+    color: #12304a;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* الأرقام جدولية بخط مونو */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+    font-family: var(--font-mono);
+    letter-spacing: 0.01em;
+  }
+
+  /* عزل الصيغ الرياضية LTR عن النص العربي RTL */
+  .tex {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-block;
+    vertical-align: -0.12em;
+  }
+
+  .katex {
+    font-size: 1.05em;
+  }
+
+  .katex-display {
+    margin: 0.4em 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 2px 0;
+  }
+
+  textarea,
+  input,
+  select,
+  button {
+    font-family: inherit;
+  }
+
+  :where(button, a, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid #d4622a;
+    outline-offset: 2px;
+  }
+
+  select {
+    background-image: linear-gradient(45deg, transparent 50%, #12304a 50%),
+      linear-gradient(135deg, #12304a 50%, transparent 50%);
+    background-position: calc(0% + 14px) calc(50% + 1px), calc(0% + 19px) calc(50% + 1px);
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: #d8d1c4;
+    border-radius: 999px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  @keyframes atom-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+
+  @media print {
+    body {
+      background: #fff;
+    }
+    .no-print {
+      display: none !important;
+    }
+  }
+}

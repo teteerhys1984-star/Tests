@@ -604,3 +604,13 @@ Google Sheets بالعقد المعتمد. اقتصرت اختبارات الإ�
 وإرسال Google Sheets بالعقد المعتمد (اختُبر بـ Mock فقط). الحفاظ على التصميم مثبت ببصمات
 SHA-256 وباختبارات آلية؛ لم يتوفر فحص بصري بمتصفح حقيقي في بيئة التنفيذ. النتائج والبصمات في
 [`VERIFICATION.md`](grade-8-chemistry-model-b-fri2512/VERIFICATION.md).
+
+## اختبار الكيمياء للصف السابع (Grade 7 Chemistry-Model-A-FRI2512)
+
+[**Grade 7 Chemistry-Model-A-FRI2512**](grade-7-chemistry-model-a-fri2512/README.md) مضاف تحت:
+الصف السابع ← الفصل الأول ← الكيمياء، بتاريخ إضافة ثابت `23-12-2026`.
+
+بُني من المصدر `7th-Chemistry-Model-A-FRI2512` (53 ملفاً) مع الحفاظ على تصميمه: 12 سؤالاً و36 فرعاً
+و100 علامة في درس الذرّة. أُضيفت مراجعة قبل التسليم وتخزين معزول وإرسال Google Sheets بالعقد المعتمد
+(اختُبر بـ Mock فقط). التصحيحات والمقارنة البصرية والبصمات في
+[`VERIFICATION.md`](grade-7-chemistry-model-a-fri2512/VERIFICATION.md).
