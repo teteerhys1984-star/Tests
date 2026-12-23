@@ -264,6 +264,9 @@ EXCLUDED_SOURCE_DIRS = (
     # Source upload of the Grade 8 Physics Model B exam; published as
     # grade-8-physics-model-b-fri2512 instead (never built on its own).
     "8th-Physics-Model-B-FRI2512",
+    # Source upload of the Grade 8 Chemistry Model A exam; published as
+    # grade-8-chemistry-model-a-fri2512 instead (never built on its own).
+    "8th-Chemistry-Model-A-FRI2512",
 )
 
 
