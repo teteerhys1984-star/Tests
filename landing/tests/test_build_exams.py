@@ -40,6 +40,9 @@ EXCLUDED_SOURCE_DIRS = (
     "5th-Math-U1U2-Model-A-FRI1812",
     # Source upload of Grade 8 Math-Mix Model A; the standalone published app is
     # grade-8-math-mix-model-a-fri2512 instead.
+    # Source upload of Grade 8 Math-Mixkh Model A; the standalone published app is
+    # grade-8-math-mixkh-model-a-fri2512 instead.
+    "8th-Math-Mixkh-Model-A-FRI2512",
     "8th-Math-Mix-Model-A-FRI2512",
     # Source upload of Grade 8 Math-Mix Model B; the standalone published app is
     # grade-8-math-mix-model-b-fri2512 instead.
