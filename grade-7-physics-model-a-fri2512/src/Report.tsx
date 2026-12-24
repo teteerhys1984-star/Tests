@@ -1,0 +1,21 @@
+import {useState} from 'react'
+import {exam,source,total,MAX_MARKS} from './exam'
+import {Text,MathView,sum} from './math'
+import {Diagram,letters,type Attempt} from './Workspace'
+import {evaluate,buildReportText} from './lib/report'
+import type {SendStatus} from './lib/submit'
+import {Download,Printer} from 'lucide-react'
+const repo='https://github.com/teteerhys1984-star/Tests/tree/main/7th-Physics-Model-A-FRI-2512'
+const states=['صحيح','غير صحيح أو جزئي','دون إجابة']
+function Cell({s}:{s:string}){return /[\u0600-\u06FF]/.test(s)?<Text s={s}/>:<MathView s={s}/>}
+export function Teacher({attempts}:{attempts:Attempt[]}){const [id,set]=useState(-1);return <main className="wrap"><div className="card teacher"><h2>منطقة المعلم</h2><div className="flex flex-wrap gap-3 mt-4"><button className={id===-1?'current':''} onClick={()=>set(-1)}>دليل التصحيح</button>{attempts.map((a,i)=><button key={i} className={id===i?'current':''} onClick={()=>set(i)}>{a.name} • <bdi dir="ltr">{sum(evaluate(a).map(q=>q.score))} / {MAX_MARKS}</bdi></button>)}</div><p>محاولات هذا المتصفح: {attempts.length}</p></div><Report x={attempts[id]} teacher/></main>}
+export function Report({x,teacher=false,reset,sendStatus,onResend}:{x?:Attempt,teacher?:boolean,reset?:()=>void,sendStatus?:SendStatus,onResend?:()=>void}){
+ const data=evaluate(x),score=sum(data.map(q=>q.score)),stats=states.map((s,k)=>`${s}: ${data.flatMap(q=>q.parts).filter(p=>p.status===k).length}`)
+ function download(){if(!x)return;const url=URL.createObjectURL(new Blob([buildReportText(x)],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='الفيزياء-الصف-السابع-'+x.name.replace(/[^\p{L}\d -]/gu,'_')+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+ return <div className="wrap report"><section className="card"><h2>{x?'نتيجة الاختبار • '+x.name:`دليل التصحيح • ${MAX_MARKS} درجة`}</h2>{x&&<><div className="score" dir="ltr">{score} / {MAX_MARKS} <small>({Math.round(score/MAX_MARKS*10000)/100}%)</small></div><div className="flex flex-wrap gap-3">{stats.map(s=><span className="chip" key={s}>{s}</span>)}</div></>}
+ {teacher&&<><p>المصدر: <a href={repo} target="_blank" rel="noreferrer">اختبار الفيزياء للصف السابع – الحركة والقوة</a> • الدرس الأول ص 4–16، الدرس الثاني ص 17–28، الدرس الثالث ص 31–38.</p><p>15 سؤالاً و45 فرعاً و100 درجة (2 أو 3 درجات للفرع). تُجمع أجزاء الفرع مستقلة: لكل فراغ أو بند حصته المتساوية، وفي مسائل الحل تُمنح درجات القانون والتعويض والنتيجة (القيمة والوحدة) وفق مفتاح الإجابات الأصلي، ويُضاف لأسئلة الرسم تقييم جهة السهم وطوله بمقياس الرسم. راجع يدوياً أي صياغة صحيحة لا يميزها المصحح الآلي.</p></>}
+ <div className="actions">{x&&<button className="primary" onClick={download}><Download size={18}/>تنزيل التقرير النصي</button>}<button onClick={()=>print()}><Printer size={18}/>طباعة</button>{reset&&<button onClick={reset}>اختبار جديد</button>}</div>{x&&sendStatus&&sendStatus!=='idle'&&<p className="send-status" role="status">{sendStatus==='sending'&&'جارٍ إرسال النتيجة إلى المعلّم…'}{sendStatus==='success'&&'تم إرسال النتيجة إلى المعلّم بنجاح.'}{sendStatus==='failed'&&'تعذّر إرسال النتيجة إلى المعلّم. ستتم إعادة المحاولة تلقائياً عند فتح الاختبار.'}{sendStatus==='failed'&&onResend&&<button onClick={onResend}>إعادة إرسال النتيجة</button>}</p>}</section>
+ {data.map(({score,parts},i)=><section className="card" key={i}><h2>السؤال {i+1}<span className="chip" dir="ltr">{x?`${score} / `:''}{total(i)}</span></h2>{exam[i].intro&&<p><Text s={exam[i].intro}/></p>}<Diagram i={i}/>
+ {parts.map(({b,points,score,max,status,rows},j)=><article key={j}><h3>الفرع {letters[j]} {x&&'• '+states[status]} <span className="chip" dir="ltr">{x?`${score} / `:''}{b.marks}</span></h3>{teacher&&<small>{source(b)} • {b.key.level}</small>}<p><Text s={b.text}/></p><div className="scroll"><table><thead><tr><th>المرحلة</th>{x&&<th>إجابة الطالب</th>}<th>الإجابة النموذجية</th><th>الدرجة</th></tr></thead><tbody>{rows.map(([l,g,m],k)=>!x&&l==='مساحة العمل'?null:<tr key={k}><td>{l}</td>{x&&<td><Cell s={g}/></td>}<td><Cell s={m}/></td><td dir="ltr">{max[k]?`${x?points[k]+' / ':''}${max[k]}`:'—'}</td></tr>)}</tbody></table></div><p className="explain"><Text s={b.why}/></p></article>)}</section>)}
+ </div>
+}
