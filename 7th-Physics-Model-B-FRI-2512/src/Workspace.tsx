@@ -2,7 +2,7 @@ import {useRef,useState} from 'react'
 import {Delete,Undo2,Keyboard,PenLine,Check,ChevronLeft,ChevronRight,Send} from 'lucide-react'
 import {exam,total,type Branch} from './exam'
 import {Text,MathView,abc,labels,nums} from './math'
-export type Attempt={name:string,work:Record<string,string[]>,q:number,b:number}
+export type Attempt={name:string,work:Record<string,string[]>,q:number,b:number,meta?:{attemptId?:string,startAt?:string,submitAt?:string,elapsedMs?:number}}
 export const letters=['أ','ب','ج']
 export function Diagram({i}:{i:number}){
  if(![0,2,3,5,7,8,10,11,12,14].includes(i))return null

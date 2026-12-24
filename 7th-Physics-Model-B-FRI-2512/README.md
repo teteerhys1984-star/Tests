@@ -82,18 +82,44 @@ HTML الواحد (نفس الصورة ونفس الشكل، بلا ملف خا�
 كل مرحلة تُجمع مستقلة، وجداول التقرير تُظهر حصة كل مرحلة وإجابة الطالب
 والإجابة النموذجية.
 
+## 4.1 الإرسال إلى Google Sheets (العقد المعتمد)
+
+بعد التسليم يُرسَل نتيجة الطالب إلى تطبيق ويب Google Apps Script يكتب في Google Sheets
+بالعقد نفسه المستخدم في بقية اختبارات المنصة:
+
+* **الحمولة:** `token, attemptId, examId, examTitle, studentName, startAt, submitAt,
+  elapsedSec, summary, lessons, details, reportText` — والأرقام كلها من دوالّ التصحيح
+  والتقرير نفسها، و`reportText` هو نص التقرير TXT نفسه حرفياً.
+* `summary` بالحقول الإحدى عشرة المعتمدة (`total, max, percentage, gradeLabel,
+  fullQuestions, partialQuestions, wrongQuestions, correctSubparts, partialSubparts,
+  wrongSubparts, unansweredSubparts`) و`lessons` بتوزيع الدروس الثلاثة و`details`
+  بتفصيل الفروع الـ45 (الدرجة/العلامة/الحالة/إجابة الطالب/الإجابة النموذجية).
+* **الإرسال:** `POST` إلى عنوان Apps Script نفسه، بترويسة `Content-Type:
+  text/plain;charset=utf-8` (لتجنّب preflight لا يجيب عنه Apps Script)، `redirect: follow`،
+  مهلة 30 ثانية للمحاولة، و**3 محاولات** بفاصل 2 ثم 5 ثوانٍ بالحمولة والمعرّف نفسيهما.
+  النجاح فقط إذا قرأنا من الخادم `ok:true` أو `duplicate:true`.
+* **الفشل:** تُحفظ الحمولة محلياً بالمفتاح `pending:<EXAM_ID>:<attemptId>` وتُعاد تلقائياً
+  عند فتح الاختبار، ويظهر زر «إعادة إرسال النتيجة» بالمعرّف نفسه، ودون أي تكرار في الجدول.
+* **الواجهة:** حالة الإرسال تظهر أسفل صفحة النتيجة (جارٍ الإرسال / تم بنجاح / تعذّر مع زر إعادة).
+* `EXAM_ID = 7th-physics-model-b-fri2512` و`EXAM_TITLE = Grade 7 Physics-Model-B-FRI2512`.
+* مفاتيح التخزين المحلية أُبقيت كما هي (`physics7-work` وغيرها) حفاظاً على تقدّم الطلاب المحفوظ.
+
 ## 5. الملفات
 
 ```
 index.html                  صفحة Vite (العنوان + وسم exam-added-at)
+src/config.ts               EXAM_ID/EXAM_TITLE/عنوان Apps Script والرمز ومفاتيح التخزين
 src/exam.ts                 بنك الأسئلة (15 × 3) + مراجع الصفحات + تصنيف الدروس
 src/math.tsx                KaTeX + محرّك التصحيح والأوزان والقوانين المكافئة
+src/lib/report.ts           التصحيح والملخص وتوزيع الدروس ونص التقرير (مشترك مع Sheets)
+src/lib/submit.ts           عقد الإرسال إلى Google Sheets (محاولات، مهلة، معلّق)
 src/Workspace.tsx           شاشة الاختبار + لوحة الحل + 10 رسوم SVG
 src/App.tsx                 البداية والصوت ومنطقة المعلم والحفظ المحلي
 src/Report.tsx              صفحة النتيجة ودليل التصحيح والتقرير النصي
 src/index.css               التصميم (منقول من الثامن)
 src/atom.jpg                صورة الغلاف (تُضمَّن في الملف الواحد)
 scripts/verify.ts           فحص آلي لبنك الأسئلة ومحرّك التصحيح
+scripts/verify-submit.ts    فحص آلي لعقد الإرسال إلى Google Sheets (Mock Fetch)
 ```
 
 ## 6. نتائج الفحص
