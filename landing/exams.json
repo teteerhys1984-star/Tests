@@ -712,6 +712,13 @@
       "subject": "math",
       "title": "Grade 5 Math-Model-B-FRI2512",
       "addedAt": "21-12-2026"
+    },
+    "7th-Physics-Model-B-FRI-2512": {
+      "grade": 7,
+      "semester": 1,
+      "subject": "physics",
+      "title": "Grade 7 Physics-Model-B-FRI-2512",
+      "addedAt": "24-12-2026"
     }
   }
 }
