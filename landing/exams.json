@@ -733,6 +733,13 @@
       "subject": "math",
       "title": "Grade 5 MathSa-Model-A-FRI2512",
       "addedAt": "24-12-2026"
+    },
+    "grade-8-math-mixkh-model-b-fri2512": {
+      "grade": 8,
+      "semester": 1,
+      "subject": "math",
+      "title": "Grade 8 Math-Mixkh-Model-B-FRI2512",
+      "addedAt": "24-12-2026"
     }
   }
 }
