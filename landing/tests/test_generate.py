@@ -2099,6 +2099,46 @@ class Grade8EnglishModelBFri1812Index(Landing):
         self.assertNotIn(self.SOURCE, page)
 
 
+class Grade5MathSaModelAFri2512Index(Landing):
+    """Grade 5 MathSa Model A — الصف الخامس ← الفصل الأول ← الرياضيات."""
+
+    FOLDER = "grade-5-mathsa-model-a-fri2512"
+    SOURCE = "5th-MathSa-Model-A-FRI2512"
+    TITLE = "Grade 5 MathSa-Model-A-FRI2512"
+    ADDED_AT = "24-12-2026"
+
+    def test_grade_semester_subject_title_and_fixed_date(self):
+        page = self.build([(self.FOLDER, self.TITLE)])
+        self.assertEqual(self.exam_cards(page, 5, "s1", "math"), [self.FOLDER])
+        self.assertNotIn(self.FOLDER, self.exam_cards(page, 5, "s2", "math"))
+        for grade in range(1, 10):
+            if grade != 5:
+                self.assertNotIn(self.FOLDER, self.exam_cards(page, grade, "s1", "math"))
+        self.assertIn(self.TITLE, page)
+        self.assertIn(f'data-added-at="{self.ADDED_AT}"', page)
+        self.assertIn(f'class="exam-card__date" dir="ltr">{self.ADDED_AT}<', page)
+
+    def test_registry_and_build_exclude_source_directory(self):
+        with open(os.path.join(ROOT, "landing", "exams.json"), "r", encoding="utf-8") as fh:
+            overrides = json.load(fh)["overrides"]
+        self.assertEqual(overrides[self.FOLDER], {
+            "grade": 5,
+            "semester": 1,
+            "subject": "math",
+            "title": self.TITLE,
+            "addedAt": self.ADDED_AT,
+        })
+        self.assertNotIn(self.SOURCE, overrides)
+        with open(os.path.join(ROOT, "landing", "scripts", "build-exams.sh"), "r", encoding="utf-8") as fh:
+            build_script = fh.read()
+        self.assertIn(f'"{self.SOURCE}"', build_script)
+        with open(os.path.join(ROOT, ".github", "workflows", "deploy.yml"), "r", encoding="utf-8") as fh:
+            deploy_workflow = fh.read()
+        self.assertIn(f'"{self.SOURCE}"', deploy_workflow)
+        page = self.build([(self.FOLDER, self.TITLE)])
+        self.assertNotIn(self.SOURCE, page)
+
+
 class ProZone(Landing):
     """منطقة Pro Zone: شرح إضافي داخل كل مادة، يُنشر ملفه كما رُفع."""
 

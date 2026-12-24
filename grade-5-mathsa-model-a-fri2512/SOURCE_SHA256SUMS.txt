@@ -1,0 +1,20 @@
+# بصمات SHA-256 لملفات المصدر — Grade 5 MathSa-Model-A-FRI2512
+# المصدر: 5th-MathSa-Model-A-FRI2512 (المجلد الأصلي على GitHub)
+# جميع الملفات خُطبت بالبايت نفسه: ../../5th-MathSa-Model-A-FRI2512/<path>
+#-match مطابقة بايت-ببايت مع مجلد المصدر على GitHub (git blob SHA) لكل ملف.
+#
+b2f3bf24137d77ac7d5530a41a694673849f5c0884b336ef46fc88ef740367eb  index.html
+ea6defbee9157796f901cd44be4d92a02051a0b50ca9786cfc77a00fe909b141  package-lock.json
+b0e70f4e92c195e4172b92c901bbc23ccd42098374a3d76feb194d039e6a816a  package.json
+18ccc98de78fd65fdb76cb28703049e0ef8653d41f77606b46decc00101726ad  public/welcome.png
+f23567229d450893d5369ea3f199b8e9f996e53ff910c12a41bbdfefd9a9e66b  qa/func.cjs
+761986e1e052a2963e27bd2820eb80c542cb080f487f1731b770ab10258cdc92  qa/shots.cjs
+1774b0ecc7ec81d56c2b10ce78cf282abdb0bcea39070a0121120daa4dafbdb6  qa/verify.mjs
+cd064b73fc595aa41a563b3a3120983ac8f92b69310ffb57c66dca7387865993  src/App.tsx
+b01ecdcd59c7ffe2b17bd058ba433f62579d55f47c85f1754d9842fdfab202fc  src/Tools.tsx
+28b23020869d896e6079df336e6805e62ebc56195e412a3ca71f77f633ad76f7  src/exam.ts
+061068286296668005783155abab0f5402fb682a2e7c9f095140e139c0107a7f  src/index.css
+3d31aed4164d4d47b45b8b7c824ab154420846b146875de51577e8b8d8e4a181  src/main.tsx
+d1f1e0d62cb8d8d1e04c26e14de842d8a151f75812d81b046c65b5d1fe8e4b27  src/utils/cn.ts
+2a760f56fa49b96935783a2c3b4ce63d67e4547fdace88c4f4361a0c4fc10848  tsconfig.json
+18dd184b9091357fe23797ee047138e6af7663b59697ac45d6c3c219522db9fa  vite.config.ts
