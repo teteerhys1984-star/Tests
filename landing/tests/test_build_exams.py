@@ -273,6 +273,9 @@ EXCLUDED_SOURCE_DIRS = (
     # Source upload of the Grade 7 Chemistry Model A exam; published as
     # grade-7-chemistry-model-a-fri2512 instead (never built on its own).
     "7th-Chemistry-Model-A-FRI2512",
+    # Source upload of the Grade 7 Physics Model A exam; published as
+    # grade-7-physics-model-a-fri2512 instead (never built on its own).
+    "7th-Physics-Model-A-FRI-2512",
 )
 
 
