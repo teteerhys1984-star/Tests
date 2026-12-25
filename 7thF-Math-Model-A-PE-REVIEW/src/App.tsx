@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Calculator,
   Volume2,
@@ -21,10 +21,20 @@ import { heads, titles, items, total, groups, stages, units } from "./exam";
 import { answered, blank, mark, rule, type Attempt } from "./grade";
 import { Text, Written, Diagram, Editor } from "./Tools";
 import "@fontsource-variable/cairo";
+import { EXAM_ID } from "./config";
+import {
+  buildPayload,
+  newAttemptId,
+  retryPending,
+  sendWithRetry,
+  type SendStatus,
+  type SubmissionPayload,
+} from "./submit";
+const NS = EXAM_ID + ":";
 const load = (key: string, fallback: any) =>
-  JSON.parse(localStorage.getItem(key) || "null") ?? fallback;
+  JSON.parse(localStorage.getItem(NS + key) || "null") ?? fallback;
 const save = (key: string, value: unknown) =>
-  localStorage.setItem(key, JSON.stringify(value));
+  localStorage.setItem(NS + key, JSON.stringify(value));
 const title = (q: number) => "السؤال " + titles[q];
 function sound(end: boolean) {
   try {
@@ -69,10 +79,16 @@ function Result({
   a,
   update,
   paper = false,
+  showSend = false,
+  sendStatus = "idle",
+  onResend,
 }: {
   a?: Attempt;
   update?: (v: Attempt) => void;
   paper?: boolean;
+  showSend?: boolean;
+  sendStatus?: SendStatus;
+  onResend?: () => void;
 }) {
   const marks = items.map((_, i) => mark(a || blank(), i)),
     score = marks.reduce((s, t) => s + t.score, 0),
@@ -160,6 +176,25 @@ function Result({
             <Printer />
             طباعة
           </button>
+          {showSend && a && (
+            <>
+              <button
+                className="primary"
+                onClick={onResend}
+                disabled={sendStatus === "sending"}
+              >
+                <CloudCheck />
+                إعادة إرسال النتيجة
+              </button>
+              <small>
+                {sendStatus === "sending" && "جارٍ الإرسال إلى المعلم…"}
+                {sendStatus === "success" && "تم إرسال النتيجة ✓"}
+                {sendStatus === "failed" &&
+                  "تعذّر الإرسال — سيُعاد تلقائياً لاحقاً"}
+                {sendStatus === "idle" && "لم يُرسَل بعد"}
+              </small>
+            </>
+          )}
         </div>
       </section>
       {groups.map((g, q) => (
@@ -274,6 +309,7 @@ export default function App() {
     [mute, toggle] = useState<boolean>(() => load("mute", false)),
     [err, error] = useState(false),
     [view, show] = useState(-1);
+  const [send, setSend] = useState<SendStatus>("idle");
   const b = items[i],
     w = a.work[i],
     teacher = page === "teacher",
@@ -281,6 +317,10 @@ export default function App() {
     exam = page === "exam",
     home = page === "home",
     count = items.filter((_, j) => answered(a, j)).length;
+  // إعادة إرسال الحمولات المعلّقة لهذا الاختبار (بمفاتيحه المعزولة) عند التحميل.
+  useEffect(() => {
+    void retryPending();
+  }, []);
   function go(p: string) {
     open(p);
     error(false);
@@ -299,12 +339,47 @@ export default function App() {
     store({ ...a, work: a.work.map((t, k) => (i === k ? work : t)) });
   }
   function submit() {
+    const attemptId = newAttemptId();
     const next = [a, ...list];
     save("attempts", next);
     setList(next);
-    localStorage.removeItem("draft");
+    localStorage.removeItem(NS + "draft");
+    const startAt =
+      (load("startAt", new Date().toISOString()) as string) ||
+      new Date().toISOString();
+    const submitAt = new Date().toISOString();
+    const elapsedSec = Math.max(
+      0,
+      Math.floor((Date.parse(submitAt) - Date.parse(startAt)) / 1000),
+    );
+    const payload: SubmissionPayload = buildPayload({
+      attempt: a,
+      attemptId,
+      startAt,
+      submitAt,
+      elapsedSec,
+    });
+    try {
+      save("lastPayload", payload);
+    } catch {
+      /* التخزين غير متاح */
+    }
+    setSend("sending");
+    void sendWithRetry(payload).then((ok) => setSend(ok ? "success" : "failed"));
     if (!mute) sound(true);
     go("result");
+  }
+  function resend() {
+    const raw = localStorage.getItem(NS + "lastPayload");
+    if (!raw) return;
+    let payload: SubmissionPayload;
+    try {
+      payload = JSON.parse(raw);
+    } catch {
+      return;
+    }
+    setSend("sending");
+    void sendWithRetry(payload).then((ok) => setSend(ok ? "success" : "failed"));
   }
   return (
     <>
@@ -359,6 +434,7 @@ export default function App() {
                   go("teacher");
                 } else {
                   store({ ...blank(), name: v });
+                  save("startAt", new Date().toISOString());
                   move(0);
                   if (!mute) sound(false);
                   go("exam");
@@ -582,7 +658,12 @@ export default function App() {
             </>
           ) : (
             <>
-              <Result a={a} />
+              <Result
+                a={a}
+                showSend={!teacher && page === "result"}
+                sendStatus={send}
+                onResend={resend}
+              />
               <button onClick={() => go("home")}>العودة إلى البداية</button>
             </>
           )}
