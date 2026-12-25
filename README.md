@@ -48,6 +48,16 @@ HTML، ويمكن تجاوزها تقنيًا. أما صفحات الاختبا�
 [`VERIFICATION.md`](grade-7-math-u1-u2-u3/VERIFICATION.md). لم يُتحقق من إرسال حقيقي إلى Google Sheets،
 وتعذّر الفحص البصري الآلي لعدم توفر متصفح Chromium في البيئة.
 
+## اختبار رياضيات الصف السابع (Grade 7F Math-Model-A-PE-REVIEW)
+
+[**Grade 7F Math-Model-A-PE-REVIEW**](7thF-Math-Model-A-PE-REVIEW/README.md) متاح تحت:
+الصف السابع ← الفصل الأول ← الرياضيات، بتاريخ إضافة ثابت `25-12-2026`.
+
+يحتوي على 10 أسئلة و32 فرعاً و100 علامة، بتصميم المصدر الأصلي دون تغيير، مع مراجعة قبل التسليم وحفظ معزول للتقدم
+وتقارير TXT وبوابة معلم وإرسال Google Sheets (Mock فقط حتى الآن). نتائج الفحص الفعلية في
+[`VERIFICATION.md`](7thF-Math-Model-A-PE-REVIEW/VERIFICATION.md). لم يُتحقق من إرسال حقيقي إلى Google Sheets،
+ولم يُنفَّذ فحص بصري على متصفح لعدم توفره في البيئة.
+
 ## اختبار اللغة الإنجليزية للصف الخامس المضاف
 
 [**Grade 5 English L1-4**](grade-5-english-curriculum-l1-4/README.md) متاح تحت:

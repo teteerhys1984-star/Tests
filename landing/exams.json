@@ -747,6 +747,13 @@
       "subject": "math",
       "title": "Grade 8 Math-Mixkh-Model-B-FRI2512",
       "addedAt": "24-12-2026"
+    },
+    "7thF-Math-Model-A-PE-REVIEW": {
+      "grade": 7,
+      "semester": 1,
+      "subject": "math",
+      "title": "Grade 7F Math-Model-A-PE-REVIEW",
+      "addedAt": "25-12-2026"
     }
   }
 }
