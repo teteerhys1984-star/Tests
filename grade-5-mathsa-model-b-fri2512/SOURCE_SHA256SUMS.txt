@@ -1,0 +1,14 @@
+# SHA-256 for all 12 original source files (unchanged).
+# Source: 5th-MathSa-Model-B-FRI2512; GitHub blob comparison: 12/12 matched.
+b2f3bf24137d77ac7d5530a41a694673849f5c0884b336ef46fc88ef740367eb  index.html
+e648b8fb50db572f557aae0d994e9f5ff0a6f098f92bac7721f8fea21400322e  package-lock.json
+a12f93c3720bd6745c07756fee09041ae97c0779f77d3e00b4b47a7459e0ff06  package.json
+ac356be343488c4c8047775d62af2e44ba33a66b5537d80248311f5b7e0d5eca  src/App.tsx
+2d6c0fc7845d879cc0b86cec6aef22d5604f10f828baf57d7d922f7f9ad342ab  src/Tools.tsx
+18ccc98de78fd65fdb76cb28703049e0ef8653d41f77606b46decc00101726ad  src/assets/welcome.png
+86d8de879876f46e598a16992abc527b8c4c6456a2829e5af98a7c3baa753de2  src/exam.ts
+b046d67eb5857ab257e65ec4268b2b4563586a01889ca4ed0d72e0c296ecdd96  src/index.css
+f268dc44f71240012de0cfb1569d8ac906265cccd45eb3a99059c1a663d2f830  src/main.tsx
+d1f1e0d62cb8d8d1e04c26e14de842d8a151f75812d81b046c65b5d1fe8e4b27  src/utils/cn.ts
+2a760f56fa49b96935783a2c3b4ce63d67e4547fdace88c4f4361a0c4fc10848  tsconfig.json
+18dd184b9091357fe23797ee047138e6af7663b59697ac45d6c3c219522db9fa  vite.config.ts

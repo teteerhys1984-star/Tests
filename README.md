@@ -714,6 +714,29 @@ submitAt, elapsedSec, summary, lessons, details, reportText`) مع `summary` ب�
 النتائج الفعلية للفحوصات وبصمات المصدر في
 [`VERIFICATION.md`](grade-5-mathsa-model-a-fri2512/VERIFICATION.md).
 
+## اختبار الرياضيات للصف الخامس — MathSa Model B (FRI2512)
+
+[**Grade 5 MathSa-Model-B-FRI2512**](grade-5-mathsa-model-b-fri2512/README.md) مضاف تحت:
+الصف الخامس ← الفصل الأول ← الرياضيات، بتاريخ إضافة ثابت `25-12-2026` ومعرّف
+`grade-5-mathsa-model-b-fri2512`.
+
+بُني التطبيق المستقل من المصدر `5th-MathSa-Model-B-FRI2512` (**12 ملفاً، مطابقة
+12/12 مع GitHub**) مع الحفاظ على تصميمه ومحتواه الأصليين. يحتوي على **29 سؤالاً في
+9 مجموعات و57 حقلاً مقوّماً و100 علامة**؛ توزيع المجموعات:
+12 + 10 + 10 + 10 + 10 + 12 + 10 + 14 + 12، وتوزيع الدروس العشرة:
+9 + 13 + 14 + 12 + 10 + 9 + 10 + 7 + 8 + 8 = 100 بلا تداخل.
+
+رُوجعت الأسئلة والإجابات والحلول والرسوم؛ صُحّح خللان مؤكدان فقط: تصنيف
+`11/5` و`15/4` إلى «كسر غير عادي»، وتصحيح قبول قوائم LCM الناقصة أو التي لا
+تنتهي بقيمة LCM. **أُزيل تلميح واحد قبل الإجابة** فقط، وبقيت الشروحات بعد
+الإجابة مع تصحيح جملة التصنيف الموثقة أعلاه. أُضيفت مراجعة قبل التسليم، وحفظ معزول بـ `EXAM_ID`، وبوابة
+معلم، ونتائج مفصلة وتقرير TXT، وإرسال Google Sheets بعقد `grade5-math-unit1`
+(**Mock Fetch فقط**، دون ادعاء وصول حقيقي).
+
+النتائج والبصمات والقيود الفعلية في
+[`VERIFICATION.md`](grade-5-mathsa-model-b-fri2512/VERIFICATION.md) و
+[`SOURCE_SHA256SUMS.txt`](grade-5-mathsa-model-b-fri2512/SOURCE_SHA256SUMS.txt).
+
 ## Grade 8 Math-Mixkh-Model-B-FRI2512
 
 [**Grade 8 Math-Mixkh-Model-B-FRI2512**](grade-8-math-mixkh-model-b-fri2512/README.md) متاح تحت:
