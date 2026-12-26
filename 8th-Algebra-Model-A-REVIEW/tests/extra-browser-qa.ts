@@ -16,7 +16,7 @@ async function fixture(attempt: Attempt | null, width = 1440, height = 1000, tou
   const page = await context.newPage();
   page.on('pageerror', e => errors.push(e.message));
   page.on('request', request => { if (/^https?:/.test(request.url()) && new URL(request.url()).origin !== new URL(base).origin) external.push(request.url()); });
-  if (attempt) await page.addInitScript(a => { localStorage.setItem('grade8-algebra-v1:draft', JSON.stringify(a)); if (a.submitted) localStorage.setItem('grade8-algebra-v1:attempts', JSON.stringify([a])); }, attempt);
+  if (attempt) await page.addInitScript(a => { localStorage.setItem('grade-8-algebra-model-a-review:draft', JSON.stringify(a)); if (a.submitted) localStorage.setItem('grade-8-algebra-model-a-review:attempts', JSON.stringify([a])); }, attempt);
   await page.goto(base);
   await page.evaluate(() => document.fonts.ready);
   return { page, context };

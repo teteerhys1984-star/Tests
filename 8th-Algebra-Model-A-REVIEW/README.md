@@ -1,6 +1,8 @@
-# Grade 8 Algebra Examination
+# Grade 8 Algebra Examination — `Grade 7 Algebra-Model-A-REVIEW`
 
 A complete Arabic RTL React, Vite and TypeScript examination. The primary reference's Cairo typography, split welcome composition, header, question navigation, three-part workspace, scientific panel and contact footer are adapted to the requested orange/yellow palette and a new locally stored creative cover.
+
+**Exam identity.** `EXAM_ID = grade-8-algebra-model-a-review`. Registered title (exactly as supplied): `Grade 7 Algebra-Model-A-REVIEW`. Naming discrepancy, kept on record: the supplied title says “Grade 7”, while the source folder (`8th-Algebra-Model-A-REVIEW`), the exam content (الصف الثامن) and the platform placement (Grade 8 → Semester 1 → Math) are Grade 8. The exact supplied title is preserved; Grade 8 is used for all curriculum placement and metadata. See `VERIFICATION.md`.
 
 ## Run
 
@@ -16,7 +18,7 @@ npm run build
 npm run preview
 ```
 
-Deploy the entire `dist/` directory, including its local images, fonts and sound files. The generated index should be served by a web server, not opened directly as a file.
+The production build is a single self-contained `dist/index.html` (vite-plugin-singlefile inlines the cover image, the WAV sounds and all fonts), which is what the platform deploy workflow publishes. The generated index should be served by a web server, not opened directly as a file.
 
 ## Examination
 
@@ -27,9 +29,10 @@ Deploy the entire `dist/` directory, including its local images, fonts and sound
 - KaTeX display, isolated LTR mathematics, English numerals and a local-font MathLive editor.
 - Local scientific keys are attached only to branches needing mathematical writing. Numeric fields include a sign toggle for phone keyboards without a minus key.
 - Exact mathematical comparison, equivalent fractions and expressions, explicit field rubrics and partial-credit rules. Construction accepts different valid answers.
-- Student name is the only requested student information. No examination timing is collected or stored.
+- Student name is the only requested student information. No timing is displayed or graded; only the attempt's start instant (a separate `startedAt` storage key) is kept to compute the elapsed seconds reported at submission.
 - Answers and position persist in localStorage. Submission opens real results immediately, without a confirmation dialog.
 - Detailed results, UTF-8 TXT download with bidirectional math isolation, complete printing and locally generated WAV sounds.
+- Every storage key is isolated behind this exam's ID (`grade-8-algebra-model-a-review:`), so parallel exams on the same site never collide.
 
 ## Teacher Entry
 
@@ -37,7 +40,18 @@ Use the separate teacher entry in the header. The requested default password is 
 
 The teacher area contains all questions, solutions, criteria, partial-credit rules, exact pinned curriculum references, the coverage blueprint, local attempts, report/print access, grade overrides and review comments.
 
-Attempts are stored only in the browser that took the examination. There is no database, remote grading service, analytics or Google Sheets integration. The password is a client-side interface gate, not server-side authentication; this application is not a secure proctoring system. Keys are never rendered in the student workspace before submission.
+Attempts are stored only in the browser that took the examination. There is no database, remote grading service or analytics. The password is a client-side interface gate, not server-side authentication; this application is not a secure proctoring system. Keys are never rendered in the student workspace before submission.
+
+## Google Sheets submission
+
+At submission the result is sent in the background to the teacher's Google Apps Script endpoint (the same contract as `grade5-math-unit1`; see `src/config.ts` and `src/submit.ts`):
+
+- Payload: `token, attemptId, examId, examTitle, studentName, startAt, submitAt, elapsedSec, summary, lessons, details, reportText` — `summary`/`lessons`/`details` keep the platform's required structures; `lessons` attributes each branch to its primary lesson (no double counting), and `reportText` is the exact TXT report.
+- Transport: `POST` with `Content-Type: text/plain;charset=utf-8` (avoids a CORS preflight that Apps Script would not answer); success only on `ok:true` or `duplicate:true`.
+- Up to 3 attempts with 2 s and 5 s delays; each attempt has a 30 s timeout; the page-exit hook saves the payload if the page closes mid-send.
+- Failed submissions are stored under `pending:grade-8-algebra-model-a-review:<attemptId>` and silently retried on the next load; the results page offers a manual resend that re-uses the same `attemptId` (duplicate-safe).
+
+Automated tests use Mock Fetch only; no real student data is sent and no delivery is claimed without a confirmed deployed receipt.
 
 ## Curriculum
 

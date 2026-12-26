@@ -70,7 +70,7 @@ async function fillAll(p: Page, label: string) {
       else if (field.kind === 'select') await p.getByRole('combobox', { name: `مطابقة ${field.label.replace(/\|/g, '')}`, exact: true }).selectOption(String(expected));
       else if (field.kind === 'order') for (const key of expected as string[]) await p.locator('.order-options button').filter({ hasText: field.options![Number(key)] }).click();
     }
-    const saved = await p.evaluate(id => JSON.parse(localStorage.getItem('grade8-algebra-v1:draft')!).answers[id], branch.id);
+    const saved = await p.evaluate(id => JSON.parse(localStorage.getItem('grade-8-algebra-model-a-review:draft')!).answers[id], branch.id);
     assert.ok(branch.fields.every(field => saved[field.id] !== undefined && saved[field.id] !== ''), `${label} ${branch.id}: every response saved`);
     await noOverflow(p, `${label} ${branch.id}`);
   }
@@ -136,7 +136,7 @@ try {
   assert.equal(await page.getByText('الإجابة الصحيحة', { exact: true }).count(), 0);
   assert.equal(await page.locator('.source-references').count(), 0);
   assert.equal(await page.locator('input[type="password"]').count(), 0);
-  const state = await page.evaluate(() => Object.fromEntries(Object.entries(localStorage).filter(([key]) => key.startsWith('grade8-algebra-v1:'))));
+  const state = await page.evaluate(() => Object.fromEntries(Object.entries(localStorage).filter(([key]) => key.startsWith('grade-8-algebra-model-a-review:'))));
   assert.ok(!/"(?:class|section|studentId|timestamp|startedAt|endedAt|elapsed|duration|time)"/i.test(JSON.stringify(state)));
   record('refresh restores all 60 answers and exact position; no timing or extra personal data; no visible answer keys before submission');
 
