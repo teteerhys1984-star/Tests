@@ -19,24 +19,15 @@ import {
 import "@fontsource-variable/cairo";
 import { branches, LABELS, questions, qTitle, qTotal } from "./exam";
 import { isAnswered, isComplete, num } from "./exam/grade";
-import type { Answers } from "./exam/types";
 import { AnswerArea, Lines, Text } from "./Tools";
-import { Result, type Attempt } from "./Results";
+import { Result, type Attempt, type Submission } from "./Results";
 import { TeacherArea } from "./Teacher";
+import { KEYS, loadAttempts, loadDraft, loadResult, storage } from "./storage";
+import { buildPayload, newAttemptId, retryPending, sendWithRetry, type SendStatus } from "./submit";
 import art1 from "./assets/art1.jpg";
 import art2 from "./assets/art2.jpg";
 import art3 from "./assets/art3.jpg";
 import art4 from "./assets/art4.jpg";
-
-const load = <T,>(key: string, fallback: T): T => {
-  try {
-    const v = localStorage.getItem(key);
-    return v ? (JSON.parse(v) as T) : fallback;
-  } catch {
-    return fallback;
-  }
-};
-const save = (key: string, value: unknown) => localStorage.setItem(key, JSON.stringify(value));
 
 function sound(end: boolean) {
   try {
@@ -120,21 +111,27 @@ function Art() {
   );
 }
 
-interface Draft {
-  name: string;
-  answers: Answers;
-}
-
 export default function App() {
-  const [draft, setDraft] = useState<Draft | null>(() => load<Draft | null>("draft", null));
-  const [list, setList] = useState<Attempt[]>(() => load<Attempt[]>("attempts", []));
-  const [result, setResult] = useState<Attempt | null>(() => load<Attempt | null>("result", null));
-  const [page, setPage] = useState<string>(() =>
-    load("draft", null) ? "exam" : load("result", null) ? "result" : "home",
+  const [draft, setDraft] = useState<Attempt | null>(() => loadDraft());
+  const [list, setList] = useState<Attempt[]>(() => loadAttempts());
+  const [result, setResult] = useState<Attempt | null>(() => loadResult());
+  const [submission, setSubmission] = useState<Submission | null>(() =>
+    storage.read<Submission | null>(KEYS.submission, null),
   );
-  const [qi, setQi] = useState<number>(() => Math.min(19, Math.max(0, load<number>("index", 0))));
-  const [mute, setMute] = useState<boolean>(() => load("mute", false));
+  const [sendStatus, setSendStatus] = useState<SendStatus>("idle");
+  const [page, setPage] = useState<string>(() =>
+    loadDraft() ? "exam" : loadResult() ? "result" : "home",
+  );
+  const [qi, setQi] = useState<number>(() =>
+    Math.min(19, Math.max(0, storage.read<number>(KEYS.index, 0))),
+  );
+  const [mute, setMute] = useState<boolean>(() => storage.read<boolean>(KEYS.mute, false));
   const [err, setErr] = useState(false);
+
+  // عند تحميل التطبيق: يعيد بصمت إرسال ما بقي معلّقاً لهذا الاختبار (عقد Google Sheets).
+  useEffect(() => {
+    retryPending();
+  }, []);
 
   const exam = page === "exam" && !!draft;
   const home = page === "home";
@@ -148,37 +145,84 @@ export default function App() {
   }
   function move(i: number) {
     setQi(i);
-    save("index", i);
+    storage.write(KEYS.index, i);
     window.scrollTo(0, 0);
   }
-  function store(d: Draft) {
+  function store(d: Attempt) {
     setDraft(d);
-    save("draft", d);
+    storage.write(KEYS.draft, d);
   }
   function setAns(id: string, v: string[]) {
     if (!draft) return;
     store({ ...draft, answers: { ...draft.answers, [id]: v } });
   }
+  function startExam(name: string) {
+    // زمن البداية يُحفظ في مفتاح مستقل ليحسب الإرسال مدة المحاولة حتى بعد إعادة تحميل الصفحة.
+    storage.write(KEYS.startedAt, new Date().toISOString());
+    store({ name: name.trim(), answers: {} });
+  }
   function submit() {
     if (!draft) return;
-    const att: Attempt = { name: draft.name, answers: draft.answers };
-    const next = [att, ...list];
-    save("attempts", next);
+    const attempt: Attempt = { name: draft.name, answers: draft.answers };
+    const attemptId = newAttemptId();
+    const startAt = new Date(storage.read<string>(KEYS.startedAt, new Date().toISOString()));
+    const submitAt = new Date();
+    const nextSubmission: Submission = {
+      attemptId,
+      startedAt: startAt.toISOString(),
+      submittedAt: submitAt.toISOString(),
+    };
+    const next = [attempt, ...list];
+    storage.write(KEYS.attempts, next);
     setList(next);
-    save("result", att);
-    setResult(att);
-    localStorage.removeItem("draft");
-    localStorage.removeItem("index");
+    storage.write(KEYS.result, attempt);
+    setResult(attempt);
+    storage.write(KEYS.submission, nextSubmission);
+    setSubmission(nextSubmission);
+    storage.remove(KEYS.draft);
+    storage.remove(KEYS.index);
     setDraft(null);
+    setSendStatus("sending");
+    const payload = buildPayload({
+      attemptId,
+      attempt,
+      meta: {
+        studentName: attempt.name,
+        startAt,
+        submitAt,
+        elapsedMs: submitAt.getTime() - startAt.getTime(),
+      },
+    });
+    sendWithRetry(payload).then((ok) => setSendStatus(ok ? "success" : "failed"));
     if (!mute) sound(true);
     go("result");
+  }
+  function resend() {
+    if (!result || !submission) return;
+    setSendStatus("sending");
+    const startAt = new Date(submission.startedAt);
+    const submitAt = new Date(submission.submittedAt);
+    const payload = buildPayload({
+      attemptId: submission.attemptId,
+      attempt: result,
+      meta: {
+        studentName: result.name,
+        startAt,
+        submitAt,
+        elapsedMs: submitAt.getTime() - startAt.getTime(),
+      },
+    });
+    sendWithRetry(payload).then((ok) => setSendStatus(ok ? "success" : "failed"));
   }
   function backFromAdmin() {
     go(draft ? "exam" : result ? "result" : "home");
   }
   function newExam() {
-    localStorage.removeItem("result");
+    storage.remove(KEYS.result);
+    storage.remove(KEYS.submission);
     setResult(null);
+    setSubmission(null);
+    setSendStatus("idle");
     go("home");
   }
 
@@ -203,7 +247,7 @@ export default function App() {
               title={mute ? "تشغيل الصوت" : "كتم الصوت"}
               aria-label={mute ? "تشغيل الصوت" : "كتم الصوت"}
               onClick={() => {
-                save("mute", !mute);
+                storage.write(KEYS.mute, !mute);
                 setMute(!mute);
               }}
             >
@@ -237,7 +281,7 @@ export default function App() {
                   if (v !== "somer173") return setErr(true);
                   go("teacher");
                 } else {
-                  store({ name: v, answers: {} });
+                  startExam(v);
                   move(0);
                   if (!mute) sound(false);
                   go("exam");
@@ -388,12 +432,17 @@ export default function App() {
               list={list}
               setList={(l) => {
                 setList(l);
-                save("attempts", l);
+                storage.write(KEYS.attempts, l);
               }}
             />
           ) : page === "result" && result ? (
             <>
-              <Result a={result} />
+              <Result
+                a={result}
+                submission={submission}
+                sendStatus={sendStatus}
+                onResend={resend}
+              />
               <div className="row center noprint" style={{ marginBottom: 20 }}>
                 <button onClick={newExam}>
                   <RotateCcw />

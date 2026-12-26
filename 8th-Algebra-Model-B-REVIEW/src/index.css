@@ -732,6 +732,37 @@ h3.stem {
 .stat.no b {
   color: var(--bad);
 }
+/* submission status banner (Google Sheets) */
+.send {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+  text-align: center;
+  margin-bottom: 20px;
+  padding: 16px 22px;
+  border-radius: 16px;
+  border: 1px solid var(--line2);
+  background: var(--panel2);
+  font-size: 15px;
+  font-weight: 700;
+}
+.send.sending {
+  border-color: var(--blue);
+  color: var(--head);
+}
+.send.ok {
+  border-color: var(--good);
+  background: var(--good-bg);
+  color: var(--good);
+}
+.send.fail {
+  border-color: var(--bad);
+  color: var(--bad);
+}
+.send.fail .primary {
+  margin-left: 8px;
+}
 .summary .row,
 .tools .row {
   margin: 18px 0 4px;

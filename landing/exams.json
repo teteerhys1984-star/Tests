@@ -775,6 +775,13 @@
       "subject": "math",
       "title": "Grade 7 Algebra-Model-A-REVIEW",
       "addedAt": "26-12-2026"
+    },
+    "8th-Algebra-Model-B-REVIEW": {
+      "grade": 8,
+      "semester": 1,
+      "subject": "math",
+      "title": "Grade 8 Algebra-Model-B-REVIEW",
+      "addedAt": "26-12-2026"
     }
   }
 }

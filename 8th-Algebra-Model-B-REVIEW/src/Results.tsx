@@ -1,7 +1,6 @@
-import { Download, Printer, CheckCircle2, XCircle, MinusCircle, CircleDot } from "lucide-react";
-import { branches, LABELS, questions, qTitle, qTotal, TOTAL } from "./exam";
+import { Download, Printer, CheckCircle2, XCircle, MinusCircle, CircleDot, CloudCheck, WifiOff } from "lucide-react";
+import { LABELS, questions, qTitle, qTotal, TOTAL } from "./exam";
 import {
-  gradeAll,
   keyLines,
   LET,
   num,
@@ -9,8 +8,9 @@ import {
   studentLines,
   type BranchResult,
 } from "./exam/grade";
-import { lessonOf } from "./exam/lessons";
-import type { Answers, Branch, Question } from "./exam/types";
+import type { Answers, Branch } from "./exam/types";
+import { downloadReport, plainText, srcText, summarize } from "./report";
+import type { SendStatus } from "./submit";
 import { Lines, Text } from "./Tools";
 
 export interface Attempt {
@@ -18,71 +18,14 @@ export interface Attempt {
   answers: Answers;
 }
 
-export function summarize(a: Attempt) {
-  const results = gradeAll(branches, a.answers);
-  const byId: Record<string, BranchResult> = {};
-  results.forEach((r) => (byId[r.id] = r));
-  const score = results.reduce((t, r) => t + r.score, 0);
-  const right = results.filter((r) => r.status === "full").length;
-  const none = results.filter((r) => r.status === "none").length;
-  const qScore = (q: Question) => q.branches.reduce((t, b) => t + byId[b.id].score, 0);
-  const qFull = questions.filter((q) => qScore(q) >= qTotal(q) - 1e-9).length;
-  const qNone = questions.filter((q) => q.branches.every((b) => byId[b.id].status === "none")).length;
-  return { results, byId, score, right, none, wrong: 60 - right - none, qScore, qFull, qNone };
+/** معلومات إرسال المحاولة (تحفظ لإعادة الإرسال اليدوي بنفس attemptId). */
+export interface Submission {
+  attemptId: string;
+  startedAt: string;
+  submittedAt: string;
 }
 
-const plain = (s: string) => s.replace(/\|/g, "");
 const sc = (x: number) => num(x);
-
-export function srcText(b: Branch) {
-  return b.src
-    .map((s) => {
-      const l = lessonOf(s.l);
-      const pg = s.pg.length ? `ص ${s.pg.join("، ")}` : "تمارين الوحدة (دون ترقيم صفحات)";
-      return `الوحدة ${l.unit} • الدرس ${l.num}: ${l.title} • ${pg} • ${l.file} • ${plain(s.ref)}`;
-    })
-    .join("\n");
-}
-
-export function downloadReport(a: Attempt) {
-  const m = summarize(a);
-  const out: string[] = [];
-  out.push(`اختبار الجبر - الصف الثامن`);
-  out.push(`اسم الطالب: ${a.name}`);
-  out.push(`الدرجة النهائية: ${sc(m.score)} / 100  •  النسبة المئوية: ${Math.round(m.score)}%`);
-  out.push(
-    `الأسئلة — كاملة: ${m.qFull} • غير كاملة: ${20 - m.qFull - m.qNone} • بلا إجابة: ${m.qNone}`,
-  );
-  out.push(
-    `الفروع — صحيحة: ${m.right} • غير صحيحة أو جزئية: ${m.wrong} • بلا إجابة: ${m.none}`,
-  );
-  questions.forEach((q) => {
-    out.push("\n" + "=".repeat(48));
-    out.push(`${qTitle(q.n)}   (${sc(m.qScore(q))} / ${sc(qTotal(q))})`);
-    out.push(plain(q.stem));
-    q.branches.forEach((b, i) => {
-      const r = m.byId[b.id];
-      out.push("\n" + `(${LABELS[i]}) [${sc(r.score)} / ${sc(b.marks)}] ${plain(b.prompt)}`);
-      out.push("إجابة الطالب:");
-      studentLines(b, a.answers[b.id]).forEach((l) => out.push("   " + plain(l)));
-      out.push("الإجابة الصحيحة:");
-      keyLines(b).forEach((l) => out.push("   " + plain(l)));
-      out.push("الشرح: " + plain(b.sol));
-      out.push(
-        "توزيع الدرجة: " +
-          r.parts.map((p) => `${sc(p.earned)}/${sc(p.max)}`).join("  |  "),
-      );
-    });
-  });
-  const blob = new Blob(["\ufeff" + out.join("\n")], { type: "text/plain;charset=utf-8" });
-  const el = document.createElement("a");
-  el.href = URL.createObjectURL(blob);
-  el.download = `${a.name.replace(/[^\p{L}\d _-]/gu, "_").trim() || "طالب"}-الجبر-الصف-الثامن.txt`;
-  document.body.appendChild(el);
-  el.click();
-  el.remove();
-  setTimeout(() => URL.revokeObjectURL(el.href), 1500);
-}
 
 function StatusIcon({ s }: { s: BranchResult["status"] }) {
   return s === "full" ? (
@@ -96,6 +39,41 @@ function StatusIcon({ s }: { s: BranchResult["status"] }) {
   );
 }
 const STATUS_TXT = { full: "صحيحة", partial: "جزئية", zero: "غير صحيحة", none: "بلا إجابة" };
+
+function SendBanner({
+  status,
+  onResend,
+}: {
+  status: SendStatus;
+  onResend?: () => void;
+}) {
+  if (status === "idle") return null;
+  if (status === "sending")
+    return (
+      <section className="box send sending noprint">
+        <CloudCheck size={20} />
+        <span>جارٍ إرسال النتيجة إلى المعلّم…</span>
+      </section>
+    );
+  if (status === "success")
+    return (
+      <section className="box send ok noprint">
+        <CheckCircle2 size={20} />
+        <span>تم إرسال النتيجة إلى المعلّم بنجاح.</span>
+      </section>
+    );
+  return (
+    <section className="box send fail noprint">
+      <WifiOff size={20} />
+      <span>لم يتمكن الإرسال؛ تُحفظ النتيجة ويمكن إعادة المحاولة.</span>
+      {onResend && (
+        <button className="primary" onClick={onResend}>
+          إعادة الإرسال
+        </button>
+      )}
+    </section>
+  );
+}
 
 export function BranchKey({ b, teacher }: { b: Branch; teacher?: boolean }) {
   return (
@@ -138,10 +116,25 @@ export function BranchKey({ b, teacher }: { b: Branch; teacher?: boolean }) {
   );
 }
 
-export function Result({ a, teacher = false }: { a: Attempt; teacher?: boolean }) {
+export function Result({
+  a,
+  teacher = false,
+  submission,
+  sendStatus = "idle",
+  onResend,
+}: {
+  a: Attempt;
+  teacher?: boolean;
+  submission?: Submission | null;
+  sendStatus?: SendStatus;
+  onResend?: () => void;
+}) {
   const m = summarize(a);
   return (
     <>
+      {!teacher && submission && (
+        <SendBanner status={sendStatus} onResend={onResend} />
+      )}
       <section className="box summary">
         <h2>نتيجة الاختبار • {a.name}</h2>
         <h1 dir="ltr" className="big">
@@ -231,4 +224,4 @@ export function Result({ a, teacher = false }: { a: Attempt; teacher?: boolean }
   );
 }
 
-export { TOTAL, LET };
+export { TOTAL, LET, plainText };
