@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "checks": [
+    "fresh desktop, tablet, mobile and 320px screenshots inspected for Cairo, image loading, LTR math, and horizontal overflow",
+    "powers, square roots, symbol tab switching, both cursor buttons and numeric sign toggle work; true/false has no writing panel",
+    "real partial submission shows 1/100 with 0 full, 1 partial, 59 blank; teacher printable exam has 20 questions and 60 branches without solutions",
+    "no runtime errors or external network services in the tested flows"
+  ],
+  "browserErrors": [],
+  "externalRequests": []
+}

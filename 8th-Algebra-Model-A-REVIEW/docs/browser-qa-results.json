@@ -1,0 +1,40 @@
+{
+  "status": "passed",
+  "checks": [
+    "mandatory name-only entry and exact working contact links",
+    "start audio, persistent mute/unmute, no keyboard for multiple choice",
+    "real physical typing, symbol insertion, fractions, deletion, undo, field routing and refresh restoration",
+    "Desktop: all 60 independent branches and every answer mechanism save correctly",
+    "refresh restores all 60 answers and exact position; no timing or extra personal data; no visible answer keys before submission",
+    "immediate real submission without confirmation; all 60 explanations and rubrics; UTF-8 TXT download",
+    "print control invokes browser printing; complete print-layout PDF generated",
+    "teacher password gate, all questions/keys/sources, 12-lesson blueprint, attempts, grade adjustment and comments persist",
+    "mobile touch keyboard expansion, non-overlapping placement, correct-field insertion and deletion",
+    "Mobile: all 60 independent branches and every answer mechanism save correctly",
+    "no browser runtime errors across desktop, tablet or mobile flows"
+  ],
+  "screenshots": [
+    "welcome-desktop.png",
+    "welcome-tablet.png",
+    "welcome-mobile.png",
+    "exam-desktop.png",
+    "exam-tablet.png",
+    "exam-mobile.png",
+    "math-desktop.png",
+    "math-tablet.png",
+    "math-mobile.png",
+    "results-desktop.png",
+    "results-tablet.png",
+    "results-mobile.png",
+    "teacher-login-desktop.png",
+    "teacher-login-tablet.png",
+    "teacher-login-mobile.png",
+    "teacher-desktop.png",
+    "teacher-tablet.png",
+    "teacher-mobile.png",
+    "coverage-desktop.png",
+    "coverage-tablet.png",
+    "coverage-mobile.png"
+  ],
+  "browserErrors": []
+}

@@ -1,0 +1,6737 @@
+{
+  "A": {
+    "unit": 1,
+    "lesson": 1,
+    "title": "الجمع والطرح",
+    "path": "src/data/unit1/lesson01.ts",
+    "pages": [
+      5,
+      6,
+      7
+    ],
+    "blocks": {
+      "p5-act-header": {
+        "page": 5,
+        "section": "نشاط",
+        "title": "نشاط: تمديد القواعد التي عُرضت في الصف السابع لتشمل الكسور",
+        "line": 134
+      },
+      "p5-act-1": {
+        "page": 5,
+        "section": "نشاط 1",
+        "title": "1. المقامات متساوية",
+        "line": 141
+      },
+      "p5-act-2": {
+        "page": 5,
+        "section": "نشاط 2",
+        "title": "2. واحد من المقامات مضاعف لبقية المقامات",
+        "line": 166
+      },
+      "p5-tip-1": {
+        "page": 5,
+        "section": "إضاءة",
+        "title": "إضاءة: توحيد المقامات",
+        "line": 181
+      },
+      "p5-act-3": {
+        "page": 5,
+        "section": "نشاط 3",
+        "title": "3. كيفما كانت المقامات",
+        "line": 188
+      },
+      "p5-learn-rule1": {
+        "page": 5,
+        "section": "تعلم",
+        "title": "تعلم — خاصة 1",
+        "line": 220
+      },
+      "p6-example-1": {
+        "page": 6,
+        "section": "أمثلة خاصة 1",
+        "title": "مثال 1 (خاصة 1)",
+        "line": 239
+      },
+      "p6-example-2": {
+        "page": 6,
+        "section": "أمثلة خاصة 1",
+        "title": "مثال 2 (خاصة 1)",
+        "line": 248
+      },
+      "p6-learn-rule2": {
+        "page": 6,
+        "section": "تعلم",
+        "title": "خاصة 2",
+        "line": 265
+      },
+      "p6-example-3": {
+        "page": 6,
+        "section": "أمثلة خاصة 2",
+        "title": "مثال 1 (خاصة 2)",
+        "line": 272
+      },
+      "p6-example-4": {
+        "page": 6,
+        "section": "أمثلة خاصة 2",
+        "title": "مثال 2 (خاصة 2)",
+        "line": 281
+      },
+      "p6-example-5": {
+        "page": 6,
+        "section": "أمثلة خاصة 2",
+        "title": "مثال 3 (خاصة 2)",
+        "line": 290
+      },
+      "p6-knowledge-header": {
+        "page": 6,
+        "section": "اكتساب معارف",
+        "title": "اكتساب معارف",
+        "line": 307
+      },
+      "p6-knowledge-example": {
+        "page": 6,
+        "section": "اكتساب معارف",
+        "title": "مثال اكتساب معارف (الصفحتان 6 و 7)",
+        "line": 314
+      },
+      "p7-check-1": {
+        "page": 7,
+        "section": "تحقق من فهمك",
+        "title": "1. انسخ وأكمل",
+        "line": 355
+      },
+      "p7-check-2": {
+        "page": 7,
+        "section": "تحقق من فهمك",
+        "title": "2. احسب الناتج في كلّ حالة بصيغة كسر عادي",
+        "line": 370
+      },
+      "p7-check-3": {
+        "page": 7,
+        "section": "تحقق من فهمك",
+        "title": "3. كتابة طلائع المضاعفات",
+        "line": 421
+      },
+      "p7-practice-1": {
+        "page": 7,
+        "section": "تدرب",
+        "title": "1. انسخ وأكمل",
+        "line": 452
+      },
+      "p7-practice-2": {
+        "page": 7,
+        "section": "تدرب",
+        "title": "2. احسب بصيغة كسر عادي",
+        "line": 475
+      },
+      "p7-practice-3": {
+        "page": 7,
+        "section": "تدرب",
+        "title": "3. احسب بصيغة كسر، ثمّ اختصر ما حصلت عليه إن أمكن",
+        "line": 505
+      },
+      "p7-practice-4": {
+        "page": 7,
+        "section": "تدرب",
+        "title": "4. مسألة تطبيقية: خلط العصير",
+        "line": 563
+      }
+    }
+  },
+  "B": {
+    "unit": 1,
+    "lesson": 2,
+    "title": "الضرب",
+    "path": "src/data/unit1/lesson02.ts",
+    "pages": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "blocks": {
+      "l2-p8-intro": {
+        "page": 8,
+        "section": "مدخل الأستاذ",
+        "title": "قبل أن نبدأ: ماذا سنتعلّم في هذا الدرس؟",
+        "line": 32
+      },
+      "l2-p8-act-header": {
+        "page": 8,
+        "section": "نشاط",
+        "title": "نشاط: تمديد الأعداد العادية بالقاعدة",
+        "line": 41
+      },
+      "l2-p8-act-1": {
+        "page": 8,
+        "section": "نشاط",
+        "title": "1. احسب الناتج ثم تحقق بالكسور العشرية",
+        "line": 49
+      },
+      "l2-p8-act-2": {
+        "page": 8,
+        "section": "نشاط",
+        "title": "2. أعطِ قاعدة لضرب كسرين عاديين",
+        "line": 91
+      },
+      "l2-p8-explorer": {
+        "page": 8,
+        "section": "شرح الأستاذ",
+        "title": "مختبر تفاعلي: اكتشف قاعدة ضرب الكسور",
+        "line": 99
+      },
+      "l2-p8-learn-rule": {
+        "page": 8,
+        "section": "تعلّم",
+        "title": "تعلّم — خاصة",
+        "line": 124
+      },
+      "l2-p8-insight-why": {
+        "page": 8,
+        "section": "شرح الأستاذ",
+        "title": "لماذا نضرب البسط في البسط والمقام في المقام؟",
+        "line": 144
+      },
+      "l2-p8-example-1": {
+        "page": 8,
+        "section": "أمثلة",
+        "title": "مثال 1",
+        "line": 153
+      },
+      "l2-p8-example-2": {
+        "page": 8,
+        "section": "أمثلة",
+        "title": "مثال 2",
+        "line": 162
+      },
+      "l2-p8-example-3": {
+        "page": 8,
+        "section": "أمثلة",
+        "title": "مثال 3 (مع الإشارة والاختصار)",
+        "line": 171
+      },
+      "l2-p8-example-4": {
+        "page": 8,
+        "section": "أمثلة",
+        "title": "مثال 4 (الحساب بعد الاختصار)",
+        "line": 189
+      },
+      "l2-p8-example-5": {
+        "page": 8,
+        "section": "أمثلة",
+        "title": "مثال 5 (مسألة الحلوى)",
+        "line": 199
+      },
+      "l2-p8-tip-simplify": {
+        "page": 8,
+        "section": "شرح الأستاذ",
+        "title": "نصيحة الأستاذ: اختصر قبل أن تضرب",
+        "line": 209
+      },
+      "l2-p9-simplified-forms": {
+        "page": 9,
+        "section": "صيغ مبسطة",
+        "title": "صيغ مبسّطة",
+        "line": 230
+      },
+      "l2-p9-tip-letter": {
+        "page": 9,
+        "section": "صيغ مبسطة",
+        "title": "ملاحظة: حذف إشارة الضرب مع الحرف",
+        "line": 240
+      },
+      "l2-p9-knowledge-header": {
+        "page": 9,
+        "section": "اكتساب معارف",
+        "title": "اكتساب معارف — كيف ننجز عملية ضرب؟",
+        "line": 248
+      },
+      "l2-p9-example-letters": {
+        "page": 9,
+        "section": "اكتساب معارف",
+        "title": "مثال: أنجز كلاً من العمليات الآتية",
+        "line": 256
+      },
+      "l2-p9-teach-method": {
+        "page": 9,
+        "section": "شرح الأستاذ",
+        "title": "شرح الأستاذ: خطوتان دائمًا",
+        "line": 284
+      },
+      "l2-p9-sign-rule": {
+        "page": 9,
+        "section": "اكتساب معارف",
+        "title": "كيف تعرف إشارة جداء؟",
+        "line": 305
+      },
+      "l2-p9-sign-example": {
+        "page": 9,
+        "section": "اكتساب معارف",
+        "title": "مثال: إشارة الجداء",
+        "line": 322
+      },
+      "l2-p9-sign-explorer": {
+        "page": 9,
+        "section": "شرح الأستاذ",
+        "title": "مختبر تفاعلي: توقّع إشارة الجداء",
+        "line": 343
+      },
+      "l2-p9-sign-insight": {
+        "page": 9,
+        "section": "شرح الأستاذ",
+        "title": "لماذا الزوجي موجب والفردي سالب؟",
+        "line": 356
+      },
+      "l2-p10-expand-box": {
+        "page": 10,
+        "section": "كيف ننشر عبارة ونبسطها؟",
+        "title": "نشر: توزيع الضرب على الجمع",
+        "line": 377
+      },
+      "l2-p10-teach-distribute": {
+        "page": 10,
+        "section": "شرح الأستاذ",
+        "title": "شرح الأستاذ: ماذا يعني «التوزيع»؟",
+        "line": 396
+      },
+      "l2-p10-expand-example": {
+        "page": 10,
+        "section": "مثال النشر",
+        "title": "مثال: انشر ثم أنجز العمليات",
+        "line": 405
+      },
+      "l2-p10-expand-interactive": {
+        "page": 10,
+        "section": "شرح الأستاذ",
+        "title": "مختبر تفاعلي: انشر خطوة بخطوة",
+        "line": 429
+      },
+      "l2-p10-factor-box": {
+        "page": 10,
+        "section": "كيف نحلل عبارة ونبسطها؟",
+        "title": "تحليل: إخراج العامل المشترك",
+        "line": 454
+      },
+      "l2-p10-factor-example": {
+        "page": 10,
+        "section": "مثال التحليل",
+        "title": "مثال: حلّل العبارة ثم بسّطها",
+        "line": 473
+      },
+      "l2-p10-factor-insight": {
+        "page": 10,
+        "section": "شرح الأستاذ",
+        "title": "النشر والتحليل: طريقان متعاكسان",
+        "line": 492
+      },
+      "l2-p10-factor-check": {
+        "page": 10,
+        "section": "شرح الأستاذ",
+        "title": "تمرين تفاعلي: طابِق النشر بالتحليل",
+        "line": 501
+      },
+      "l2-p10-check-1": {
+        "page": 10,
+        "section": "تحقق من فهمك",
+        "title": "① أوجد إشارة كل جداء ثمّ احسبه",
+        "line": 545
+      },
+      "l2-p10-check-2": {
+        "page": 10,
+        "section": "تحقق من فهمك",
+        "title": "② أعطِ إشارة الجداء دون إنجاز الحساب",
+        "line": 575
+      },
+      "l2-p11-check-mental": {
+        "page": 11,
+        "section": "تحقق من فهمك",
+        "title": "③ احسب ذهنيًا",
+        "line": 607
+      },
+      "l2-p11-check-manual": {
+        "page": 11,
+        "section": "تحقق من فهمك",
+        "title": "④ احسب يدويًا",
+        "line": 637
+      },
+      "l2-p11-terms": {
+        "page": 11,
+        "section": "مصطلحات",
+        "title": "مصطلحات",
+        "line": 667
+      },
+      "l2-p11-practice-1": {
+        "page": 11,
+        "section": "تدرّب",
+        "title": "① احسب كلّ جداء بأبسط صيغة ممكنة",
+        "line": 687
+      },
+      "l2-p11-practice-2": {
+        "page": 11,
+        "section": "تدرّب",
+        "title": "② أنجز كلاً من الجداءات الآتية",
+        "line": 717
+      },
+      "l2-p11-practice-3": {
+        "page": 11,
+        "section": "تدرّب",
+        "title": "③ احسب بأبسط صيغة مع مراعاة أنّ a = a/1",
+        "line": 747
+      },
+      "l2-p11-practice-4": {
+        "page": 11,
+        "section": "تدرّب",
+        "title": "④ عبّر بصيغة كسر عادي أو بصيغة عدد صحيح عمّا يلي",
+        "line": 784
+      },
+      "l2-p11-practice-5": {
+        "page": 11,
+        "section": "تدرّب",
+        "title": "⑤ ما رأيك بحساب باسم؟",
+        "line": 823
+      }
+    }
+  },
+  "C": {
+    "unit": 1,
+    "lesson": 3,
+    "title": "القسمة",
+    "path": "src/data/unit1/lesson03.ts",
+    "pages": [
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "blocks": {
+      "l3-p12-intro": {
+        "page": 12,
+        "section": "مدخل الأستاذ",
+        "title": "قبل أن نبدأ: لماذا نحتاج المقلوب؟",
+        "line": 32
+      },
+      "l3-p12-act-header": {
+        "page": 12,
+        "section": "نشاط",
+        "title": "نشاط: كتابة مقلوب كسر وخارج قسمة كسرين بصيغة كسر عادي",
+        "line": 41
+      },
+      "l3-p12-act1": {
+        "page": 12,
+        "section": "نشاط ①",
+        "title": "① « مقلوب كسر »",
+        "line": 49
+      },
+      "l3-p12-reciprocal-lab": {
+        "page": 12,
+        "section": "شرح الأستاذ",
+        "title": "مختبر تفاعلي: اقلب الكسر وراقب الجداء",
+        "line": 84
+      },
+      "l3-p12-insight-1": {
+        "page": 12,
+        "section": "شرح الأستاذ",
+        "title": "بصيرة: المقلوب ليس النظير",
+        "line": 95
+      },
+      "l3-p12-act2": {
+        "page": 12,
+        "section": "نشاط ②",
+        "title": "② « القسمة هي الضرب بالمقلوب »",
+        "line": 116
+      },
+      "l3-p12-teach-why": {
+        "page": 12,
+        "section": "شرح الأستاذ",
+        "title": "لماذا تصحّ هذه القاعدة؟",
+        "line": 133
+      },
+      "l3-p12-practice-rewrite": {
+        "page": 12,
+        "section": "شرح الأستاذ",
+        "title": "تدرّب سريع: حوّل القسمة إلى ضرب (دون حساب)",
+        "line": 142
+      },
+      "l3-p12-act3-1": {
+        "page": 12,
+        "section": "نشاط ③",
+        "title": "③ 1. أوجد القيمة التامة لخارج القسمة في كلٍّ مما يأتي",
+        "line": 184
+      },
+      "l3-p12-act3-2": {
+        "page": 12,
+        "section": "نشاط ③",
+        "title": "③ 2. خارج قسمة 7 على −3 والآلة الحاسبة",
+        "line": 237
+      },
+      "l3-p12-calc-screen": {
+        "page": 12,
+        "section": "نشاط ③",
+        "title": "ما هو مطبوع في الكتاب: الزر ÷ وشاشة العرض",
+        "line": 245
+      },
+      "l3-p12-calc-reconstruction": {
+        "page": 12,
+        "section": "شرح الأستاذ",
+        "title": "إعادة بناء من المنصة: كيف تصل إلى هذه الشاشة؟",
+        "line": 261
+      },
+      "l3-p12-act3-bullets": {
+        "page": 12,
+        "section": "نشاط ③",
+        "title": "③ أسئلة الآلة الحاسبة الثلاثة",
+        "line": 277
+      },
+      "l3-p12-insight-exact": {
+        "page": 12,
+        "section": "شرح الأستاذ",
+        "title": "بصيرة: لماذا نُفضّل الكسر على العدد العشري؟",
+        "line": 307
+      },
+      "l3-learn-reciprocal": {
+        "page": 12,
+        "section": "تعلّم",
+        "title": "تعلّم — مقلوب عدد عادي",
+        "line": 328
+      },
+      "l3-p13-ex-recip-1": {
+        "page": 13,
+        "section": "تعلّم",
+        "title": "مثال: مقلوب كسر سالب",
+        "line": 357
+      },
+      "l3-p13-ex-recip-2": {
+        "page": 13,
+        "section": "تعلّم",
+        "title": "مثال: مقلوب كسر بسطه 1",
+        "line": 365
+      },
+      "l3-teach-notation": {
+        "page": 13,
+        "section": "شرح الأستاذ",
+        "title": "قراءة الرمز $x^{-1}$ دون خوف",
+        "line": 373
+      },
+      "l3-practice-recip": {
+        "page": 13,
+        "section": "شرح الأستاذ",
+        "title": "تدرّب موجّه: أوجد المقلوب",
+        "line": 382
+      },
+      "l3-learn-division": {
+        "page": 13,
+        "section": "تعلّم",
+        "title": "تعلّم — قسمة عددين عاديين",
+        "line": 427
+      },
+      "l3-p13-worked-1": {
+        "page": 13,
+        "section": "تعلّم",
+        "title": "مثال محلول: لإنجاز العملية $\\frac{-1}{2} \\div \\frac{5}{4}$",
+        "line": 446
+      },
+      "l3-p13-worked-2": {
+        "page": 13,
+        "section": "تعلّم",
+        "title": "مثال: قسمة كسر على عدد صحيح",
+        "line": 472
+      },
+      "l3-p13-compound-AB": {
+        "page": 13,
+        "section": "مثال",
+        "title": "مثال: احسب بصيغة كسر عادي كلاً من العبارات الآتية",
+        "line": 481
+      },
+      "l3-division-builder": {
+        "page": 13,
+        "section": "شرح الأستاذ",
+        "title": "مختبر تفاعلي: ابنِ خطوات القسمة الثلاث بنفسك",
+        "line": 508
+      },
+      "l3-mistake-flip": {
+        "page": 13,
+        "section": "شرح الأستاذ",
+        "title": "خطأ شائع: قلب الكسر الخطأ",
+        "line": 519
+      },
+      "l3-p14-priorities": {
+        "page": 14,
+        "section": "اكتساب معارف",
+        "title": "اكتساب معارف — كيف تتم مراعاة الأولويات؟",
+        "line": 540
+      },
+      "l3-p14-example-AB": {
+        "page": 14,
+        "section": "اكتساب معارف",
+        "title": "مثال: أنجز حساب كلّ مما يأتي، بصيغة كسر عادي",
+        "line": 552
+      },
+      "l3-order-sorter": {
+        "page": 14,
+        "section": "شرح الأستاذ",
+        "title": "نشاط تفاعلي: رتّب خطوات حساب $B$",
+        "line": 579
+      },
+      "l3-practice-priority": {
+        "page": 14,
+        "section": "شرح الأستاذ",
+        "title": "تدرّب موجّه: أيّ عملية تُنجَز أولًا؟",
+        "line": 601
+      },
+      "l3-p15-divide-by-number": {
+        "page": 15,
+        "section": "اكتساب معارف",
+        "title": "كيف نقسم على عدد عادي مغاير للصفر؟",
+        "line": 643
+      },
+      "l3-p15-example-decimal": {
+        "page": 15,
+        "section": "اكتساب معارف",
+        "title": "مثال: القسمة على عدد عشري",
+        "line": 652
+      },
+      "l3-p15-opposite-vs-reciprocal": {
+        "page": 15,
+        "section": "اكتساب معارف",
+        "title": "ما الفرق بين النظير والمقلوب؟",
+        "line": 662
+      },
+      "l3-teach-compare": {
+        "page": 15,
+        "section": "شرح الأستاذ",
+        "title": "جدول مقارنة: النظير مقابل المقلوب",
+        "line": 684
+      },
+      "l3-practice-opposite": {
+        "page": 15,
+        "section": "شرح الأستاذ",
+        "title": "تدرّب موجّه: نظير أم مقلوب؟",
+        "line": 711
+      },
+      "l3-p15-calc-intro": {
+        "page": 15,
+        "section": "اكتساب معارف",
+        "title": "كيف نستعمل الآلة الحاسبة؟",
+        "line": 754
+      },
+      "l3-p15-calc-A": {
+        "page": 15,
+        "section": "اكتساب معارف",
+        "title": "الحل ① — تسلسل المفاتيح كما في الكتاب",
+        "line": 762
+      },
+      "l3-p15-calc-B": {
+        "page": 15,
+        "section": "اكتساب معارف",
+        "title": "الحل ② — تسلسل المفاتيح كما في الكتاب",
+        "line": 777
+      },
+      "l3-p15-calc-results": {
+        "page": 15,
+        "section": "اكتساب معارف",
+        "title": "نجد النواتج كما يلي",
+        "line": 792
+      },
+      "l3-verify-calc": {
+        "page": 15,
+        "section": "شرح الأستاذ",
+        "title": "تحقّق يدوي من نتيجتَي الآلة",
+        "line": 800
+      },
+      "l3-p15-compound": {
+        "page": 15,
+        "section": "اكتساب معارف",
+        "title": "حساب عبارة مركبة من كسور عادية",
+        "line": 809
+      },
+      "l3-p15-compound-solution": {
+        "page": 15,
+        "section": "اكتساب معارف",
+        "title": "الحل: قراءة خط الكسر ثم الحساب",
+        "line": 817
+      },
+      "l3-compound-reader": {
+        "page": 15,
+        "section": "شرح الأستاذ",
+        "title": "نشاط تفاعلي: أين خط الكسر الرئيسي؟",
+        "line": 839
+      },
+      "l3-p16-check-note": {
+        "page": 16,
+        "section": "شرح الأستاذ",
+        "title": "قبل أن تبدأ: من أين تأتي الحلول؟",
+        "line": 888
+      },
+      "l3-p16-check-1": {
+        "page": 16,
+        "section": "تحقّق من فهمك",
+        "title": "① اكتب بصيغة كسر عادي مقلوب كلٍّ من الأعداد الآتية",
+        "line": 897
+      },
+      "l3-p16-check-2": {
+        "page": 16,
+        "section": "تحقّق من فهمك",
+        "title": "② أيمكنك إيجاد عددٍ تضربه بالكسر $\\frac{5}{9}$ فتحصل على 1؟",
+        "line": 936
+      },
+      "l3-p16-check-3": {
+        "page": 16,
+        "section": "تحقّق من فهمك",
+        "title": "③ انسخ، ثم أكمل",
+        "line": 952
+      },
+      "l3-p16-check-4": {
+        "page": 16,
+        "section": "تحقّق من فهمك",
+        "title": "④ احسب ناتج كلٍّ من",
+        "line": 965
+      },
+      "l3-p16-practice-note": {
+        "page": 16,
+        "section": "شرح الأستاذ",
+        "title": "تذكير: نصوص التدرّب من الكتاب، والحلول من المنصة",
+        "line": 1018
+      },
+      "l3-p16-practice-1": {
+        "page": 16,
+        "section": "تدرّب",
+        "title": "① انسخْ وأكملْ",
+        "line": 1027
+      },
+      "l3-p16-practice-2": {
+        "page": 16,
+        "section": "تدرّب",
+        "title": "② فيما يلي احسب خارج كلّ قسمة بأبسط صيغة ممكنة",
+        "line": 1081
+      },
+      "l3-p16-practice-3": {
+        "page": 16,
+        "section": "تدرّب",
+        "title": "③ أممكن أن يكون $\\frac{7}{5}$ مساوياً جداء ضرب $\\frac{8}{3}$ بعدد؟",
+        "line": 1121
+      },
+      "l3-p16-practice-4": {
+        "page": 16,
+        "section": "تدرّب",
+        "title": "④ فيما يأتي، اكتب العدد الموصوف بالشكل العشري",
+        "line": 1139
+      },
+      "l3-p16-practice-5": {
+        "page": 16,
+        "section": "تدرّب",
+        "title": "⑤ مسألة: كتلة الزيتون المعصور",
+        "line": 1173
+      },
+      "l3-closing": {
+        "page": 16,
+        "section": "شرح الأستاذ",
+        "title": "خلاصة الدرس في أربعة أسطر",
+        "line": 1197
+      }
+    }
+  },
+  "D": {
+    "unit": 1,
+    "lesson": 4,
+    "title": "تمارين الوحدة الأولى",
+    "path": "src/data/unit1/lesson04.ts",
+    "pages": [
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+    ],
+    "blocks": {
+      "source-1": {
+        "page": 17,
+        "section": "تمرين 1",
+        "title": "من الكتاب",
+        "line": 12
+      },
+      "think-1": {
+        "page": 17,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-1": {
+        "page": 17,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-1": {
+        "page": 17,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-1": {
+        "page": 17,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-2": {
+        "page": 17,
+        "section": "تمرين 2",
+        "title": "من الكتاب",
+        "line": 13
+      },
+      "think-2": {
+        "page": 17,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-2": {
+        "page": 17,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-2": {
+        "page": 17,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-2": {
+        "page": 17,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-3": {
+        "page": 17,
+        "section": "تمرين 3",
+        "title": "من الكتاب",
+        "line": 14
+      },
+      "think-3": {
+        "page": 17,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-3": {
+        "page": 17,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-3": {
+        "page": 17,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-3": {
+        "page": 17,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-4": {
+        "page": 17,
+        "section": "تمرين 4",
+        "title": "من الكتاب",
+        "line": 15
+      },
+      "think-4": {
+        "page": 17,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-4": {
+        "page": 17,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-4": {
+        "page": 17,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-4": {
+        "page": 17,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-5": {
+        "page": 17,
+        "section": "تمرين 5",
+        "title": "من الكتاب",
+        "line": 16
+      },
+      "think-5": {
+        "page": 17,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-5": {
+        "page": 17,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-5": {
+        "page": 17,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-5": {
+        "page": 17,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-6": {
+        "page": 17,
+        "section": "تمرين 6",
+        "title": "من الكتاب",
+        "line": 17
+      },
+      "think-6": {
+        "page": 17,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-6": {
+        "page": 17,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-6": {
+        "page": 17,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-6": {
+        "page": 17,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-7": {
+        "page": 17,
+        "section": "تمرين 7",
+        "title": "من الكتاب",
+        "line": 18
+      },
+      "think-7": {
+        "page": 17,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-7": {
+        "page": 17,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-7": {
+        "page": 17,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-7": {
+        "page": 17,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-8": {
+        "page": 17,
+        "section": "تمرين 8",
+        "title": "من الكتاب",
+        "line": 19
+      },
+      "think-8": {
+        "page": 17,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-8": {
+        "page": 17,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-8": {
+        "page": 17,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-8": {
+        "page": 17,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-9": {
+        "page": 17,
+        "section": "تمرين 9",
+        "title": "من الكتاب",
+        "line": 20
+      },
+      "think-9": {
+        "page": 17,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-9": {
+        "page": 17,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-9": {
+        "page": 17,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-9": {
+        "page": 17,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-10": {
+        "page": 17,
+        "section": "تمرين 10",
+        "title": "من الكتاب",
+        "line": 21
+      },
+      "think-10": {
+        "page": 17,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-10": {
+        "page": 17,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-10": {
+        "page": 17,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-10": {
+        "page": 17,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-11": {
+        "page": 18,
+        "section": "تمرين 11",
+        "title": "من الكتاب",
+        "line": 22
+      },
+      "think-11": {
+        "page": 18,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-11": {
+        "page": 18,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-11": {
+        "page": 18,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-11": {
+        "page": 18,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-12": {
+        "page": 18,
+        "section": "تمرين 12",
+        "title": "من الكتاب",
+        "line": 23
+      },
+      "think-12": {
+        "page": 18,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-12": {
+        "page": 18,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-12": {
+        "page": 18,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-12": {
+        "page": 18,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-13": {
+        "page": 18,
+        "section": "تمرين 13",
+        "title": "من الكتاب",
+        "line": 24
+      },
+      "think-13": {
+        "page": 18,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-13": {
+        "page": 18,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-13": {
+        "page": 18,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-13": {
+        "page": 18,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-14": {
+        "page": 18,
+        "section": "تمرين 14",
+        "title": "من الكتاب",
+        "line": 25
+      },
+      "think-14": {
+        "page": 18,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-14": {
+        "page": 18,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-14": {
+        "page": 18,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-14": {
+        "page": 18,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-15": {
+        "page": 18,
+        "section": "تمرين 15",
+        "title": "من الكتاب",
+        "line": 26
+      },
+      "think-15": {
+        "page": 18,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-15": {
+        "page": 18,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-15": {
+        "page": 18,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-15": {
+        "page": 18,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-16": {
+        "page": 19,
+        "section": "تمرين 16",
+        "title": "من الكتاب",
+        "line": 27
+      },
+      "think-16": {
+        "page": 19,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-16": {
+        "page": 19,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-16": {
+        "page": 19,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-16": {
+        "page": 19,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-17": {
+        "page": 19,
+        "section": "تمرين 17",
+        "title": "من الكتاب",
+        "line": 28
+      },
+      "think-17": {
+        "page": 19,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-17": {
+        "page": 19,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-17": {
+        "page": 19,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-17": {
+        "page": 19,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-18": {
+        "page": 19,
+        "section": "تمرين 18",
+        "title": "من الكتاب",
+        "line": 29
+      },
+      "think-18": {
+        "page": 19,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-18": {
+        "page": 19,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-18": {
+        "page": 19,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-18": {
+        "page": 19,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-19": {
+        "page": 19,
+        "section": "تمرين 19",
+        "title": "من الكتاب",
+        "line": 30
+      },
+      "think-19": {
+        "page": 19,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-19": {
+        "page": 19,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-19": {
+        "page": 19,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-19": {
+        "page": 19,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-20": {
+        "page": 19,
+        "section": "تمرين 20",
+        "title": "من الكتاب",
+        "line": 31
+      },
+      "think-20": {
+        "page": 19,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-20": {
+        "page": 19,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-20": {
+        "page": 19,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-20": {
+        "page": 19,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-21": {
+        "page": 20,
+        "section": "تمرين 21",
+        "title": "من الكتاب",
+        "line": 32
+      },
+      "think-21": {
+        "page": 20,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-21": {
+        "page": 20,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-21": {
+        "page": 20,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-21": {
+        "page": 20,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-22": {
+        "page": 20,
+        "section": "تمرين 22",
+        "title": "من الكتاب",
+        "line": 33
+      },
+      "think-22": {
+        "page": 20,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-22": {
+        "page": 20,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-22": {
+        "page": 20,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-22": {
+        "page": 20,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-23": {
+        "page": 20,
+        "section": "تمرين 23",
+        "title": "من الكتاب",
+        "line": 34
+      },
+      "think-23": {
+        "page": 20,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-23": {
+        "page": 20,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-23": {
+        "page": 20,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-23": {
+        "page": 20,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-24": {
+        "page": 20,
+        "section": "تمرين 24",
+        "title": "من الكتاب",
+        "line": 35
+      },
+      "think-24": {
+        "page": 20,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-24": {
+        "page": 20,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-24": {
+        "page": 20,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-24": {
+        "page": 20,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-25": {
+        "page": 21,
+        "section": "تمرين 25",
+        "title": "من الكتاب",
+        "line": 36
+      },
+      "think-25": {
+        "page": 21,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-25": {
+        "page": 21,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-25": {
+        "page": 21,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-25": {
+        "page": 21,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-26": {
+        "page": 21,
+        "section": "تمرين 26",
+        "title": "من الكتاب",
+        "line": 37
+      },
+      "think-26": {
+        "page": 21,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-26": {
+        "page": 21,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-26": {
+        "page": 21,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-26": {
+        "page": 21,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-27": {
+        "page": 21,
+        "section": "تمرين 27",
+        "title": "من الكتاب",
+        "line": 38
+      },
+      "think-27": {
+        "page": 21,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-27": {
+        "page": 21,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-27": {
+        "page": 21,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-27": {
+        "page": 21,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-28": {
+        "page": 21,
+        "section": "تمرين 28",
+        "title": "من الكتاب",
+        "line": 39
+      },
+      "think-28": {
+        "page": 21,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-28": {
+        "page": 21,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-28": {
+        "page": 21,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-28": {
+        "page": 21,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-29": {
+        "page": 21,
+        "section": "تمرين 29",
+        "title": "من الكتاب",
+        "line": 40
+      },
+      "think-29": {
+        "page": 21,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-29": {
+        "page": 21,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-29": {
+        "page": 21,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-29": {
+        "page": 21,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-30": {
+        "page": 21,
+        "section": "تمرين 30",
+        "title": "من الكتاب",
+        "line": 41
+      },
+      "think-30": {
+        "page": 21,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-30": {
+        "page": 21,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-30": {
+        "page": 21,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-30": {
+        "page": 21,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-31": {
+        "page": 22,
+        "section": "تمرين 31",
+        "title": "من الكتاب",
+        "line": 42
+      },
+      "think-31": {
+        "page": 22,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-31": {
+        "page": 22,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-31": {
+        "page": 22,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-31": {
+        "page": 22,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-32": {
+        "page": 22,
+        "section": "تمرين 32",
+        "title": "من الكتاب",
+        "line": 43
+      },
+      "think-32": {
+        "page": 22,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-32": {
+        "page": 22,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-32": {
+        "page": 22,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-32": {
+        "page": 22,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-33": {
+        "page": 22,
+        "section": "تمرين 33",
+        "title": "من الكتاب",
+        "line": 44
+      },
+      "think-33": {
+        "page": 22,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-33": {
+        "page": 22,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-33": {
+        "page": 22,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-33": {
+        "page": 22,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-34": {
+        "page": 22,
+        "section": "تمرين 34",
+        "title": "من الكتاب",
+        "line": 45
+      },
+      "think-34": {
+        "page": 22,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-34": {
+        "page": 22,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-34": {
+        "page": 22,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-34": {
+        "page": 22,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-35": {
+        "page": 22,
+        "section": "تمرين 35",
+        "title": "من الكتاب",
+        "line": 46
+      },
+      "think-35": {
+        "page": 22,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-35": {
+        "page": 22,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-35": {
+        "page": 22,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-35": {
+        "page": 22,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-36": {
+        "page": 22,
+        "section": "تمرين 36",
+        "title": "من الكتاب",
+        "line": 47
+      },
+      "think-36": {
+        "page": 22,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-36": {
+        "page": 22,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-36": {
+        "page": 22,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-36": {
+        "page": 22,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-37": {
+        "page": 23,
+        "section": "تمرين 37",
+        "title": "من الكتاب",
+        "line": 48
+      },
+      "think-37": {
+        "page": 23,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-37": {
+        "page": 23,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-37": {
+        "page": 23,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-37": {
+        "page": 23,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-38": {
+        "page": 23,
+        "section": "تمرين 38",
+        "title": "من الكتاب",
+        "line": 49
+      },
+      "think-38": {
+        "page": 23,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-38": {
+        "page": 23,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-38": {
+        "page": 23,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-38": {
+        "page": 23,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-39": {
+        "page": 23,
+        "section": "تمرين 39",
+        "title": "من الكتاب",
+        "line": 50
+      },
+      "think-39": {
+        "page": 23,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-39": {
+        "page": 23,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-39": {
+        "page": 23,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-39": {
+        "page": 23,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-40": {
+        "page": 23,
+        "section": "تمرين 40",
+        "title": "من الكتاب",
+        "line": 51
+      },
+      "think-40": {
+        "page": 23,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-40": {
+        "page": 23,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-40": {
+        "page": 23,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-40": {
+        "page": 23,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-41": {
+        "page": 23,
+        "section": "تمرين 41",
+        "title": "من الكتاب",
+        "line": 52
+      },
+      "think-41": {
+        "page": 23,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-41": {
+        "page": 23,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-41": {
+        "page": 23,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-41": {
+        "page": 23,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-42": {
+        "page": 23,
+        "section": "تمرين 42",
+        "title": "من الكتاب",
+        "line": 53
+      },
+      "think-42": {
+        "page": 23,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-42": {
+        "page": 23,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-42": {
+        "page": 23,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-42": {
+        "page": 23,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-43": {
+        "page": 24,
+        "section": "تمرين 43",
+        "title": "من الكتاب",
+        "line": 54
+      },
+      "think-43": {
+        "page": 24,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-43": {
+        "page": 24,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-43": {
+        "page": 24,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-43": {
+        "page": 24,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-44": {
+        "page": 24,
+        "section": "تمرين 44",
+        "title": "من الكتاب",
+        "line": 55
+      },
+      "think-44": {
+        "page": 24,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-44": {
+        "page": 24,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-44": {
+        "page": 24,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-44": {
+        "page": 24,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-45": {
+        "page": 24,
+        "section": "تمرين 45",
+        "title": "من الكتاب",
+        "line": 56
+      },
+      "think-45": {
+        "page": 24,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-45": {
+        "page": 24,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-45": {
+        "page": 24,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-45": {
+        "page": 24,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-46": {
+        "page": 24,
+        "section": "تمرين 46",
+        "title": "من الكتاب",
+        "line": 57
+      },
+      "think-46": {
+        "page": 24,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-46": {
+        "page": 24,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-46": {
+        "page": 24,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-46": {
+        "page": 24,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      },
+      "source-47": {
+        "page": 24,
+        "section": "تمرين 47",
+        "title": "من الكتاب",
+        "line": 58
+      },
+      "think-47": {
+        "page": 24,
+        "section": "شرح المنصة",
+        "title": "كيف نفكر؟",
+        "line": 1
+      },
+      "hint-47": {
+        "page": 24,
+        "section": "تلميح المنصة",
+        "title": "تلميح",
+        "line": 1
+      },
+      "solution-47": {
+        "page": 24,
+        "section": "حل المنصة",
+        "title": "الحل المفصل",
+        "line": 1
+      },
+      "result-47": {
+        "page": 24,
+        "section": "تحقق المنصة",
+        "title": "النتيجة النهائية والتحقق",
+        "line": 1
+      }
+    }
+  },
+  "E": {
+    "unit": 2,
+    "lesson": 1,
+    "title": "قوى العدد 10",
+    "path": "src/data/unit2/lesson01.ts",
+    "pages": [
+      26,
+      27,
+      28
+    ],
+    "blocks": {
+      "p26-intro-teach": {
+        "page": 26,
+        "section": "شرح المنصة",
+        "title": "لماذا نحتاج القوى أصلًا؟",
+        "line": 98
+      },
+      "p26-intro-link": {
+        "page": 26,
+        "section": "شرح المنصة",
+        "title": "كيف ترتبط هذه الأفكار بانطلاقة نشطة؟",
+        "line": 105
+      },
+      "p26-intro-predict": {
+        "page": 26,
+        "section": "شرح المنصة",
+        "title": "توقّع قبل الشرح",
+        "line": 111
+      },
+      "p26-intro-compare": {
+        "page": 26,
+        "section": "شرح المنصة",
+        "title": "توقّع ثانٍ: أي العددين أكبر؟",
+        "line": 145
+      },
+      "p26-intro-why-ten": {
+        "page": 26,
+        "section": "شرح المنصة",
+        "title": "لماذا الأساس 10 تحديدًا؟",
+        "line": 172
+      },
+      "p26-activity": {
+        "page": 26,
+        "section": "نشاط «حساب قوى العدد 10»",
+        "title": "نشاط «حساب قوى العدد 10»",
+        "line": 189
+      },
+      "p26-activity-read": {
+        "page": 26,
+        "section": "شرح المنصة",
+        "title": "كيف نقرأ شكل النشاط؟",
+        "line": 196
+      },
+      "p26-frames": {
+        "page": 26,
+        "section": "شرح المنصة",
+        "title": "أكمل الإطارات السبعة بنفسك",
+        "line": 202
+      },
+      "p26-ladder": {
+        "page": 26,
+        "section": "شرح المنصة",
+        "title": "سُلّم القوى: جرّب بنفسك",
+        "line": 212
+      },
+      "p26-activity-fill": {
+        "page": 26,
+        "section": "نشاط «حساب قوى العدد 10»",
+        "title": "1. أكمل الأسس في النشاط",
+        "line": 222
+      },
+      "p26-activity-insight": {
+        "page": 26,
+        "section": "شرح المنصة",
+        "title": "ماذا يحدث عند القسمة والضرب على 10؟",
+        "line": 280
+      },
+      "p26-def1": {
+        "page": 26,
+        "section": "تعريف 1",
+        "title": "تعريف 1",
+        "line": 296
+      },
+      "p26-def1-zeros": {
+        "page": 26,
+        "section": "تعريف 1 (الشكل التوضيحي)",
+        "title": "ما الذي تعنيه القوة من حيث الأصفار؟",
+        "line": 305
+      },
+      "p26-def1-special": {
+        "page": 26,
+        "section": "تعريف 1 (القيم الخاصة)",
+        "title": "القيم الخاصة: $10^{0}$ و$10^{1}$",
+        "line": 314
+      },
+      "p26-ex-10-3": {
+        "page": 26,
+        "section": "مثال من الكتاب",
+        "title": "مثال: $10^{3}$",
+        "line": 322
+      },
+      "p26-ex-10-6": {
+        "page": 26,
+        "section": "مثال من الكتاب",
+        "title": "مثال: $10^{6}$",
+        "line": 331
+      },
+      "p26-def1-teach": {
+        "page": 26,
+        "section": "شرح المنصة",
+        "title": "لماذا $10^{0}=1$؟",
+        "line": 340
+      },
+      "p26-def1-insight": {
+        "page": 26,
+        "section": "شرح المنصة",
+        "title": "لماذا تعمل قاعدة الضرب في 10؟",
+        "line": 347
+      },
+      "p26-def1-mistake": {
+        "page": 26,
+        "section": "شرح المنصة",
+        "title": "خطأ شائع: ضرب الأس في العدد 10",
+        "line": 353
+      },
+      "p26-def1-check": {
+        "page": 26,
+        "section": "شرح المنصة",
+        "title": "تحقّق سريع",
+        "line": 359
+      },
+      "p26-def2": {
+        "page": 26,
+        "section": "تعريف 2",
+        "title": "تعريف 2",
+        "line": 395
+      },
+      "p26-ex-10-minus-3": {
+        "page": 26,
+        "section": "مثال من الكتاب",
+        "title": "مثال: $10^{-3}$",
+        "line": 406
+      },
+      "p27-ex-10-minus-6": {
+        "page": 27,
+        "section": "مثال",
+        "title": "مثال: $10^{-6}$",
+        "line": 415
+      },
+      "p26-def2-zeros-teach": {
+        "page": 26,
+        "section": "شرح المنصة",
+        "title": "كيف نقرأ $10^{-n}$ ونعدّ أصفارها؟",
+        "line": 425
+      },
+      "p26-def2-why-reciprocal": {
+        "page": 26,
+        "section": "شرح المنصة",
+        "title": "لماذا كان الأس السالب مقلوبًا؟",
+        "line": 432
+      },
+      "p26-negative-zoom": {
+        "page": 26,
+        "section": "شرح المنصة",
+        "title": "مختبر القوة السالبة",
+        "line": 439
+      },
+      "p26-def2-mistake": {
+        "page": 26,
+        "section": "شرح المنصة",
+        "title": "خطأ شائع: القوة السالبة عدد سالب",
+        "line": 449
+      },
+      "p26-def2-insight": {
+        "page": 26,
+        "section": "شرح المنصة",
+        "title": "ما الذي يحدث للعدد حين نضربه في $10^{-n}$؟",
+        "line": 455
+      },
+      "p27-standard-def": {
+        "page": 27,
+        "section": "الصيغة المعيارية لعدد عشري",
+        "title": "الصيغة المعيارية لعدد عشري",
+        "line": 472
+      },
+      "p27-standard-why": {
+        "page": 27,
+        "section": "شرح المنصة",
+        "title": "لماذا هذا الشرط بالذات؟",
+        "line": 481
+      },
+      "p27-standard-lab": {
+        "page": 27,
+        "section": "شرح المنصة",
+        "title": "مختبر الصيغة المعيارية",
+        "line": 488
+      },
+      "p27-standard-ex": {
+        "page": 27,
+        "section": "مثال: 2 569.8",
+        "title": "مثال: العدد 2 569.8 بصيغ مختلفة",
+        "line": 498
+      },
+      "p27-standard-negative": {
+        "page": 27,
+        "section": "مثال من الكتاب",
+        "title": "مثال: العدد السالب $-2\\,569.8$",
+        "line": 508
+      },
+      "p27-standard-compare": {
+        "page": 27,
+        "section": "شرح المنصة",
+        "title": "كيف ننتقل بين هذه الصيغ بسرعة؟",
+        "line": 517
+      },
+      "p27-standard-mistake": {
+        "page": 27,
+        "section": "شرح المنصة",
+        "title": "خطأ شائع: ترك خانتين قبل الفاصلة",
+        "line": 524
+      },
+      "p27-standard-verify": {
+        "page": 27,
+        "section": "شرح المنصة",
+        "title": "كيف نتحقّق من الصيغة المعيارية؟",
+        "line": 530
+      },
+      "p27-convert-title": {
+        "page": 27,
+        "section": "اكتساب معارف",
+        "title": "اكتساب معارف: كيف ننتقل من قوى العدد 10 إلى الشكل العشري وبالعكس؟",
+        "line": 546
+      },
+      "p27-convert-positive": {
+        "page": 27,
+        "section": "اكتساب معارف",
+        "title": "مثال من الكتاب: $n=4$",
+        "line": 554
+      },
+      "p27-convert-negative": {
+        "page": 27,
+        "section": "اكتساب معارف",
+        "title": "مثال من الكتاب: $n=-4$",
+        "line": 564
+      },
+      "p27-convert-teach": {
+        "page": 27,
+        "section": "شرح المنصة",
+        "title": "القاعدة في جملة واحدة",
+        "line": 574
+      },
+      "p27-convert-mistake": {
+        "page": 27,
+        "section": "شرح المنصة",
+        "title": "خطأ شائع: كتابة $10^{-4}$ كعدد كبير",
+        "line": 581
+      },
+      "p27-convert-explore": {
+        "page": 27,
+        "section": "شرح المنصة",
+        "title": "استكشف: أي العددين أصغر؟",
+        "line": 587
+      },
+      "p27-ex-2715": {
+        "page": 27,
+        "section": "مثال",
+        "title": "مثال من الكتاب: $2\\,715\\times10^{9}$ بالصيغة $a\\times10^{14}$",
+        "line": 626
+      },
+      "p27-ex-2715-teach": {
+        "page": 27,
+        "section": "شرح المنصة",
+        "title": "لماذا $10^{9}=10^{-5}\\times10^{14}$؟",
+        "line": 635
+      },
+      "p27-ex-0075": {
+        "page": 27,
+        "section": "مثال من الكتاب",
+        "title": "مثال من الكتاب: $0.075\\times10^{-22}$ بالصيغة المعيارية",
+        "line": 642
+      },
+      "p27-ex-0075-teach": {
+        "page": 27,
+        "section": "شرح المنصة",
+        "title": "من أين يأتي $7.5\\times10^{-2}$؟",
+        "line": 651
+      },
+      "p27-ex-mistake": {
+        "page": 27,
+        "section": "شرح المنصة",
+        "title": "خطأ شائع: نسيان إشارة الأس السالب",
+        "line": 658
+      },
+      "p27-ex-verify": {
+        "page": 27,
+        "section": "شرح المنصة",
+        "title": "طريقة التحقق من التحويل",
+        "line": 664
+      },
+      "p27-convert-drill": {
+        "page": 27,
+        "section": "شرح المنصة",
+        "title": "جرّب التحويل بنفسك",
+        "line": 671
+      },
+      "p-mistakes-teach": {
+        "page": 27,
+        "section": "شرح المنصة",
+        "title": "ثلاثة أسئلة تسألها لنفسك قبل أن تُسلّم إجابتك",
+        "line": 703
+      },
+      "p-mistakes-check": {
+        "page": 27,
+        "section": "شرح المنصة",
+        "title": "صحّح إجابات الطلاب",
+        "line": 709
+      },
+      "p-mistakes-insight": {
+        "page": 26,
+        "section": "شرح المنصة",
+        "title": "كيف تتحقّق من إجابتك في ثوانٍ؟",
+        "line": 746
+      },
+      "p28-check-1": {
+        "page": 28,
+        "section": "تحقّق من فهمك",
+        "title": "① اكتب كلاً من الأعداد الآتية بالشكل العشري",
+        "line": 762
+      },
+      "p28-check-2": {
+        "page": 28,
+        "section": "تحقّق من فهمك",
+        "title": "② اكتب كلاً من الأعداد الآتية بشكل $10^{n}$",
+        "line": 799
+      },
+      "p28-check-teach": {
+        "page": 28,
+        "section": "شرح المنصة",
+        "title": "طريقة العدّ الآمنة",
+        "line": 836
+      },
+      "p28-check-3": {
+        "page": 28,
+        "section": "تحقّق من فهمك",
+        "title": "③ اكتب كلاً من الأعداد الآتية بالصيغة المعيارية",
+        "line": 852
+      },
+      "p28-check-3-insight": {
+        "page": 28,
+        "section": "شرح المنصة",
+        "title": "طريقة سريعة: حرّك الفاصلة واحسب الأس",
+        "line": 906
+      },
+      "p28-practice-1": {
+        "page": 28,
+        "section": "تدرّب",
+        "title": "1. اكتب كلاً من الأعداد الآتية بالشكل العشري",
+        "line": 922
+      },
+      "p28-practice-1-teach": {
+        "page": 28,
+        "section": "شرح المنصة",
+        "title": "لا تعتمد على الحفظ في هذا التدرّب",
+        "line": 1015
+      },
+      "p28-practice-2": {
+        "page": 28,
+        "section": "تدرّب",
+        "title": "2. اكتب كلاً من الأعداد الآتية بدلالة قوة للعدد 10",
+        "line": 1031
+      },
+      "p28-practice-2-teach": {
+        "page": 28,
+        "section": "شرح المنصة",
+        "title": "من العدد إلى القوة: عدّ الخانات لا الأصفار فقط",
+        "line": 1103
+      },
+      "p28-practice-3": {
+        "page": 28,
+        "section": "تدرّب",
+        "title": "3. اكتب كلاً من الأعداد الآتية بالصيغة المعيارية",
+        "line": 1119
+      },
+      "p28-practice-3-teach": {
+        "page": 28,
+        "section": "شرح المنصة",
+        "title": "علامة الوصول: رقم واحد فقط قبل الفاصلة",
+        "line": 1170
+      },
+      "p28-practice-4-context": {
+        "page": 28,
+        "section": "تدرّب",
+        "title": "4. في كل لتر من دم الإنسان يوجد بحدود 4500 مليار كرية حمراء",
+        "line": 1186
+      },
+      "p28-practice-4": {
+        "page": 28,
+        "section": "تدرّب",
+        "title": "أسئلة الفقرة 4",
+        "line": 1193
+      },
+      "p28-practice-4-teach": {
+        "page": 28,
+        "section": "شرح المنصة",
+        "title": "الخطوات الثلاث لحلّ المسألة",
+        "line": 1227
+      },
+      "p28-practice-4-insight": {
+        "page": 28,
+        "section": "شرح المنصة",
+        "title": "لماذا تُكتب هذه الأعداد الضخمة بالصيغة المعيارية؟",
+        "line": 1234
+      },
+      "p15-extra-teach": {
+        "page": 28,
+        "section": "شرح المنصة",
+        "title": "أعداد جديدة، المهارات نفسها",
+        "line": 1250
+      },
+      "p15-extra-drill": {
+        "page": 28,
+        "section": "شرح المنصة",
+        "title": "تدريب متقن",
+        "line": 1256
+      },
+      "p-summary-rules": {
+        "page": 26,
+        "section": "شرح المنصة",
+        "title": "القواعد الأربع في صفحة واحدة",
+        "line": 1306
+      },
+      "p-summary-moves": {
+        "page": 27,
+        "section": "شرح المنصة",
+        "title": "الحركة الوحيدة التي تحتاجها: الفاصلة",
+        "line": 1313
+      },
+      "p-summary-checklist": {
+        "page": 28,
+        "section": "شرح المنصة",
+        "title": "قائمة تحقّق سريعة قبل الاختبار",
+        "line": 1320
+      }
+    }
+  },
+  "F": {
+    "unit": 2,
+    "lesson": 2,
+    "title": "قواعد قوى العدد 10",
+    "path": "src/data/unit2/lesson02.ts",
+    "pages": [
+      29,
+      30,
+      31
+    ],
+    "blocks": {
+      "p29-start-here": {
+        "page": 29,
+        "section": "شرح المنصة",
+        "title": "قبل أن نبدأ: ماذا يخبرنا الأس؟",
+        "line": 96
+      },
+      "p29-activity-intro": {
+        "page": 29,
+        "section": "نشاط «العمل على اكتشاف قواعد حساب قوى العدد 10»",
+        "title": "نشاط: العمل على اكتشاف قواعد حساب قوى العدد 10",
+        "line": 103
+      },
+      "p29-activity-q1": {
+        "page": 29,
+        "section": "نشاط",
+        "title": "1. جداء قوتين",
+        "line": 112
+      },
+      "p29-product-reason": {
+        "page": 29,
+        "section": "شرح المنصة",
+        "title": "لماذا نجمع الأسين عند الضرب؟",
+        "line": 129
+      },
+      "p29-product-prediction": {
+        "page": 29,
+        "section": "شرح المنصة",
+        "title": "توقّع قبل كشف التفسير",
+        "line": 136
+      },
+      "p29-product-mistake": {
+        "page": 29,
+        "section": "شرح المنصة",
+        "title": "خطأ شائع: ضرب الأسين في قاعدة الضرب",
+        "line": 148
+      },
+      "p29-activity-q2": {
+        "page": 29,
+        "section": "نشاط",
+        "title": "2. خارج قوتين",
+        "line": 163
+      },
+      "p29-activity-q3": {
+        "page": 29,
+        "section": "نشاط",
+        "title": "3. قوة لقوة",
+        "line": 178
+      },
+      "p29-quotient-reason": {
+        "page": 29,
+        "section": "شرح المنصة",
+        "title": "لماذا نطرح في القسمة؟",
+        "line": 193
+      },
+      "p29-power-reason": {
+        "page": 29,
+        "section": "شرح المنصة",
+        "title": "لماذا نضرب الأسين في قوة القوة؟",
+        "line": 200
+      },
+      "p29-division-prediction": {
+        "page": 29,
+        "section": "شرح المنصة",
+        "title": "توقّع: هل الناتج أكبر من 1 أم أصغر؟",
+        "line": 207
+      },
+      "p29-division-mistakes": {
+        "page": 29,
+        "section": "شرح المنصة",
+        "title": "خطآن شائعان: عكس الطرح أو جمع أسّي قوة القوة",
+        "line": 219
+      },
+      "p29-rules-intro": {
+        "page": 29,
+        "section": "تعلّم",
+        "title": "تعلم: قواعد قوى العدد 10",
+        "line": 233
+      },
+      "p29-rule-multiply": {
+        "page": 29,
+        "section": "تعلم",
+        "title": "الضرب",
+        "line": 235
+      },
+      "p29-rule-reciprocal": {
+        "page": 29,
+        "section": "تعلم",
+        "title": "المقلوب",
+        "line": 240
+      },
+      "p29-rule-divide": {
+        "page": 29,
+        "section": "تعلم",
+        "title": "القسمة",
+        "line": 245
+      },
+      "p29-rule-power": {
+        "page": 29,
+        "section": "تعلم",
+        "title": "قوة قوة",
+        "line": 250
+      },
+      "p29-rules-meaning": {
+        "page": 29,
+        "section": "شرح المنصة",
+        "title": "كيف تختار القاعدة؟",
+        "line": 255
+      },
+      "p29-rules-unifying-idea": {
+        "page": 29,
+        "section": "شرح المنصة",
+        "title": "فكرة واحدة وراء القواعد الأربع",
+        "line": 262
+      },
+      "p29-rule-conditions": {
+        "page": 29,
+        "section": "شرح المنصة",
+        "title": "تجنّب خلط القواعد",
+        "line": 268
+      },
+      "p29-q2": {
+        "page": 29,
+        "section": "نشاط",
+        "title": "2. اكتب القواعد",
+        "line": 283
+      },
+      "p29-q2-scaffold": {
+        "page": 29,
+        "section": "شرح المنصة",
+        "title": "شرح الأستاذ: حوّل الملاحظة إلى قاعدة",
+        "line": 292
+      },
+      "p29-explorer": {
+        "page": 29,
+        "section": "شرح المنصة",
+        "title": "مختبر قواعد قوى العدد 10",
+        "line": 298
+      },
+      "p29-q2-takeaway": {
+        "page": 29,
+        "section": "شرح المنصة",
+        "title": "خلاصة الاستكشاف",
+        "line": 307
+      },
+      "p29-knowledge-multiply-divide": {
+        "page": 29,
+        "section": "اكتساب معارف",
+        "title": "اكتساب معارف: الضرب والقسمة",
+        "line": 322
+      },
+      "p30-calculation-principle": {
+        "page": 30,
+        "section": "شرح المنصة",
+        "title": "لماذا نفصل المعامل عن القوة؟",
+        "line": 331
+      },
+      "p30-example-intro": {
+        "page": 30,
+        "section": "مثال",
+        "title": "مثال الكتاب: احسب يدويًا",
+        "line": 338
+      },
+      "p30-example-A": {
+        "page": 30,
+        "section": "مثال",
+        "title": "① A",
+        "line": 347
+      },
+      "p30-example-A-reasoning": {
+        "page": 30,
+        "section": "شرح المنصة",
+        "title": "شرح الأستاذ: افصل الحساب إلى مسارين",
+        "line": 368
+      },
+      "p30-example-A-mistake": {
+        "page": 30,
+        "section": "شرح المنصة",
+        "title": "خطأ شائع: نسيان أن قسمة القوى تطرح",
+        "line": 375
+      },
+      "p29-knowledge-add-subtract": {
+        "page": 29,
+        "section": "اكتساب معارف",
+        "title": "اكتساب معارف: الجمع والطرح",
+        "line": 390
+      },
+      "p30-addition-why": {
+        "page": 30,
+        "section": "شرح المنصة",
+        "title": "لماذا لا نجمع الأسس في الجمع؟",
+        "line": 399
+      },
+      "p30-example-B": {
+        "page": 30,
+        "section": "مثال",
+        "title": "② B",
+        "line": 406
+      },
+      "p30-example-B-reasoning": {
+        "page": 30,
+        "section": "شرح المنصة",
+        "title": "شرح الأستاذ: كيف وحّدنا القوتين؟",
+        "line": 426
+      },
+      "p30-example-B-mistake": {
+        "page": 30,
+        "section": "شرح المنصة",
+        "title": "خطأ شائع: جمع القوى أو المعاملات قبل توحيدها",
+        "line": 433
+      },
+      "p30-scientific-lab": {
+        "page": 30,
+        "section": "شرح المنصة",
+        "title": "مختبر الحساب بالصيغ المعيارية",
+        "line": 439
+      },
+      "p30-bound-question": {
+        "page": 30,
+        "section": "حصر عدد بين قوتين متتاليتين",
+        "title": "كيف تحصر عددًا بين قوتين متتاليتين؟",
+        "line": 457
+      },
+      "p30-bound-rule": {
+        "page": 30,
+        "section": "شرح المنصة",
+        "title": "شرح الأستاذ: من الصيغة المعيارية إلى الحصر",
+        "line": 466
+      },
+      "p30-bound-example": {
+        "page": 30,
+        "section": "مثال",
+        "title": "مثال الكتاب: احصر A وB",
+        "line": 473
+      },
+      "p30-bound-insight": {
+        "page": 30,
+        "section": "شرح المنصة",
+        "title": "طريقة سريعة للتحقق",
+        "line": 498
+      },
+      "p30-standard-form-lab": {
+        "page": 30,
+        "section": "شرح المنصة",
+        "title": "جرّب تغيير الفاصلة والأس",
+        "line": 504
+      },
+      "p30-bound-mistake": {
+        "page": 30,
+        "section": "شرح المنصة",
+        "title": "خطأ شائع: عدّ الأرقام دون التحقق من المعامل",
+        "line": 513
+      },
+      "p31-check-instruction": {
+        "page": 31,
+        "section": "تحقّق من فهمك",
+        "title": "تحقّق من فهمك",
+        "line": 527
+      },
+      "p31-check-product": {
+        "page": 31,
+        "section": "تحقّق من فهمك",
+        "title": "① الجداء",
+        "line": 529
+      },
+      "p31-check-reciprocal": {
+        "page": 31,
+        "section": "تحقّق من فهمك",
+        "title": "② المقلوب",
+        "line": 538
+      },
+      "p31-check-quotient": {
+        "page": 31,
+        "section": "تحقّق من فهمك",
+        "title": "③ القسمة",
+        "line": 546
+      },
+      "p31-check-power": {
+        "page": 31,
+        "section": "تحقّق من فهمك",
+        "title": "④ القوة",
+        "line": 554
+      },
+      "p31-check-strategy": {
+        "page": 31,
+        "section": "شرح المنصة",
+        "title": "شرح الأستاذ: حدّد شكل العملية أولًا",
+        "line": 562
+      },
+      "p31-drill-1": {
+        "page": 31,
+        "section": "تدرّب",
+        "title": "①",
+        "line": 577
+      },
+      "p31-drill-1-hint": {
+        "page": 31,
+        "section": "شرح المنصة",
+        "title": "تلميح قبل الحل",
+        "line": 585
+      },
+      "p31-drill-2": {
+        "page": 31,
+        "section": "تدرّب",
+        "title": "② اكتب الناتج بصيغة قوة واحدة للعدد 10",
+        "line": 600
+      },
+      "p31-drill-2-strategy": {
+        "page": 31,
+        "section": "شرح المنصة",
+        "title": "استراتيجية التعابير المركبة",
+        "line": 609
+      },
+      "p31-drill-3": {
+        "page": 31,
+        "section": "تدرّب",
+        "title": "③ قطر ذرة الهيدروجين",
+        "line": 615
+      },
+      "p31-hydrogen-meaning": {
+        "page": 31,
+        "section": "شرح المنصة",
+        "title": "لماذا هذا التطبيق مفيد؟",
+        "line": 624
+      },
+      "p-summary-rules": {
+        "page": 31,
+        "section": "شرح المنصة",
+        "title": "القواعد الأربع",
+        "line": 639
+      },
+      "p-summary-checklist": {
+        "page": 31,
+        "section": "شرح المنصة",
+        "title": "قائمة تحقق قبل تسليم أي حل",
+        "line": 646
+      },
+      "p-summary-assessment": {
+        "page": 31,
+        "section": "شرح المنصة",
+        "title": "اختبار الدرس المستقل",
+        "line": 652
+      }
+    }
+  },
+  "G": {
+    "unit": 2,
+    "lesson": 3,
+    "title": "قوى صحيحة لعدد نسبي",
+    "path": "src/data/unit2/lesson03.ts",
+    "pages": [
+      32,
+      33,
+      34
+    ],
+    "blocks": {
+      "p32-start": {
+        "page": 32,
+        "section": "شرح المنصة",
+        "title": "قبل أن تبدأ: ما الذي سنوسّعه؟",
+        "line": 49
+      },
+      "p32-prerequisites": {
+        "page": 32,
+        "section": "شرح المنصة",
+        "title": "عدّة العمل: الضرب، الإشارة، المقلوب",
+        "line": 51
+      },
+      "p32-activity-intro": {
+        "page": 32,
+        "section": "نشاط «إدخال واستعمال العدد aⁿ»",
+        "title": "نشاط: إدخال واستعمال العدد $a^n$",
+        "line": 53
+      },
+      "p32-activity-products-same-base": {
+        "page": 32,
+        "section": "نشاط",
+        "title": "نشاط 1: البنود ①–③",
+        "line": 56
+      },
+      "p32-count-factors": {
+        "page": 32,
+        "section": "شرح المنصة",
+        "title": "ماذا بقي ثابتًا؟ وماذا تغيّر؟",
+        "line": 62
+      },
+      "p32-product-predict": {
+        "page": 32,
+        "section": "شرح المنصة",
+        "title": "مثال منصة: توقّع قبل الحساب",
+        "line": 65
+      },
+      "p32-activity-quotients": {
+        "page": 32,
+        "section": "نشاط",
+        "title": "نشاط 1: البنود ④–⑥",
+        "line": 78
+      },
+      "p32-cancel-reason": {
+        "page": 32,
+        "section": "شرح المنصة",
+        "title": "لماذا لا تكون كل نواتج القسمة أعدادًا صحيحة؟",
+        "line": 84
+      },
+      "p32-activity-products-different-base": {
+        "page": 32,
+        "section": "نشاط",
+        "title": "نشاط 1: البنود ⑦–⑨",
+        "line": 86
+      },
+      "p32-pair-reason": {
+        "page": 32,
+        "section": "شرح المنصة",
+        "title": "هنا الأس واحد، لا الأساس",
+        "line": 92
+      },
+      "p32-activity-question-2": {
+        "page": 32,
+        "section": "نشاط",
+        "title": "نشاط 2: استنتاج القواعد",
+        "line": 95
+      },
+      "p32-activity-conclusion": {
+        "page": 32,
+        "section": "شرح المنصة",
+        "title": "حصيلة الاكتشاف — شرح المنصة",
+        "line": 97
+      },
+      "p32-def1-power": {
+        "page": 32,
+        "section": "تعلّم",
+        "title": "تعريف الكتاب: القوة ذات الأس الطبيعي",
+        "line": 108
+      },
+      "p32-meaning-example": {
+        "page": 32,
+        "section": "شرح المنصة",
+        "title": "مثال منصة محلول: كسر مكرّر لا جمع متكرّر",
+        "line": 111
+      },
+      "p32-def1-zero": {
+        "page": 32,
+        "section": "تعلّم",
+        "title": "تعريف الكتاب: الأس 1 والأس 0",
+        "line": 114
+      },
+      "p32-zero-reason": {
+        "page": 32,
+        "section": "شرح المنصة",
+        "title": "لماذا تكون القوة الصفرية 1 لا 0؟",
+        "line": 116
+      },
+      "p32-def1-special": {
+        "page": 32,
+        "section": "تعلّم",
+        "title": "حالتا الواحد والصفر كما في الكتاب",
+        "line": 120
+      },
+      "p32-special-domain": {
+        "page": 32,
+        "section": "شرح المنصة",
+        "title": "حدود القاعدة: متى يجوز أن يكون الأساس صفرًا؟",
+        "line": 124
+      },
+      "p32-special-check": {
+        "page": 32,
+        "section": "شرح المنصة",
+        "title": "مثال منصة: فرّق بين الأساس صفر والأس صفر",
+        "line": 126
+      },
+      "p32-example-negative-base": {
+        "page": 32,
+        "section": "مثال",
+        "title": "مثال الكتاب",
+        "line": 139
+      },
+      "p32-negative-base-steps": {
+        "page": 32,
+        "section": "شرح المنصة",
+        "title": "حل المثال مع السبب في كل مرحلة",
+        "line": 141
+      },
+      "p32-parentheses-compare": {
+        "page": 32,
+        "section": "شرح المنصة",
+        "title": "مثالا منصة متقابلان: الأقواس ليست زينة",
+        "line": 143
+      },
+      "p32-sign-predict": {
+        "page": 32,
+        "section": "شرح المنصة",
+        "title": "توقّع الإشارة قبل إجراء الضرب",
+        "line": 146
+      },
+      "p32-sign-error": {
+        "page": 32,
+        "section": "شرح المنصة",
+        "title": "اكتشاف خطأ شائع: «كل قوة لعدد سالب سالبة»",
+        "line": 151
+      },
+      "p32-def2-reciprocal": {
+        "page": 32,
+        "section": "تعلّم",
+        "title": "تعريف الكتاب: القوة ذات الأس السالب",
+        "line": 161
+      },
+      "p32-example-negative-power": {
+        "page": 32,
+        "section": "مثال",
+        "title": "مثال الكتاب",
+        "line": 163
+      },
+      "p32-negative-sequence": {
+        "page": 32,
+        "section": "شرح المنصة",
+        "title": "من القوة الصفرية إلى القوة السالبة",
+        "line": 165
+      },
+      "p32-fraction-reciprocal": {
+        "page": 32,
+        "section": "شرح المنصة",
+        "title": "مثالا منصة محلولان: أساس سالب وأساس كسري",
+        "line": 168
+      },
+      "p32-studio-power": {
+        "page": 32,
+        "section": "شرح المنصة",
+        "title": "تجربة منصة: استوديو القوى والإشارات",
+        "line": 172
+      },
+      "p32-reciprocal-predict": {
+        "page": 32,
+        "section": "شرح المنصة",
+        "title": "تطبيق منصة: افصل إشارة الأس عن إشارة الأساس",
+        "line": 176
+      },
+      "p32-rule-product": {
+        "page": 32,
+        "section": "قواعد حساب القوى",
+        "title": "قاعدة الكتاب (1): جداء قوتين",
+        "line": 190
+      },
+      "p32-product-rule-why": {
+        "page": 32,
+        "section": "شرح المنصة",
+        "title": "لماذا يبقى جمع الأسين صحيحًا عندما يكون أحدهما سالبًا؟",
+        "line": 194
+      },
+      "p32-rule-product-power": {
+        "page": 32,
+        "section": "قواعد حساب القوى",
+        "title": "قاعدة الكتاب (2): قوة الجداء",
+        "line": 198
+      },
+      "p32-product-power-why": {
+        "page": 32,
+        "section": "شرح المنصة",
+        "title": "لماذا يتوزّع الأس على عاملَي الجداء؟",
+        "line": 202
+      },
+      "p32-rule-studio-12": {
+        "page": 32,
+        "section": "شرح المنصة",
+        "title": "تجربة منصة: قارِن قاعدتين ولا تخلط بينهما",
+        "line": 206
+      },
+      "p32-product-errors": {
+        "page": 32,
+        "section": "شرح المنصة",
+        "title": "حدود القواعد: لا توزّع القوة على الجمع",
+        "line": 210
+      },
+      "p33-rule-quotient": {
+        "page": 33,
+        "section": "قواعد حساب القوى",
+        "title": "قاعدة الكتاب (3): خارج قوتين",
+        "line": 221
+      },
+      "p33-quotient-why": {
+        "page": 33,
+        "section": "شرح المنصة",
+        "title": "الطرح له اتجاه: أس البسط ناقص أس المقام",
+        "line": 225
+      },
+      "p33-rule-quotient-power": {
+        "page": 33,
+        "section": "قواعد حساب القوى",
+        "title": "قاعدة الكتاب (4): قوة الخارج",
+        "line": 229
+      },
+      "p33-quotient-power-why": {
+        "page": 33,
+        "section": "شرح المنصة",
+        "title": "لماذا نرفع البسط والمقام، لا البسط وحده؟",
+        "line": 233
+      },
+      "p33-rule-studio-34": {
+        "page": 33,
+        "section": "شرح المنصة",
+        "title": "تجربة منصة: القسمة والمقلوب وقوة الكسر",
+        "line": 236
+      },
+      "p33-quotient-predict": {
+        "page": 33,
+        "section": "شرح المنصة",
+        "title": "مثال منصة: طرح عدد سالب",
+        "line": 240
+      },
+      "p33-knowledge-priority": {
+        "page": 33,
+        "section": "اكتساب معارف",
+        "title": "اكتساب معارف: كيف نتعامل مع أولويات العمليات؟",
+        "line": 252
+      },
+      "p33-priority-algorithm": {
+        "page": 33,
+        "section": "شرح المنصة",
+        "title": "خطة حل تصلح لأي عبارة في هذا الدرس",
+        "line": 255
+      },
+      "p33-priority-platform-example": {
+        "page": 33,
+        "section": "شرح المنصة",
+        "title": "مثال منصة محلول: لا نجمع قبل الضرب",
+        "line": 257
+      },
+      "p33-priority-equal-level": {
+        "page": 33,
+        "section": "شرح المنصة",
+        "title": "مثال منصة: العمليات المتساوية في الأولوية",
+        "line": 260
+      },
+      "p33-example-instruction": {
+        "page": 33,
+        "section": "مثال",
+        "title": "مثال الكتاب",
+        "line": 270
+      },
+      "p33-example-A": {
+        "page": 33,
+        "section": "مثال",
+        "title": "① $A=(5\\times4)^3$",
+        "line": 271
+      },
+      "p33-example-B": {
+        "page": 33,
+        "section": "مثال",
+        "title": "② $B=5\\times4^3$",
+        "line": 273
+      },
+      "p33-ab-reason": {
+        "page": 33,
+        "section": "شرح المنصة",
+        "title": "شرح الخطوات: القوس يغيّر الأساس لا طريقة الضرب",
+        "line": 275
+      },
+      "p33-ab-predict": {
+        "page": 33,
+        "section": "شرح المنصة",
+        "title": "مثال منصة: أي خطوة تحترم مدى الأس؟",
+        "line": 278
+      },
+      "p33-example-C": {
+        "page": 33,
+        "section": "مثال",
+        "title": "③ $C=5x^3+6x^2-10$ عندما $x=-4$",
+        "line": 290
+      },
+      "p33-substitution-reason": {
+        "page": 33,
+        "section": "شرح المنصة",
+        "title": "لماذا نضع القيمة السالبة بين قوسين؟",
+        "line": 293
+      },
+      "p33-substitution-error": {
+        "page": 33,
+        "section": "شرح المنصة",
+        "title": "خطأ شائع يمكن اكتشافه قبل إتمام الحساب",
+        "line": 295
+      },
+      "p33-priority-lab": {
+        "page": 33,
+        "section": "شرح المنصة",
+        "title": "تجربة منصة: أثر الأقواس والتعويض",
+        "line": 298
+      },
+      "p34-check-strategy": {
+        "page": 34,
+        "section": "شرح المنصة",
+        "title": "كيف تتدرّب من دون كشف الجواب مبكرًا؟",
+        "line": 310
+      },
+      "p34-check-1": {
+        "page": 34,
+        "section": "تحقّق من فهمك",
+        "title": "① اكتب العدد بصيغة قوة",
+        "line": 312
+      },
+      "p34-check-2": {
+        "page": 34,
+        "section": "تحقّق من فهمك",
+        "title": "② احسب الناتج الصحيح",
+        "line": 317
+      },
+      "p34-check-review": {
+        "page": 34,
+        "section": "شرح المنصة",
+        "title": "بعد المحاولة: مراجعة الإشارات والمقلوب",
+        "line": 326
+      },
+      "p34-one-power-strategy": {
+        "page": 34,
+        "section": "شرح المنصة",
+        "title": "خطة من ثلاث قراءات",
+        "line": 336
+      },
+      "p34-check-3": {
+        "page": 34,
+        "section": "تحقّق من فهمك",
+        "title": "③ استخدم خواص القوى",
+        "line": 338
+      },
+      "p34-check3-review": {
+        "page": 34,
+        "section": "شرح المنصة",
+        "title": "فحص مستقل للنتيجة",
+        "line": 348
+      },
+      "p34-drill-1": {
+        "page": 34,
+        "section": "تدرّب",
+        "title": "① اكتب العدد بصيغة قوة",
+        "line": 358
+      },
+      "p34-drill-meaning": {
+        "page": 34,
+        "section": "شرح المنصة",
+        "title": "للعدد أحيانًا أكثر من كتابة صحيحة",
+        "line": 364
+      },
+      "p34-drill-2": {
+        "page": 34,
+        "section": "تدرّب",
+        "title": "② احسب الناتج",
+        "line": 366
+      },
+      "p34-drill-fraction-signs": {
+        "page": 34,
+        "section": "شرح المنصة",
+        "title": "شرح أصعب بندين: ما إشارة الأساس نفسه؟",
+        "line": 375
+      },
+      "p34-drill-rule-strategy": {
+        "page": 34,
+        "section": "شرح المنصة",
+        "title": "افصل حساب الأس عن حساب قيمة القوة",
+        "line": 385
+      },
+      "p34-drill-3": {
+        "page": 34,
+        "section": "تدرّب",
+        "title": "③ استعمل خواص القوى",
+        "line": 387
+      },
+      "p34-drill-rule-review": {
+        "page": 34,
+        "section": "شرح المنصة",
+        "title": "كيف تكتشف خطأً في جمع الأسس؟",
+        "line": 397
+      },
+      "p34-drill-4": {
+        "page": 34,
+        "section": "تدرّب",
+        "title": "④ حجم مكعب",
+        "line": 408
+      },
+      "p34-volume-steps": {
+        "page": 34,
+        "section": "شرح المنصة",
+        "title": "الطريقة الأولى: حوّل الطول ثم احسب الحجم",
+        "line": 413
+      },
+      "p34-volume-second": {
+        "page": 34,
+        "section": "شرح المنصة",
+        "title": "الطريقة الثانية: احسب الحجم ثم حوّل — للتحقّق",
+        "line": 415
+      },
+      "p34-volume-lab": {
+        "page": 34,
+        "section": "شرح المنصة",
+        "title": "تجربة منصة: غيّر الحرف وشاهد نمو الحجم",
+        "line": 419
+      },
+      "p34-volume-scaling": {
+        "page": 34,
+        "section": "شرح المنصة",
+        "title": "مثال منصة: لماذا يزداد الحجم ثمانية أمثال عند مضاعفة الحرف؟",
+        "line": 423
+      },
+      "p34-workshop-intro": {
+        "page": 34,
+        "section": "شرح المنصة",
+        "title": "قبل الاختبار المستقل",
+        "line": 433
+      },
+      "p34-workshop": {
+        "page": 34,
+        "section": "شرح المنصة",
+        "title": "من المباشر إلى التحليل",
+        "line": 435
+      },
+      "p34-self-diagnosis": {
+        "page": 34,
+        "section": "شرح المنصة",
+        "title": "اختر طريق العودة بحسب نوع الخطأ",
+        "line": 443
+      },
+      "p-summary-meaning": {
+        "page": 32,
+        "section": "شرح المنصة",
+        "title": "1. ماذا تعني القوة الصحيحة؟",
+        "line": 453
+      },
+      "p-summary-sign": {
+        "page": 32,
+        "section": "شرح المنصة",
+        "title": "2. الإشارة ومدى الأس",
+        "line": 455
+      },
+      "p-summary-same-base": {
+        "page": 32,
+        "section": "شرح المنصة",
+        "title": "3. الأساس نفسه: اجمع أو اطرح",
+        "line": 457
+      },
+      "p-summary-same-exponent": {
+        "page": 33,
+        "section": "شرح المنصة",
+        "title": "4. الأس نفسه: وزّعه على الجداء أو الخارج",
+        "line": 460
+      },
+      "p-summary-application": {
+        "page": 34,
+        "section": "شرح المنصة",
+        "title": "5. طريقة العمل والتحقّق",
+        "line": 463
+      },
+      "p-summary-next": {
+        "page": 34,
+        "section": "شرح المنصة",
+        "title": "هل تستطيع أن تشرح لا أن تحسب فقط؟",
+        "line": 465
+      }
+    }
+  },
+  "H": {
+    "unit": 2,
+    "lesson": 4,
+    "title": "الجذور التربيعية",
+    "path": "src/data/unit2/lesson04.ts",
+    "pages": [
+      35,
+      36,
+      37
+    ],
+    "blocks": {
+      "p35-activity-intro": {
+        "page": 35,
+        "section": "نشاط",
+        "title": "نشاط: إيجاد الجذر التربيعي لعدد موجب",
+        "line": 84
+      },
+      "p35-activity-table": {
+        "page": 35,
+        "section": "شرح المنصة",
+        "title": "جداول المربعات: املأ الخانات الفارغة",
+        "line": 92
+      },
+      "p35-activity-mistake": {
+        "page": 35,
+        "section": "شرح المنصة",
+        "title": "خطأ شائع: حساب المربع بضرب العدد في 2",
+        "line": 102
+      },
+      "p35-def-root": {
+        "page": 35,
+        "section": "تعلم",
+        "title": "تعريف الجذر التربيعي للعدد الموجب",
+        "line": 118
+      },
+      "p35-ex-144": {
+        "page": 35,
+        "section": "مثال من الكتاب",
+        "title": "مثال: √144 = 12",
+        "line": 127
+      },
+      "p35-ex-361": {
+        "page": 35,
+        "section": "مثال من الكتاب",
+        "title": "مثال: √361 = 19",
+        "line": 135
+      },
+      "p35-root-explorer": {
+        "page": 35,
+        "section": "شرح المنصة",
+        "title": "استوديو الجذر التربيعي",
+        "line": 143
+      },
+      "p35-def-insight": {
+        "page": 35,
+        "section": "شرح المنصة",
+        "title": "لماذا نقول «الجذر الموجب»؟",
+        "line": 154
+      },
+      "p35-def-negative": {
+        "page": 35,
+        "section": "تعلم",
+        "title": "مثال: العدد −25 ليس له جذر تربيعي",
+        "line": 170
+      },
+      "p35-def-zero": {
+        "page": 35,
+        "section": "تعلم",
+        "title": "الجذر التربيعي للعدد صفر",
+        "line": 179
+      },
+      "p35-def-three": {
+        "page": 35,
+        "section": "تعلم",
+        "title": "الجذر التربيعي للعدد 3",
+        "line": 187
+      },
+      "p35-results": {
+        "page": 35,
+        "section": "نتائج",
+        "title": "نتائج",
+        "line": 195
+      },
+      "p36-rule-product-title": {
+        "page": 36,
+        "section": "خواص الجذور التربيعية",
+        "title": "1. الجذر التربيعي لجداء عددين موجبين",
+        "line": 218
+      },
+      "p36-ex-9x4": {
+        "page": 36,
+        "section": "مثال من الكتاب",
+        "title": "مثال: √9 × √4 = √36",
+        "line": 225
+      },
+      "p36-rule-product": {
+        "page": 36,
+        "section": "خواص الجذور التربيعية",
+        "title": "قاعدة الجداء",
+        "line": 233
+      },
+      "p36-rule-product-many": {
+        "page": 36,
+        "section": "خواص الجذور التربيعية",
+        "title": "تعميم القاعدة على أكثر من عددين",
+        "line": 241
+      },
+      "p36-ex-36x16": {
+        "page": 36,
+        "section": "مثال من الكتاب",
+        "title": "مثال: √(36 × 16)",
+        "line": 250
+      },
+      "p36-ex-9x16": {
+        "page": 36,
+        "section": "مثال من الكتاب",
+        "title": "مثال: √(9 × 16)",
+        "line": 258
+      },
+      "p36-ex-2x8": {
+        "page": 36,
+        "section": "مثال من الكتاب",
+        "title": "مثال: √2 × √8 = √16",
+        "line": 266
+      },
+      "p36-product-studio": {
+        "page": 36,
+        "section": "شرح المنصة",
+        "title": "استوديو الجذور: جداء عددين",
+        "line": 274
+      },
+      "p36-product-insight": {
+        "page": 36,
+        "section": "شرح المنصة",
+        "title": "لماذا تصح القاعدة؟",
+        "line": 284
+      },
+      "p36-product-mistake": {
+        "page": 36,
+        "section": "شرح المنصة",
+        "title": "خطأ شائع: الجذر لا يُوزَّع على الجمع",
+        "line": 290
+      },
+      "p36-rule-quotient-title": {
+        "page": 36,
+        "section": "خواص الجذور التربيعية",
+        "title": "2. الجذر التربيعي لنسبة عددين موجبين",
+        "line": 306
+      },
+      "p36-ex-16-4": {
+        "page": 36,
+        "section": "مثال من الكتاب",
+        "title": "مثال: √(16 / 4) = √4 = 2",
+        "line": 313
+      },
+      "p36-rule-quotient": {
+        "page": 36,
+        "section": "خواص الجذور التربيعية",
+        "title": "قاعدة النسبة",
+        "line": 321
+      },
+      "p36-ex-decimal": {
+        "page": 36,
+        "section": "مثال من الكتاب",
+        "title": "مثال: √0.0256 = 0.16",
+        "line": 329
+      },
+      "p36-ex-6-22": {
+        "page": 36,
+        "section": "مثال من الكتاب",
+        "title": "مثال: √6 / √22",
+        "line": 339
+      },
+      "p36-quotient-studio": {
+        "page": 36,
+        "section": "شرح المنصة",
+        "title": "استوديو الجذور: نسبة عددين",
+        "line": 347
+      },
+      "p36-quotient-mistake": {
+        "page": 36,
+        "section": "شرح المنصة",
+        "title": "خطأ شائع: جذر البسط وحده",
+        "line": 357
+      },
+      "p36-rule-power-title": {
+        "page": 36,
+        "section": "خواص الجذور التربيعية",
+        "title": "3. قوّة جذر تربيعي لعدد موجب",
+        "line": 373
+      },
+      "p36-ex-power-sqrt2": {
+        "page": 36,
+        "section": "مثال من الكتاب",
+        "title": "مثال: (√2)⁶",
+        "line": 380
+      },
+      "p36-rule-power": {
+        "page": 36,
+        "section": "خواص الجذور التربيعية",
+        "title": "قاعدة قوّة الجذر",
+        "line": 390
+      },
+      "p36-ex-power-sqrt3": {
+        "page": 36,
+        "section": "مثال من الكتاب",
+        "title": "مثال: (√3)⁴",
+        "line": 398
+      },
+      "p36-power-studio": {
+        "page": 36,
+        "section": "شرح المنصة",
+        "title": "استوديو الجذور: قوّة الجذر",
+        "line": 406
+      },
+      "p36-rule-even-title": {
+        "page": 36,
+        "section": "خواص الجذور التربيعية",
+        "title": "4. الجذر التربيعي لقوّة أسها عدد زوجي طبيعي",
+        "line": 426
+      },
+      "p36-ex-even-power": {
+        "page": 36,
+        "section": "مثال من الكتاب",
+        "title": "مثال: $\\left(\\sqrt{3}\\right)^{4} = 3^{\\frac{4}{2}}$",
+        "line": 434
+      },
+      "p36-even-insight": {
+        "page": 36,
+        "section": "شرح المنصة",
+        "title": "لماذا نقسم الأس على 2؟",
+        "line": 442
+      },
+      "p36-even-mistake": {
+        "page": 36,
+        "section": "شرح المنصة",
+        "title": "خطأ شائع: √(x²) = x لكل عدد x",
+        "line": 448
+      },
+      "p36-even-studio": {
+        "page": 36,
+        "section": "شرح المنصة",
+        "title": "استوديو الجذور: جذر قوّة أسها زوجي",
+        "line": 455
+      },
+      "p37-simplify-example": {
+        "page": 37,
+        "section": "مثال",
+        "title": "مثال: بسّط الجذور الآتية",
+        "line": 477
+      },
+      "p37-simplify-platform-steps": {
+        "page": 37,
+        "section": "شرح المنصة",
+        "title": "شرح المنصة: كيف نكتب كل عدد جداءً؟",
+        "line": 502
+      },
+      "p37-simplify-teach": {
+        "page": 37,
+        "section": "شرح المنصة",
+        "title": "شرح المنصة: كيف نختار العامل المربع؟",
+        "line": 509
+      },
+      "p37-simplify-studio": {
+        "page": 37,
+        "section": "شرح المنصة",
+        "title": "مبسّط الجذور",
+        "line": 515
+      },
+      "p37-calc-symbol": {
+        "page": 37,
+        "section": "الآلة الحاسبة",
+        "title": "الرمز √ على الآلة الحاسبة",
+        "line": 535
+      },
+      "p37-area-8": {
+        "page": 37,
+        "section": "مثال من الكتاب",
+        "title": "مثال: مربع مساحته 8 cm²",
+        "line": 543
+      },
+      "p37-area-calc": {
+        "page": 37,
+        "section": "مثال من الكتاب",
+        "title": "نتيجة الآلة الحاسبة: x ≈ 2.8",
+        "line": 551
+      },
+      "p37-area-studio": {
+        "page": 37,
+        "section": "شرح المنصة",
+        "title": "حساب طول الضلع من المساحة",
+        "line": 559
+      },
+      "p37-check-1": {
+        "page": 37,
+        "section": "تحقّق من فهمك",
+        "title": "① اكتب الجذور التربيعية للأعداد الآتية",
+        "line": 581
+      },
+      "p37-check-2": {
+        "page": 37,
+        "section": "تحقّق من فهمك",
+        "title": "② أرض مربعة الشكل مساحتها 225",
+        "line": 631
+      },
+      "p37-check-3": {
+        "page": 37,
+        "section": "تحقّق من فهمك",
+        "title": "③ احسب ناتج كل من الأعداد الآتية",
+        "line": 649
+      },
+      "p37-train-1": {
+        "page": 37,
+        "section": "تدرّب",
+        "title": "① احسب طول ضلع المربع",
+        "line": 690
+      },
+      "p37-train-2": {
+        "page": 37,
+        "section": "تدرّب",
+        "title": "② بسّط الجذور الآتية",
+        "line": 727
+      },
+      "p37-train-2-studio": {
+        "page": 37,
+        "section": "شرح المنصة",
+        "title": "تحقّق من تبسيطك",
+        "line": 754
+      },
+      "p37-train-3": {
+        "page": 37,
+        "section": "تدرّب",
+        "title": "③ مساحة مربع تساوي 30 cm²",
+        "line": 774
+      }
+    }
+  },
+  "I": {
+    "unit": 2,
+    "lesson": 5,
+    "title": "تمارين ومسائل الوحدة الثانية",
+    "path": "src/data/unit2/lesson05.ts",
+    "pages": [],
+    "blocks": {
+      "source-1": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "السؤال 1",
+        "line": 250,
+        "support": {
+          "path": "src/data/unit2/lesson05Questions.ts",
+          "line": 67
+        },
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "think-1": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "كيف نفكر؟",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "hint-1": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تلميح",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "solution-1": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "الحل خطوة بخطوة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "insight-1": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "ملاحظة ذكية أو طريقة بديلة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "mistake-1": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "خطأ شائع",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "result-1": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "النتيجة والتحقق",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "source-2": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "السؤال 2",
+        "line": 250,
+        "support": {
+          "path": "src/data/unit2/lesson05Questions.ts",
+          "line": 208
+        },
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "think-2": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "كيف نفكر؟",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "hint-2": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تلميح",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "probe-2": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تحقّق سريع قبل الحل الكامل",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "solution-2": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "الحل خطوة بخطوة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "insight-2": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "ملاحظة ذكية أو طريقة بديلة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "mistake-2": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "خطأ شائع",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "result-2": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "النتيجة والتحقق",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "source-3": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "السؤال 3",
+        "line": 250,
+        "support": {
+          "path": "src/data/unit2/lesson05Questions.ts",
+          "line": 343
+        },
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "think-3": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "كيف نفكر؟",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "hint-3": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تلميح",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "solution-3": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "الحل خطوة بخطوة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "insight-3": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "ملاحظة ذكية أو طريقة بديلة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "mistake-3": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "خطأ شائع",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "result-3": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "النتيجة والتحقق",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "source-4": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "السؤال 4",
+        "line": 250,
+        "support": {
+          "path": "src/data/unit2/lesson05Questions.ts",
+          "line": 367
+        },
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "think-4": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "كيف نفكر؟",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "hint-4": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تلميح",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "solution-4": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "الحل خطوة بخطوة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "insight-4": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "ملاحظة ذكية أو طريقة بديلة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "mistake-4": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "خطأ شائع",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "result-4": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "النتيجة والتحقق",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "source-5": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "السؤال 5",
+        "line": 250,
+        "support": {
+          "path": "src/data/unit2/lesson05Questions.ts",
+          "line": 387
+        },
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "think-5": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "كيف نفكر؟",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "hint-5": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تلميح",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "solution-5": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "الحل خطوة بخطوة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "insight-5": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "ملاحظة ذكية أو طريقة بديلة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "mistake-5": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "خطأ شائع",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "result-5": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "النتيجة والتحقق",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "source-6": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "السؤال 6",
+        "line": 250,
+        "support": {
+          "path": "src/data/unit2/lesson05Questions.ts",
+          "line": 404
+        },
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "think-6": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "كيف نفكر؟",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "hint-6": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تلميح",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "probe-6": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تحقّق سريع قبل الحل الكامل",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "solution-6": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "الحل خطوة بخطوة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "mistake-6": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "خطأ شائع",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "result-6": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "النتيجة والتحقق",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "source-7": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "السؤال 7",
+        "line": 250,
+        "support": {
+          "path": "src/data/unit2/lesson05Questions.ts",
+          "line": 423
+        },
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "think-7": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "كيف نفكر؟",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "hint-7": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تلميح",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "solution-7": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "الحل خطوة بخطوة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "insight-7": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "ملاحظة ذكية أو طريقة بديلة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "mistake-7": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "خطأ شائع",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "result-7": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "النتيجة والتحقق",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "source-8": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "السؤال 8",
+        "line": 250,
+        "support": {
+          "path": "src/data/unit2/lesson05Questions.ts",
+          "line": 450
+        },
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "think-8": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "كيف نفكر؟",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "hint-8": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تلميح",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "solution-8": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "الحل خطوة بخطوة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "insight-8": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "ملاحظة ذكية أو طريقة بديلة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "mistake-8": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "خطأ شائع",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "result-8": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "النتيجة والتحقق",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "source-9": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "السؤال 9",
+        "line": 250,
+        "support": {
+          "path": "src/data/unit2/lesson05Questions.ts",
+          "line": 466
+        },
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "think-9": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "كيف نفكر؟",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "hint-9": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تلميح",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "probe-9": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تحقّق سريع قبل الحل الكامل",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "solution-9": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "الحل خطوة بخطوة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "insight-9": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "ملاحظة ذكية أو طريقة بديلة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "mistake-9": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "خطأ شائع",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "result-9": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "النتيجة والتحقق",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "source-10": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "السؤال 10",
+        "line": 250,
+        "support": {
+          "path": "src/data/unit2/lesson05Questions.ts",
+          "line": 490
+        },
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "think-10": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "كيف نفكر؟",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "hint-10": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تلميح",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "solution-10": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "الحل خطوة بخطوة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "insight-10": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "ملاحظة ذكية أو طريقة بديلة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "mistake-10": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "خطأ شائع",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "result-10": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "النتيجة والتحقق",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "source-11": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "السؤال 11",
+        "line": 250,
+        "support": {
+          "path": "src/data/unit2/lesson05Questions.ts",
+          "line": 510
+        },
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "think-11": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "كيف نفكر؟",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "hint-11": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تلميح",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "solution-11": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "الحل خطوة بخطوة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "insight-11": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "ملاحظة ذكية أو طريقة بديلة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "mistake-11": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "خطأ شائع",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "result-11": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "النتيجة والتحقق",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "source-12": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "السؤال 12",
+        "line": 250,
+        "support": {
+          "path": "src/data/unit2/lesson05Questions.ts",
+          "line": 527
+        },
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "think-12": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "كيف نفكر؟",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "hint-12": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تلميح",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "solution-12": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "الحل خطوة بخطوة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "insight-12": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "ملاحظة ذكية أو طريقة بديلة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "mistake-12": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "خطأ شائع",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "result-12": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "النتيجة والتحقق",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "source-13": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "السؤال 13",
+        "line": 250,
+        "support": {
+          "path": "src/data/unit2/lesson05Questions.ts",
+          "line": 544
+        },
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "think-13": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "كيف نفكر؟",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "hint-13": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تلميح",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "probe-13": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تحقّق سريع قبل الحل الكامل",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "solution-13": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "الحل خطوة بخطوة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "insight-13": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "ملاحظة ذكية أو طريقة بديلة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "mistake-13": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "خطأ شائع",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "result-13": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "النتيجة والتحقق",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "source-14": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "السؤال 14",
+        "line": 250,
+        "support": {
+          "path": "src/data/unit2/lesson05Questions.ts",
+          "line": 560
+        },
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "think-14": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "كيف نفكر؟",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "hint-14": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تلميح",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "solution-14": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "الحل خطوة بخطوة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "insight-14": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "ملاحظة ذكية أو طريقة بديلة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "mistake-14": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "خطأ شائع",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "result-14": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "النتيجة والتحقق",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "source-15": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "السؤال 15",
+        "line": 250,
+        "support": {
+          "path": "src/data/unit2/lesson05Questions.ts",
+          "line": 588
+        },
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "think-15": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "كيف نفكر؟",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "hint-15": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تلميح",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "solution-15": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "الحل خطوة بخطوة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "insight-15": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "ملاحظة ذكية أو طريقة بديلة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "mistake-15": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "خطأ شائع",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "result-15": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "النتيجة والتحقق",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "source-16": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "السؤال 16",
+        "line": 250,
+        "support": {
+          "path": "src/data/unit2/lesson05Questions.ts",
+          "line": 603
+        },
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "think-16": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "كيف نفكر؟",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "hint-16": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تلميح",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "probe-16": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تحقّق سريع قبل الحل الكامل",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "solution-16": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "الحل خطوة بخطوة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "insight-16": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "ملاحظة ذكية أو طريقة بديلة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "mistake-16": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "خطأ شائع",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "result-16": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "النتيجة والتحقق",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "source-17": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "السؤال 17",
+        "line": 250,
+        "support": {
+          "path": "src/data/unit2/lesson05Questions.ts",
+          "line": 620
+        },
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "think-17": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "كيف نفكر؟",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "hint-17": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تلميح",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "solution-17": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "الحل خطوة بخطوة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "insight-17": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "ملاحظة ذكية أو طريقة بديلة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "mistake-17": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "خطأ شائع",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "result-17": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "النتيجة والتحقق",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "source-18": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "السؤال 18",
+        "line": 250,
+        "support": {
+          "path": "src/data/unit2/lesson05Questions.ts",
+          "line": 635
+        },
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "think-18": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "كيف نفكر؟",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "hint-18": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تلميح",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "solution-18": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "الحل خطوة بخطوة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "insight-18": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "ملاحظة ذكية أو طريقة بديلة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "mistake-18": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "خطأ شائع",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "result-18": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "النتيجة والتحقق",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "source-19": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "السؤال 19",
+        "line": 250,
+        "support": {
+          "path": "src/data/unit2/lesson05Questions.ts",
+          "line": 657
+        },
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "think-19": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "كيف نفكر؟",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "hint-19": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تلميح",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "solution-19": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "الحل خطوة بخطوة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "insight-19": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "ملاحظة ذكية أو طريقة بديلة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "mistake-19": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "خطأ شائع",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "result-19": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "النتيجة والتحقق",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "source-20": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "السؤال 20",
+        "line": 250,
+        "support": {
+          "path": "src/data/unit2/lesson05Questions.ts",
+          "line": 674
+        },
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "think-20": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "كيف نفكر؟",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "hint-20": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تلميح",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "solution-20": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "الحل خطوة بخطوة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "insight-20": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "ملاحظة ذكية أو طريقة بديلة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "mistake-20": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "خطأ شائع",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "result-20": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "النتيجة والتحقق",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "source-21": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "السؤال 21",
+        "line": 250,
+        "support": {
+          "path": "src/data/unit2/lesson05Questions.ts",
+          "line": 692
+        },
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "think-21": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "كيف نفكر؟",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "hint-21": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تلميح",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "probe-21": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تحقّق سريع قبل الحل الكامل",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "solution-21": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "الحل خطوة بخطوة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "insight-21": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "ملاحظة ذكية أو طريقة بديلة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "mistake-21": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "خطأ شائع",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "result-21": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "النتيجة والتحقق",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "source-22": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "السؤال 22",
+        "line": 250,
+        "support": {
+          "path": "src/data/unit2/lesson05Questions.ts",
+          "line": 709
+        },
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "think-22": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "كيف نفكر؟",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "hint-22": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تلميح",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "solution-22": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "الحل خطوة بخطوة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "insight-22": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "ملاحظة ذكية أو طريقة بديلة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "mistake-22": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "خطأ شائع",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "result-22": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "النتيجة والتحقق",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "source-23": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "السؤال 23",
+        "line": 250,
+        "support": {
+          "path": "src/data/unit2/lesson05Questions.ts",
+          "line": 725
+        },
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "think-23": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "كيف نفكر؟",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "hint-23": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تلميح",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "solution-23": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "الحل خطوة بخطوة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "insight-23": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "ملاحظة ذكية أو طريقة بديلة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "mistake-23": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "خطأ شائع",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "result-23": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "النتيجة والتحقق",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "source-24": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "السؤال 24",
+        "line": 250,
+        "support": {
+          "path": "src/data/unit2/lesson05Questions.ts",
+          "line": 751
+        },
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "think-24": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "كيف نفكر؟",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "hint-24": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تلميح",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "solution-24": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "الحل خطوة بخطوة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "insight-24": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "ملاحظة ذكية أو طريقة بديلة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "mistake-24": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "خطأ شائع",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "result-24": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "النتيجة والتحقق",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "source-25": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "السؤال 25",
+        "line": 250,
+        "support": {
+          "path": "src/data/unit2/lesson05Questions.ts",
+          "line": 779
+        },
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "think-25": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "كيف نفكر؟",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "hint-25": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تلميح",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "probe-25": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تحقّق سريع قبل الحل الكامل",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "solution-25": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "الحل خطوة بخطوة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "insight-25": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "ملاحظة ذكية أو طريقة بديلة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "mistake-25": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "خطأ شائع",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "result-25": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "النتيجة والتحقق",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "source-26": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "السؤال 26",
+        "line": 250,
+        "support": {
+          "path": "src/data/unit2/lesson05Questions.ts",
+          "line": 796
+        },
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "think-26": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "كيف نفكر؟",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "hint-26": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تلميح",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "solution-26": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "الحل خطوة بخطوة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "insight-26": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "ملاحظة ذكية أو طريقة بديلة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "mistake-26": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "خطأ شائع",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "result-26": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "النتيجة والتحقق",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "source-27": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "السؤال 27",
+        "line": 250,
+        "support": {
+          "path": "src/data/unit2/lesson05Questions.ts",
+          "line": 812
+        },
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "think-27": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "كيف نفكر؟",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "hint-27": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تلميح",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "probe-27": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تحقّق سريع قبل الحل الكامل",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "solution-27": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "الحل خطوة بخطوة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "insight-27": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "ملاحظة ذكية أو طريقة بديلة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "mistake-27": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "خطأ شائع",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "result-27": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "النتيجة والتحقق",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "source-28": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "السؤال 28",
+        "line": 250,
+        "support": {
+          "path": "src/data/unit2/lesson05Questions.ts",
+          "line": 831
+        },
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "think-28": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "كيف نفكر؟",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "hint-28": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تلميح",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "solution-28": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "الحل خطوة بخطوة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "insight-28": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "ملاحظة ذكية أو طريقة بديلة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "mistake-28": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "خطأ شائع",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "result-28": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "النتيجة والتحقق",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "source-29": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "السؤال 29",
+        "line": 250,
+        "support": {
+          "path": "src/data/unit2/lesson05Questions.ts",
+          "line": 848
+        },
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "think-29": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "كيف نفكر؟",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "hint-29": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تلميح",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "solution-29": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "الحل خطوة بخطوة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "insight-29": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "ملاحظة ذكية أو طريقة بديلة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "mistake-29": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "خطأ شائع",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "result-29": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "النتيجة والتحقق",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "source-30": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "السؤال 30",
+        "line": 250,
+        "support": {
+          "path": "src/data/unit2/lesson05Questions.ts",
+          "line": 887
+        },
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "think-30": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "كيف نفكر؟",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "hint-30": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تلميح",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "solution-30": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "الحل خطوة بخطوة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "insight-30": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "ملاحظة ذكية أو طريقة بديلة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "mistake-30": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "خطأ شائع",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "result-30": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "النتيجة والتحقق",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "source-31": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "السؤال 31",
+        "line": 250,
+        "support": {
+          "path": "src/data/unit2/lesson05Questions.ts",
+          "line": 912
+        },
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "think-31": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "كيف نفكر؟",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "hint-31": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تلميح",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "probe-31": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تحقّق سريع قبل الحل الكامل",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "solution-31": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "الحل خطوة بخطوة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "insight-31": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "ملاحظة ذكية أو طريقة بديلة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "mistake-31": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "خطأ شائع",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "result-31": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "النتيجة والتحقق",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "source-32": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "السؤال 32",
+        "line": 250,
+        "support": {
+          "path": "src/data/unit2/lesson05Questions.ts",
+          "line": 935
+        },
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "think-32": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "كيف نفكر؟",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "hint-32": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تلميح",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "solution-32": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "الحل خطوة بخطوة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "insight-32": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "ملاحظة ذكية أو طريقة بديلة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "mistake-32": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "خطأ شائع",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "result-32": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "النتيجة والتحقق",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "source-33": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "السؤال 33",
+        "line": 250,
+        "support": {
+          "path": "src/data/unit2/lesson05Questions.ts",
+          "line": 951
+        },
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "think-33": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "كيف نفكر؟",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "hint-33": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تلميح",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "solution-33": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "الحل خطوة بخطوة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "insight-33": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "ملاحظة ذكية أو طريقة بديلة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "mistake-33": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "خطأ شائع",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "result-33": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "النتيجة والتحقق",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "source-34": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "السؤال 34",
+        "line": 250,
+        "support": {
+          "path": "src/data/unit2/lesson05Questions.ts",
+          "line": 967
+        },
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "think-34": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "كيف نفكر؟",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "hint-34": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تلميح",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "solution-34": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "الحل خطوة بخطوة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "insight-34": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "ملاحظة ذكية أو طريقة بديلة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "mistake-34": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "خطأ شائع",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "result-34": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "النتيجة والتحقق",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "source-35": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "السؤال 35",
+        "line": 250,
+        "support": {
+          "path": "src/data/unit2/lesson05Questions.ts",
+          "line": 982
+        },
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "think-35": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "كيف نفكر؟",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "hint-35": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تلميح",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "probe-35": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تحقّق سريع قبل الحل الكامل",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "solution-35": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "الحل خطوة بخطوة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "insight-35": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "ملاحظة ذكية أو طريقة بديلة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "mistake-35": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "خطأ شائع",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "result-35": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "النتيجة والتحقق",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "source-36": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "السؤال 36",
+        "line": 250,
+        "support": {
+          "path": "src/data/unit2/lesson05Questions.ts",
+          "line": 999
+        },
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "think-36": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "كيف نفكر؟",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "hint-36": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تلميح",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "solution-36": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "الحل خطوة بخطوة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "insight-36": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "ملاحظة ذكية أو طريقة بديلة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "mistake-36": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "خطأ شائع",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "result-36": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "النتيجة والتحقق",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "source-37": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "السؤال 37",
+        "line": 250,
+        "support": {
+          "path": "src/data/unit2/lesson05Questions.ts",
+          "line": 1025
+        },
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "think-37": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "كيف نفكر؟",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "hint-37": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تلميح",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "solution-37": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "الحل خطوة بخطوة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "insight-37": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "ملاحظة ذكية أو طريقة بديلة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "mistake-37": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "خطأ شائع",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "result-37": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "النتيجة والتحقق",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "source-38": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "السؤال 38",
+        "line": 250,
+        "support": {
+          "path": "src/data/unit2/lesson05Questions.ts",
+          "line": 1040
+        },
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "think-38": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "كيف نفكر؟",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "hint-38": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تلميح",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "solution-38": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "الحل خطوة بخطوة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "insight-38": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "ملاحظة ذكية أو طريقة بديلة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "mistake-38": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "خطأ شائع",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "result-38": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "النتيجة والتحقق",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "source-39": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "السؤال 39",
+        "line": 250,
+        "support": {
+          "path": "src/data/unit2/lesson05Questions.ts",
+          "line": 1055
+        },
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "think-39": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "كيف نفكر؟",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "hint-39": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "تلميح",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "solution-39": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "الحل خطوة بخطوة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "insight-39": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "ملاحظة ذكية أو طريقة بديلة",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "mistake-39": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "خطأ شائع",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      },
+      "result-39": {
+        "page": 0,
+        "section": "تمارين ومسائل الوحدة الثانية",
+        "title": "النتيجة والتحقق",
+        "line": 250,
+        "pageLabel": "ورقة التمارين • 39 سؤالًا"
+      }
+    }
+  },
+  "J": {
+    "unit": 3,
+    "lesson": 1,
+    "title": "نظير المجموع ونظير الفرق",
+    "path": "src/data/unit3/lesson01.ts",
+    "pages": [
+      46,
+      47,
+      48,
+      49
+    ],
+    "blocks": {
+      "p46-warmup-banner": {
+        "page": 46,
+        "section": "شرح المنصة",
+        "title": "تمهيد الوحدة (انطلاقة نشطة) — مدخل إلى «نظير المجموع ونظير الفرق»",
+        "line": 1
+      },
+      "p46-word-meaning": {
+        "page": 46,
+        "section": "انطلاقة نشطة",
+        "title": "معنى الكلمات:",
+        "line": 1
+      },
+      "p46-instruction": {
+        "page": 46,
+        "section": "انطلاقة نشطة",
+        "title": "في كلّ مما يلي، هناك واحدة فقط من الإجابات ① و ② و ③ مقترحة صحيحة، أشر إليها:",
+        "line": 1
+      },
+      "p46-item-1": {
+        "page": 46,
+        "section": "انطلاقة نشطة",
+        "title": "① في حالة $x = 3$ ، قيمة العبارة $5x - 1$ تساوي",
+        "line": 1
+      },
+      "p46-item-2": {
+        "page": 46,
+        "section": "انطلاقة نشطة",
+        "title": "② في حالة $x = 5$ ، قيمة العبارة $-3x + 7$ تساوي",
+        "line": 1
+      },
+      "p46-item-3": {
+        "page": 46,
+        "section": "انطلاقة نشطة",
+        "title": "③ جُمِعَ العدد $2$ مع جداء ضرب $x$ بالعدد $4$ فكان الناتج",
+        "line": 1
+      },
+      "p46-item-4": {
+        "page": 46,
+        "section": "انطلاقة نشطة",
+        "title": "④ ضُرِبَ العدد $2$ بمجموع العددين $x$ و $4$ فكان الناتج",
+        "line": 1
+      },
+      "p46-rect-visual": {
+        "page": 46,
+        "section": "انطلاقة نشطة",
+        "title": "الشكل المرفق للبندين ⑤ و ⑥: مستطيل بعداه $9\\text{ cm}$ و $x\\text{ cm}$",
+        "line": 1
+      },
+      "p46-item-5": {
+        "page": 46,
+        "section": "انطلاقة نشطة",
+        "title": "⑤ يعطى محيط المستطيل المرسوم جانباً بالصيغة",
+        "line": 1
+      },
+      "p46-item-6": {
+        "page": 46,
+        "section": "انطلاقة نشطة",
+        "title": "⑥ تُعطى مساحة سطح هذا المستطيل بالصيغة .",
+        "line": 1
+      },
+      "p46-item-7": {
+        "page": 46,
+        "section": "انطلاقة نشطة",
+        "title": "⑦ يرمز $x$ إلى عدد. الصيغة المختزلة للعبارة $5x + x$ هي",
+        "line": 1
+      },
+      "p46-item-8": {
+        "page": 46,
+        "section": "انطلاقة نشطة",
+        "title": "⑧ يرمز $a$ إلى عدد. الصيغة المختزلة للعبارة $5a - a$ هي ........",
+        "line": 1
+      },
+      "p46-item-9": {
+        "page": 46,
+        "section": "انطلاقة نشطة",
+        "title": "⑨ يرمز $z$ إلى عدد. بعد نشر الجداء $7(z + 2)$ نحصل على ........",
+        "line": 1
+      },
+      "p46-warmup-bridge": {
+        "page": 46,
+        "section": "شرح المنصة",
+        "title": "من «انطلاقة نشطة» إلى الدرس الأول: «نظير المجموع ونظير الفرق»",
+        "line": 1
+      },
+      "p47-intro-teach": {
+        "page": 47,
+        "section": "شرح المنصة",
+        "title": "مدخل الدرس الأول: ما معنى «نظير» عدد أو عبارة؟",
+        "line": 103
+      },
+      "p47-activity-table": {
+        "page": 47,
+        "section": "نشاط «التخمين وإيجاد النظير»",
+        "title": "نشاط «التخمين وإيجاد النظير» — 1. انسخ وأكمل الجدول التالي:",
+        "line": 110
+      },
+      "p47-table-lab": {
+        "page": 47,
+        "section": "شرح المنصة",
+        "title": "مختبر الجدول التفاعلي: املأ وقارن الأعمدة",
+        "line": 163
+      },
+      "p47-activity-conjecture": {
+        "page": 47,
+        "section": "نشاط «التخمين وإيجاد النظير»",
+        "title": "نشاط — 2. ما نظير $a + b$ ؟ وما نظير $a - b$ ؟",
+        "line": 173
+      },
+      "p47-conjecture-check": {
+        "page": 47,
+        "section": "شرح المنصة",
+        "title": "تحقّق سريع من تخمينك (سؤالان من المنصة)",
+        "line": 192
+      },
+      "p47-activity-numberline-1": {
+        "page": 47,
+        "section": "نشاط «التخمين وإيجاد النظير»",
+        "title": "نشاط — 3. ارسم كلاًّ من الأشكال التالية، ووضِّعْ على المستقيم الموجه، مستعيناً بالفرجار:",
+        "line": 222
+      },
+      "p47-tip-sum-opposites": {
+        "page": 47,
+        "section": "نشاط «التخمين وإيجاد النظير»",
+        "title": "إضاءة الكتاب (1): نظير المجموع هو مجموع النظيرين",
+        "line": 241
+      },
+      "p47-activity-numberline-234": {
+        "page": 47,
+        "section": "نشاط «التخمين وإيجاد النظير»",
+        "title": "تابع نشاط 3: الحالات ② و ③ و ④ على المستقيم الموجه",
+        "line": 249
+      },
+      "p47-numberline-lab": {
+        "page": 47,
+        "section": "شرح المنصة",
+        "title": "مستكشف المستقيم الموجه والفرجار (الحالات ①–④)",
+        "line": 285
+      },
+      "p47-tip-diff-opposite": {
+        "page": 47,
+        "section": "نشاط «التخمين وإيجاد النظير»",
+        "title": "إضاءة الكتاب (2): استنتاج نظير الفرق من نظير المجموع",
+        "line": 295
+      },
+      "p47-diff-why-teach": {
+        "page": 47,
+        "section": "شرح المنصة",
+        "title": "لماذا صارت إشارة b موجبة في نظير الفرق؟",
+        "line": 303
+      },
+      "p48-learn-domain": {
+        "page": 48,
+        "section": "تعلّم",
+        "title": "تعلّم",
+        "line": 320
+      },
+      "p48-properties": {
+        "page": 48,
+        "section": "تعلّم",
+        "title": "خواص:",
+        "line": 327
+      },
+      "p48-why-sum-zero": {
+        "page": 48,
+        "section": "شرح المنصة",
+        "title": "المعيار الذهبي للتحقق: العبارة + نظيرها = 0",
+        "line": 346
+      },
+      "p48-mistake-second-sign": {
+        "page": 48,
+        "section": "شرح المنصة",
+        "title": "الخطأ الأكثر شيوعاً: نسيان قلب إشارة الحدّ الثاني!",
+        "line": 353
+      },
+      "p48-flipper-lab": {
+        "page": 48,
+        "section": "شرح المنصة",
+        "title": "مختبر حذف الأقواس المسبوقة بإشارة «−»",
+        "line": 360
+      },
+      "p48-example-1": {
+        "page": 48,
+        "section": "مثال 1",
+        "title": "مثال: اكتب نظير كلّ عبارة:",
+        "line": 380
+      },
+      "p48-generalize-teach": {
+        "page": 48,
+        "section": "شرح المنصة",
+        "title": "ماذا نتعلّم من البنود الأربعة في المثال؟",
+        "line": 409
+      },
+      "p48-example1-check": {
+        "page": 48,
+        "section": "شرح المنصة",
+        "title": "تدريب موجّه على غرار المثال 1 (من المنصة)",
+        "line": 416
+      },
+      "p48-example-2": {
+        "page": 48,
+        "section": "مثال 2",
+        "title": "مثال: $A = a - b - c$ و $B = -a + b + c$. احسب $A$ و $B$ في حالة: $a = 4$ و $b = 7$ و $c = -5$ ماذا تستنتج؟",
+        "line": 452
+      },
+      "p48-example-2-correct-solution": {
+        "page": 48,
+        "section": "شرح المنصة",
+        "title": "الحل الرياضي الصحيح وفق معطيات المسألة (a = 4 ، b = 7 ، c = −5)",
+        "line": 461
+      },
+      "p48-example-2-audit-note": {
+        "page": 48,
+        "section": "شرح المنصة",
+        "title": "تنبيه حول تعارض الحل المطبوع في الكتاب مع المعطى c = −5",
+        "line": 468
+      },
+      "p48-example2-check": {
+        "page": 48,
+        "section": "شرح المنصة",
+        "title": "اختبر دقّتك في التعويض السالب والموازنة (من المنصة)",
+        "line": 474
+      },
+      "p49-check-1": {
+        "page": 49,
+        "section": "تحقّق من فهمك",
+        "title": "تحقّق من فهمك — ① اكتب كلاًّ من العبارات التالية دون أقواس:",
+        "line": 504
+      },
+      "p49-check1-spot": {
+        "page": 49,
+        "section": "شرح المنصة",
+        "title": "انتبه للبند ⑥: ماذا يحدث عندما يكون الحدّ الأول داخل القوس سالبًا؟",
+        "line": 576
+      },
+      "p49-check1-interactive": {
+        "page": 49,
+        "section": "شرح المنصة",
+        "title": "تحدٍّ سريع بعد تحقّق ① (من المنصة)",
+        "line": 583
+      },
+      "p49-check-2": {
+        "page": 49,
+        "section": "تحقّق من فهمك",
+        "title": "تحقّق من فهمك — ② إذا كان $A = a - b - c$ و $B = -a + b + c$",
+        "line": 613
+      },
+      "p49-proof-vs-example": {
+        "page": 49,
+        "section": "شرح المنصة",
+        "title": "فكرة جوهرية في الجبر: التجريب يقترح، والحساب بالرموز يُؤكّد!",
+        "line": 653
+      },
+      "p49-drill-1": {
+        "page": 49,
+        "section": "تدرّب",
+        "title": "تدرّب — ① اكتب نظير كلّ عبارة:",
+        "line": 669
+      },
+      "p49-drill1-mistake": {
+        "page": 49,
+        "section": "شرح المنصة",
+        "title": "انتبه للفرق بين −x² و (−x)² في البند ④!",
+        "line": 720
+      },
+      "p49-drill-2": {
+        "page": 49,
+        "section": "تدرّب",
+        "title": "تدرّب — ② $A = 13 + 29 - 74 + 56$ و $B = -13 - 29 + 74 - 56$",
+        "line": 737
+      },
+      "p49-drill2-shortcut-check": {
+        "page": 49,
+        "section": "شرح المنصة",
+        "title": "طبّق الفكرة الذكية نفسها (سؤالان من المنصة)",
+        "line": 767
+      },
+      "p49-drill-3": {
+        "page": 49,
+        "section": "تدرّب",
+        "title": "تدرّب — ③ انسخ وأكمل المخطط التالي بوضع العبارة المناسب في كلّ مستطيل وملء الفراغات في كلّ انتقال:",
+        "line": 797
+      },
+      "p49-cycle-lab": {
+        "page": 49,
+        "section": "شرح المنصة",
+        "title": "مختبر المخطط الدائري التفاعلي (تدرّب ③)",
+        "line": 851
+      },
+      "p49-workshop-intro": {
+        "page": 49,
+        "section": "شرح المنصة",
+        "title": "كيف نستخدم نظير المجموع والفرق داخل عبارة أكبر؟",
+        "line": 871
+      },
+      "p49-workshop-practice": {
+        "page": 49,
+        "section": "شرح المنصة",
+        "title": "تدريب مستقل متدرّج الصعوبة (من إعداد المنصة)",
+        "line": 878
+      },
+      "p49-workshop-mistakes": {
+        "page": 49,
+        "section": "شرح المنصة",
+        "title": "احذر الخلط بين ثلاثة أشكال متشابهة بصرياً!",
+        "line": 910
+      },
+      "p49-summary-rules": {
+        "page": 48,
+        "section": "شرح المنصة",
+        "title": "القواعد الأساسية في سطور مركّزة",
+        "line": 927
+      },
+      "p49-summary-verification": {
+        "page": 49,
+        "section": "شرح المنصة",
+        "title": "طريقتان للتحقق من إجابتك في أي سؤال",
+        "line": 934
+      },
+      "p49-summary-ready": {
+        "page": 49,
+        "section": "شرح المنصة",
+        "title": "مستعدّ لاختبار الدرس المستقل؟",
+        "line": 940
+      }
+    }
+  },
+  "K": {
+    "unit": 3,
+    "lesson": 2,
+    "title": "حذف الأقواس",
+    "path": "src/data/unit3/lesson02.ts",
+    "pages": [
+      50,
+      51
+    ],
+    "blocks": {
+      "p50-activity-intro": {
+        "page": 50,
+        "section": "شرح المنصة",
+        "title": "مدخل الدرس الثاني: لماذا نحتاج قاعدة «حذف الأقواس»؟",
+        "line": 103
+      },
+      "p50-activity-header": {
+        "page": 50,
+        "section": "نشاط «بيان معنى حذف الأقواس»",
+        "title": "نشاط «بيان معنى حذف الأقواس»",
+        "line": 110
+      },
+      "p50-situations": {
+        "page": 50,
+        "section": "نشاط «بيان معنى حذف الأقواس»",
+        "title": "1. موقفان: رصيد ماهر ورصيد سلمي",
+        "line": 117
+      },
+      "p50-maher-exprs": {
+        "page": 50,
+        "section": "نشاط «بيان معنى حذف الأقواس»",
+        "title": "1. من العبارات التالية فقط تسمحن بحساب رصيد ماهر. أشر إليهما:",
+        "line": 138
+      },
+      "p50-salami-exprs": {
+        "page": 50,
+        "section": "نشاط «بيان معنى حذف الأقواس»",
+        "title": "2. اكتب عبارتين مختلفتين تسمح كل منهما بحساب رصيد سلمي.",
+        "line": 188
+      },
+      "p50-balances": {
+        "page": 50,
+        "section": "نشاط «بيان معنى حذف الأقواس»",
+        "title": "3. احسب الرصيد الجديد لكل من ماهر وسلمى.",
+        "line": 217
+      },
+      "p50-situations-lab": {
+        "page": 50,
+        "section": "شرح المنصة",
+        "title": "مختبر المواقف التفاعلي: أشر، اكتب، واحسب",
+        "line": 238
+      },
+      "p50-activity2-header": {
+        "page": 50,
+        "section": "نشاط «بيان معنى حذف الأقواس»",
+        "title": "2. يرمز a و b و c إلى ثلاثة أعداد.",
+        "line": 258
+      },
+      "p50-act2-1": {
+        "page": 50,
+        "section": "نشاط «بيان معنى حذف الأقواس»",
+        "title": "2.1. اكتب $a + (b + c)$ دون أقواس.",
+        "line": 265
+      },
+      "p50-act2-2": {
+        "page": 50,
+        "section": "نشاط «بيان معنى حذف الأقواس»",
+        "title": "2.2. اكتب $a + (b - c)$ دون أقواس مستخدماً $b - c = b + (-c)$.",
+        "line": 284
+      },
+      "p50-act2-3": {
+        "page": 50,
+        "section": "نشاط «بيان معنى حذف الأقواس»",
+        "title": "2.3. اكتب $a - (b + c)$ و $a - (b - c)$ دون أقواس مستخدمًا نظير المجموع ونظير الفرق.",
+        "line": 304
+      },
+      "p50-activity2-lab": {
+        "page": 50,
+        "section": "شرح المنصة",
+        "title": "مختبر «ما الإشارة المسبقة للقوس؟»",
+        "line": 332
+      },
+      "p50-learn-plus-intro": {
+        "page": 50,
+        "section": "تعلّم",
+        "title": "أقواس مسبقة بالإشارة +",
+        "line": 352
+      },
+      "p50-learn-plus-bullets": {
+        "page": 50,
+        "section": "تعلّم",
+        "title": "البنود الثلاثة (كما في الكتاب):",
+        "line": 359
+      },
+      "p50-bullet3-typo-note": {
+        "page": 50,
+        "section": "شرح المنصة",
+        "title": "تنبيه حول البند الثالث المطبوع (خطأ مطبعي في الكتاب)",
+        "line": 392
+      },
+      "p50-learn-minus-intro": {
+        "page": 50,
+        "section": "تعلّم",
+        "title": "أقواس مسبقة بالإشارة −",
+        "line": 409
+      },
+      "p51-learn-minus-bullets": {
+        "page": 51,
+        "section": "تعلّم",
+        "title": "البنود الثلاثة (الصفحة 51):",
+        "line": 418
+      },
+      "p51-example": {
+        "page": 51,
+        "section": "مثال",
+        "title": "مثال: حذف أقواس مسبقة بإشارة: لحذف الأقواس في العبارة $3 - (2x - 5 + x^2)$ نكتب:",
+        "line": 442
+      },
+      "p51-example-insight": {
+        "page": 51,
+        "section": "شرح المنصة",
+        "title": "لماذا كتب الكتاب الخطوة الوسطى 3 + (−2x + 5 − x²)؟",
+        "line": 450
+      },
+      "p51-check-1": {
+        "page": 51,
+        "section": "تحقّق من فهمك",
+        "title": "تحقّق من فهمك — ① اكتب كل عبارة دون أقواس ثم احسب الناتج:",
+        "line": 466
+      },
+      "p51-check-2": {
+        "page": 51,
+        "section": "تحقّق من فهمك",
+        "title": "تحقّق من فهمك — ② لدينا العبارة $A = 5x - (x^2 + 1 - x)$:",
+        "line": 499
+      },
+      "p51-substitution-lab": {
+        "page": 51,
+        "section": "شرح المنصة",
+        "title": "مختبر «اختبر المساواة بوضع x = 1»",
+        "line": 528
+      },
+      "p51-drill-1": {
+        "page": 51,
+        "section": "تدرّب",
+        "title": "تدرّب — ① اكتب كل عبارة دون أقواس ثم احسب الناتج:",
+        "line": 548
+      },
+      "p51-drill1-quickcheck": {
+        "page": 51,
+        "section": "شرح المنصة",
+        "title": "تحدٍّ سريع بعد تدرّب ① (من المنصة)",
+        "line": 622
+      },
+      "p51-drill-2": {
+        "page": 51,
+        "section": "تدرّب",
+        "title": "تدرّب — ② 1. أي من العبارات التالية هو ناتج $A = -(a - b) - (c - d)$ دون أقواس؟",
+        "line": 652
+      },
+      "p51-drill2-insight": {
+        "page": 51,
+        "section": "شرح المنصة",
+        "title": "لماذا طلب الكتاب «التحقق بالتعويض» تحديدًا هنا؟",
+        "line": 697
+      },
+      "p51-drill-3": {
+        "page": 51,
+        "section": "تدرّب",
+        "title": "تدرّب — ③ لدينا العبارة $B = -(2x + 5) + (x - 3)$:",
+        "line": 713
+      },
+      "p51-drill3-mistake": {
+        "page": 51,
+        "section": "شرح المنصة",
+        "title": "الأكثر خطورة في البند ③: قوسان مختلفا الإشارة في العبارة الواحدة",
+        "line": 752
+      },
+      "p51-workshop-intro": {
+        "page": 51,
+        "section": "شرح المنصة",
+        "title": "كيف نقرأ عبارة فيها ثلاثة أقواس أو أكثر؟",
+        "line": 769
+      },
+      "p51-workshop-practice": {
+        "page": 51,
+        "section": "شرح المنصة",
+        "title": "تدريب مستقل متدرّج الصعوبة (من إعداد المنصة)",
+        "line": 776
+      },
+      "p51-summary-rules": {
+        "page": 51,
+        "section": "شرح المنصة",
+        "title": "خلاصة الدرس: القاعدة الذهبية بحروفها",
+        "line": 808
+      },
+      "p51-summary-verify": {
+        "page": 51,
+        "section": "شرح المنصة",
+        "title": "كيف تتحقق من إجابة «دون أقواس» في ثوانٍ؟",
+        "line": 815
+      },
+      "p51-summary-ready": {
+        "page": 51,
+        "section": "شرح المنصة",
+        "title": "مستعدّ لاختبار الدرس المستقل؟",
+        "line": 821
+      }
+    }
+  },
+  "L": {
+    "unit": 3,
+    "lesson": 3,
+    "title": "اختزال عبارة رمزية",
+    "path": "src/data/unit3/lesson03.ts",
+    "pages": [
+      52,
+      53
+    ],
+    "blocks": {
+      "p52-intro": {
+        "page": 52,
+        "section": "شرح المنصة",
+        "title": "مدخل الدرس الثالث: من «حذف الأقواس» إلى «اختزال العبارة»",
+        "line": 106
+      },
+      "p52-activity-header": {
+        "page": 52,
+        "section": "نشاط «استخدام الحساب الرمزي»",
+        "title": "نشاط «استخدام الحساب الرمزي»",
+        "line": 112
+      },
+      "p52-figure": {
+        "page": 52,
+        "section": "نشاط «استخدام الحساب الرمزي»",
+        "title": "الشكل: كيف نقرأ أبعاد السطح الملون؟",
+        "line": 119
+      },
+      "p52-figure-decomp": {
+        "page": 52,
+        "section": "شرح المنصة",
+        "title": "لماذا يمكن تفكيك المساحة بأكثر من طريقة؟",
+        "line": 129
+      },
+      "p52-options": {
+        "page": 52,
+        "section": "نشاط «استخدام الحساب الرمزي»",
+        "title": "العبارات الأربع المطروحة (كما طُبعت في الكتاب):",
+        "line": 136
+      },
+      "p52-question-1": {
+        "page": 52,
+        "section": "نشاط «استخدام الحساب الرمزي»",
+        "title": "1. أوجد، مستعينًا بالشكل، الإجابات الصحيحة من تلك التي عُرضت. تحقّق بعدئذٍ بالحساب.",
+        "line": 149
+      },
+      "p52-question-2": {
+        "page": 52,
+        "section": "نشاط «استخدام الحساب الرمزي»",
+        "title": "2. احسب مساحة السطح الملون في حالة x = 33 و y = 12.",
+        "line": 198
+      },
+      "p52-options-verdict": {
+        "page": 52,
+        "section": "شرح المنصة",
+        "title": "حصيلة السؤال 1: أيّ الإجابات تُقبل؟",
+        "line": 217
+      },
+      "p52-figure-lab": {
+        "page": 52,
+        "section": "شرح المنصة",
+        "title": "تحقّق سريع من قراءة الشكل (من إعداد المنصة)",
+        "line": 224
+      },
+      "p52-learn-definition": {
+        "page": 52,
+        "section": "تعلّم",
+        "title": "اختزال عبارة رمزية",
+        "line": 260
+      },
+      "p52-learn-explain": {
+        "page": 52,
+        "section": "شرح المنصة",
+        "title": "ما معنى «أقل عدد من الحدود» عمليًا؟",
+        "line": 267
+      },
+      "p52-example-1": {
+        "page": 52,
+        "section": "مثال",
+        "title": "مثال: اختزل العبارة $A = 3x^2 + x - (x^2 + 3x - 1)$",
+        "line": 274
+      },
+      "p52-example-1-note": {
+        "page": 52,
+        "section": "مثال",
+        "title": "ملاحظة الكتاب على المثال",
+        "line": 307
+      },
+      "p52-example-1-typo": {
+        "page": 52,
+        "section": "شرح المنصة",
+        "title": "تنبيه حول السطر الثالث المطبوع (خطأ مطبعي في الكتاب)",
+        "line": 314
+      },
+      "p52-example-1-insight": {
+        "page": 52,
+        "section": "شرح المنصة",
+        "title": "لماذا كُتب المعامل بين قوسين: (3 − 1)x² و(1 − 3)x؟",
+        "line": 321
+      },
+      "p52-example-2": {
+        "page": 52,
+        "section": "مثال",
+        "title": "مثال: لإنجاز جداء ضرب الحدين $3a$ و $-5b$:",
+        "line": 338
+      },
+      "p52-monomial-rule": {
+        "page": 52,
+        "section": "شرح المنصة",
+        "title": "قاعدة ضرب حدّين (مع إعلان قاعدة القوى السابقة)",
+        "line": 363
+      },
+      "p52-table": {
+        "page": 52,
+        "section": "جدول الضرب",
+        "title": "انسخ وأكمل جدول الضرب التالي:",
+        "line": 370
+      },
+      "p52-table-insight": {
+        "page": 52,
+        "section": "شرح المنصة",
+        "title": "ثلاثة أنماط في جدول الضرب تكشفها بنظرة واحدة",
+        "line": 423
+      },
+      "p52-table-lab": {
+        "page": 52,
+        "section": "شرح المنصة",
+        "title": "تحقّق سريع من جدول الضرب (من إعداد المنصة)",
+        "line": 430
+      },
+      "p53-check-1": {
+        "page": 53,
+        "section": "تحقّق من فهمك",
+        "title": "تحقّق من فهمك — ① اختزل كلاً من العبارتين:",
+        "line": 466
+      },
+      "p53-check-2": {
+        "page": 53,
+        "section": "تحقّق من فهمك",
+        "title": "تحقّق من فهمك — ② لدينا العبارة $B = x(-x + 3) - 3(x^2 + 2x)$:",
+        "line": 497
+      },
+      "p53-check-2-mistake": {
+        "page": 53,
+        "section": "شرح المنصة",
+        "title": "أخطر خطأين في العبارة B",
+        "line": 550
+      },
+      "p53-drill-1": {
+        "page": 53,
+        "section": "تدرّب",
+        "title": "تدرّب — ① اختزل كلاً من العبارات التالية:",
+        "line": 567
+      },
+      "p53-drill-1-insight": {
+        "page": 53,
+        "section": "شرح المنصة",
+        "title": "لماذا تُعدّ البنود ①–④ و⑥–⑦ و⑨ «ضربًا» و⑤ و⑧ «جمعًا»؟",
+        "line": 663
+      },
+      "p53-drill1-lab": {
+        "page": 53,
+        "section": "شرح المنصة",
+        "title": "تحقّق سريع (من إعداد المنصة)",
+        "line": 670
+      },
+      "p53-drill-2": {
+        "page": 53,
+        "section": "تدرّب",
+        "title": "تدرّب — ② احذف الأقواس ثم اختزل ناتج كل عبارة:",
+        "line": 706
+      },
+      "p53-drill-2-mistake": {
+        "page": 53,
+        "section": "شرح المنصة",
+        "title": "خطآن يتكرران في تدرّب ②",
+        "line": 803
+      },
+      "p53-drill2-lab": {
+        "page": 53,
+        "section": "شرح المنصة",
+        "title": "تحقّق سريع (من إعداد المنصة)",
+        "line": 810
+      },
+      "p53-drill-3": {
+        "page": 53,
+        "section": "تدرّب",
+        "title": "تدرّب — ③ ليكن $A = 4(2x - 1)$ و $B = 2(-3x + 4)$:",
+        "line": 846
+      },
+      "p53-drill-3-insight": {
+        "page": 53,
+        "section": "شرح المنصة",
+        "title": "A − B ليست «A ثم إشارة ناقص» — إنها طرح العبارة كلها",
+        "line": 877
+      },
+      "p53-drill-4": {
+        "page": 53,
+        "section": "تدرّب",
+        "title": "تدرّب — ④ ليكن $Z = 3(5x - 1) - 4(-2x + 3)$:",
+        "line": 894
+      },
+      "p53-drill-4-insight": {
+        "page": 53,
+        "section": "شرح المنصة",
+        "title": "لماذا اختار الكتاب القيمة 15/23 تحديدًا؟",
+        "line": 945
+      },
+      "p53-workshop-intro": {
+        "page": 53,
+        "section": "شرح المنصة",
+        "title": "كيف تختزل أي عبارة في ثلاث خطوات ثابتة؟",
+        "line": 962
+      },
+      "p53-workshop-practice": {
+        "page": 53,
+        "section": "شرح المنصة",
+        "title": "تدريب مستقل متدرّج الصعوبة (من إعداد المنصة)",
+        "line": 969
+      },
+      "p53-summary-rules": {
+        "page": 53,
+        "section": "شرح المنصة",
+        "title": "خلاصة الدرس: أربع قواعد تحكم كل العبارات",
+        "line": 1001
+      },
+      "p53-summary-mistakes": {
+        "page": 53,
+        "section": "شرح المنصة",
+        "title": "أخطاء شائعة في اختزال العبارات — وكيف تتجنّبها",
+        "line": 1008
+      },
+      "p53-summary-ready": {
+        "page": 53,
+        "section": "شرح المنصة",
+        "title": "مستعدّ لاختبار الدرس المستقل؟",
+        "line": 1015
+      }
+    }
+  }
+}
