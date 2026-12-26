@@ -3,7 +3,8 @@ import { Printer, Trash2 } from "lucide-react";
 import { blueprint, branches, branchLabel, LABELS, questions, qTitle, qTotal, TOTAL } from "./exam";
 import { LET, num } from "./exam/grade";
 import type { Branch } from "./exam/types";
-import { BranchKey, Result, summarize, type Attempt } from "./Results";
+import { BranchKey, Result, type Attempt } from "./Results";
+import { summarize } from "./report";
 import { Lines, Text } from "./Tools";
 
 const KIND: Record<string, string> = {
