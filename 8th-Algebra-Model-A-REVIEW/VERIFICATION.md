@@ -109,7 +109,7 @@ EXAM_ID: `grade-8-algebra-model-a-review` · المجلد: `8th-Algebra-Model-A-
 ## 10. Git وPR
 
 - الفرع: `arena/eb88fa16-tests` (من `main` عند `da1ac542df26646d487f92bdd6dab74f3b2118f1`) — جميع التغييرات عليه.
-- PR واحد مقابل `main`، **لا يُدمج** (بحسب التعليمات). الرابط يُثبَّت بعد فتح الطلب.
+- PR واحد مقابل `main`: **https://github.com/teteerhys1984-star/Tests/pull/155** — الحالة عند الفتح: OPEN · mergeable: MERGEABLE · mergeState: CLEAN — **لا يُدمج** (بحسب التعليمات).
 
 ## 11. تعارض التسمية — الإفصاح
 
