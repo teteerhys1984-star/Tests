@@ -768,6 +768,13 @@
       "subject": "math",
       "title": "Grade 7F Math-Model-C-Theo-PE-REVIEW",
       "addedAt": "26-12-2026"
+    },
+    "8th-Algebra-Model-A-REVIEW": {
+      "grade": 8,
+      "semester": 1,
+      "subject": "math",
+      "title": "Grade 7 Algebra-Model-A-REVIEW",
+      "addedAt": "26-12-2026"
     }
   }
 }

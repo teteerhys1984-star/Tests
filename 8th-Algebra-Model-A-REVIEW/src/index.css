@@ -508,3 +508,12 @@ tfoot th { background: #fcf6e9; border-bottom: 0; }
   a { color: #555; }
   .math-inline { max-width: 100%; }
 }
+
+/* حالة إرسال النتيجة إلى المعلّم — بألوان المنصة الدافئة نفسها (الكهرماني من تحذير الحفظ، والأخضر من نقطة «صحيحة») */
+.send-banner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 14px; border: 1px solid; border-radius: 12px; padding: 13px 18px; margin: 16px auto 0; font-size: 13px; max-width: 480px; text-align: right; }
+.send-banner p { font-weight: 700; }
+.send-banner button { font-size: 12px; min-height: 36px; }
+.send-banner.sending { border-color: #dfb15e; background: #fff6d7; color: #75531c; }
+.send-banner.success { border-color: #9fd6b8; background: #eaf6ef; color: #1e6a44; }
+.send-banner.failed { border-color: #e3a489; background: #fdeee6; color: #8a3d20; }
+@media (max-width: 640px) { .send-banner { padding: 11px 14px; font-size: 12px; } }

@@ -1,6 +1,7 @@
 import type { Attempt } from './types';
 
-const prefix = 'grade8-algebra-v1:';
+/** كل مفاتيح هذا الاختبار معزولة بمعرّفه EXAM_ID عن بقية اختبارات المنصة. */
+const prefix = 'grade-8-algebra-model-a-review:';
 export const storage = {
   read<T>(key: string, fallback: T): T {
     try {
@@ -41,5 +42,8 @@ export function createAttempt(name: string): Attempt {
   const sequence = storage.read<unknown>('sequence', 0);
   const nextId = typeof sequence === 'number' && Number.isSafeInteger(sequence) && sequence >= 0 ? sequence + 1 : 1;
   storage.write('sequence', nextId);
+  // زمن البداية يُحفظ في مفتاح مستقل (خارج كائن المحاولة نفسه) ليحسب الإرسال مدة المحاولة
+  // حتى بعد إعادة تحميل الصفحة؛ وسجلات المحاولات تبقى بلا بيانات توقيت كما في التصميم الأصلي.
+  storage.write('startedAt', new Date().toISOString());
   return { id: nextId, name: name.trim(), answers: {}, current: 0, submitted: false };
 }

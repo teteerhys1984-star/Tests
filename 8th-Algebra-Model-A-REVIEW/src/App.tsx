@@ -1,7 +1,10 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { MotionConfig, motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, Award, Calculator, ChevronLeft, ClipboardList, CloudCheck, GraduationCap, Layers, LockKeyhole, Phone, RotateCcw, ShieldUser, UserRound, Volume2, VolumeX } from 'lucide-react';
 import '@fontsource-variable/cairo';
+import coverImage from './assets/algebra-cover.jpg';
+import startSound from './assets/sounds/start.wav';
+import submitSound from './assets/sounds/submit.wav';
 import { branchLetters, branches, questions, questionTitles } from './data/exam';
 import { branchComplete, hasResponse } from './grading';
 import { Text } from './MathText';
@@ -9,6 +12,7 @@ import { CutoutFigure, Editor } from './Tools';
 import { Results } from './Results';
 import Teacher from './Teacher';
 import { createAttempt, loadAttempts, loadDraft, storage } from './storage';
+import { buildPayload, newAttemptId, retryPending, sendWithRetry, type SendStatus, type SubmissionPayload } from './submit';
 import type { Attempt, Response } from './types';
 
 type Page = 'home' | 'exam' | 'login' | 'teacher' | 'result';
@@ -30,6 +34,8 @@ export default function App() {
   const [saved, setSaved] = useState(true);
   const [unlocked, setUnlocked] = useState(false);
   const [returnPage, setReturnPage] = useState<Page>('home');
+  const [sendStatus, setSendStatus] = useState<SendStatus>('idle');
+  const outbox = useRef<SubmissionPayload | null>(null);
   const audio = useRef<HTMLAudioElement | null>(null);
   const questionTitle = useRef<HTMLHeadingElement | null>(null);
   const current = attempt?.current ?? 0;
@@ -39,6 +45,11 @@ export default function App() {
   const completed = attempt ? branches.filter(b => branchComplete(b, attempt.answers[b.id])).length : 0;
   const resume = !!attempt && !attempt.submitted;
   const isLogin = page === 'login';
+
+  /* ---------- عند تحميل التطبيق: إعادة إرسال النتائج المعلّقة من محاولات سابقة، بصمت ---------- */
+  useEffect(() => {
+    void retryPending();
+  }, []);
 
   function go(next: Page) {
     setError('');
@@ -62,10 +73,41 @@ export default function App() {
   function play(kind: 'start' | 'submit') {
     if (muted) return;
     audio.current?.pause();
-    const sound = new Audio(`/sounds/${kind}.wav`);
+    const sound = new Audio(kind === 'start' ? startSound : submitSound);
     sound.volume = 0.55;
     audio.current = sound;
     sound.play().catch(() => { /* Audio permission never blocks examination actions. */ });
+  }
+  /* ---------- إرسال النتيجة إلى المعلّم في الخلفية (لا ينتظره شيء في الواجهة) ---------- */
+  function sendPayload(payload: SubmissionPayload) {
+    setSendStatus('sending');
+    void sendWithRetry(payload).then(ok => {
+      // تُهمل النتيجة إن بدأ الطالب محاولة جديدة في هذه الأثناء
+      if (outbox.current === payload) setSendStatus(ok ? 'success' : 'failed');
+    });
+  }
+  function sendResult(submitted: Attempt) {
+    try {
+      const submitAt = new Date();
+      const rawStart = storage.read<string>('startedAt', '');
+      const parsedStart = rawStart ? new Date(rawStart) : null;
+      const startAt = parsedStart && !Number.isNaN(parsedStart.getTime()) ? parsedStart : submitAt;
+      const payload = buildPayload({
+        attemptId: newAttemptId(),
+        attempt: submitted,
+        meta: { studentName: submitted.name, startAt, submitAt, elapsedMs: Math.max(0, submitAt.getTime() - startAt.getTime()) },
+      });
+      outbox.current = payload;
+      sendPayload(payload);
+    } catch {
+      // أي خلل في بناء الحمولة أو إرسالها لا يمسّ صفحة النتيجة ولا ملف التقرير
+      outbox.current = null;
+      setSendStatus('failed');
+    }
+  }
+  function resendResult() {
+    // الحمولة نفسها بمعرّف المحاولة نفسه (attemptId) — إعادة الإرسال آمنة ولا تُنشئ سجلاً جديداً
+    if (outbox.current) sendPayload(outbox.current);
   }
   function submit() {
     if (!attempt || attempt.submitted) return;
@@ -76,6 +118,7 @@ export default function App() {
     setSaved(storage.write('attempts', next) && storage.write('draft', submitted));
     play('submit');
     go('result');
+    sendResult(submitted);
   }
   function updateAttempt(updated: Attempt) {
     const next = attempts.map(a => a.id === updated.id ? updated : a);
@@ -114,7 +157,7 @@ export default function App() {
             setUnlocked(true);
             go('teacher');
           } else {
-            if (!resume) store(createAttempt(value));
+            if (!resume) { outbox.current = null; setSendStatus('idle'); store(createAttempt(value)); }
             play('start');
             go('exam');
           }
@@ -129,7 +172,7 @@ export default function App() {
           <button type="submit" className="primary start">{isLogin ? 'دخول منطقة المعلّم' : resume ? 'متابعة الاختبار' : 'بدء الاختبار'}<ArrowLeft size={22} /></button>
           <div className="auto">{isLogin ? <><ShieldUser size={17} />الإجابات والحلول في مساحة محمية</> : <><CloudCheck size={18} />{resume ? 'إجاباتك محفوظة، تابع من حيث توقفت' : 'يتم حفظ إجاباتك تلقائياً'}</>}</div>
         </form>
-        <div className="art"><motion.img src="/images/algebra-cover.webp" alt="تكوين إبداعي بألوان برتقالية وصفراء يضم آلة حاسبة وقلماً ورموزاً رياضية فوق دفتر" initial={{ scale: 1.055 }} animate={{ scale: 1 }} transition={{ duration: 1.1, ease: 'easeOut' }} /></div>
+        <div className="art"><motion.img src={coverImage} alt="تكوين إبداعي بألوان برتقالية وصفراء يضم آلة حاسبة وقلماً ورموزاً رياضية فوق دفتر" initial={{ scale: 1.055 }} animate={{ scale: 1 }} transition={{ duration: 1.1, ease: 'easeOut' }} /></div>
       </motion.section>
     </main> : <main id="main-content" className="content">
       {!saved && <div className="save-warning" role="alert">تعذّر الحفظ في المتصفح. أبقِ الصفحة مفتوحة، وتحقّق من إتاحة التخزين المحلي.</div>}
@@ -153,7 +196,7 @@ export default function App() {
           <div className="between bottom"><button disabled={current === 0} onClick={() => move(current - 1)}><ArrowRight size={18} />السابق</button><small className={saved ? 'saved' : 'not-saved'}><CloudCheck size={17} />{saved ? 'تم الحفظ تلقائياً' : 'تعذّر الحفظ'}</small>{current === 59 ? <button className="primary" onClick={submit}>تسليم الاختبار</button> : <button className="primary" onClick={() => move(current + 1)}>التالي<ArrowLeft size={18} /></button>}</div>
         </section>
         <p className="exam-bottom-note">السؤال {q + 1} من 20 · يمكنك التنقّل والعودة إلى إجاباتك قبل التسليم.</p>
-      </> : page === 'teacher' && unlocked ? <Teacher attempts={attempts} draft={attempt} onUpdate={updateAttempt} /> : page === 'result' && attempt?.submitted ? <><Results key={attempt.id} attempt={attempt} /><div className="result-home"><button onClick={() => go('home')}><ArrowRight size={17} />العودة إلى البداية</button></div></> : <section className="box empty-state"><LockKeyhole size={36} /><h2>العودة إلى الاختبار</h2><button className="primary" onClick={() => go('home')}>صفحة البداية<ArrowLeft size={17} /></button></section>}
+      </> : page === 'teacher' && unlocked ? <Teacher attempts={attempts} draft={attempt} onUpdate={updateAttempt} /> : page === 'result' && attempt?.submitted ? <><Results key={attempt.id} attempt={attempt} sendStatus={sendStatus} onResend={resendResult} /><div className="result-home"><button onClick={() => go('home')}><ArrowRight size={17} />العودة إلى البداية</button></div></> : <section className="box empty-state"><LockKeyhole size={36} /><h2>العودة إلى الاختبار</h2><button className="primary" onClick={() => go('home')}>صفحة البداية<ArrowLeft size={17} /></button></section>}
     </main>}
     <Contact />
   </MotionConfig>;

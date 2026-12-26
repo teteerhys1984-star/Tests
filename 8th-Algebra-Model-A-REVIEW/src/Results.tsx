@@ -1,12 +1,13 @@
 import { useMemo, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { Award, Check, ChevronDown, Download, ExternalLink, FileCheck2, Printer } from 'lucide-react';
+import { Award, Check, ChevronDown, Download, ExternalLink, FileCheck2, Printer, RefreshCcw } from 'lucide-react';
 import { branchLetters, branchMarks, questionTitles, questions } from './data/exam';
 import { resolveSource } from './data/sources';
 import { gradeAttempt, rubricText } from './grading';
 import { downloadReport } from './report';
 import { CutoutFigure } from './Tools';
 import { Text, Written } from './MathText';
+import type { SendStatus } from './submit';
 import type { Attempt, Branch, Field, Response, SourceReference } from './types';
 
 export function Sources({ references }: { references: SourceReference[] }) {
@@ -14,6 +15,22 @@ export function Sources({ references }: { references: SourceReference[] }) {
     const s = resolveSource(ref);
     return <div key={i}><span>الوحدة {s.unit}، الدرس {s.lesson}: {s.title} · {s.pageText}</span><span>{s.section}{!s.page ? ` · ${s.blockTitle}` : ''}{s.item ? ` · ${s.item}` : ''} · <bdi dir="ltr">{ref.block}</bdi></span><a href={s.url} target="_blank" rel="noreferrer"><ExternalLink size={13} />الملف المرجعي <bdi dir="ltr">{s.path}:{s.line}</bdi></a>{s.supportUrl && <a href={s.supportUrl} target="_blank" rel="noreferrer"><ExternalLink size={13} />نص التمرين الأصلي في الملف الداعم</a>}</div>;
   })}</div>;
+}
+
+/** حالة إرسال النتيجة إلى المعلّم — بألوان المنصة الدافئة نفسها (الكهرماني من تحذير الحفظ، والأخضر من نقطة «صحيحة»). */
+const SEND_META: Record<Exclude<SendStatus, 'idle'>, { text: string; cls: string }> = {
+  sending: { text: 'جارٍ إرسال نتيجتك إلى معلّمك…', cls: 'sending' },
+  success: { text: 'تم إرسال نتيجتك إلى معلّمك ✓', cls: 'success' },
+  failed: { text: 'تعذّر إرسال النتيجة تلقائياً. حمّل ملف التقرير وأرسله لمعلّمك.', cls: 'failed' },
+};
+
+function SendBanner({ status, onResend }: { status: SendStatus; onResend?: () => void }) {
+  if (status === 'idle') return null;
+  const meta = SEND_META[status];
+  return <div className={`send-banner ${meta.cls}`} role="status" aria-live="polite" data-send-status={status}>
+    <p>{meta.text}</p>
+    {status === 'failed' && onResend && <button onClick={onResend}><RefreshCcw size={15} />إعادة إرسال النتيجة</button>}
+  </div>;
 }
 
 function SubmittedField({ branch, field, response }: { branch: Branch; field: Field; response: Response }) {
@@ -27,7 +44,7 @@ function SubmittedField({ branch, field, response }: { branch: Branch; field: Fi
   return <div className="submitted-field"><span><Text s={field.label} />:</span><div>{body}</div></div>;
 }
 
-export function Results({ attempt, teacher = false, paper = false, onUpdate }: { attempt?: Attempt; teacher?: boolean; paper?: boolean; onUpdate?: (a: Attempt) => void }) {
+export function Results({ attempt, teacher = false, paper = false, onUpdate, sendStatus = 'idle', onResend }: { attempt?: Attempt; teacher?: boolean; paper?: boolean; onUpdate?: (a: Attempt) => void; sendStatus?: SendStatus; onResend?: () => void }) {
   const [expanded, setExpanded] = useState<Set<number>>(() => new Set([1]));
   const result = useMemo(() => attempt ? gradeAttempt(attempt) : null, [attempt]);
   const allOpen = expanded.size === questions.length;
@@ -51,6 +68,7 @@ export function Results({ attempt, teacher = false, paper = false, onUpdate }: {
         <button onClick={print}><Printer size={18} />{paper ? 'طباعة الاختبار' : 'طباعة'}</button>
         {!paper && <button onClick={() => setExpanded(allOpen ? new Set() : new Set(questions.map(q => q.id)))}><ChevronDown size={17} className={allOpen ? 'rotate' : ''} />{allOpen ? 'طيّ التفاصيل' : 'عرض جميع التفاصيل'}</button>}
       </div>
+      {attempt?.submitted && !teacher && !paper && <SendBanner status={sendStatus} onResend={onResend} />}
       {attempt && <p className="results-note">يمكنك مراجعة إجاباتك والحلول وتفصيل درجاتك في الأسئلة أدناه.</p>}
     </section>
     {questions.map((question, q) => {
