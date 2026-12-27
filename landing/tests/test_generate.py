@@ -2488,5 +2488,53 @@ class ProZone(Landing):
         self.assertTrue(os.path.isfile(os.path.join(source, "index.html")))
 
 
+class StudentTracker(Landing):
+    """متابعة حل الاختبارات: صندوق اختيار (Checkbox) ومساحة كتابة اسم الطالب."""
+
+    EXAM = ("grade-7-physics-l1-l2-problems", "اختبار فيزياء 7")
+
+    def test_exam_card_has_tracker_checkbox_and_student_input(self):
+        page = self.build([self.EXAM])
+        card = re.search(
+            r'<a class="exam-card\b[^>]*href="\./' + re.escape(self.EXAM[0]) + r'/".*?</a>',
+            page,
+            re.S,
+        ).group(0)
+        self.assertIn('class="exam-card__tracker"', card)
+        self.assertIn('class="exam-tracker__check"', card)
+        self.assertIn('class="exam-tracker__input"', card)
+        self.assertIn('placeholder="اسم الطالب الذي حلّه..."', card)
+        self.assertIn('data-exam="%s"' % self.EXAM[0], card)
+        self.assertIn('data-folder="%s"' % self.EXAM[0], card)
+
+    def test_pro_zone_explanation_does_not_have_tracker(self):
+        source = os.path.join(self.tmp, "lesson.html")
+        with open(source, "w", encoding="utf-8") as fh:
+            fh.write("<!doctype html><html><body>شرح درس</body></html>")
+        registry = os.path.join(self.tmp, "pro-zone.json")
+        with open(registry, "w", encoding="utf-8") as fh:
+            json.dump({
+                "explanations": {
+                    "physics-l1": {
+                        "grade": 7,
+                        "semester": 1,
+                        "subject": "physics",
+                        "title": "شرح الدرس",
+                        "source": source,
+                    }
+                }
+            }, fh)
+        orig = generate.PRO_ZONE_FILE
+        generate.PRO_ZONE_FILE = registry
+        try:
+            with contextlib.redirect_stderr(io.StringIO()):
+                page = self.build([self.EXAM])
+        finally:
+            generate.PRO_ZONE_FILE = orig
+        pro_view = self.view_block(page, "view-pro-7-s1-physics")
+        self.assertIn("شرح الدرس", pro_view)
+        self.assertNotIn("exam-card__tracker", pro_view)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

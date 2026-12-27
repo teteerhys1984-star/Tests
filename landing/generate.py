@@ -728,6 +728,7 @@ def build_card(index, item, grade, sem_row, key, cta="ابدأ", zone=""):
     """بطاقة اختبار أو شرح: التصميم نفسه، وللشرح نص زر مختلف واسم منطقته في المسار."""
     sem_key, _, sem_label, _, _ = sem_row
     added_at = item.get("added_at", "")
+    folder = item.get("folder", "")
     searchable = "%s %s %s %s %s %d %s %s %s" % (
         item["title"],
         subject_label(key),
@@ -735,7 +736,7 @@ def build_card(index, item, grade, sem_row, key, cta="ابدأ", zone=""):
         grade_name(grade),
         GRADES[grade - 1],
         grade,
-        item["folder"],
+        folder,
         added_at,
         zone,
     )
@@ -748,8 +749,26 @@ def build_card(index, item, grade, sem_row, key, cta="ابدأ", zone=""):
         if added_at
         else ""
     )
+    tracker_html = ""
+    if not zone:
+        tracker_html = """
+        <span class="exam-card__tracker" data-exam="%s">
+          <label class="exam-tracker__toggle" title="تحديد كـ تم الحل">
+            <input type="checkbox" class="exam-tracker__check" aria-label="تم حل الاختبار" />
+            <span class="exam-tracker__box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="exam-tracker__tick"><polyline points="20 6 9 17 4 12" /></svg>
+            </span>
+            <span class="exam-tracker__lbl">تم الحل</span>
+          </label>
+          <span class="exam-tracker__field" hidden>
+            <svg viewBox="0 0 24 24" class="exam-tracker__icon" aria-hidden="true"><use href="#s-user" /></svg>
+            <input type="text" class="exam-tracker__input" placeholder="اسم الطالب الذي حلّه..." aria-label="اسم الطالب الذي حل الاختبار" maxlength="80" autocomplete="off" spellcheck="false" />
+            <button type="button" class="exam-tracker__clear" title="مسح الاسم" aria-label="مسح اسم الطالب" hidden>✕</button>
+          </span>
+        </span>""" % e(folder or item["url"])
+
     return """      <a class="exam-card stagger" style="--i:%d" href="%s"
-         data-grade="%d" data-semester="%s" data-subject="%s" data-hue="%d" data-search="%s"%s>
+         data-grade="%d" data-semester="%s" data-subject="%s" data-hue="%d" data-search="%s"%s data-folder="%s">
         <span class="exam-card__idx" aria-hidden="true">%s</span>
         <span>
           <span class="exam-card__title">%s</span>
@@ -757,7 +776,7 @@ def build_card(index, item, grade, sem_row, key, cta="ابدأ", zone=""):
             <span class="exam-card__path">%s</span>%s
           </span>
         </span>
-        <span class="exam-card__cta">%s %s</span>
+        <span class="exam-card__cta">%s %s</span>%s
       </a>
 """ % (
         index,
@@ -768,12 +787,14 @@ def build_card(index, item, grade, sem_row, key, cta="ابدأ", zone=""):
         subject_hue(key),
         e(normalize(searchable)),
         added_attr,
+        e(folder),
         num(index + 1),
         e(num(item["title"])),
         " · ".join(path),
         date_badge,
         cta,
         icon("#s-arrow", "ic-fwd"),
+        tracker_html,
     )
 
 
