@@ -2449,6 +2449,25 @@ class ProZone(Landing):
         self.assertTrue(os.path.isfile(os.path.join(source, "package.json")))
         self.assertTrue(os.path.isfile(os.path.join(source, "index.html")))
 
+    def test_fourth_registered_explanation_is_grade8_physics_problems(self):
+        with open(os.path.join(ROOT, "landing", "pro-zone.json"), encoding="utf-8") as fh:
+            explanations = json.load(fh)["explanations"]
+        key = "grade-8-physics-problems"
+        item = explanations[key]
+        self.assertEqual(item, {
+            "grade": 8,
+            "semester": 1,
+            "subject": "physics",
+            "title": "مسائل فيزياء ثامن",
+            "source": "مسائل فيزياء ثامن",
+            "addedAt": "27-12-2026",
+        })
+        self.assertEqual(generate.explanation_problem(item), "")
+        source = os.path.join(ROOT, item["source"])
+        self.assertTrue(os.path.isdir(source))
+        self.assertTrue(os.path.isfile(os.path.join(source, "package.json")))
+        self.assertTrue(os.path.isfile(os.path.join(source, "index.html")))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
