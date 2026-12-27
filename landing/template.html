@@ -1315,6 +1315,45 @@ __CONTENT__
     }
   }
 
+  function setCardSolvedState(card, tracker, solved, studentName) {
+    if (!card || !tracker) return;
+    var examId = tracker.getAttribute("data-exam");
+    if (!examId) return;
+
+    var check = tracker.querySelector(".exam-tracker__check");
+    var field = tracker.querySelector(".exam-tracker__field");
+    var inp = tracker.querySelector(".exam-tracker__input");
+    var clearBtn = tracker.querySelector(".exam-tracker__clear");
+
+    var store = getTrackerStore();
+    var current = store[examId] || {};
+    var student = studentName !== undefined ? studentName : (current.student || "").trim();
+
+    if (solved) {
+      store[examId] = { solved: true, student: student };
+      if (check) check.checked = true;
+      if (field) field.hidden = false;
+      card.classList.add("is-solved");
+      if (student) card.setAttribute("data-student", student);
+      else card.removeAttribute("data-student");
+      if (inp) {
+        inp.value = student;
+        try { inp.focus(); } catch (err) {}
+      }
+      if (clearBtn) clearBtn.hidden = !student;
+    } else {
+      delete store[examId];
+      if (check) check.checked = false;
+      if (field) field.hidden = true;
+      card.classList.remove("is-solved");
+      card.removeAttribute("data-student");
+      if (inp) inp.value = "";
+      if (clearBtn) clearBtn.hidden = true;
+    }
+    saveTrackerStore(store);
+    syncExamAcrossCards(examId, store[examId] || null);
+  }
+
   function syncExamAcrossCards(examId, entry) {
     if (!examId) return;
     var all = doc.querySelectorAll('.exam-card__tracker[data-exam="' + examId + '"], .exam-card[data-folder="' + examId + '"]');
@@ -1338,26 +1377,84 @@ __CONTENT__
     });
   }
 
-  /* منع النقر أو المؤشر داخل شريط المتابعة من فتح رابط الاختبار */
+  /* منع النقر أو المؤشر داخل شريط المتابعة من فتح رابط الاختبار ومعالجة التفاعل بالكامل */
   doc.addEventListener("click", function (e) {
-    if (e.target.closest && e.target.closest(".exam-card__tracker")) {
-      e.stopPropagation();
+    var tracker = e.target.closest ? e.target.closest(".exam-card__tracker") : null;
+    if (!tracker) return; // النقر على بطاقة الاختبار من الخارج يفتح الاختبار كالمعتاد
+
+    // أي نقرة داخل شريط المتابعة أو على حقل الاسم تمنع انتقال الرابط <a>
+    e.preventDefault();
+    e.stopPropagation();
+
+    var card = tracker.closest(".exam-card");
+    var inp = tracker.querySelector(".exam-tracker__input");
+    var clearBtn = tracker.querySelector(".exam-tracker__clear");
+    var check = tracker.querySelector(".exam-tracker__check");
+
+    // 1. النقر على زر مسح الاسم (✕)
+    if (e.target.closest && e.target.closest(".exam-tracker__clear")) {
+      if (inp) {
+        inp.value = "";
+        try { inp.focus(); } catch (err) {}
+      }
+      if (clearBtn) clearBtn.hidden = true;
+      if (card) card.removeAttribute("data-student");
+      var examId = tracker.getAttribute("data-exam");
+      var store = getTrackerStore();
+      if (store[examId]) {
+        store[examId].student = "";
+        saveTrackerStore(store);
+      }
+      syncExamAcrossCards(examId, store[examId] || null);
+      return;
+    }
+
+    // 2. النقر على زر/مربع تبديل (تم الحل)
+    if (e.target.closest && e.target.closest(".exam-tracker__toggle")) {
+      var nextSolved = check ? !check.checked : true;
+      setCardSolvedState(card, tracker, nextSolved);
+      return;
+    }
+
+    // 3. النقر على حقل كتابة الاسم أو الأيقونة أو المساحة المحيطة بالحقل
+    if (e.target.closest && (e.target.closest(".exam-tracker__field") || e.target.closest(".exam-tracker__input"))) {
+      if (inp && doc.activeElement !== inp) {
+        try { inp.focus(); } catch (err) {}
+      }
+      return;
+    }
+
+    // 4. النقر على أي فراغ متبقٍ داخل شريط المتابعة
+    if (check && !check.checked) {
+      setCardSolvedState(card, tracker, true);
+    } else if (inp && doc.activeElement !== inp) {
+      try { inp.focus(); } catch (err) {}
     }
   }, true);
 
+  /* منع سحب الرابط أو فقدان التركيز عند الضغط داخل شريط المتابعة */
   doc.addEventListener("mousedown", function (e) {
-    if (e.target.closest && e.target.closest(".exam-card__tracker")) {
+    var tracker = e.target.closest ? e.target.closest(".exam-card__tracker") : null;
+    if (!tracker) return;
+    // إذا كان العنصر هو حقل الإدخال نتركه يعمل بشكل طبيعي لتحديد النص والمؤشر
+    if (e.target.closest && e.target.closest(".exam-tracker__input")) {
       e.stopPropagation();
+      return;
     }
+    e.stopPropagation();
   }, true);
 
   doc.addEventListener("pointerdown", function (e) {
-    if (e.target.closest && e.target.closest(".exam-card__tracker")) {
+    var tracker = e.target.closest ? e.target.closest(".exam-card__tracker") : null;
+    if (!tracker) return;
+    if (e.target.closest && e.target.closest(".exam-tracker__input")) {
       e.stopPropagation();
+      return;
     }
+    e.stopPropagation();
   }, true);
 
-  /* تفاعل صندوق الاختيار (Checkbox) */
+  /* تفاعل صندوق الاختيار عبر لوحة المفاتيح (Change) */
   doc.addEventListener("change", function (e) {
     var check = e.target.closest ? e.target.closest(".exam-tracker__check") : null;
     if (!check) return;
@@ -1365,38 +1462,10 @@ __CONTENT__
     var tracker = check.closest(".exam-card__tracker");
     var card = check.closest(".exam-card");
     if (!tracker || !card) return;
-    var examId = tracker.getAttribute("data-exam");
-    var field = tracker.querySelector(".exam-tracker__field");
-    var inp = tracker.querySelector(".exam-tracker__input");
-    var clearBtn = tracker.querySelector(".exam-tracker__clear");
-    var solved = check.checked;
-
-    var store = getTrackerStore();
-    var current = store[examId] || {};
-    var student = (current.student || "").trim();
-
-    if (solved) {
-      store[examId] = { solved: true, student: student };
-      if (field) field.hidden = false;
-      card.classList.add("is-solved");
-      if (inp) {
-        inp.value = student;
-        try { inp.focus(); } catch (err) {}
-      }
-      if (clearBtn) clearBtn.hidden = !student;
-    } else {
-      delete store[examId];
-      if (field) field.hidden = true;
-      card.classList.remove("is-solved");
-      if (inp) inp.value = "";
-      if (clearBtn) clearBtn.hidden = true;
-      card.removeAttribute("data-student");
-    }
-    saveTrackerStore(store);
-    syncExamAcrossCards(examId, store[examId] || null);
+    setCardSolvedState(card, tracker, check.checked);
   });
 
-  /* تفاعل حقل كتابة اسم الطالب */
+  /* تفاعل حقل كتابة اسم الطالب أثناء الكتابة */
   doc.addEventListener("input", function (e) {
     var inp = e.target.closest ? e.target.closest(".exam-tracker__input") : null;
     if (!inp) return;
@@ -1412,7 +1481,8 @@ __CONTENT__
     if (clearBtn) clearBtn.hidden = !val.trim();
     if (check) check.checked = true;
     card.classList.add("is-solved");
-    card.setAttribute("data-student", val.trim());
+    if (val.trim()) card.setAttribute("data-student", val.trim());
+    else card.removeAttribute("data-student");
 
     var store = getTrackerStore();
     store[examId] = { solved: true, student: val.trim() };
@@ -1425,32 +1495,6 @@ __CONTENT__
       var otherCard = other.closest(".exam-card");
       applyTrackerToCard(otherCard, store[examId]);
     });
-  });
-
-  /* زر مسح الاسم */
-  doc.addEventListener("click", function (e) {
-    var clearBtn = e.target.closest ? e.target.closest(".exam-tracker__clear") : null;
-    if (!clearBtn) return;
-    e.preventDefault();
-    e.stopPropagation();
-    var tracker = clearBtn.closest(".exam-card__tracker");
-    var card = clearBtn.closest(".exam-card");
-    if (!tracker || !card) return;
-    var examId = tracker.getAttribute("data-exam");
-    var inp = tracker.querySelector(".exam-tracker__input");
-    if (inp) {
-      inp.value = "";
-      try { inp.focus(); } catch (err) {}
-    }
-    clearBtn.hidden = true;
-    card.removeAttribute("data-student");
-
-    var store = getTrackerStore();
-    if (store[examId]) {
-      store[examId].student = "";
-      saveTrackerStore(store);
-    }
-    syncExamAcrossCards(examId, store[examId] || null);
   });
 
   /* إتاحة الخروج والضغط على Enter لتثبيت الاسم */

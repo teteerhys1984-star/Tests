@@ -40,7 +40,18 @@ test("سكربت التوجيه يحتوي على مفتاح التخزين وم
   assert.ok(templateHtml.includes("tests-platform-student-tracker-v1"), "Storage key defined");
   assert.ok(templateHtml.includes("TestsTracker"), "TestsTracker API exported");
   assert.ok(templateHtml.includes("applyTrackerToCard"), "applyTrackerToCard defined");
+  assert.ok(templateHtml.includes("setCardSolvedState"), "setCardSolvedState defined");
   assert.ok(templateHtml.includes("data-student"), "Search incorporates data-student");
+});
+
+test("معالج النقر يعزل شريط المتابعة بالكامل ويمنع انتقال الرابط <a>", () => {
+  // التأكد من استدعاء preventDefault و stopPropagation عند النقر داخل شريط المتابعة
+  assert.ok(templateHtml.includes('e.preventDefault()'), "Calls e.preventDefault() on click");
+  assert.ok(templateHtml.includes('e.stopPropagation()'), "Calls e.stopPropagation() on click");
+  assert.ok(templateHtml.includes('tracker.querySelector(".exam-tracker__input")'), "Finds tracker text input");
+  assert.ok(templateHtml.includes('e.target.closest(".exam-card__tracker")'), "Detects clicks inside tracker");
+  assert.ok(templateHtml.includes('e.target.closest(".exam-tracker__toggle")'), "Detects clicks on toggle");
+  assert.ok(templateHtml.includes('e.target.closest(".exam-tracker__clear")'), "Detects clicks on clear");
 });
 
 test("اختصارات لوحة المفاتيح لا تسلب التركيز عند الكتابة في حقل اسم الطالب", () => {
