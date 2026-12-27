@@ -657,6 +657,20 @@
       "title": "Grade 4 English-L1L7&Grammar-Model-B-FRI1812",
       "addedAt": "18-12-2026"
     },
+    "grade-8-math-model-a-EXAM": {
+      "grade": 8,
+      "semester": 1,
+      "subject": "math",
+      "title": "Grade 8 Math Model A — Semester 1",
+      "addedAt": "27-12-2026"
+    },
+    "grade-8-math-model-b-EXAM": {
+      "grade": 8,
+      "semester": 1,
+      "subject": "math",
+      "title": "Grade 8 Math Model B — Semester 1",
+      "addedAt": "27-12-2026"
+    },
     "grade-8-math-mixkh-model-a-fri2512": {
       "grade": 8,
       "semester": 1,
