@@ -289,6 +289,12 @@ EXCLUDED_SOURCE_DIRS = (
     # Source upload of the Grade 7 Physics Model A exam; published as
     # grade-7-physics-model-a-fri2512 instead (never built on its own).
     "7th-Physics-Model-A-FRI-2512",
+    # Source upload of the Grade 3 English exam; the standalone published app is
+    # grade-3-english-exam instead (never built on its own).
+    "3rd-English",
+    # Source upload of the Grade 4 English exam; the standalone published app is
+    # grade-4-english-exam instead (never built on its own).
+    "4th-English",
 )
 
 
