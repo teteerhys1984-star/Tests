@@ -790,6 +790,13 @@
       "title": "Grade 7F Math-Model-A-Semester",
       "addedAt": "28-12-2026"
     },
+    "grade-7f-math-model-b-semester": {
+      "grade": 7,
+      "semester": 1,
+      "subject": "math",
+      "title": "Grade 7F Math-Model-B-Semester",
+      "addedAt": "28-12-2026"
+    },
     "grade-7f-math-model-c-theo-pe-review": {
       "grade": 7,
       "semester": 1,
