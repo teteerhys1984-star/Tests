@@ -52,6 +52,8 @@ EXCLUDED_SOURCE_DIRS = (
     "5th-Math-6-Models-1-Semester-1",
     # Combined source upload for Grade 5 math Pro Zone models G–L.
     "5th-Math-6-Models-2-Semester-1",
+    # Combined source upload for Grade 5 math Pro Zone models M–R.
+    "5th-Math-6-Models-3-Semester-1",
     # Source upload of Grade 8 Math-Mix Model A; the standalone published app is
     # grade-8-math-mix-model-a-fri2512 instead.
     # Source upload of Grade 8 Math-Mixkh Model A; the standalone published app is
