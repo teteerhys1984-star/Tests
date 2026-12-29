@@ -321,6 +321,25 @@ input::placeholder, textarea::placeholder { font-family: var(--font); }
 }
 .stats b { color: #fff; font-weight: 800; }
 
+/* ---------- مزامنة «تم الحل» بين الأجهزة عبر الرابط ---------- */
+.tracker-sync {
+  display: flex; align-items: center; gap: .55rem .7rem; flex-wrap: wrap;
+  margin-block-start: .9rem;
+}
+.tracker-sync__btn {
+  display: inline-flex; align-items: center; gap: .4rem;
+  padding: .5rem .95rem; border-radius: 999px; cursor: pointer;
+  background: #10b981; border: 1px solid rgba(255, 255, 255, .35); color: #fff;
+  font-size: .85rem; font-weight: 800;
+  box-shadow: 0 8px 18px -12px rgba(16, 185, 129, .9);
+  transition: filter .18s, transform .18s var(--ease);
+}
+.tracker-sync__btn:hover { filter: brightness(1.07); transform: translateY(-1px); }
+.tracker-sync__btn:focus-visible { outline: 3px solid rgba(255, 255, 255, .85); outline-offset: 2px; }
+.tracker-sync__hint { font-size: .8rem; color: rgba(255, 255, 255, .85); }
+.tracker-sync__status { font-size: .8rem; font-weight: 700; color: #a7f3d0; }
+.tracker-sync__status[hidden] { display: none; }
+
 /* ---------- مسار التنقل ---------- */
 .crumbs {
   position: sticky; inset-block-start: 0; z-index: 20;
@@ -1073,6 +1092,13 @@ input::placeholder, textarea::placeholder { font-family: var(--font); }
     </form>
 
     <ul class="stats">__STATS__</ul>
+
+    <div class="tracker-sync">
+      <button type="button" class="tracker-sync__btn" id="tracker-copy-sync">نسخ رابط المزامنة بين الأجهزة</button>
+      <span class="tracker-sync__hint">حدّد «تم الحل» على اللابتوب، ثم انسخ هذا الرابط وافتحه على الموبايل — ستظهر العلامات نفسها هناك.</span>
+      <span class="tracker-sync__status" id="tracker-sync-count" hidden></span>
+      <span class="tracker-sync__status" id="tracker-sync-status" role="status" hidden></span>
+    </div>
   </div>
 </header>
 
@@ -1287,6 +1313,187 @@ __CONTENT__
     } catch (e) {}
   }
 
+  /* ============================================================
+     مزامنة «تم الحل» بين الأجهزة عبر الرابط نفسه
+     ------------------------------------------------------------
+     المشكلة: localStorage خاص بكل جهاز/متصفح، فعلامة وُضعت على
+     اللابتوب لا تظهر على الموبايل عند فتح الرابط العادي.
+     الحل ضمن قيود موقع ثابت بلا خادم: تُرمَّز كل العلامات وأسماء
+     الطلاب داخل معامل الاستعلام ?done=… في الرابط نفسه.
+     · أي تغيير (تحديد/إلغاء/كتابة اسم/مسحه) يعيد كتابة الرابط
+       فورًا عبر replaceState، فيصبح «نسخ الرابط» من شريط العنوان
+       كافيًا.
+     · زر «نسخ رابط المزامنة» ينسخ الرابط الكامل صراحةً.
+     · عند فتح رابط يحمل ?done=… تُستورَد العلامات إلى
+       localStorage هذا الجهاز (فتحلّ اللقطة المصدَّرة محلّ ما
+       قبله) وتُطبَّق على البطاقات — فيظهر على الموبايل ما وُضع
+       على اللابتوب (وبالعكس).
+     · الرابط العادي بلا ?done=… لا يمسّ أي بيانات محلية.
+     الترميز: Base64URL لنص JSON من الشكل [[examId, student], …]
+     مرتّبًا حسب examId ولا يحتوي إلا الاختبارات المحلولة،
+     فيعمل مع أي معرفات (مسافات ورموز خاصة) ومع العربية.
+     ============================================================ */
+  var TRACKER_SYNC_PARAM = "done";
+
+  function encodeTrackerStore(store) {
+    var entries = [];
+    Object.keys(store || {}).forEach(function (id) {
+      var entry = store[id];
+      if (entry && entry.solved) entries.push([String(id), entry.student ? String(entry.student) : ""]);
+    });
+    entries.sort(function (a, b) { return a[0] < b[0] ? -1 : (a[0] > b[0] ? 1 : 0); });
+    var json = JSON.stringify(entries);
+    var binary = "";
+    if (window.TextEncoder) {
+      var bytes = new window.TextEncoder().encode(json);
+      for (var i = 0; i < bytes.length; i += 0x8000) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+      }
+    } else {
+      binary = unescape(encodeURIComponent(json));
+    }
+    return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+
+  function decodeTrackerStore(raw) {
+    if (!raw) return null;
+    try {
+      var b64 = String(raw).replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4) b64 += "=";
+      var binary = atob(b64);
+      var text;
+      if (window.TextDecoder) {
+        var bytes = new Uint8Array(binary.length);
+        for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i) & 0xff;
+        text = new window.TextDecoder("utf-8").decode(bytes);
+      } else {
+        text = decodeURIComponent(escape(binary));
+      }
+      var parsed = JSON.parse(text);
+      if (!Array.isArray(parsed)) return null;
+      var store = {};
+      parsed.forEach(function (row) {
+        if (Array.isArray(row) && row[0]) {
+          store[String(row[0])] = { solved: true, student: row[1] ? String(row[1]) : "" };
+        }
+      });
+      return store;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function trackerSyncRawFromUrl() {
+    try {
+      var search = location.search || "";
+      if (window.URLSearchParams) {
+        var params = new window.URLSearchParams(search);
+        return params.has(TRACKER_SYNC_PARAM) ? params.get(TRACKER_SYNC_PARAM) : null;
+      }
+      var parts = search.replace(/^\?/, "").split("&");
+      for (var i = 0; i < parts.length; i++) {
+        var kv = parts[i].split("=");
+        if (decodeURIComponent(kv[0] || "") === TRACKER_SYNC_PARAM) {
+          return decodeURIComponent((kv[1] || "").replace(/\+/g, " "));
+        }
+      }
+      return null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function buildSyncUrl(store) {
+    var encoded = encodeTrackerStore(store || getTrackerStore());
+    try {
+      var url = new window.URL(location.href);
+      url.searchParams.set(TRACKER_SYNC_PARAM, encoded);
+      return url.toString();
+    } catch (e) {
+      return (location.pathname || "/") + "?" + TRACKER_SYNC_PARAM + "=" + encoded + (location.hash || "");
+    }
+  }
+
+  function solvedCount(store) {
+    var n = 0;
+    Object.keys(store || {}).forEach(function (id) { if (store[id] && store[id].solved) n += 1; });
+    return n;
+  }
+
+  function updateSyncHint(store) {
+    var countEl = doc.getElementById("tracker-sync-count");
+    if (!countEl) return;
+    var n = solvedCount(store);
+    countEl.textContent = n ? ("في الرابط: " + n + " «تم الحل»") : "";
+    countEl.hidden = !n;
+  }
+
+  function setSyncStatus(message) {
+    var el = doc.getElementById("tracker-sync-status");
+    if (!el) return;
+    el.textContent = message || "";
+    el.hidden = !message;
+  }
+
+  function syncTrackerToUrl(store) {
+    var data = store || getTrackerStore();
+    try {
+      var target = buildSyncUrl(data);
+      if (target !== location.href) history.replaceState(null, "", target);
+    } catch (e) {}
+    updateSyncHint(data);
+  }
+
+  function importTrackerFromUrl() {
+    var raw = trackerSyncRawFromUrl();
+    if (raw === null) return false;
+    var incoming = decodeTrackerStore(raw);
+    if (incoming === null) return false;
+    saveTrackerStore(incoming);
+    updateSyncHint(incoming);
+    return true;
+  }
+
+  function copyTrackerSyncLink() {
+    var store = getTrackerStore();
+    syncTrackerToUrl(store);
+    var link = buildSyncUrl(store);
+    var count = solvedCount(store);
+    function done() {
+      setSyncStatus(count
+        ? ("✓ تم نسخ رابط المزامنة — افتحه على الموبايل وستظهر " + count + " علامة «تم الحل» نفسها")
+        : "✓ تم نسخ رابط المزامنة (لا علامات «تم الحل» حاليًا)");
+    }
+    function fallback() {
+      try {
+        var ta = doc.createElement("textarea");
+        ta.value = link;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        if (doc.body && doc.body.appendChild) doc.body.appendChild(ta);
+        ta.select();
+        try { doc.execCommand("copy"); } catch (e) {}
+        if (ta.parentNode && ta.parentNode.removeChild) ta.parentNode.removeChild(ta);
+        else if (ta.remove) ta.remove();
+      } catch (e) {}
+      done();
+    }
+    if (window.navigator && window.navigator.clipboard && window.navigator.clipboard.writeText) {
+      window.navigator.clipboard.writeText(link).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  function initTrackerSyncButton() {
+    var btn = doc.getElementById("tracker-copy-sync");
+    if (btn && btn.addEventListener) {
+      btn.addEventListener("click", function () { copyTrackerSyncLink(); });
+    }
+    updateSyncHint(getTrackerStore());
+  }
+
   function applyTrackerToCard(card, entry) {
     if (!card) return;
     var tracker = card.querySelector(".exam-card__tracker");
@@ -1351,6 +1558,7 @@ __CONTENT__
       if (clearBtn) clearBtn.hidden = true;
     }
     saveTrackerStore(store);
+    syncTrackerToUrl(store);
     syncExamAcrossCards(examId, store[examId] || null);
   }
 
@@ -1404,6 +1612,7 @@ __CONTENT__
       if (store[examId]) {
         store[examId].student = "";
         saveTrackerStore(store);
+        syncTrackerToUrl(store);
       }
       syncExamAcrossCards(examId, store[examId] || null);
       return;
@@ -1487,6 +1696,7 @@ __CONTENT__
     var store = getTrackerStore();
     store[examId] = { solved: true, student: val.trim() };
     saveTrackerStore(store);
+    syncTrackerToUrl(store);
 
     /* مزامنة البطاقات الأخرى لنفس الاختبار دون لمس الحقل النشط */
     var all = doc.querySelectorAll('.exam-card__tracker[data-exam="' + examId + '"]');
@@ -1770,15 +1980,24 @@ __CONTENT__
     }, { passive: true });
   }
 
+  importTrackerFromUrl();
   initTracker();
+  initTrackerSyncButton();
   render();
   if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView();
 
   window.TestsTracker = {
     storageKey: TRACKER_KEY,
+    syncParam: TRACKER_SYNC_PARAM,
     getStore: getTrackerStore,
     saveStore: saveTrackerStore,
     init: initTracker,
+    encodeStore: encodeTrackerStore,
+    decodeStore: decodeTrackerStore,
+    buildSyncUrl: buildSyncUrl,
+    syncToUrl: syncTrackerToUrl,
+    importFromUrl: importTrackerFromUrl,
+    copySyncLink: copyTrackerSyncLink,
   };
 })();
 </script>
