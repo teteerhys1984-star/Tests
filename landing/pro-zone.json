@@ -231,6 +231,54 @@
       "title": "نماذج امتحانية رياضيات صف سابع - النموذج L",
       "source": "7th-Math-6-Model-L-Semster-1",
       "addedAt": "29-12-2026"
+    },
+    "7th-math-6-model-m-semester-1": {
+      "grade": 7,
+      "semester": 1,
+      "subject": "math",
+      "title": "نماذج امتحانية رياضيات صف سابع - النموذج M",
+      "source": "7th-Math-6-Model-M-Semster-1",
+      "addedAt": "29-12-2026"
+    },
+    "7th-math-6-model-n-semester-1": {
+      "grade": 7,
+      "semester": 1,
+      "subject": "math",
+      "title": "نماذج امتحانية رياضيات صف سابع - النموذج N",
+      "source": "7th-Math-6-Model-N-Semster-1",
+      "addedAt": "29-12-2026"
+    },
+    "7th-math-6-model-o-semester-1": {
+      "grade": 7,
+      "semester": 1,
+      "subject": "math",
+      "title": "نماذج امتحانية رياضيات صف سابع - النموذج O",
+      "source": "7th-Math-6-Model-O-Semster-1",
+      "addedAt": "29-12-2026"
+    },
+    "7th-math-6-model-p-semester-1": {
+      "grade": 7,
+      "semester": 1,
+      "subject": "math",
+      "title": "نماذج امتحانية رياضيات صف سابع - النموذج P",
+      "source": "7th-Math-6-Model-P-Semster-1",
+      "addedAt": "29-12-2026"
+    },
+    "7th-math-6-model-q-semester-1": {
+      "grade": 7,
+      "semester": 1,
+      "subject": "math",
+      "title": "نماذج امتحانية رياضيات صف سابع - النموذج Q",
+      "source": "7th-Math-6-Model-Q-Semster-1",
+      "addedAt": "29-12-2026"
+    },
+    "7th-math-6-model-r-semester-1": {
+      "grade": 7,
+      "semester": 1,
+      "subject": "math",
+      "title": "نماذج امتحانية رياضيات صف سابع - النموذج R",
+      "source": "7th-Math-6-Model-R-Semster-1",
+      "addedAt": "29-12-2026"
     }
   }
 }
