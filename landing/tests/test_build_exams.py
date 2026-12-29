@@ -38,6 +38,8 @@ EXCLUDED_SOURCE_DIRS = (
     # The original interactive app lives here; the published, feature-complete copy is separate.
     "5th-Math-U1U2-FRI",
     "5th-Math-U1U2-Model-A-FRI1812",
+    # Combined source upload for the six independent Grade 8 math Pro Zone apps.
+    "8th-Math-5-Models-2-Semster-1",
     # Source upload of Grade 8 Math-Mix Model A; the standalone published app is
     # grade-8-math-mix-model-a-fri2512 instead.
     # Source upload of Grade 8 Math-Mixkh Model A; the standalone published app is
