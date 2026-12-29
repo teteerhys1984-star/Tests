@@ -47,6 +47,46 @@
       "title": "مسائل فيزياء ثامن-3",
       "source": "مسائل فيزياء تامن-3",
       "addedAt": "27-12-2026"
+    },
+    "8th-math-5-model-a-semester-1": {
+      "grade": 8,
+      "semester": 1,
+      "subject": "math",
+      "title": "نماذج امتحانية رياضيات صف ثامن — النموذج A",
+      "source": "8th-Math-5-Model-A-Semster-1",
+      "addedAt": "29-12-2026"
+    },
+    "8th-math-5-model-b-semester-1": {
+      "grade": 8,
+      "semester": 1,
+      "subject": "math",
+      "title": "نماذج امتحانية رياضيات صف ثامن — النموذج B",
+      "source": "8th-Math-5-Model-B-Semster-1",
+      "addedAt": "29-12-2026"
+    },
+    "8th-math-5-model-c-semester-1": {
+      "grade": 8,
+      "semester": 1,
+      "subject": "math",
+      "title": "نماذج امتحانية رياضيات صف ثامن — النموذج C",
+      "source": "8th-Math-5-Model-C-Semster-1",
+      "addedAt": "29-12-2026"
+    },
+    "8th-math-5-model-d-semester-1": {
+      "grade": 8,
+      "semester": 1,
+      "subject": "math",
+      "title": "نماذج امتحانية رياضيات صف ثامن — النموذج D",
+      "source": "8th-Math-5-Model-D-Semster-1",
+      "addedAt": "29-12-2026"
+    },
+    "8th-math-5-model-e-semester-1": {
+      "grade": 8,
+      "semester": 1,
+      "subject": "math",
+      "title": "نماذج امتحانية رياضيات صف ثامن — النموذج E",
+      "source": "8th-Math-5-Model-E-Semster-1",
+      "addedAt": "29-12-2026"
     }
   }
 }
