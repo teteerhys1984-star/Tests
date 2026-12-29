@@ -375,6 +375,54 @@
       "title": "نماذج امتحانية رياضيات صف خامس - النموذج F",
       "source": "5th-Math-6-Model-F-Semester-1",
       "addedAt": "29-12-2026"
+    },
+    "5th-math-6-model-g-semester-1": {
+      "grade": 5,
+      "semester": 1,
+      "subject": "math",
+      "title": "نماذج امتحانية رياضيات صف خامس - النموذج G",
+      "source": "5th-Math-6-Model-G-Semester-1",
+      "addedAt": "29-12-2026"
+    },
+    "5th-math-6-model-h-semester-1": {
+      "grade": 5,
+      "semester": 1,
+      "subject": "math",
+      "title": "نماذج امتحانية رياضيات صف خامس - النموذج H",
+      "source": "5th-Math-6-Model-H-Semester-1",
+      "addedAt": "29-12-2026"
+    },
+    "5th-math-6-model-i-semester-1": {
+      "grade": 5,
+      "semester": 1,
+      "subject": "math",
+      "title": "نماذج امتحانية رياضيات صف خامس - النموذج I",
+      "source": "5th-Math-6-Model-I-Semester-1",
+      "addedAt": "29-12-2026"
+    },
+    "5th-math-6-model-j-semester-1": {
+      "grade": 5,
+      "semester": 1,
+      "subject": "math",
+      "title": "نماذج امتحانية رياضيات صف خامس - النموذج J",
+      "source": "5th-Math-6-Model-J-Semester-1",
+      "addedAt": "29-12-2026"
+    },
+    "5th-math-6-model-k-semester-1": {
+      "grade": 5,
+      "semester": 1,
+      "subject": "math",
+      "title": "نماذج امتحانية رياضيات صف خامس - النموذج K",
+      "source": "5th-Math-6-Model-K-Semester-1",
+      "addedAt": "29-12-2026"
+    },
+    "5th-math-6-model-l-semester-1": {
+      "grade": 5,
+      "semester": 1,
+      "subject": "math",
+      "title": "نماذج امتحانية رياضيات صف خامس - النموذج L",
+      "source": "5th-Math-6-Model-L-Semester-1",
+      "addedAt": "29-12-2026"
     }
   }
 }
