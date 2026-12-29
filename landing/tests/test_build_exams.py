@@ -42,6 +42,8 @@ EXCLUDED_SOURCE_DIRS = (
     "8th-Math-5-Models-2-Semster-1",
     # Combined source upload for the six independent Grade 7 math Pro Zone apps.
     "7th-Math-6-Models-Semster-1",
+    # Second combined source upload for Grade 7 models G–L.
+    "7th-Math-6-Models-2-Semster-1",
     # Source upload of Grade 8 Math-Mix Model A; the standalone published app is
     # grade-8-math-mix-model-a-fri2512 instead.
     # Source upload of Grade 8 Math-Mixkh Model A; the standalone published app is
