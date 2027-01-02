@@ -671,6 +671,13 @@
       "title": "8th-Math-Pre-EXAM-Model-B",
       "addedAt": "02-01-2027"
     },
+    "grade-8-math-pre-exam-model-c": {
+      "grade": 8,
+      "semester": 1,
+      "subject": "math",
+      "title": "8th-Math-Pre-EXAM-Model-C",
+      "addedAt": "02-01-2027"
+    },
     "grade-8-math-model-a-EXAM": {
       "grade": 8,
       "semester": 1,
