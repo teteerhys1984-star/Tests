@@ -10,7 +10,7 @@ for dir in */; do
   name="${dir%/}"
   case "$name" in
     .*|.github|landing|_site) continue ;;
-    "8th-Math-5-Models-2-Semster-1"|"7th-Math-6-Models-Semster-1"|"7th-Math-6-Models-2-Semster-1"|"7th-Math-6-Models-3-Semester-1"|"7th-Math-6-Models-4-Semester-1"|"5th-Math-6-Models-1-Semester-1"|"5th-Math-6-Models-2-Semester-1"|"5th-Math-6-Models-3-Semester-1"|"7thF-Math-Model-B-Semester"|"8th-Math-Pre-EXAM-Model-A")
+    "8th-Math-5-Models-2-Semster-1"|"7th-Math-6-Models-Semster-1"|"7th-Math-6-Models-2-Semster-1"|"7th-Math-6-Models-3-Semester-1"|"7th-Math-6-Models-4-Semester-1"|"5th-Math-6-Models-1-Semester-1"|"5th-Math-6-Models-2-Semester-1"|"5th-Math-6-Models-3-Semester-1"|"7thF-Math-Model-B-Semester"|"8th-Math-Pre-EXAM-Model-A"|"8th-Math-Pre-EXAM-Model-B")
       echo "Skipping source folder (not a standalone exam): $name"
       continue
       ;;

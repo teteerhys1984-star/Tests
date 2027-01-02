@@ -1,0 +1,15 @@
+442cf215081101b705727d41e754ad285ab1b953418207f6b29f61f482553485  8th-Math-Pre-EXAM-Model-B/index.html
+64ae0ba1e8fcc2b0318f1f9ba83602a1a9880c488c6111b644f6794aef824060  8th-Math-Pre-EXAM-Model-B/package-lock.json
+fa967b290204fe35d50287dfec530203fdb8e9e963d19e6d3316fa79db9ded8b  8th-Math-Pre-EXAM-Model-B/package.json
+07e0743c77620f2881b279fc35fa345992201baec9bfd86f9b248ae0fe650f4a  8th-Math-Pre-EXAM-Model-B/src/App.tsx
+62abbef55f923d37f57c6d521f085a19d6db9bec61df6aaf5bec2ebdde57e4bb  8th-Math-Pre-EXAM-Model-B/src/assets/cover.jpg
+3e8a3c74c2b316a13d7788a72df91fd1c72c0c30188c52d2596f1297bd763f3a  8th-Math-Pre-EXAM-Model-B/src/assets/mobile.jpg
+9021ad9c3f6b049e8c86e59381fea7a8642cf2feaabedd1209b7d2b547c6d5f6  8th-Math-Pre-EXAM-Model-B/src/calc.ts
+c7a66c16a62c713c20b40eff719a499176110a4fa58572576f60108e24c291e8  8th-Math-Pre-EXAM-Model-B/src/exam.ts
+8d96b57a683daff67433a3c993517cdae67a33c079f511ccd468056754ddbb77  8th-Math-Pre-EXAM-Model-B/src/index.css
+cf2a9495be90101ba35b5f16126a739cda2b533a20043c56bed3a36b39a0ffe9  8th-Math-Pre-EXAM-Model-B/src/main.tsx
+1629655f71345d6277d7d744aa7855241354193d1d6c26b541359063f2d7f3d2  8th-Math-Pre-EXAM-Model-B/src/math.tsx
+d1f1e0d62cb8d8d1e04c26e14de842d8a151f75812d81b046c65b5d1fe8e4b27  8th-Math-Pre-EXAM-Model-B/src/utils/cn.ts
+65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5  8th-Math-Pre-EXAM-Model-B/src/vite-env.d.ts
+2a760f56fa49b96935783a2c3b4ce63d67e4547fdace88c4f4361a0c4fc10848  8th-Math-Pre-EXAM-Model-B/tsconfig.json
+18dd184b9091357fe23797ee047138e6af7663b59697ac45d6c3c219522db9fa  8th-Math-Pre-EXAM-Model-B/vite.config.ts
