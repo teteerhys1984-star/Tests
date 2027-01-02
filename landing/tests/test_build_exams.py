@@ -70,6 +70,7 @@ EXCLUDED_SOURCE_DIRS = (
     # Source upload of Grade 7F Math Model B (Semester); the standalone published app is
     # grade-7f-math-model-b-semester instead.
     "7thF-Math-Model-B-Semester",
+    "8th-Math-Pre-EXAM-Model-A",
     # Source upload of Grade 7F Math Model C (Theo PE Review); the standalone published app is
     # grade-7f-math-model-c-theo-pe-review instead.
     "7thF-Math-Model-C-Theo-PE-REVIEW",
